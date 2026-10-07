@@ -38,18 +38,18 @@ This is a problem for sensitive data and unpublished research: companies are
 moving to open models because of data-retention concerns~\cite{fortune2026zdr},
 and researchers have disputed how a provider credited work that came out of
 their own conversations with its model~\cite{qz2026mathematician}. Small open
-models such as Gemma~4 E4B~\cite{gemma4} and Qwen3.5-4B~\cite{qwen35small} now
-run on a laptop, so the data never has to leave the machine. However, they are
-weak agents: 4B models solve almost none of the tasks in
+models such as Gemma~4 E2B~\cite{gemma4}, the smallest Gemma~4 model, now run
+on a laptop or phone, so the data never has to leave the machine. However, small
+models are weak agents: even 4B models solve almost none of the tasks in
 Terminal-Bench~\cite{merrill2026terminalbench,litecoder2026}.
 
 \paragraph{Approach.} A cheap frontier model (the \emph{teacher}) attempts many
 terminal tasks. A second model (the \emph{judge}) scores each attempt. We keep
-the best attempts and use them to LoRA-finetune a 2--4B open model (the
+the best attempts and use them to LoRA-finetune Gemma~4 E2B (the
 \emph{student}).
 
 \paragraph{Research questions.}
-\textbf{RQ1:} How much does a 4B student improve after finetuning on a few
+\textbf{RQ1:} How much does the E2B student improve after finetuning on a few
 thousand teacher attempts?
 \textbf{RQ2:} Can an LLM judge that does \emph{not} see the tests pick training
 data as well as the tests do? This matters because private, real-world tasks
@@ -100,7 +100,7 @@ was checked by hand (\emph{Verified}).
 
 It suits our task because it is recent, open (Apache-2.0), large enough to
 split into training and test sets, and has a wide range of difficulty.
-Terminal-Bench~2.0 has only 89 tasks and is too hard for 4B models (near 0\%),
+Terminal-Bench~2.0 has only 89 tasks and is too hard for small models (near 0\%),
 so it cannot tell our methods apart. We report it only as an extra check.
 
 %-------------------------------------------------------------------------
@@ -131,9 +131,12 @@ Two teachers & judge-filtered, both teachers \\
 \bottomrule
 \end{tabular}
 \end{center}
-Students are Gemma-4-E4B and Qwen3.5-4B. If time allows, we also try the 2B
-versions and the community Qwen3.8-4B distill~\cite{qwen38distill}. We compare
-judge-filtered and test-filtered data at the same data size.
+\textbf{Student model:} we use one student for all settings,
+Gemma~4 E2B instruct (\texttt{unsloth/gemma-4-E2B-it}). It is the smallest
+Gemma~4 model ($\sim$2B effective parameters), runs on a laptop in 4-bit, and
+is supported by Unsloth for fast, low-memory LoRA training. Using one small
+model keeps training cheap and lets us spend the budget on data comparisons. We
+compare judge-filtered and test-filtered data at the same data size.
 
 \paragraph{Metrics.}
 \begin{itemize}
@@ -159,12 +162,14 @@ are API calls, and the task environments run in Docker on our laptop (Apple M4,
 24\,GB). At current prices (DeepSeek-V4-Flash \$0.14/\$0.28 and GPT-5.6 Luna
 \$0.20/\$1.20 per million input/output tokens), one trajectory costs about
 \$0.03--0.06, so 4k trajectories plus judging cost under \$300.
-\emph{Training} is the only step that needs a GPU: QLoRA~\cite{dettmers2023qlora}
-on a 4B model fits on one Kaggle T4 (16\,GB; about 30 free GPU hours per week).
+\emph{Training} is the only step that needs a GPU: LoRA training of Gemma~4 E2B with
+Unsloth needs about 8\,GB of GPU memory~\cite{unslothgemma4}, so it fits on one
+free Kaggle T4 (16\,GB; about 30 GPU hours per week). 4-bit
+QLoRA~\cite{dettmers2023qlora} is a fallback for longer sequences.
 \emph{Testing} the student runs on the laptop with a 4-bit model (MLX or
 llama.cpp), which is also the local setting we care about.
 
-\paragraph{First experiment.} Run the teacher and the base students on 30 test
+\paragraph{First experiment.} Run the teacher and the base E2B model on 30 test
 tasks. This checks that the agent loop works, gives the starting score and the
 teacher's score, and measures the real cost per task.
 
@@ -172,12 +177,11 @@ teacher's score, and measures the real cost per task.
 1,000 teacher trajectories with judge scores and test results; judge accuracy
 (RQ2); baseline, few-shot and one judge-filtered student.
 
-\paragraph{By the final report.} All settings on both student models with 3
-runs; threshold and data-size studies; Terminal-Bench~2.0 results; failure
+\paragraph{By the final report.} All settings with 3 runs; threshold and data-size studies; Terminal-Bench~2.0 results; failure
 analysis; a laptop demo.
 
 \paragraph{Risks.}
-(1) \emph{Very low scores} at 4B: we also report fraction of tests passed and
+(1) \emph{Very low scores} at 2B: we also report fraction of tests passed and
 per-category results.
 (2) \emph{Docker on Apple Silicon:} images built for x86 may be slow or fail;
 we drop broken tasks or rent a small x86 cloud machine.
