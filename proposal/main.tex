@@ -1,0 +1,239 @@
+% CS682 project proposal, built on the course CVPR-style template
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[pagenumbers]{cvpr}
+\input{preamble}
+\usepackage{booktabs}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\confName{COMPSCI682@UMass}
+\def\confYear{2026}
+
+\title{Local Terminal Agents: Distilling Judge-Filtered Frontier Trajectories\\into 2--4B Open Models}
+
+\author{Xiaofan Lu\\
+{\tt\small \TODO{email}}
+\and
+\TODO{Teammate 2}\\
+{\tt\small \TODO{email}}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study whether a 2--4B parameter open-weight model, small enough to run on a
+laptop, can learn to act as a command-line agent by imitating a cheap frontier
+model. A low-cost teacher (GPT-5.6 Luna or DeepSeek-V4-Flash) attempts real-world
+terminal tasks from TerminalWorld; a separate LLM judge scores each trajectory;
+the highest-reward trajectories are used to LoRA-finetune Gemma-4-E4B / Qwen3.5-4B
+on a free Kaggle GPU. Because the benchmark also ships executable tests, we can
+measure how much an \emph{unverified} LLM judge loses relative to ground-truth
+filtering, which is the realistic setting when private data has no test suite.
+\end{abstract}
+
+%-------------------------------------------------------------------------
+\section{Problem and motivation}
+
+\paragraph{Task.} A terminal agent receives a natural-language goal (\eg,
+``convert every \texttt{.flac} under \texttt{music/} to 192\,kbps mp3 and write a
+manifest'') and a sandboxed Linux shell. At each step it outputs a shell command;
+the environment returns stdout/stderr. The episode ends when the agent declares
+completion or hits a step budget. \textbf{Input:} task instruction + interaction
+history. \textbf{Output:} a sequence of shell commands. Success is judged by the
+benchmark's state-based tests on the final container.
+
+\paragraph{Why local.} Coding and terminal agents today are almost always
+frontier models behind an API, which means every file, log and credential the
+agent touches leaves the user's machine. That is a real cost: enterprises are
+moving toward open models and ``sovereign'' deployments over data-retention
+concerns~\cite{fortune2026zdr}, and researchers have publicly disputed how their
+interactions with a frontier provider were credited in that provider's own
+results~\cite{qz2026mathematician}. A researcher working on unpublished ideas, or
+an engineer on a box with patient records, would prefer an agent whose weights
+and context never leave the laptop. Small open models (Gemma~4 E2B/E4B~\cite{gemma4},
+Qwen3.5 2B/4B~\cite{qwen35small}) now run comfortably on a phone or laptop, but
+they are poor agents out of the box: 4B models score near 0--5\% on
+Terminal-Bench~\cite{merrill2026terminalbench,litecoder2026}.
+
+\paragraph{Research questions.}
+\begin{enumerate}
+  \item[\textbf{RQ1}] How much of a cheap frontier model's terminal-agent skill
+  transfers to a 2--4B student through LoRA SFT on a few hundred to a few thousand
+  trajectories?
+  \item[\textbf{RQ2}] Can an LLM judge, with no access to tests, substitute for an
+  execution-based verifier when selecting distillation data? We measure judge
+  agreement with tests, and the downstream gap between judge-filtered and
+  test-filtered students.
+  \item[\textbf{RQ3}] What matters most for the student: quantity (unfiltered),
+  quality (strict filter), or teacher diversity (mixing Luna and DeepSeek)?
+\end{enumerate}
+We expect filtering to help, but the interesting outcome is the \emph{size} of
+the judge-vs-verifier gap: if it is small, the recipe applies to private
+workloads where no tests exist.
+
+%-------------------------------------------------------------------------
+\section{Literature survey}
+
+\paragraph{Knowledge distillation.} Hinton \etal~\cite{hinton2015distilling}
+distill soft teacher distributions; Kim and Rush~\cite{kim2016sequence} show that
+training on teacher-\emph{generated sequences} works well for seq2seq models. Since
+API teachers expose no logits, we use sequence-level distillation.
+
+\paragraph{Rejection-sampling fine-tuning.} STaR~\cite{zelikman2022star},
+RFT~\cite{yuan2023scaling} and ReST~\cite{gulcehre2023rest} sample many solutions,
+keep the ones a reward function accepts, and fine-tune on them. Our pipeline is
+ReST with one ``grow'' step, a frontier teacher instead of the student as sampler,
+and an LLM judge as the reward. Judge reliability is a known
+concern~\cite{zheng2023judging}; process-level verification~\cite{lightman2024verify}
+motivates also having the judge score individual steps.
+
+\paragraph{Agent tuning.} FireAct~\cite{chen2023fireact} and
+AgentTuning~\cite{zeng2024agenttuning} showed that fine-tuning small models on GPT-4
+agent trajectories gives large gains. For code agents, SWE-Gym~\cite{pan2024swegym}
+and SWE-smith~\cite{yang2025swesmith} train on filtered SWE-bench-style
+trajectories~\cite{jimenez2024swebench}. For terminals, Nemotron-Terminal~\cite{pi2026terminal}
+lifts Qwen3-8B from 2.5\% to 13.0\% on Terminal-Bench~2.0 with large synthetic task
+corpora, and LiteCoder-Terminal~\cite{litecoder2026} reports gains at 4B with fewer
+than 1k trajectories. The second result suggests our Kaggle-sized budget is
+plausible. Both rely on execution or heuristic filtering. We isolate the
+filter itself as the variable.
+
+\paragraph{Benchmarks.} InterCode-Bash~\cite{yang2023intercode} is small and
+dated. Terminal-Bench~2.0~\cite{merrill2026terminalbench} (89 hard tasks) is too
+hard for 4B models, which score near 0\%, so it cannot separate our conditions.
+TerminalWorld~\cite{chu2026terminalworld} (May 2026) mines 1,530 tasks from real
+terminal recordings across 18 categories, with Dockerized environments, state-based
+tests, and a 200-task human-verified subset. It is recent, Apache-2.0, has a wide
+difficulty range, and is large enough to carve a training pool out of. We use it as
+our primary benchmark.
+
+%-------------------------------------------------------------------------
+\section{Data requirements}
+
+\begin{itemize}
+  \item \textbf{Evaluation set:} TerminalWorld-Verified (200 tasks), never used for
+  training.
+  \item \textbf{Training task pool:} the remaining $\sim$1,330 TerminalWorld
+  tasks. We deduplicate against the test set by command category and embedding
+  similarity of instructions (threshold tuned by inspection), giving roughly
+  1,000 tasks. Each task already includes a Dockerfile, which is the expensive
+  part of agent data collection.
+  \item \textbf{Trajectories:} $k{=}2$ teacher rollouts per task per teacher gives
+  about 2--4k trajectories, typically 10--40 turns and 4--16k tokens each. We keep the
+  top-scoring 500--1,500 for SFT.
+  \item \textbf{Out-of-distribution check:} Terminal-Bench~2.0 (89 tasks),
+  reported for completeness even if numbers are near the floor.
+\end{itemize}
+This data fits the task because every training example is a real
+shell interaction in a reproducible container, and the hidden tests give a
+ground-truth label we can use to audit the judge.
+
+%-------------------------------------------------------------------------
+\section{Experiment plan}
+
+\paragraph{Pipeline.}
+(1) Run teacher $T$ on each training task in a minimal bash-only ReAct harness
+(one command per turn, the same harness the student will use). (2) A judge
+LLM $J$ (a different provider from $T$, to reduce self-preference) reads the
+instruction and full trajectory and outputs a 0--10 score plus a pass/fail label.
+It does \emph{not} see the tests. (3) Keep trajectories with score $\ge\tau$; also
+truncate failed tails and remove looping turns. (4) QLoRA-finetune the
+student on assistant turns only. (5) Evaluate the student in the same harness.
+
+\paragraph{Baselines and comparisons.}
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Training data \\
+\midrule
+B0 Base (zero-shot) & none \\
+B1 Few-shot prompting & 2 demo trajectories in context \\
+S1 Unfiltered SFT & all teacher trajectories \\
+S2 \textbf{Judge-filtered SFT} & score $\ge\tau$ (ours) \\
+S3 Test-filtered SFT & tests pass (oracle upper bound) \\
+S4 Judge $\wedge$ multi-teacher & S2 with Luna + DeepSeek \\
+Ceiling & teacher itself \\
+\bottomrule
+\end{tabular}
+\end{center}
+Students: Gemma-4-E4B and Qwen3.5-4B (primary), with Gemma-4-E2B/Qwen3.5-2B and
+the community Qwen3.8-4B distill~\cite{qwen38distill} as stretch goals. To control
+for data size, S2 and S3 are also compared at matched sample counts.
+
+\paragraph{Metrics.}
+\begin{itemize}
+  \item \textbf{Task success:} pass@1 on TerminalWorld-Verified (mean of 3 seeds,
+  with bootstrap 95\% CIs), pass@3, and fraction of tests passed (partial credit,
+  to avoid floor effects at 2B).
+  \item \textbf{Judge quality (RQ2):} precision, recall and Cohen's $\kappa$ of
+  judge labels against tests on all teacher rollouts. Also a ROC curve over $\tau$.
+  \item \textbf{Efficiency:} turns per episode, tokens per episode, invalid-command
+  rate, wall-clock latency on a laptop (Apple M4, 4-bit), and dollar cost of data
+  collection.
+\end{itemize}
+
+\paragraph{Qualitative analyses.} Per-category success (18 TerminalWorld
+categories), to see which skills transfer (\eg, file manipulation) and which do
+not (\eg, long debugging loops). A hand-labeled failure taxonomy on $\sim$50 student
+failures: wrong tool, hallucinated flags, premature ``done'', loops, context loss.
+Case studies where the judge accepted a test-failing trajectory, and the reverse.
+
+%-------------------------------------------------------------------------
+\section{Feasibility and next steps}
+
+\paragraph{Compute.} \textit{Training:} Kaggle notebooks (2$\times$T4 16\,GB or
+P100, $\sim$30 GPU-h/week, 12\,h sessions). QLoRA~\cite{dettmers2023qlora} (rank 16,
+4-bit base) via Unsloth on a 4B model at 8--16k sequence length fits on one T4.
+One epoch over $\sim$1k trajectories takes about 2--4\,h. \textit{Rollouts and evaluation:} Kaggle
+cannot run Docker, so environments run locally on an Apple M4 laptop (24\,GB) with
+Docker Desktop. The student is served locally in 4-bit via MLX or llama.cpp with
+an OpenAI-compatible endpoint, which is also the deployment we want to show.
+\textit{API budget:} at current prices (DeepSeek-V4-Flash \$0.14/\$0.28 and
+GPT-5.6 Luna \$0.20/\$1.20 per M input/output tokens), a cached 20-turn trajectory
+costs roughly \$0.03--0.06, so 4k trajectories plus judging is under \$300.
+
+\paragraph{First experiment.} Run the teacher and the base Qwen3.5-4B / Gemma-4-E4B
+on a 30-task slice of TerminalWorld-Verified with our harness. This confirms the
+harness works, gives the B0 floor and the teacher ceiling, and measures per-task
+cost and time before we scale up.
+
+\paragraph{By the milestone.} Harness and Docker runner working; train/test split
+with deduplication; $\ge$1k teacher trajectories with judge and test labels;
+judge-agreement analysis (RQ2, first half); B0, B1 and one S2 student trained on
+Kaggle and evaluated.
+
+\paragraph{By the final report.} All conditions S1--S4 on two student
+families, three seeds; matched-size and $\tau$ sweeps; Terminal-Bench~2.0
+OOD numbers; qualitative failure taxonomy; on-laptop latency demo.
+
+\paragraph{Dependencies and risks.}
+\begin{itemize}
+  \item \textit{Floor effects:} 4B students may solve very few Verified tasks.
+  Mitigation: partial-credit metric, per-category breakdown, and an easier
+  short-horizon slice.
+  \item \textit{Docker on ARM:} TerminalWorld images are likely
+  \texttt{amd64}. Emulation on M4 may be slow or break some tasks. Fallbacks:
+  drop failing tasks, or rent a small x86 VM.
+  \item \textit{Context length:} long trajectories exceed T4 memory. We will
+  truncate to a sliding window of recent turns, using the same rule at training
+  and inference.
+  \item \textit{Contamination:} TerminalWorld tasks are mined from public
+  recordings, so test tasks may be near-duplicates of training tasks. Our dedup
+  step and a ``nearest training neighbor'' analysis address this.
+  \item \textit{Chat template / tool format:} Gemma~4 and Qwen3.5 use different
+  templates. We use plain-text command blocks rather than native function calling
+  to keep the harness model-agnostic.
+  \item \textit{API terms:} we check each provider's terms on using outputs to
+  train other models before collecting data.
+\end{itemize}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+\end{document}
