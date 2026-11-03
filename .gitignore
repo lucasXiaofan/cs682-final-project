@@ -16,3 +16,8 @@ checkpoints/
 outputs/
 *.safetensors
 *.gguf
+
+# Local-only
+.venv/
+results/
+video/

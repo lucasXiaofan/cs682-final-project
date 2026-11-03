@@ -1,0 +1,66 @@
+{
+  "_doc": "One entry per model. kind=openai_compat works for LM Studio, OpenRouter, vLLM, llama.cpp server, OpenAI... kind=hf_local loads a transformers checkpoint in-process (Kaggle/GPU). api_key_env = name of an env var (never put keys here).",
+  "lmstudio-gemma-4-e2b": {
+    "kind": "openai_compat",
+    "base_url": "http://localhost:1234/v1",
+    "model": "google/gemma-4-e2b",
+    "api_key": "lm-studio",
+    "extra_body": {},
+    "note": "LM Studio, thinking ON (model default)"
+  },
+  "lmstudio-gemma-4-e4b": {
+    "kind": "openai_compat",
+    "base_url": "http://localhost:1234/v1",
+    "model": "google/gemma-4-e4b",
+    "api_key": "lm-studio",
+    "extra_body": {}
+  },
+  "lmstudio-finetuned": {
+    "kind": "openai_compat",
+    "base_url": "http://localhost:1234/v1",
+    "model": "REPLACE_WITH_ID_SHOWN_BY_lms_ls",
+    "api_key": "lm-studio",
+    "note": "load your merged/GGUF fine-tune in LM Studio, put its id here"
+  },
+  "openrouter-example": {
+    "kind": "openai_compat",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "google/gemma-3-4b-it",
+    "api_key_env": "OPENROUTER_API_KEY"
+  },
+  "hf-local-example": {
+    "kind": "hf_local",
+    "path": "/kaggle/input/models/google/gemma-4/transformers/gemma-4-e2b-it/1",
+    "dtype": "bfloat16",
+    "note": "prompt-mode only (no native tool calls); good for single-turn on Kaggle"
+  },
+  "lmstudio-gemma-4-e2b-nothink": {
+    "kind": "openai_compat",
+    "base_url": "http://localhost:1234/v1",
+    "model": "google/gemma-4-e2b",
+    "api_key": "lm-studio",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "reasoning_effort": "none"
+    },
+    "note": "LM Studio, thinking OFF"
+  },
+  "openrouter-deepseek-v4.1-flash-nothink": {
+    "kind": "openai_compat",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "top_logprobs": 5,
+    "extra_body": {
+      "reasoning": {
+        "enabled": false
+      },
+      "provider": {
+        "require_parameters": true
+      }
+    },
+    "note": "OpenRouter, thinking OFF, saves top-5 logprobs of text outputs (require_parameters forces a provider that supports them)"
+  }
+}

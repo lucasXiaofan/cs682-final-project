@@ -1,0 +1,8 @@
+{
+  "title": "CS682 BFCL v3 single-turn + v4 multi-turn & memory",
+  "id": "langzhelu/cs682-bfcl-v3-v4",
+  "subtitle": "BFCL V3 Python single-turn and V4 multi_turn_base + memory, one JSON",
+  "description": "One file, `cs682_bfcl_v3_v4.json`: BFCL V3 Python single-turn (simple, multiple, parallel, parallel_multiple, irrelevance) and BFCL V4 multi_turn_base + memory, with ground truth, memory prerequisite conversations and multi-turn tool definitions. Copied unchanged from the Berkeley Function Calling Leaderboard (gorilla-llm, Apache 2.0; bfcl-eval 2026.3.23). Built by data/kaggle_dataset/build.py in the CS682 final project repo.",
+  "licenses": [{"name": "Apache 2.0"}],
+  "keywords": ["nlp"]
+}
