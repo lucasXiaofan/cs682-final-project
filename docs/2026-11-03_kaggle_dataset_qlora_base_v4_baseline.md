@@ -43,5 +43,18 @@ Output in `results/kaggle/gemma4-e2b-bfcl-v4-smoke/` (gitignored).
 
 ### 3.2 Full baseline: kernel `langzhelu/gemma4-e2b-bfcl-v4-baseline` (submitted 2026-11-03)
 All 200 multi_turn_base cases (GPU 0) + all 155 memory_kv questions with their prerequisite sessions (GPU 1); 10.5 h generation budget.
-Expected runtime about 3 h (multi-turn) / 4-6 h (memory). Results -> `results/kaggle/gemma4-e2b-bfcl-v4-baseline/summary.json`.
-FULL_RESULTS_PLACEHOLDER
+Status COMPLETE (finished 20:09). Output: `results/kaggle/gemma4-e2b-bfcl-v4-baseline/` (`summary.json`, BFCL result/score files, server logs).
+
+| Category | n | Correct | Accuracy | Generation time |
+|---|---|---|---|---|
+| multi_turn_base | 200 | 19 | **9.5%** | 16,865 s (4.7 h, GPU 0; 1,763 model calls, 9.6 s avg, ~8.3k prompt tokens) |
+| memory_kv | 155 questions (+37 prereq sessions) | 23 | **14.8%** | 8,334 s (2.3 h, GPU 1; 689 calls, 12.1 s avg) |
+
+Failure types (official checker):
+- multi_turn_base (181 wrong): final state differs from ground truth 64 (`instance_state_mismatch`); no parseable call in a turn 63 (`empty_turn_model_response`,
+  mostly the quoted-string format `["mkdir(...)"]`); execution results miss expected ones 37; hit the 20-step limit 17 (`force_terminated`).
+- memory_kv (132 wrong): all `answer_not_found` (the final answer does not contain an accepted string).
+- 188 model calls (87 multi-turn, 101 memory) were a single end-of-turn token, i.e. the model chose to stop; no server errors, no prompt over 32k tokens.
+
+Takeaway for training: about a third of the multi-turn failures are pure output format (`empty_turn_model_response`), the cheapest target for QLoRA SFT.
+Caveat: prompt mode, 4-bit weights, so not comparable to leaderboard FC numbers or to our 11-02 LM Studio run.

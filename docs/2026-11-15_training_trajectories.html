@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Trajectories Plan</title>
+<style>
+:root{--bg:#fbfaf7;--surface:#fff;--surface-2:#f3f1ec;--text:#1d1d1b;--muted:#5f5d57;--border:#e2dfd7;--accent:#2f6db5;--accent-soft:#e6eef8;--good:#2e7d4f;--good-soft:#e5f3ea;--warn:#a2611a;--warn-soft:#fbefdf;--bad:#b23b3b;--bad-soft:#f8e5e5;--code-bg:#f5f3ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--surface:#1e2024;--surface-2:#25282d;--text:#e7e6e3;--muted:#a3a19b;--border:#33363c;--accent:#7fb0ea;--accent-soft:#1f2f44;--good:#73c493;--good-soft:#1b3326;--warn:#e0a865;--warn-soft:#3a2c19;--bad:#e88b8b;--bad-soft:#3d2323;--code-bg:#1a1c20}}
+:root[data-theme="dark"]{--bg:#16171a;--surface:#1e2024;--surface-2:#25282d;--text:#e7e6e3;--muted:#a3a19b;--border:#33363c;--accent:#7fb0ea;--accent-soft:#1f2f44;--good:#73c493;--good-soft:#1b3326;--warn:#e0a865;--warn-soft:#3a2c19;--bad:#e88b8b;--bad-soft:#3d2323;--code-bg:#1a1c20}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.35rem;margin:52px 0 12px;padding-top:12px;border-top:1px solid var(--border)}h3{font-size:1.08rem;margin:26px 0 8px}
+p,li{max-width:78ch}.sub{color:var(--muted);margin:0 0 20px}a{color:var(--accent)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+pre code{background:none;border:0;padding:0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:600}tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}.callout.warn{border-color:var(--warn);background:var(--warn-soft)}.callout.bad{border-color:var(--bad);background:var(--bad-soft)}.callout p{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}.card h4{margin:0 0 6px;font-size:.95rem}.card p{margin:0;color:var(--muted);font-size:.92rem}
+.flow{counter-reset:s;display:grid;gap:10px;margin:16px 0}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px 12px 52px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.step h4{margin:0 0 4px}.step p,.step ul{margin:4px 0}
+.pill{display:inline-block;font-size:.76rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}.in{background:var(--good-soft);color:var(--good)}.no{background:var(--bad-soft);color:var(--bad)}.opt{background:var(--warn-soft);color:var(--warn)}
+small,.muted{color:var(--muted)}ol.refs li{margin-bottom:4px;font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Training data: ~1,000 distilled trajectories for Gemma 4 E2B</h1>
+<p class="sub">2026-11-15 · Companion page: <a href="2026-11-15_test_data.html">test data</a>. Variables studied: <b>training size</b> (250 / 500 / 1,000) and <b>thought vs no thought</b>. Teacher (DeepSeek V4.1 Flash) and filtering are fixed.</p>
+
+<div class="callout"><p><b>Short answer to “base model runs ~2,000 BFCL cases, then 1,000 for training and 700 for testing”:</b> the base run and the 700 test items are right. The 1,000 training trajectories should <b>not be BFCL items</b>. The base run on BFCL's <i>live</i> split gives ~1,000 <b>seeds</b>, which tell us <i>which kinds</i> of items the base model fails. The teacher then writes a <b>new</b> item with the same structure for each seed, with new functions and new query text, and the teacher never sees BFCL text. Test items come from the separate non-live, multi-turn and memory splits and are never seeds.</p></div>
+
+<h2>1. What “single-turn” covers (it is not only simple)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Group</th><th>Categories (items in V4)</th><th>Role in our project</th></tr></thead>
+<tbody>
+<tr><td><b>Non-live single-turn</b> (written by BFCL authors)</td><td>simple_python 400 · multiple 200 · parallel 200 · parallel_multiple 200 · irrelevance 240 = <b>1,240</b></td><td><span class="pill in">test</span> see test page</td></tr>
+<tr><td><b>Live single-turn</b> (real user-contributed functions)</td><td>live_simple 258 · live_multiple 1,053 · live_parallel 16 · live_parallel_multiple 24 · live_irrelevance 884 · live_relevance 16 = <b>2,251</b></td><td><span class="pill opt">seed pool</span> base run only; we never train on these items and do not report live scores</td></tr>
+<tr><td>Other languages</td><td>simple_java 100 · simple_javascript 50</td><td><span class="pill no">out</span> our training is Python-only</td></tr>
+<tr><td>Multi-turn</td><td>multi_turn_base 200 (+ miss_func, miss_param, long_context, 200 each)</td><td><span class="pill in">test</span> base only. The variants reuse the base tasks: 189/200 miss_func and 195/200 long_context items have the same first turn as a base item, so they can't serve as independent seeds.</td></tr>
+<tr><td>Agentic</td><td>memory 155 questions × kv / vector / rec_sum · web_search 100</td><td><span class="pill in">test</span> memory_kv · <span class="pill opt">optional</span> memory_vector · <span class="pill no">out</span> web_search</td></tr>
+</tbody></table></div>
+
+<h2>2. How many trajectories, and why at most ~1,000</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Evidence</th><th>What it found</th><th>What it implies for us</th></tr></thead>
+<tbody>
+<tr><td>LIMA (Zhou et al., 2023)</td><td>1,000 carefully curated examples were enough to align a 65B model. Most knowledge comes from pretraining; fine-tuning mostly teaches format and style (“superficial alignment”).</td><td>About 51% of E2B's single-turn failures and about a third of its multi-turn failures are <b>format</b> errors. That is the kind of thing a small curated set teaches.</td></tr>
+<tr><td>FireAct (Chen et al., 2023)</td><td>500 GPT-4 ReAct trajectories, LoRA on Llama-2-7B: HotpotQA EM went from 14.8 to 26.2 (+77% relative).</td><td>A few hundred verified agent trajectories already move a small model a lot. Our 250 point tests the low end of this range.</td></tr>
+<tr><td>AgentTuning (Zeng et al., 2023)</td><td>1,866 trajectories over 6 agent tasks (~300 per task), kept only when the task was fully solved.</td><td>A similar density: 1,000 trajectories over our 7 task types is ~140 per type, and we too keep only verified successes.</td></tr>
+<tr><td>Distilling Step-by-Step (Hsieh et al., 2023)</td><td>Adding teacher rationales let small models match larger ones with less labeled data.</td><td>If thoughts help, the gap should be largest at 250. This is why we compare thoughts at two sizes.</td></tr>
+<tr><td>LoRA Learns Less and Forgets Less (Biderman et al., 2024)</td><td>LoRA forgets less of the base model than full fine-tuning, but forgetting still grows with more training.</td><td>simple_python is at 91% already. More data and epochs put that at risk. A cap of 1,000 examples and 2 epochs limits the damage, and the test set measures it (regression rate).</td></tr>
+<tr><td>APIGen/xLAM (60k), ToolACE (~26k APIs), Hammer (60k + 7.5k irrelevance)</td><td>Function-calling specialists are trained on tens of thousands of examples.</td><td>That is the large-data regime, and it is already well studied. Whether ≤1,000 is enough for a 2B model is the open question (proposal RQ2).</td></tr>
+<tr><td>Our compute</td><td>T4, ~30 GPU-h per week per person. 1,000 × ~1.5k tokens is about 1.5M tokens per epoch.</td><td>Each training run is under ~1 h, and evaluation (~2.8 h) dominates. Six to eight models fit the quota.</td></tr>
+</tbody></table></div>
+<p><b>Decision:</b> 1,000 trajectories as the maximum, with 500 and 250 as nested stratified subsets (250 ⊂ 500 ⊂ 1,000). We will not go above 1,000: the literature already covers larger sets, and more data mainly raises forgetting and cost.</p>
+
+<h2>3. Not overfitting to BFCL's schema</h2>
+<p>Hammer (Lin et al., 2025) showed that function-calling models often rely on <b>function and parameter names</b> and naming conventions instead of reading descriptions. They fixed this by randomly masking names during training. Fine-tuning on BFCL-styled items would teach exactly that kind of shortcut. What we change:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Surface</th><th>BFCL style</th><th>What we do in training</th></tr></thead>
+<tbody>
+<tr><td>Function content</td><td>BFCL's own functions and queries</td><td>All new: new names, new domains, new query text. Code check: no BFCL function name, no identical parameter-name set, no shared 8-gram with any BFCL query.</td></tr>
+<tr><td>Names vs descriptions</td><td>Descriptive names (<code>calculate_triangle_area</code>)</td><td>About 15% of items use <b>masked names</b> (<code>fn_k27(p1, p2)</code>) with full descriptions, so the model must read descriptions (Hammer's function masking).</td></tr>
+<tr><td>Schema format</td><td><code>"type": "dict"</code>, short descriptions, 2–4 tools</td><td>Mix <code>dict</code> and <code>object</code>, shuffle the parameter order, vary description length, include enums, defaults and nested objects, and offer 1–8 tools per prompt (more distractors than BFCL).</td></tr>
+<tr><td>System prompt</td><td>BFCL prompt-mode template</td><td>70% the BFCL prompt-mode template (the output format must match the scorer), 30% paraphrased instructions that ask for the same <code>[f(a=1)]</code> output.</td></tr>
+<tr><td>Multi-turn environments</td><td>8 API classes (file system, Twitter, message, ticket, travel, trading, vehicle, math)</td><td>6 new stateful Python environments (Calendar, Notes, ShoppingCart, SmartHome, Bank, Email). There is no file-system environment, so no <code>cd</code>/<code>ls</code>/<code>mv</code>.</td></tr>
+<tr><td>Memory</td><td>5 personas (student, customer, healthcare, finance, notetaker), kv memory tools</td><td>8 new personas and facts. The memory <b>tool interface</b> is the test harness, so we keep it in 70% of memory items and <b>rename</b> it in 30% (e.g. <code>save_fact</code>/<code>search_facts</code>). We report this choice in the paper.</td></tr>
+<tr><td>Teacher input</td><td>—</td><td>The teacher never receives BFCL text. A seed is turned into an abstract <b>structure card</b> by code (section 4, step 2).</td></tr>
+<tr><td>Model selection</td><td>—</td><td>Checkpoints and early stopping use a 100-item dev split of <b>our own</b> data, never BFCL.</td></tr>
+</tbody></table></div>
+<p class="muted">How we detect overfitting anyway: (1) the regression rate on items the base model already solved; (2) memory_vector, which uses different tools from training; (3) 100 extra synthetic items from domains held out of training. If BFCL improves but (3) does not, the model learned BFCL, not tool use.</p>
+
+<h2>4. Process</h2>
+<div class="flow">
+<div class="step"><h4>Base-model runs (~2,250 new single-turn runs plus 355 already done)</h4>
+<p>4-bit <code>unsloth/gemma-4-E2B-it-unsloth-bnb-4bit</code>, official <code>bfcl-eval</code>, prompt mode, greedy, thinking off.</p>
+<ul>
+<li><b>A · test labels:</b> all 1,240 non-live single-turn items, ~1.2 h. Used only by the <a href="2026-11-15_test_data.html">test page</a>.</li>
+<li><b>B · seed run:</b> live_simple 258, live_multiple 400 (random sample), live_parallel 16, live_parallel_multiple 24, live_irrelevance 300 (sample), live_relevance 16 = <b>1,014</b> items, ~1 h.</li>
+<li><b>C · multi-turn and memory:</b> already done (11-03 run: multi_turn_base 19/200, memory_kv 23/155). We use only the <b>failure types</b> as seeds, never the items.</li>
+</ul>
+<p><b>Stop rule (“until we get what we want”):</b> we need about 420 base-<i>wrong</i> single-turn seeds, i.e. 70% of the 600 single-turn trajectories. If a category falls short, sample more of live_multiple or live_irrelevance (both have plenty left). The very small live_parallel and live_parallel_multiple splits get up to 5 new items per seed.</p></div>
+
+<div class="step"><h4>Seeds to structure cards (code, no LLM)</h4>
+<p>Each seed is reduced to features only. Names and text are removed:</p>
+<pre>{"category": "parallel_multiple", "n_tools_offered": 3, "n_calls": 3, "distinct_funcs_called": 2,
+ "param_types": ["string","integer","enum"], "has_optional_default": true,
+ "base_failure": "wrong_call_count",          // from the base run, or "correct"
+ "domain_hint": "pick from list, not the seed's domain"}</pre>
+<p>Multi-turn and memory cards come from the failure types we observed: quoted calls or no parseable call (63), final state mismatch (64), missing execution results (37), hitting the 20-step limit (17), and answering “I do not know” without searching memory (most of the 132 memory failures).</p></div>
+
+<div class="step"><h4>Teacher writes and solves new items</h4>
+<p>DeepSeek V4.1 Flash, reasoning off. It writes schemas and a query that match the card, then acts as the agent in our harness and returns <code>{thought, calls}</code> per step. Tools really run for multi-turn and memory. Pool target is ~1,760 items (multi-turn yield is ~45%).</p></div>
+
+<div class="step"><h4>Verify, keep only correct ones</h4>
+<ul>
+<li>Single-turn: schema-valid, the call count matches the card, and the teacher's second independent answer agrees.</li>
+<li>Multi-turn: executed final state equals the state from the task's reference calls.</li>
+<li>Memory: the recall answer contains the planted fact, or correctly says “unknown” when the fact was never stored (~15% of recall items).</li>
+<li>About 15% of multi-turn items deliberately contain an environment error the teacher recovers from. These count as correct.</li>
+</ul></div>
+
+<div class="step"><h4>Student-aware selection (single-turn only)</h4>
+<p>Run base E2B on the verified single-turn pool (~50 min). Keep about <b>70% that the base gets wrong and 30% it gets right</b>. The wrong ones target the gaps, and the right ones keep the format stable and guard against regression. This is done once, and all models share the result.</p></div>
+
+<div class="step"><h4>Decontaminate, split, render twice</h4>
+<p>Run the name, parameter-set and 8-gram checks against all of BFCL V4 (not only the test ids). Hold out 100 items as the dev split. Build nested 250 ⊂ 500 ⊂ 1,000 subsets with the same category mix. Render each trajectory as <b>call-only</b> and <b>thought + call</b> through Gemma's chat template, with identical calls. Freeze the files and record their sha256.</p></div>
+</div>
+
+<h2>5. Composition of the 1,000 (categories shared with BFCL, schemas new)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Training type</th><th>BFCL test category it targets</th><th class="num">Base acc.</th><th class="num">1,000</th><th class="num">500</th><th class="num">250</th><th>Seed source</th></tr></thead>
+<tbody>
+<tr><td>simple</td><td>simple_python</td><td class="num">91%</td><td class="num">80</td><td class="num">40</td><td class="num">20</td><td>live_simple</td></tr>
+<tr><td>multiple</td><td>multiple</td><td class="num">88%</td><td class="num">100</td><td class="num">50</td><td class="num">25</td><td>live_multiple</td></tr>
+<tr><td>parallel</td><td>parallel</td><td class="num">65%</td><td class="num">150</td><td class="num">75</td><td class="num">38</td><td>live_parallel (×5 per seed) + cards</td></tr>
+<tr><td>parallel_multiple</td><td>parallel_multiple</td><td class="num">49%</td><td class="num">150</td><td class="num">75</td><td class="num">38</td><td>live_parallel_multiple (×5) + cards</td></tr>
+<tr><td>irrelevance (no call)</td><td>irrelevance</td><td class="num">67%</td><td class="num">120</td><td class="num">60</td><td class="num">30</td><td>live_irrelevance, live_relevance</td></tr>
+<tr><td>multi-turn (new environments)</td><td>multi_turn_base</td><td class="num">9.5%</td><td class="num">250</td><td class="num">125</td><td class="num">62</td><td>failure types from run C</td></tr>
+<tr><td>memory (60 store + 90 recall)</td><td>memory_kv</td><td class="num">14.8%</td><td class="num">150</td><td class="num">75</td><td class="num">37</td><td>failure types from run C</td></tr>
+<tr><th>Total</th><th></th><th></th><th class="num">1,000</th><th class="num">500</th><th class="num">250</th><th></th></tr>
+</tbody></table></div>
+<p class="muted">Base accuracies: single-turn from the bf16 run with our in-house scorer, to be replaced by run A. Multi-turn and memory from the 4-bit run with the official checker. The share per type follows the headroom: half the data goes to the three categories where E2B is below 15% or ~50%.</p>
+
+<h2>6. Checklist before teammates train</h2>
+<ul>
+<li>Runs A and B are finished, and the test ids are frozen (test page).</li>
+<li>A pilot of 50 trajectories in both renders is ready, and one pilot QLoRA run shows falling loss, a parseable call in the output, and a thought when thinking is on.</li>
+<li>The frozen files <code>train_1000_call.jsonl</code>, <code>train_1000_think.jsonl</code>, the 500 and 250 subsets and <code>dev_100.jsonl</code> exist, with their sha256 recorded.</li>
+<li>One training notebook and one eval notebook are shared. Only the data file, the thinking flag and the seed change between runs.</li>
+</ul>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Zhou et al. LIMA: Less Is More for Alignment. NeurIPS 2023. <a href="https://arxiv.org/abs/2305.11206">arXiv:2305.11206</a></li>
+<li>Chen et al. FireAct: Toward Language Agent Fine-tuning. 2023. <a href="https://arxiv.org/abs/2310.05915">arXiv:2310.05915</a></li>
+<li>Zeng et al. AgentTuning: Enabling Generalized Agent Abilities for LLMs. Findings of ACL 2024. <a href="https://arxiv.org/abs/2310.12823">arXiv:2310.12823</a></li>
+<li>Hsieh et al. Distilling Step-by-Step! Findings of ACL 2023. <a href="https://arxiv.org/abs/2305.02301">arXiv:2305.02301</a></li>
+<li>Biderman et al. LoRA Learns Less and Forgets Less. TMLR 2024. <a href="https://arxiv.org/abs/2405.09673">arXiv:2405.09673</a></li>
+<li>Lin et al. Hammer: Robust Function-Calling for On-Device Language Models via Function Masking. ICLR 2025. <a href="https://arxiv.org/abs/2410.04587">arXiv:2410.04587</a></li>
+<li>Liu et al. APIGen. NeurIPS 2024 D&amp;B. <a href="https://arxiv.org/abs/2406.18518">arXiv:2406.18518</a> · Liu et al. ToolACE. ICLR 2025. <a href="https://arxiv.org/abs/2409.00920">arXiv:2409.00920</a></li>
+<li>Patil et al. The Berkeley Function Calling Leaderboard (BFCL). ICML 2025.</li>
+</ol>
+</main>
+</body>
+</html>

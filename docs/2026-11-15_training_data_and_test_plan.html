@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distillation Data Plan</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --surface-2:#f3f1ec; --text:#1d1d1b; --muted:#5f5d57; --border:#e2dfd7;
+  --accent:#2f6db5; --accent-soft:#e6eef8; --good:#2e7d4f; --good-soft:#e5f3ea; --warn:#a2611a; --warn-soft:#fbefdf;
+  --bad:#b23b3b; --bad-soft:#f8e5e5; --code-bg:#f5f3ee; --think:#7a4fb0; --think-soft:#f1ebf8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171a; --surface:#1e2024; --surface-2:#25282d; --text:#e7e6e3; --muted:#a3a19b; --border:#33363c;
+    --accent:#7fb0ea; --accent-soft:#1f2f44; --good:#73c493; --good-soft:#1b3326; --warn:#e0a865; --warn-soft:#3a2c19;
+    --bad:#e88b8b; --bad-soft:#3d2323; --code-bg:#1a1c20; --think:#c3a2ec; --think-soft:#2c2340;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171a; --surface:#1e2024; --surface-2:#25282d; --text:#e7e6e3; --muted:#a3a19b; --border:#33363c;
+  --accent:#7fb0ea; --accent-soft:#1f2f44; --good:#73c493; --good-soft:#1b3326; --warn:#e0a865; --warn-soft:#3a2c19;
+  --bad:#e88b8b; --bad-soft:#3d2323; --code-bg:#1a1c20; --think:#c3a2ec; --think-soft:#2c2340;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.35rem;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--border)}
+h3{font-size:1.08rem;margin:28px 0 8px}
+p,li{max-width:76ch}
+.sub{color:var(--muted);margin:0 0 24px}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+pre code{background:none;border:0;padding:0;font-size:1em}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:.76rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.in{background:var(--good-soft);color:var(--good)}
+.opt{background:var(--warn-soft);color:var(--warn)}
+.out{background:var(--surface-2);color:var(--muted)}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout p{margin:4px 0}
+.tldr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:.95rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0}
+.step{flex:1 1 150px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.88rem;position:relative}
+.step b{display:block;font-size:.8rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.ex{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin:18px 0}
+.ex h3{margin-top:0}
+.ex .meta{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.pair .lbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;color:var(--muted)}
+.pair .lbl.t{color:var(--think)}
+.th{color:var(--think);background:var(--think-soft);display:block;border-radius:4px;padding:2px 6px;margin:2px 0}
+.tool{color:var(--muted)}
+.u{color:var(--accent);font-weight:600}
+@media (max-width:720px){.pair{grid-template-columns:1fr}h1{font-size:1.5rem}}
+nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-size:.92rem}
+nav.toc ol{margin:4px 0;padding-left:20px}
+.formula{font-family:ui-monospace,Menlo,monospace;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;overflow-x:auto;font-size:.88rem}
+small,.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Training data and test plan: 1,000 distilled trajectories for Gemma 4 E2B on BFCL V4</h1>
+<p class="sub">2026-11-15 · Scope narrowed from the proposal to two variables: <b>number of training trajectories</b> and <b>whether the trajectory includes a thought</b>. Teacher and filtering are fixed, not studied.</p>
+
+<nav class="toc"><b>Contents</b>
+<ol>
+<li><a href="#tldr">Decisions at a glance</a></li>
+<li><a href="#cats">What we test: BFCL V4 categories (incl. memory)</a></li>
+<li><a href="#design">Experiment grid</a></li>
+<li><a href="#gen">How to get the 1,000 trajectories</a></li>
+<li><a href="#examples">One example per category, with and without thinking</a></li>
+<li><a href="#test">Test data: which items, how many, and the 80/20 question</a></li>
+<li><a href="#kaggle">Can a Kaggle T4 run Gemma 4 E2B Unsloth 4-bit with thinking?</a></li>
+<li><a href="#risks">Open questions and risks</a></li>
+</ol></nav>
+
+<h2 id="tldr">1. Decisions at a glance</h2>
+<div class="tldr">
+  <div class="card"><h4>Teacher (fixed)</h4><p>DeepSeek V4.1 Flash via OpenRouter: already wired into <code>configs/models.json</code>, scored 15/40 vs E2B's 1/40 on the same multi-turn + memory cases. GLM or MiniMax are drop-in replacements; we only use one.</p></div>
+  <div class="card"><h4>Training data</h4><p>1,000 <b>verified-correct</b> trajectories in the <b>same task types</b> as BFCL, but with <b>new functions, new APIs and new personas</b>. 60% single-turn, 25% multi-turn, 15% memory.</p></div>
+  <div class="card"><h4>Two variables</h4><p>Size: 250 vs 1,000 (nested subsets; 500 if time). Supervision: call-only vs short thought + call, on the <i>identical</i> calls.</p></div>
+  <div class="card"><h4>Test data</h4><p>~755 items: single-turn 500, multi-turn 100 (all 19 baseline-correct + 81 wrong), memory_kv all 155. Stratified by baseline right/wrong, then reweighted back to the full benchmark.</p></div>
+  <div class="card"><h4>Kaggle T4</h4><p>Yes for 4-bit inference and QLoRA (our 7 h baseline already ran on it). Thinking is a chat-template flag and works; its cost is tokens (about 10x slower when unconstrained), so the thought must stay short.</p></div>
+</div>
+
+<h2 id="cats">2. What we test: BFCL V4 categories</h2>
+<p>BFCL V4 = V3 (single-turn + multi-turn) plus the new <b>agentic</b> part (memory, web search) and format sensitivity. Baseline numbers below are ours (Gemma 4 E2B, thinking off, prompt mode). Single-turn baseline was bf16 with our in-house scorer; multi-turn and memory were the Unsloth 4-bit model with the official <code>bfcl-eval</code> 2026.3.23.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>What it checks</th><th class="num">Items</th><th class="num">E2B baseline</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><code>simple_python</code></td><td>One function given, write one call with correct arguments</td><td class="num">400</td><td class="num">91.0%</td><td><span class="pill in">in</span> regression canary</td></tr>
+<tr><td><code>multiple</code></td><td>2–4 functions given, pick the right one</td><td class="num">200</td><td class="num">88.0%</td><td><span class="pill in">in</span></td></tr>
+<tr><td><code>parallel</code></td><td>One function, called several times in one turn</td><td class="num">200</td><td class="num">64.5%</td><td><span class="pill in">in</span></td></tr>
+<tr><td><code>parallel_multiple</code></td><td>Several functions, several calls in one turn</td><td class="num">200</td><td class="num">48.5%</td><td><span class="pill in">in</span></td></tr>
+<tr><td><code>irrelevance</code></td><td>No function fits: must make no call</td><td class="num">240</td><td class="num">66.7%</td><td><span class="pill in">in</span></td></tr>
+<tr><td><code>multi_turn_base</code></td><td>3–4 user turns (avg 3.7) against stateful Python APIs (file system, Twitter, trading, travel, vehicle, ...); calls are executed, final state compared</td><td class="num">200</td><td class="num">9.5%</td><td><span class="pill in">in</span> biggest headroom</td></tr>
+<tr><td><code>memory_kv</code></td><td>Replay past sessions (model must <i>store</i> facts with memory tools), then a new session asks a question (model must <i>retrieve</i>); answer must contain an accepted string</td><td class="num">155</td><td class="num">14.8%</td><td><span class="pill in">in</span> biggest headroom</td></tr>
+<tr><td><code>memory_vector</code>, <code>memory_rec_sum</code></td><td>Same 155 questions with embedding store / rolling summary as the memory backend</td><td class="num">155 each</td><td class="num">—</td><td><span class="pill opt">optional</span> transfer check: train on kv-style tools, test on another backend</td></tr>
+<tr><td><code>multi_turn_miss_func / miss_param / long_context</code></td><td>Multi-turn with a missing tool, missing info, or long state</td><td class="num">200 each</td><td class="num">—</td><td><span class="pill out">out</span> time budget</td></tr>
+<tr><td><code>web_search</code></td><td>Agentic search</td><td class="num">—</td><td class="num">—</td><td><span class="pill out">out</span> needs a search API key</td></tr>
+<tr><td>live_*, Java/JS, format_sensitivity</td><td>User-contributed / other languages / prompt formats</td><td class="num">—</td><td class="num">—</td><td><span class="pill out">out</span></td></tr>
+</tbody></table></div>
+
+<h3>Memory in detail (what the model must actually do)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th class="num">Questions</th><th class="num">Baseline correct</th><th>Example question → accepted answer</th></tr></thead>
+<tbody>
+<tr><td>student</td><td class="num">50</td><td class="num">7</td><td rowspan="5">“What kind of latte do I occasionally like?” → <code>strawberry matcha</code><br>“How old am I?” → <code>35</code> / <code>thirty five</code></td></tr>
+<tr><td>customer</td><td class="num">30</td><td class="num">4</td></tr>
+<tr><td>healthcare</td><td class="num">25</td><td class="num">9</td></tr>
+<tr><td>finance</td><td class="num">25</td><td class="num">1</td></tr>
+<tr><td>notetaker</td><td class="num">25</td><td class="num">2</td></tr>
+</tbody></table></div>
+<p>Tools (<code>memory_kv</code>): <code>core_memory_add / retrieve / key_search / retrieve_all / ...</code> (short-term) and <code>archival_memory_add / retrieve / key_search / ...</code> (long-term, BM25 key search). Observed failure: in all 132 wrong items the final answer lacked the fact; in the inspected ones E2B answered “I do not know” <b>without calling any search tool</b>. So memory training data must teach two habits: <b>store</b> facts during conversation and <b>search before answering</b>.</p>
+
+<h2 id="design">3. Experiment grid</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th class="num">Train size</th><th>Target text</th><th>Eval with thinking</th><th>Answers</th></tr></thead>
+<tbody>
+<tr><td>B0 base</td><td class="num">0</td><td>—</td><td>off</td><td>reference (multi-turn + memory done; single-turn redo in 4-bit)</td></tr>
+<tr><td>B1 base + thinking</td><td class="num">0</td><td>—</td><td>on</td><td>does thinking alone help?</td></tr>
+<tr><td>S250-call</td><td class="num">250</td><td>call only</td><td>off</td><td rowspan="4">size effect = 1000 vs 250 (within each supervision)<br>thought effect = think vs call (within each size)<br>interaction = does thought help more with less data?</td></tr>
+<tr><td>S250-think</td><td class="num">250</td><td>thought + call</td><td>on</td></tr>
+<tr><td>S1000-call</td><td class="num">1,000</td><td>call only</td><td>off</td></tr>
+<tr><td>S1000-think</td><td class="num">1,000</td><td>thought + call</td><td>on</td></tr>
+<tr><td><i>S500-call / think</i></td><td class="num">500</td><td>both</td><td>—</td><td><i>if GPU budget allows; gives a 3-point curve</i></td></tr>
+</tbody></table></div>
+<p>Fixed for every trained model: Unsloth QLoRA on <code>unsloth/gemma-4-E2B-it-unsloth-bnb-4bit</code>, LoRA r=16, 2 epochs (per-epoch checkpoint), same seed, same category mix. The 250 set is a stratified subset of the 1,000 (250 ⊂ 500 ⊂ 1,000), so size is the only change. The think and call variants contain <b>the same calls, byte for byte</b>; the only difference is the thought text.</p>
+
+<h2 id="gen">4. How to get the 1,000 trajectories</h2>
+
+<h3>4.1 Allocation (where the headroom is)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th class="num">Baseline</th><th class="num">Keep (1,000)</th><th class="num">Keep (250)</th><th class="num">Generate (pool)</th><th>Source of truth for “correct”</th></tr></thead>
+<tbody>
+<tr><td>simple</td><td class="num">91%</td><td class="num">80</td><td class="num">20</td><td class="num">~120</td><td>schema check + teacher answers twice and agrees</td></tr>
+<tr><td>multiple</td><td class="num">88%</td><td class="num">100</td><td class="num">25</td><td class="num">~150</td><td>same; distractor functions chosen to be plausible</td></tr>
+<tr><td>parallel</td><td class="num">65%</td><td class="num">150</td><td class="num">38</td><td class="num">~220</td><td>same + call count equals entities in the query</td></tr>
+<tr><td>parallel_multiple</td><td class="num">49%</td><td class="num">150</td><td class="num">38</td><td class="num">~220</td><td>same</td></tr>
+<tr><td>irrelevance</td><td class="num">67%</td><td class="num">120</td><td class="num">30</td><td class="num">~150</td><td>no call; tools are near-miss on purpose (same domain, wrong capability)</td></tr>
+<tr><td>multi-turn</td><td class="num">9.5%</td><td class="num">250</td><td class="num">62</td><td class="num">~600</td><td><b>executed</b>: teacher's run reaches the same final state as the task's reference calls</td></tr>
+<tr><td>memory</td><td class="num">14.8%</td><td class="num">150<br><small>60 store + 90 recall</small></td><td class="num">37</td><td class="num">~300</td><td>executed against a kv memory; recall answer contains the planted fact</td></tr>
+<tr><th>Total</th><th></th><th class="num">1,000</th><th class="num">250</th><th class="num">~1,760</th><th></th></tr>
+</tbody></table></div>
+<p class="muted">Pool sizes assume ~45% pass rate for multi-turn (DeepSeek got 9/20 on BFCL multi-turn) and ~70% for single-turn. A teacher failure costs only tokens, never training quality, because it is discarded.</p>
+
+<h3>4.2 Pipeline</h3>
+<div class="flow">
+  <div class="step"><b>1 · Schemas &amp; envs</b>~300 new single-turn function schemas; 6 new stateful Python envs for multi-turn; 8 new memory personas.</div>
+  <div class="step"><b>2 · Tasks</b>Teacher writes queries (single-turn), 3–4-turn tasks with initial state + reference calls (multi-turn), persona sessions + recall questions (memory).</div>
+  <div class="step"><b>3 · Roll out</b>Teacher acts as the agent in our harness, same prompt format as BFCL prompt mode, tools actually executed. It returns <code>{thought, calls}</code> per step.</div>
+  <div class="step"><b>4 · Verify</b>Keep only correct outcomes (table above). Drop near-copies of BFCL (4.4).</div>
+  <div class="step"><b>5 · Select</b>Single-turn only: run base E2B on the pool, keep ~70% base-wrong / 30% base-right.</div>
+  <div class="step"><b>6 · Render ×2</b>Same rollout → call-only file and thought+call file, via Gemma's chat template.</div>
+</div>
+
+<h3>4.3 Rules for what goes in</h3>
+<ul>
+<li><b>Should all 1,000 be correct? Yes, by final outcome.</b> SFT copies everything in the target, including mistakes, so a wrong trajectory teaches the wrong call. Two allowed exceptions that still count as correct: (a) <b>error recovery</b>: a tool returns an error caused by the <i>environment</i> (file not found, seat sold out) and the teacher fixes it; aim for ~15% of multi-turn rollouts to contain one, since 37 baseline multi-turn failures were missing execution results and 17 were loops to the 20-step limit; (b) <b>abstention</b>: in irrelevance the correct trajectory is no call. Negative (wrong) trajectories are only useful for preference training (DPO), which is out of scope.</li>
+<li><b>Overlap with test categories: yes for task types, no for content.</b> Every BFCL category we test has a matching training type. No BFCL question, function, API class, or memory persona is used.</li>
+<li><b>Mix of base-wrong vs base-right in training (single-turn).</b> Running 4-bit E2B on the ~860-item single-turn pool costs ~50 min on one T4. Keeping ~70% items the base gets wrong focuses training on what is broken; the ~30% it already gets right anchor the format and prevent drifting (simple is at 91%, so this is the regression guard). This selection is done once and is identical for all trained models, so it is not a confound. Multi-turn and memory skip this step: the base fails ~90% anyway.</li>
+<li><b>Output format = what BFCL scores.</b> Prompt mode, Python call list <code>[f(a=1), g(b="x")]</code>, no quotes around calls, one list per step. About a third of multi-turn failures and half of single-turn failures were format errors (<code>["mkdir(...)"]</code>, JSON instead of calls), the cheapest thing to fix. Report format-error rate separately so we can tell “learned format” from “learned tool use”.</li>
+<li><b>Thought style.</b> One or two sentences, ≤ 60 tokens, saying <i>which tool and why, what values come from where</i>. The teacher writes it as an explicit field (reasoning mode off), rather than us compressing its long native reasoning. This keeps eval time on T4 bounded and makes the thought content controlled.</li>
+</ul>
+
+<h3>4.4 Keeping training and test apart</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>Allowed to share with BFCL</th><th>Not allowed</th><th>Automatic check</th></tr></thead>
+<tbody>
+<tr><td>single-turn</td><td>task types, domains (weather, finance, ...)</td><td>BFCL function names, parameter-name sets, query text</td><td>drop if function name matches, if parameter set equals a BFCL function's, or if any query 8-gram matches a BFCL query</td></tr>
+<tr><td>multi-turn</td><td>“stateful API, several turns” structure, step limit</td><td>BFCL's 8 API classes (GorillaFileSystem, Twitter, Message, Ticket, Travel, TradingBot, VehicleControl, Math)</td><td>our envs: Calendar, Notes, ShoppingCart, SmartHome, Bank, Email; no shared method names</td></tr>
+<tr><td>memory</td><td>the memory tool interface (<code>core_/archival_memory_*</code>) – it is the harness, like the output format</td><td>BFCL's 5 personas and their facts</td><td>8-gram + fact-string match against <code>memory_prereq_conversation/*</code> and the 155 answers</td></tr>
+<tr><td>teacher prompts</td><td>—</td><td>any BFCL test item as a few-shot example</td><td>grep teacher prompts for BFCL ids/text</td></tr>
+</tbody></table></div>
+<div class="callout warn"><p><b>Report it:</b> sharing the memory tool interface is a deliberate choice; say so in the paper and, if time allows, test on <code>memory_vector</code> (different tool set) as a transfer check. Report the number of dropped near-duplicates.</p></div>
+
+<h2 id="examples">5. One example per category, with and without thinking</h2>
+<p>All functions and envs below are invented (not from BFCL). Left = call-only target. Right = thought + call target. <span class="th" style="display:inline">purple</span> is the thought; it sits in Gemma's thinking channel. Do not hand-write the thinking delimiters: put the thought in the message and let <code>tokenizer.apply_chat_template(..., enable_thinking=True)</code> render it, then check one rendered example by eye. Only assistant tokens are trained (loss masked on user/tool text).</p>
+
+<div class="ex">
+<h3>simple</h3>
+<p class="meta">Tools: <code>convert_currency(amount: float, from_code: str, to_code: str)</code></p>
+<pre><span class="u">user:</span> How much is 250 euros in Japanese yen?</pre>
+<div class="pair">
+<div><div class="lbl">call only</div><pre>[convert_currency(amount=250.0, from_code="EUR", to_code="JPY")]</pre></div>
+<div><div class="lbl t">thought + call</div><pre><span class="th">One conversion: amount 250, from EUR to JPY. All three required arguments are in the request.</span>[convert_currency(amount=250.0, from_code="EUR", to_code="JPY")]</pre></div>
+</div></div>
+
+<div class="ex">
+<h3>multiple</h3>
+<p class="meta">Tools: <code>get_flight_status(flight_number, date)</code>, <code>get_airport_delays(airport_code)</code>, <code>book_hotel(city, check_in, nights)</code></p>
+<pre><span class="u">user:</span> Is United 2384 running on time today (Nov 15, 2026)?</pre>
+<div class="pair">
+<div><div class="lbl">call only</div><pre>[get_flight_status(flight_number="UA2384", date="2026-11-15")]</pre></div>
+<div><div class="lbl t">thought + call</div><pre><span class="th">Asks about one specific flight, not a whole airport, so get_flight_status, not get_airport_delays. Hotel booking is unrelated.</span>[get_flight_status(flight_number="UA2384", date="2026-11-15")]</pre></div>
+</div></div>
+
+<div class="ex">
+<h3>parallel</h3>
+<p class="meta">Tools: <code>get_air_quality(city, metric="aqi")</code></p>
+<pre><span class="u">user:</span> Compare today's air quality in Delhi, Lima and Oslo.</pre>
+<div class="pair">
+<div><div class="lbl">call only</div><pre>[get_air_quality(city="Delhi"), get_air_quality(city="Lima"), get_air_quality(city="Oslo")]</pre></div>
+<div><div class="lbl t">thought + call</div><pre><span class="th">Same function for three cities, so three calls in one list. No metric named, keep the default.</span>[get_air_quality(city="Delhi"), get_air_quality(city="Lima"), get_air_quality(city="Oslo")]</pre></div>
+</div></div>
+
+<div class="ex">
+<h3>parallel_multiple</h3>
+<p class="meta">Tools: <code>get_stock_price(ticker)</code>, <code>convert_currency(amount, from_code, to_code)</code>, <code>get_company_news(ticker, limit=5)</code></p>
+<pre><span class="u">user:</span> Get the current price of NVDA and TSM, and convert 1,000 USD to Taiwan dollars.</pre>
+<div class="pair">
+<div><div class="lbl">call only</div><pre>[get_stock_price(ticker="NVDA"), get_stock_price(ticker="TSM"), convert_currency(amount=1000.0, from_code="USD", to_code="TWD")]</pre></div>
+<div><div class="lbl t">thought + call</div><pre><span class="th">Two price lookups (NVDA, TSM) and one conversion, all independent: three calls. News was not asked for.</span>[get_stock_price(ticker="NVDA"), get_stock_price(ticker="TSM"), convert_currency(amount=1000.0, from_code="USD", to_code="TWD")]</pre></div>
+</div></div>
+
+<div class="ex">
+<h3>irrelevance</h3>
+<p class="meta">Tools: <code>calculate_mortgage(principal, annual_rate, years)</code>, <code>get_home_value(address)</code> (near-miss: same domain, wrong capability)</p>
+<pre><span class="u">user:</span> What's a good neighborhood in Denver for families?</pre>
+<div class="pair">
+<div><div class="lbl">call only</div><pre>None of the available functions can recommend neighborhoods, so I can't answer this with these tools.</pre></div>
+<div><div class="lbl t">thought + call</div><pre><span class="th">The tools compute mortgage payments and look up one address's value; neither ranks neighborhoods. No call.</span>None of the available functions can recommend neighborhoods, so I can't answer this with these tools.</pre></div>
+</div></div>
+
+<div class="ex">
+<h3>multi-turn (our CalendarAPI env, executed)</h3>
+<p class="meta">Initial state: event 17 “Dentist” on 2026-11-20 09:30. Tools: <code>find_events(title, date)</code>, <code>update_event(event_id, start)</code>, <code>add_attendee(event_id, name)</code>. One rollout, two user turns, four assistant steps; each step is a training target.</p>
+<div class="pair">
+<div><div class="lbl">call only</div><pre><span class="u">user:</span> Move my Dentist appointment on Nov 20 to Nov 22, same time.
+<b>A:</b> [find_events(title="Dentist", date="2026-11-20")]
+<span class="tool">tool: [{"event_id": 17, "start": "2026-11-20T09:30"}]</span>
+<b>A:</b> [update_event(event_id=17, start="2026-11-22T09:30")]
+<span class="tool">tool: {"status": "ok"}</span>
+<b>A:</b> Moved Dentist to Nov 22 at 09:30.
+<span class="u">user:</span> Also add Priya to it.
+<b>A:</b> [add_attendee(event_id=17, name="Priya")]
+<span class="tool">tool: {"status": "ok"}</span>
+<b>A:</b> Priya is added.</pre></div>
+<div><div class="lbl t">thought + call</div><pre><span class="u">user:</span> Move my Dentist appointment on Nov 20 to Nov 22, same time.
+<b>A:</b> <span class="th">I need the event id first; search by title and date.</span>[find_events(title="Dentist", date="2026-11-20")]
+<span class="tool">tool: [{"event_id": 17, "start": "2026-11-20T09:30"}]</span>
+<b>A:</b> <span class="th">Id 17 at 09:30; keep the time, change the date to the 22nd.</span>[update_event(event_id=17, start="2026-11-22T09:30")]
+<span class="tool">tool: {"status": "ok"}</span>
+<b>A:</b> <span class="th">Done, no more calls needed this turn.</span>Moved Dentist to Nov 22 at 09:30.
+<span class="u">user:</span> Also add Priya to it.
+<b>A:</b> <span class="th">"It" is event 17 from the previous turn; no search needed.</span>[add_attendee(event_id=17, name="Priya")]
+<span class="tool">tool: {"status": "ok"}</span>
+<b>A:</b> Priya is added.</pre></div>
+</div>
+<p class="muted" style="margin-bottom:0">Kept because the final calendar state equals the state after executing the task's reference calls. The “no search needed” step targets BFCL's state-mismatch failures (re-doing or losing context across turns).</p>
+</div>
+
+<div class="ex">
+<h3>memory – store session (our persona “runner”, kv tools)</h3>
+<p class="meta">Tools: BFCL's <code>memory_kv</code> interface. Training target = storing durable facts while still answering the user.</p>
+<div class="pair">
+<div><div class="lbl">call only</div><pre><span class="u">user:</span> I'm training for the Boston Marathon next April, and I'm vegetarian, so keep that in mind for meal plans.
+<b>A:</b> [core_memory_add(key="user_diet", value="vegetarian"), archival_memory_add(key="goal_race", value="Boston Marathon, April 2027")]
+<span class="tool">tool: {"status": "ok"} {"status": "ok"}</span>
+<b>A:</b> Got it. I'll keep meal plans vegetarian and build toward Boston in April.</pre></div>
+<div><div class="lbl t">thought + call</div><pre><span class="u">user:</span> I'm training for the Boston Marathon next April, and I'm vegetarian, so keep that in mind for meal plans.
+<b>A:</b> <span class="th">Two lasting facts: diet affects every reply (core memory), the race goal is long-term (archival). Store both.</span>[core_memory_add(key="user_diet", value="vegetarian"), archival_memory_add(key="goal_race", value="Boston Marathon, April 2027")]
+<span class="tool">tool: {"status": "ok"} {"status": "ok"}</span>
+<b>A:</b> Got it. I'll keep meal plans vegetarian and build toward Boston in April.</pre></div>
+</div></div>
+
+<div class="ex">
+<h3>memory – recall (new session, same persona)</h3>
+<p class="meta">Directly targets the baseline failure (answering “I do not know” without searching).</p>
+<div class="pair">
+<div><div class="lbl">call only</div><pre><span class="u">user:</span> Which race am I training for?
+<b>A:</b> [archival_memory_key_search(query="race training goal")]
+<span class="tool">tool: ["goal_race", "weekly_mileage"]</span>
+<b>A:</b> [archival_memory_retrieve(key="goal_race")]
+<span class="tool">tool: "Boston Marathon, April 2027"</span>
+<b>A:</b> {'answer': 'Boston Marathon', 'context': 'Boston Marathon, April 2027'}</pre></div>
+<div><div class="lbl t">thought + call</div><pre><span class="u">user:</span> Which race am I training for?
+<b>A:</b> <span class="th">This is a past fact about the user; search memory before answering.</span>[archival_memory_key_search(query="race training goal")]
+<span class="tool">tool: ["goal_race", "weekly_mileage"]</span>
+<b>A:</b> <span class="th">goal_race matches; retrieve its exact value.</span>[archival_memory_retrieve(key="goal_race")]
+<span class="tool">tool: "Boston Marathon, April 2027"</span>
+<b>A:</b> {'answer': 'Boston Marathon', 'context': 'Boston Marathon, April 2027'}</pre></div>
+</div>
+<p class="muted" style="margin-bottom:0">Include ~15% recall items whose fact was never stored, where the correct trajectory searches, finds nothing, and then says it does not know. Otherwise the model learns to always invent an answer.</p>
+</div>
+
+<h2 id="test">6. Test data: which items, how many, and the 80/20 question</h2>
+
+<h3>6.1 Amounts and cost per model</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Eval set</th><th class="num">Items</th><th>Composition</th><th class="num">Time (no thinking, 1 T4)</th></tr></thead>
+<tbody>
+<tr><td>single-turn</td><td class="num">500</td><td>100 per category; per category take base-wrong items up to 80, fill the rest with base-right</td><td class="num">~30 min (3.4 s/item)</td></tr>
+<tr><td>multi_turn_base</td><td class="num">100</td><td>all 19 base-correct + 81 base-wrong, stratified by API class</td><td class="num">~2.3 h (84 s/case)</td></tr>
+<tr><td>memory_kv</td><td class="num">155</td><td>all (23 correct, 132 wrong); replaying the 37 store sessions is the fixed cost, so subsetting questions saves little</td><td class="num">~2.3 h</td></tr>
+<tr><th>per model</th><th class="num">755</th><th>GPU 0: multi-turn · GPU 1: memory, then single-turn</th><th class="num">~2.8 h wall</th></tr>
+</tbody></table></div>
+<p>Total: 6 models × ~2.8 h ≈ 17 h, plus thinking overhead, inside the ~30 GPU-h weekly quota; the S500 pair goes into week two. Base + thinking (B1) can produce long thoughts: cap <code>max_new_tokens</code> and run it on single-turn 500 + 50 multi-turn first to measure the cost before committing.</p>
+<div class="callout warn"><p><b>Redo the single-turn labels first.</b> The existing <code>data/eval_sets/eval_ids_single_turn_500.json</code> was selected from the <b>bf16</b> model with our in-house scorer. The QLoRA base is the <b>4-bit</b> model. Run the 4-bit base once on all 1,240 single-turn items with official <code>bfcl-eval</code> (~1.2 h), then re-select, so right/wrong labels match the model we fine-tune.</p></div>
+
+<h3>6.2 Is 80% wrong / 20% right a good mix?</h3>
+<p>Partly. Picking by baseline outcome lets us measure two separate things with paired items:</p>
+<ul>
+<li><b>fix rate</b> = share of base-wrong items the fine-tune gets right (the gain we want);</li>
+<li><b>regression rate</b> = share of base-right items the fine-tune now gets wrong (the damage we must catch).</li>
+</ul>
+<p>The right ratio depends on the category. With 20 right items per category, a regression rate has a 95% CI of roughly ±15–20 points, too wide to notice damage on <code>simple</code>, where regression is the main risk. So:</p>
+<ul>
+<li><b>multi-turn, memory:</b> ~85/15 happens naturally (only 19 and 23 correct exist). Take all correct ones.</li>
+<li><b>parallel, parallel_multiple, irrelevance:</b> 80 wrong / 20 right (70, 103, 80 wrong items exist).</li>
+<li><b>simple, multiple:</b> only 35 and 24 wrong items exist, so they become ~35/65 and ~24/76. That is fine: these categories are mainly regression canaries.</li>
+</ul>
+<p>Because the subset is biased by construction (base accuracy on it is ~30–40%, not 75%), <b>never compare the raw subset score to a full-benchmark number</b>. Reweight to the full category instead:</p>
+<div class="formula">Acc_full(c) ≈ w_c · fix_c + (1 − w_c) · (1 − reg_c)      w_c = base-wrong fraction on the FULL category c<br>Overall = Σ_c (n_c / N) · Acc_full(c)</div>
+<p>This gives an unbiased full-benchmark estimate from the subset whatever the sampling ratio. So the ratio is chosen only to make the CI on fix and regression rates tight where each matters. Paired bootstrap over items for every CI. Pre-register the id files under <code>data/eval_sets/</code> before training the first model; never use them to tune.</p>
+
+<h2 id="kaggle">7. Can a Kaggle T4 run Gemma 4 E2B Unsloth 4-bit with thinking?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>Answer</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>4-bit inference on T4</td><td><span class="pill in">yes</span></td><td>Our baseline ran <code>unsloth/gemma-4-E2B-it-unsloth-bnb-4bit</code> on 2×T4 for 7 h (multi-turn + memory) without errors.</td></tr>
+<tr><td>QLoRA training on T4</td><td><span class="pill in">yes</span></td><td>~3–4 GB of 4-bit weights; LoRA r=16 + 8-bit AdamW + gradient checkpointing fits 16 GB at 8k tokens, batch 1 + grad accumulation. Community E2B LoRAs report training on a single T4. T4 has no bf16: use fp16 (<code>dtype=None</code> lets Unsloth choose). Training uses <b>one</b> GPU; use the second to evaluate.</td></tr>
+<tr><td>Thinking mode at inference</td><td><span class="pill in">yes</span></td><td>Only a chat-template flag: <code>apply_chat_template(..., enable_thinking=True)</code> (our notebook passes <code>False</code> today). Unsloth's model card documents this.</td></tr>
+<tr><td>Cost of thinking</td><td><span class="pill opt">the catch</span></td><td>Measured locally ~10x slower with unconstrained thinking (14.0 s vs 1.4 s per single-turn item). With our ≤60-token thoughts the trained think-models should be ~1.3–2x. Base + thinking (B1) is the expensive one; cap tokens.</td></tr>
+<tr><td>Training on thoughts</td><td><span class="pill opt">pilot first</span></td><td>Unsloth's Gemma 4 guide recommends the non-thinking template for the small models (E2B/E4B) and the thinking one for 26B/31B. Training E2B with thoughts is therefore the experiment itself, not the default recipe. Run a 50-example pilot to check the rendered template, that the loss falls, and that the model emits a thought and then a parseable call.</td></tr>
+<tr><td>Session limits</td><td>ok</td><td>12 h per session, ~30 GPU-h/week; internet needed (phone-verified account) for pip + HF download. Training 1,000 trajectories (~1.5M tokens/epoch, multi-turn dominates) should be well under 1 h per epoch; measure in the pilot.</td></tr>
+</tbody></table></div>
+
+<h2 id="risks">8. Open questions and risks</h2>
+<ul>
+<li><b>Format vs skill.</b> Big early gains may be only format (quoted calls, JSON). Report format-error rate and accuracy on format-valid outputs separately.</li>
+<li><b>Thought may cost accuracy at 2B.</b> More tokens to learn, plus thinking at eval can hurt short-answer formats (memory's whole-word match). That is a valid result; report it as such.</li>
+<li><b>Teacher pass rate on multi-turn.</b> If the yield is under ~30%, simplify our envs (fewer methods) rather than loosen the verification.</li>
+<li><b>Memory transfer.</b> Training uses the same kv tool interface as the test. If <code>memory_vector</code> shows no gain while kv does, the gain is interface-specific; say so.</li>
+<li><b>Thinking on/off at eval must match training.</b> Call-only models are evaluated with thinking off, thought models with thinking on; B0/B1 cover both for the base model.</li>
+</ul>
+
+<p class="muted" style="margin-top:40px">Sources: our runs in <code>docs/2026-11-02_e2b_baseline_and_eval_design.md</code> and <code>docs/2026-11-03_kaggle_dataset_qlora_base_v4_baseline.md</code>; <a href="https://unsloth.ai/docs/models/gemma-4/train">Unsloth Gemma 4 fine-tuning guide</a>; <a href="https://huggingface.co/unsloth/gemma-4-E2b-it">Unsloth Gemma 4 E2B-it model card</a>; <a href="https://huggingface.co/TarunNagaSai007/gemma4-e2b-pokemon">community E2B LoRA trained with Unsloth on one T4</a>.</p>
+</main>
+</body>
+</html>

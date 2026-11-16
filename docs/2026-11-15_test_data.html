@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFCL Test Set Plan</title>
+<style>
+:root{--bg:#fbfaf7;--surface:#fff;--surface-2:#f3f1ec;--text:#1d1d1b;--muted:#5f5d57;--border:#e2dfd7;--accent:#2f6db5;--accent-soft:#e6eef8;--good:#2e7d4f;--good-soft:#e5f3ea;--warn:#a2611a;--warn-soft:#fbefdf;--bad:#b23b3b;--bad-soft:#f8e5e5;--code-bg:#f5f3ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--surface:#1e2024;--surface-2:#25282d;--text:#e7e6e3;--muted:#a3a19b;--border:#33363c;--accent:#7fb0ea;--accent-soft:#1f2f44;--good:#73c493;--good-soft:#1b3326;--warn:#e0a865;--warn-soft:#3a2c19;--bad:#e88b8b;--bad-soft:#3d2323;--code-bg:#1a1c20}}
+:root[data-theme="dark"]{--bg:#16171a;--surface:#1e2024;--surface-2:#25282d;--text:#e7e6e3;--muted:#a3a19b;--border:#33363c;--accent:#7fb0ea;--accent-soft:#1f2f44;--good:#73c493;--good-soft:#1b3326;--warn:#e0a865;--warn-soft:#3a2c19;--bad:#e88b8b;--bad-soft:#3d2323;--code-bg:#1a1c20}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.35rem;margin:52px 0 12px;padding-top:12px;border-top:1px solid var(--border)}h3{font-size:1.08rem;margin:26px 0 8px}
+p,li{max-width:78ch}.sub{color:var(--muted);margin:0 0 20px}a{color:var(--accent)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:600}tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}.callout.warn{border-color:var(--warn);background:var(--warn-soft)}.callout p{margin:4px 0}
+.flow{counter-reset:s;display:grid;gap:10px;margin:16px 0}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px 12px 52px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.step h4{margin:0 0 4px}.step p,.step ul{margin:4px 0}
+.formula{font-family:ui-monospace,Menlo,monospace;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;overflow-x:auto;font-size:.88rem}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;min-width:120px;background:var(--surface-2)}.bar .w{background:var(--bad)}.bar .r{background:var(--good)}
+.pill{display:inline-block;font-size:.76rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}.in{background:var(--good-soft);color:var(--good)}.no{background:var(--bad-soft);color:var(--bad)}.opt{background:var(--warn-soft);color:var(--warn)}
+small,.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Test data: a frozen ~705-item BFCL V4 evaluation set</h1>
+<p class="sub">2026-11-15 · Companion page: <a href="2026-11-15_training_trajectories.html">training trajectories</a>. This page replaces the earlier single-turn-500 design.</p>
+
+<div class="callout"><p><b>In one line:</b> 450 non-live single-turn items (90 per category), 100 multi_turn_base and all 155 memory_kv. In each category we take up to 80% items the 4-bit base model gets wrong and fill the rest with items it gets right, freeze the ids before any training, and convert scores back to full-benchmark accuracy by reweighting.</p></div>
+
+<h2>1. Categories and coverage</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Test category</th><th>Skill it measures</th><th class="num">Pool</th><th class="num">Test</th><th>Matching training type</th></tr></thead>
+<tbody>
+<tr><td>simple_python</td><td>one function, correct arguments</td><td class="num">400</td><td class="num">90</td><td>simple</td></tr>
+<tr><td>multiple</td><td>choose 1 function out of 2–4</td><td class="num">200</td><td class="num">90</td><td>multiple</td></tr>
+<tr><td>parallel</td><td>same function called N times</td><td class="num">200</td><td class="num">90</td><td>parallel</td></tr>
+<tr><td>parallel_multiple</td><td>several functions, several calls</td><td class="num">200</td><td class="num">90</td><td>parallel_multiple</td></tr>
+<tr><td>irrelevance</td><td>no call when nothing fits</td><td class="num">240</td><td class="num">90</td><td>irrelevance</td></tr>
+<tr><td>multi_turn_base</td><td>3–4 user turns against stateful APIs, executed</td><td class="num">200</td><td class="num">100</td><td>multi-turn (new environments)</td></tr>
+<tr><td>memory_kv</td><td>store facts during past sessions, then search memory before answering</td><td class="num">155</td><td class="num">155</td><td>memory store + recall</td></tr>
+<tr><th>Total</th><th></th><th class="num">1,595</th><th class="num">705</th><th></th></tr>
+</tbody></table></div>
+<p>Every training type has exactly one test category, so a per-category gain can be traced to the matching slice of the training data.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Not in the test set</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>live_* (2,251)</td><td>This is our <b>seed pool</b> for training data generation. We don't report it, so seeding from it can't leak into the test.</td></tr>
+<tr><td>multi_turn miss_func / miss_param / long_context</td><td>Same tasks as multi_turn_base (189/200 and 195/200 share the first turn), so they add little new coverage for the time they cost.</td></tr>
+<tr><td>simple_java / javascript</td><td>Training is Python-only.</td></tr>
+<tr><td>web_search</td><td>Needs a search API key.</td></tr>
+<tr><td>memory_vector <span class="pill opt">optional</span></td><td>A transfer check: the same 155 questions with different memory tools. Run it only for the best model and the base model (~2.3 h each).</td></tr>
+</tbody></table></div>
+
+<h2>2. Process</h2>
+<div class="flow">
+<div class="step"><h4>Label every pool item with the 4-bit base model</h4>
+<p><code>unsloth/gemma-4-E2B-it-unsloth-bnb-4bit</code>, official <code>bfcl-eval</code> 2026.3.23, prompt mode, greedy, thinking off, the same harness the fine-tunes will use.</p>
+<ul><li>Non-live single-turn: all 1,240 items, ~1.2 h (<b>new run needed</b>; the old labels came from the bf16 model and our own scorer).</li>
+<li>multi_turn_base 200 and memory_kv 155: <b>already done</b> (11-03 run: 19 and 23 correct).</li></ul></div>
+
+<div class="step"><h4>Stratified selection (seed 0, deterministic)</h4>
+<ul><li>Single-turn: per category, take <code>min(72, #wrong)</code> base-wrong items and fill up to 90 with base-right items, sampled at random.</li>
+<li>Multi-turn: all 19 base-right plus 81 base-wrong, sampled in proportion to API class so all 8 classes are covered.</li>
+<li>Memory: all 155, covering all 5 scenarios.</li></ul></div>
+
+<div class="step"><h4>Freeze</h4>
+<p>Write <code>data/eval_sets/eval_ids_v4_705.json</code> with ids, base label (right/wrong), category, and the full-category wrong fraction <code>w_c</code>. Record its sha256 in the docs and share it with teammates <b>before</b> training the first model. After this it is never changed.</p></div>
+
+<div class="step"><h4>Isolation rules</h4>
+<ul><li>The teacher never sees BFCL text. Training seeds come only from live_*, via abstract structure cards.</li>
+<li>Training data is decontaminated against <b>all</b> of BFCL V4: function names, parameter-name sets, query 8-grams, and memory facts.</li>
+<li>No choice of checkpoint, epoch or hyperparameter is made on this set. Those use our own 100-item dev split.</li></ul></div>
+
+<div class="step"><h4>Run every model on the same 705</h4>
+<p>GPU 0 runs multi-turn (~2.3 h). GPU 1 runs memory (~2.3 h) and then single-turn (~0.4 h), about <b>2.8 h wall</b> per model. Thinking models run with thinking on, call-only models with it off.</p></div>
+</div>
+
+<h2>3. Why these numbers</h2>
+<h3>3.1 Expected composition (from the bf16 labels; recomputed after step 1)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th class="num">Wrong in pool</th><th class="num">Test: wrong</th><th class="num">Test: right</th><th>Mix</th><th>Main purpose</th></tr></thead>
+<tbody>
+<tr><td>simple_python</td><td class="num">35</td><td class="num">35</td><td class="num">55</td><td><div class="bar"><div class="w" style="width:39%"></div><div class="r" style="width:61%"></div></div></td><td>regression canary</td></tr>
+<tr><td>multiple</td><td class="num">24</td><td class="num">24</td><td class="num">66</td><td><div class="bar"><div class="w" style="width:27%"></div><div class="r" style="width:73%"></div></div></td><td>regression canary</td></tr>
+<tr><td>parallel</td><td class="num">70</td><td class="num">70</td><td class="num">20</td><td><div class="bar"><div class="w" style="width:78%"></div><div class="r" style="width:22%"></div></div></td><td>fix rate</td></tr>
+<tr><td>parallel_multiple</td><td class="num">103</td><td class="num">72</td><td class="num">18</td><td><div class="bar"><div class="w" style="width:80%"></div><div class="r" style="width:20%"></div></div></td><td>fix rate</td></tr>
+<tr><td>irrelevance</td><td class="num">80</td><td class="num">72</td><td class="num">18</td><td><div class="bar"><div class="w" style="width:80%"></div><div class="r" style="width:20%"></div></div></td><td>fix rate (abstention)</td></tr>
+<tr><td>multi_turn_base</td><td class="num">181</td><td class="num">81</td><td class="num">19</td><td><div class="bar"><div class="w" style="width:81%"></div><div class="r" style="width:19%"></div></div></td><td>fix rate</td></tr>
+<tr><td>memory_kv</td><td class="num">132</td><td class="num">132</td><td class="num">23</td><td><div class="bar"><div class="w" style="width:85%"></div><div class="r" style="width:15%"></div></div></td><td>fix rate</td></tr>
+<tr><th>Total</th><th></th><th class="num">486</th><th class="num">219</th><th><small><span style="color:var(--bad)">■</span> base wrong <span style="color:var(--good)">■</span> base right</small></th><th></th></tr>
+</tbody></table></div>
+
+<h3>3.2 The reasoning</h3>
+<ul>
+<li><b>Why stratify by base right/wrong.</b> It gives two paired measures. <b>Fix rate</b> is the share of wrong items that become right, i.e. the gain. <b>Regression rate</b> is the share of right items that become wrong, i.e. the damage. Mean accuracy alone can hide a model that fixes 20 items and breaks 15.</li>
+<li><b>Why up to 80% wrong.</b> The gain lives on the wrong items. With 72 wrong items, the 95% CI on a fix rate is at most about ±11.5 points.</li>
+<li><b>Why not 80/20 everywhere.</b> If a model breaks nothing out of 18 right items, all we can say is that the regression rate is probably below 17% (the rule of three: 3/18). That's too loose for simple and multiple, where E2B is already at about 90% and regression is the main risk. Those categories only have 35 and 24 wrong items anyway, so they end up with 55–66 right items, which tightens the bound to about 5%.</li>
+<li><b>Why 90 per single-turn category.</b> At p ≈ 0.5, the CI is about ±10 points per category, and the reweighted overall single-turn accuracy is about ±3–4 points. With paired bootstrap this is enough to tell apart effects of ~5 points or more. Single-turn is cheap (~26 min for 450), so more items would cost little, but 90 already gives the CI we need.</li>
+<li><b>Why 100 of 200 multi-turn.</b> Multi-turn costs ~84 s per case, so it dominates eval time. Halving it saves ~2.3 GPU-h per model, about 18 GPU-h over ~8 model evaluations, which is the difference between fitting into one week's quota or not. Keeping all 19 right items keeps the regression signal, and the 81 wrong items give a fix-rate CI of about ±11 points.</li>
+<li><b>Why all 155 memory.</b> Most of the time goes to replaying the 37 earlier sessions, and that cost is fixed per scenario. Dropping questions saves little, and dropping scenarios loses coverage.</li>
+<li><b>Why ~705 in total.</b> It's the largest set that fits ~2.8 h wall per model on 2×T4. Six core models plus two baselines is about 22 GPU-h, inside the weekly quota of ~30 h per person, spread over three people.</li>
+</ul>
+
+<h3>3.3 How to report scores</h3>
+<p>The subset is biased on purpose: the base model scores ~30% on it by construction, not 75%. Never compare the raw subset score to a full-benchmark number. Reweight each category back to its full pool:</p>
+<div class="formula">Acc_full(c) ≈ w_c · fix_c + (1 − w_c) · (1 − reg_c)        w_c = base-wrong fraction on the FULL category c<br>Overall ≈ Σ_c (n_c / N) · Acc_full(c)</div>
+<p>Report for every model: per-category fix rate, regression rate, reweighted accuracy, and format-error rate (no parseable call). Report 95% CIs from a paired bootstrap over items; a difference counts only if its CI excludes 0. Both base labels and fine-tuned outputs come from greedy decoding, so regression to the mean is small but not zero. Note it in the paper.</p>
+
+<div class="callout warn"><p><b>Caveat:</b> the composition table uses the bf16 labels. The 4-bit base will differ slightly, so take the final counts from step 1, not from this page.</p></div>
+</main>
+</body>
+</html>

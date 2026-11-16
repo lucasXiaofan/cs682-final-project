@@ -4,11 +4,13 @@
 data/
   bfcl_v4/                      # BFCL V4 (copied from the bfcl-eval package; the official harness reads its own identical copy)
     BFCL_v4_<category>.json       QUESTIONS (what the model sees): simple_python, multiple, parallel, parallel_multiple,
-                                  irrelevance, multi_turn_base, memory
+                                  irrelevance, multi_turn_base, memory, live_* (6 live single-turn categories)
     possible_answer/              GROUND TRUTH (what counts as correct), same file names; irrelevance has none (correct = no call)
     memory_prereq_conversation/   past sessions replayed to fill the memory before memory questions (one file per scenario)
     multi_turn_func_doc/          tool/API definitions: file system, Twitter, ... and memory_kv / memory_vector / memory_rec_sum
   bfcl_v3_single_turn/          # V3 Python single-turn files + answers; what the Kaggle baseline ran on; has dataset-metadata.json
+  kaggle_test_candidates/       # public Kaggle `langzhelu/cs682-bfcl-v4-test-candidates`: build.py -> out/ (fixed multi-turn 100 +
+                                  memory 155 test, 1,868 single-turn candidates, 1,623 live training-seed items); README.md = Kaggle description
   eval_sets/                    # our fixed evaluation id lists, e.g. eval_ids_single_turn_500.json
   kaggle_dataset/               # what we publish on Kaggle (public `langzhelu/cs682-bfcl-v3-v4`): build.py -> cs682_bfcl_v3_v4.json
                                   = V3 single-turn (5 categories) + V4 multi_turn_base + memory, with answers, prereq sessions, tool docs
