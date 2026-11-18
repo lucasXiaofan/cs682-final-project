@@ -21,6 +21,11 @@ src/
   report/human_readable.py     # CaseResult[] -> report.md (summary, failures first with reasons)
   cli.py                       # python -m src.cli {models,single,finalize,report,select}
   scripts/run_v4_local.sh      # multi-turn + memory on a model from the registry, timed; run with -h
+  scripts/build_test_set.py    # label test candidates (+ seed pool) with the base model, ETA + memory watchdog; select/freeze; examples
+  report/testset_page.py       # walkthrough HTML (labels, one example per category, next step for training data)
+  bench/acceptance.py          # audit a labelling run from raw BFCL files; 70/30 selection + checks (stdlib only)
+  report/acceptance_page.py    # docs/base_model_acceptance.html|json: the one acceptance entry
+  report/failure_taxonomy.py   # 761 wrong cases -> failure types + strategy map -> failure_taxonomy.json + docs/failure_taxonomy_and_strategies.html
 tutorial/                      # teaching notebooks (+ build_nb.py that regenerates the tutorial one)
 kaggle/                        # Kaggle GPU runs: run.sh (push/wait/download), notebooks/ (experiment notebooks), README.md
 results/                       # gitignored; ONE FOLDER PER EXPERIMENT: <timestamp>_<model>_<tag>/
@@ -29,20 +34,27 @@ docs/                          # gitignored paper-writing notes
 video/                         # explainer-video brief and artifacts
 proposal/  CS682_2026_project_report_template/   # LaTeX
 ```
-Setup: `uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python bfcl-eval soundfile` (bfcl-eval pins numpy 1.26, so Python <= 3.12). LM Studio: `lms server start`, load the model.
+Setup: `uv sync` (dependencies live in `pyproject.toml` + `uv.lock`; Python 3.11 because bfcl-eval pins numpy 1.26). Run everything with `uv run ...`. LM Studio: `lms server start`, load the model.
 
 ## Recipes
 ```bash
 # list / add models: edit configs/models.json, then
-.venv/bin/python -m src.cli models
+uv run python -m src.cli models
 
 # single-turn (own runner), any model from the registry, optional fixed id subset
-.venv/bin/python -m src.cli single --model lmstudio-gemma-4-e2b --ids-file data/eval_sets/eval_ids_single_turn_500.json --workers 2
+uv run python -m src.cli single --model lmstudio-gemma-4-e2b --ids-file data/eval_sets/eval_ids_single_turn_500.json --workers 2
 # -> results/<timestamp>_<model>_single_turn/{summary.json,cases.jsonl,report.md}
 
 # official V4 multi-turn + memory; first try = 20 + 20, thinking off (see `-h` for all options and examples)
 src/scripts/run_v4_local.sh
 src/scripts/run_v4_local.sh -m lmstudio-gemma-4-e2b -n 20 -k 20      # thinking on
+
+# freeze the test set: label candidates on the Mac-hosted 4-bit model (Unsloth Studio, key UNSLOTH_TOKEN in .env)
+uv run python -m src.scripts.build_test_set probe     # ~3 items per category -> projection.json
+uv run python -m src.scripts.build_test_set run       # all candidates + fixed ids; progress/ETA in results/testset_labels_e2b_q4/status.json
+uv run python -m src.scripts.build_test_set select    # OLD rule -> data/eval_sets/eval_ids_v4_<N>.json (refuses to overwrite)
+python3 -m src.scripts.build_test_set select-ratio    # CURRENT: 702 wrong + 301 right -> eval_ids_v4_1003_w70.json (refuses to overwrite)
+python3 -m src.report.acceptance_page                 # recompute from raw files, check the set -> docs/base_model_acceptance.html
 
 # compare a fine-tuned model: add it to configs/models.json (e.g. lmstudio-finetuned), rerun the same commands
 ```
@@ -51,11 +63,11 @@ Adding a backend = one entry in `configs/models.json` (OpenAI-compatible) or a n
 ## Kaggle (GPU) recipe
 Shell version for teammates (no venv needed): see `kaggle/README.md`. Python version:
 ```bash
-.venv/bin/python -m src.kaggle_tools upload-data data/bfcl_v3_single_turn
-.venv/bin/python -m src.kaggle_tools push tutorial/kaggle_gemma4_e2b_bfcl_baseline.ipynb gemma4-e2b-bfcl-baseline \
+uv run python -m src.kaggle_tools upload-data data/bfcl_v3_single_turn
+uv run python -m src.kaggle_tools push tutorial/kaggle_gemma4_e2b_bfcl_baseline.ipynb gemma4-e2b-bfcl-baseline \
     --dataset langzhelu/bfcl-v3-python-cs682 --model google/gemma-4/transformers/gemma-4-e2b-it/1
-.venv/bin/python -m src.kaggle_tools wait langzhelu/gemma4-e2b-bfcl-baseline
-.venv/bin/python -m src.kaggle_tools output langzhelu/gemma4-e2b-bfcl-baseline results/<run>/raw
-.venv/bin/python -m src.kaggle_tools.import_results results/<run>/raw/bfcl_results.json results/<run>   # -> summary.json/cases.jsonl/report.md
+uv run python -m src.kaggle_tools wait langzhelu/gemma4-e2b-bfcl-baseline
+uv run python -m src.kaggle_tools output langzhelu/gemma4-e2b-bfcl-baseline results/<run>/raw
+uv run python -m src.kaggle_tools.import_results results/<run>/raw/bfcl_results.json results/<run>   # -> summary.json/cases.jsonl/report.md
 ```
 Credentials come from `KAGGLE_API_TOKEN` (environment or `.env`).

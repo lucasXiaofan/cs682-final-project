@@ -1,5 +1,9 @@
 # Local Terminal Agents (CS682 Final Project)
 
+**Base-model run + 70/30 test set — acceptance status: [`docs/base_model_acceptance.html`](docs/base_model_acceptance.html)** (rebuild: `python3 -m src.report.acceptance_page`; task/acceptance template: [`docs/agent_task_template.md`](docs/agent_task_template.md)).
+
+**What the base model gets wrong → training strategies: [`docs/failure_taxonomy_and_strategies.html`](docs/failure_taxonomy_and_strategies.html)** (all 761 wrong cases by failure type, 702 in the test set, strategy map for the 1,000 rows; rebuild: `uv run python src/report/failure_taxonomy.py`).
+
 Distill judge-filtered trajectories from cheap frontier models (GPT-5.6 Luna, DeepSeek-V4-Flash)
 into Gemma 4 E2B (`unsloth/gemma-4-E2B-it`) with LoRA, so terminal agents can run on a laptop.
 
