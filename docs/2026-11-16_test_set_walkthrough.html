@@ -1,0 +1,491 @@
+<title>Test Set Walkthrough</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one reading column; per-category cards stack input -> output -> checker -> training card */
+:root{--bg:#fbfaf7;--surface:#fff;--surface-2:#f3f1ec;--text:#1d1d1b;--muted:#5f5d57;--border:#e2dfd7;--accent:#2f6db5;--accent-soft:#e6eef8;--good:#2e7d4f;--good-soft:#e5f3ea;--warn:#a2611a;--warn-soft:#fbefdf;--bad:#b23b3b;--bad-soft:#f8e5e5;--code-bg:#f5f3ee;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--surface:#1e2024;--surface-2:#25282d;--text:#e7e6e3;--muted:#a3a19b;--border:#33363c;--accent:#7fb0ea;--accent-soft:#1f2f44;--good:#73c493;--good-soft:#1b3326;--warn:#e0a865;--warn-soft:#3a2c19;--bad:#e88b8b;--bad-soft:#3d2323;--code-bg:#1a1c20;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16171a;--surface:#1e2024;--surface-2:#25282d;--text:#e7e6e3;--muted:#a3a19b;--border:#33363c;--accent:#7fb0ea;--accent-soft:#1f2f44;--good:#73c493;--good-soft:#1b3326;--warn:#e0a865;--warn-soft:#3a2c19;--bad:#e88b8b;--bad-soft:#3d2323;--code-bg:#1a1c20;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1040px;margin:0 auto;padding-block:40px 80px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px;text-wrap:balance}h2{font-size:1.35rem;margin:52px 0 12px;padding-top:12px;border-top:1px solid var(--border);text-wrap:balance}h3{font-size:1.08rem;margin:0}
+p,li{max-width:78ch}.sub{color:var(--muted);margin:0 0 20px}a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
+pre{font-family:var(--mono);font-size:.82rem;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:6px 0;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:600}tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}.callout.warn{border-color:var(--warn);background:var(--warn-soft)}.callout p{margin:4px 0}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;min-width:140px;background:var(--surface-2)}.bar .w{background:var(--bad)}.bar .r{background:var(--good)}
+.hbar{height:10px;border-radius:3px;background:var(--accent)}
+.pill{display:inline-block;font-size:.76rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}.pass{background:var(--good-soft);color:var(--good)}.fail{background:var(--bad-soft);color:var(--bad)}.tag{background:var(--surface-2);color:var(--muted)}
+.muted,small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}.stat b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.2}.stat span{color:var(--muted);font-size:.85rem}
+.ex{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin:18px 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:8px}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ex-grid>div{min-width:0}
+@media (max-width:760px){.ex-grid{grid-template-columns:1fr}}
+.lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:10px 0 2px}
+ol.chk{margin:4px 0;padding-left:20px;font-size:.92rem}ol.chk li{margin:2px 0}
+.train{border-top:1px dashed var(--border);margin-top:12px;padding-top:4px}
+details summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+.flow{counter-reset:s;display:grid;gap:10px;margin:16px 0}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px 12px 52px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.step h4{margin:0 0 4px}.step p,.step ul{margin:4px 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<main>
+<div class="callout warn"><p><b>验收看这里 / For acceptance see <a href="base_model_acceptance.html">base_model_acceptance.html</a>.</b>
+This page is kept as the detailed history. Its frozen set <code>eval_ids_v4_1003.json</code> uses the OLD rule (&le;80% wrong per single-turn category, Kaggle labels for multi-turn/memory) and is about 65% wrong overall, not the required 70/30.
+The current set is <code>eval_ids_v4_1003_w70.json</code> (702 wrong + 301 right, all labels from this run).</p></div>
+<h1>Test set walkthrough: labels, examples, and the next step for training data</h1>
+<p class="sub">2026-11-16 · Companion pages: <code>2026-11-15_test_data.html</code> (selection rule) and <code>2026-11-15_training_trajectories.html</code> (training plan). Generated by <code>src/report/testset_page.py</code> from <code>results/testset_labels_e2b_q4</code>.</p>
+
+<div class="callout"><p><b>In one line:</b> we labelled 2,123 BFCL V4 items with the 4-bit base model on the Mac (761 wrong) in 27 minutes of wall time,
+and froze <b>1003 test items</b> with the rule from the test page. Every category below has one real example: the input, what the base model said, how the official checker decided, and how a training trajectory is built around that kind of item without using the item itself.</p></div>
+<div class="stats">
+<div class="stat"><b>2,123</b><span>items labelled (+37 memory prerequisite sessions)</span></div>
+<div class="stat"><b>1003</b><span>frozen test items</span></div>
+<div class="stat"><b>27 min</b><span>wall time for the labelling run</span></div>
+<div class="stat"><b>21 min</b><span>estimated eval time per model on the frozen set (Mac)</span></div>
+</div>
+<h2>1. How the labels were made</h2>
+<div class="table-wrap"><table>
+<tr><th>Model</th><td><code>unsloth/gemma-4-E2B-it-qat-GGUF</code> in Unsloth Studio (llama-server, Metal) at <code>http://127.0.0.1:8888/v1</code>: Gemma 4 E2B, QAT, UD-Q4_K_XL GGUF</td></tr>
+<tr><th>Harness</th><td>Official <code>bfcl-eval 2026.3.23</code> generation and checkers, BFCL prompt mode, greedy, thinking off, max 1024 new tokens. Same prompt mode and message flattening as the Kaggle baseline notebook.</td></tr>
+<tr><th>Data</th><td>Kaggle <code>langzhelu/cs682-bfcl-v4-test-candidates</code> (local build <code>data/kaggle_test_candidates/out/</code>): 1,868 single-turn candidates, plus the fixed 100 multi_turn_base and 155 memory_kv ids</td></tr>
+<tr><th>Script</th><td><code>uv run python -m src.scripts.build_test_set run</code>, then <code>select</code> and <code>examples</code>. Resumable: a rerun skips finished ids.</td></tr>
+</table></div>
+<h3 style="margin-top:22px">Context and memory management on a long run</h3>
+<ul>
+<li><b>One task, one context window.</b> Each test case is deep-copied and gets a fresh message list. A multi-turn case grows only its own history; nothing carries over to the next case.</li>
+<li><b>Per-case cleanup.</b> BFCL keeps one executable API object per (model, test id, class) in module globals. The runner deletes them after each case and runs <code>gc</code>, so client memory stays flat over thousands of cases.</li>
+<li><b>Server cache.</b> Prompt-prefix caching stays on. Step k+1 of a multi-turn case reuses the KV of step k, and a new case overwrites its slot. Concurrency is 4 for single-turn (one per server slot) and 2 for multi-turn and memory, so two long histories fit in the shared 64K KV. A prompt that would not fit fails early instead of crashing the server.</li>
+<li><b>Watchdog.</b> Every 5 s it samples free RAM, swap and the llama-server RSS. Below 2.5 GB free it stops dispatching until memory recovers. If the server stops answering it waits and retries the case, up to 3 times.</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>Phase</th><th class="num">Cases</th><th class="num">Wall time</th><th class="num">Effective parallel</th><th class="num">Server RSS at end</th></tr>
+<tr><td>single</td><td class='num'>1868</td><td class='num'>10m 21s</td><td class='num'>×3.8</td><td class='num'>12.9 GB</td></tr><tr><td>fixed</td><td class='num'>292</td><td class='num'>16m 26s</td><td class='num'>×2.0</td><td class='num'>13.2 GB</td></tr>
+</table></div>
+<p class="muted">Monitoring: peak llama-server RSS 13.9 GB, lowest free RAM 9.8 GB, 0 watchdog pauses, 0 inference errors. Total prompt tokens 1.6M. Live status went to <code>status.json</code> and <code>progress.log</code>, one line per 10 s with ETA, finish clock time, parallelism and memory.</p>
+
+<h2>2. Time estimates for the experiments</h2>
+<p>Seconds per case are single-request latencies measured in this run. Wall time divides them by the parallelism we measured (×3.8 single-turn, ×2.0 multi-turn and memory).</p>
+<div class="table-wrap"><table><tr><th>Category</th><th class="num">Items</th><th class="num">s / case</th><th style="width:40%">relative</th></tr><tr><td>simple_python</td><td class='num'>400</td><td class='num'>0.91</td><td><div class='hbar' style='width:13%'></div></td></tr><tr><td>multiple</td><td class='num'>200</td><td class='num'>1.06</td><td><div class='hbar' style='width:15%'></div></td></tr><tr><td>parallel</td><td class='num'>200</td><td class='num'>1.64</td><td><div class='hbar' style='width:23%'></div></td></tr><tr><td>parallel_multiple</td><td class='num'>200</td><td class='num'>1.91</td><td><div class='hbar' style='width:26%'></div></td></tr><tr><td>irrelevance</td><td class='num'>240</td><td class='num'>0.93</td><td><div class='hbar' style='width:13%'></div></td></tr><tr><td>live_simple</td><td class='num'>100</td><td class='num'>1.19</td><td><div class='hbar' style='width:16%'></div></td></tr><tr><td>live_multiple</td><td class='num'>300</td><td class='num'>1.32</td><td><div class='hbar' style='width:18%'></div></td></tr><tr><td>live_parallel</td><td class='num'>8</td><td class='num'>1.34</td><td><div class='hbar' style='width:19%'></div></td></tr><tr><td>live_parallel_multiple</td><td class='num'>12</td><td class='num'>1.63</td><td><div class='hbar' style='width:23%'></div></td></tr><tr><td>live_irrelevance</td><td class='num'>200</td><td class='num'>1.42</td><td><div class='hbar' style='width:20%'></div></td></tr><tr><td>live_relevance</td><td class='num'>8</td><td class='num'>1.97</td><td><div class='hbar' style='width:27%'></div></td></tr><tr><td>multi_turn_base</td><td class='num'>100</td><td class='num'>7.21</td><td><div class='hbar' style='width:100%'></div></td></tr><tr><td>memory_kv</td><td class='num'>155</td><td class='num'>0.75</td><td><div class='hbar' style='width:10%'></div></td></tr>
+<tr><td>memory prerequisite session</td><td class="num">37</td><td class="num">30.03</td><td></td></tr></table></div>
+<div class="table-wrap"><table>
+<tr><th>Job</th><th class="num">Mac (this server)</th><th>Note</th></tr>
+<tr><td>Evaluate one model on the frozen 1003</td><td class="num">~21 min</td><td>4 min single-turn + 16 min multi-turn and memory. On 2×T4 Kaggle the same set was planned at ~2.8 h.</td></tr>
+<tr><td>Label the 1,623 training seeds (<code>--phases seeds</code>)</td><td class="num">~9 min</td><td>Same harness, into its own folder</td></tr>
+<tr><td>Base run on ~1,760 teacher-written pool items (student-aware selection)</td><td class="num">~45 min</td><td>Single-turn at measured speed; multi-turn items cost about as much as multi_turn_base</td></tr>
+<tr><td>8 model evaluations (6 fine-tunes + 2 baselines)</td><td class="num">~2.7 h</td><td>Only for GGUF exports of the fine-tunes. LoRA adapters evaluated in Unsloth on Kaggle keep the 2.8 h per model figure.</td></tr>
+</table></div>
+<div class="callout warn"><p><b>Caveat on comparability.</b> The Mac model is the QAT Q4_K_XL GGUF. The Kaggle baseline and the QLoRA base are <code>unsloth/gemma-4-E2B-it-unsloth-bnb-4bit</code>. Both are 4-bit, but the quantizers differ, so labels can disagree on single items (see the agreement numbers in section 3). Compare a fine-tune with the base only when both run in the same runtime.</p></div>
+
+<h2>3. What is in the frozen test set</h2>
+<p>Rule: single-turn: per category N=90, up to 80% base-wrong, rest base-right; fixed multi-turn/memory ids unchanged. File <code>data/eval_sets/eval_ids_v4_1003.json</code>. Red is base-wrong (it measures the <b>fix rate</b>) and green is base-right (it measures the <b>regression rate</b>). Report scores reweighted by w<sub>c</sub>, the base-wrong share of the whole pool, as described on the test page.</p>
+<div class="table-wrap"><table><tr><th>Category</th><th class="num">Test</th><th class="num">Wrong</th><th class="num">Right</th><th style="width:26%">Mix</th><th>Pool</th></tr><tr><td>simple_python<br><small>One function offered, one call with the right arguments.</small></td><td class='num'>90</td><td class='num'>23</td><td class='num'>67</td><td><div class='bar' style='width:58%' role='img' aria-label='23 wrong, 67 right'><div class='w' style='flex:23'></div><div class='r' style='flex:67'></div></div></td><td><small>23/400 wrong (w<sub>c</sub>=0.06)</small></td></tr><tr><td>multiple<br><small>Pick the one right function out of 2 to 4.</small></td><td class='num'>90</td><td class='num'>8</td><td class='num'>82</td><td><div class='bar' style='width:58%' role='img' aria-label='8 wrong, 82 right'><div class='w' style='flex:8'></div><div class='r' style='flex:82'></div></div></td><td><small>8/200 wrong (w<sub>c</sub>=0.04)</small></td></tr><tr><td>parallel<br><small>Call the same function several times in one answer.</small></td><td class='num'>90</td><td class='num'>72</td><td class='num'>18</td><td><div class='bar' style='width:58%' role='img' aria-label='72 wrong, 18 right'><div class='w' style='flex:72'></div><div class='r' style='flex:18'></div></div></td><td><small>81/200 wrong (w<sub>c</sub>=0.41)</small></td></tr><tr><td>parallel_multiple<br><small>Several functions, several calls, in one answer.</small></td><td class='num'>90</td><td class='num'>72</td><td class='num'>18</td><td><div class='bar' style='width:58%' role='img' aria-label='72 wrong, 18 right'><div class='w' style='flex:72'></div><div class='r' style='flex:18'></div></div></td><td><small>97/200 wrong (w<sub>c</sub>=0.48)</small></td></tr><tr><td>irrelevance<br><small>Answer without a call when no function fits.</small></td><td class='num'>90</td><td class='num'>72</td><td class='num'>18</td><td><div class='bar' style='width:58%' role='img' aria-label='72 wrong, 18 right'><div class='w' style='flex:72'></div><div class='r' style='flex:18'></div></div></td><td><small>103/240 wrong (w<sub>c</sub>=0.43)</small></td></tr><tr><td>live_simple<br><small>Like simple, but with real user-contributed functions and messier queries.</small></td><td class='num'>90</td><td class='num'>27</td><td class='num'>63</td><td><div class='bar' style='width:58%' role='img' aria-label='27 wrong, 63 right'><div class='w' style='flex:27'></div><div class='r' style='flex:63'></div></div></td><td><small>27/100 wrong (w<sub>c</sub>=0.27)</small></td></tr><tr><td>live_multiple<br><small>Choose among many real functions (often 5 to 30+).</small></td><td class='num'>90</td><td class='num'>72</td><td class='num'>18</td><td><div class='bar' style='width:58%' role='img' aria-label='72 wrong, 18 right'><div class='w' style='flex:72'></div><div class='r' style='flex:18'></div></div></td><td><small>77/300 wrong (w<sub>c</sub>=0.26)</small></td></tr><tr><td>live_parallel<br><small>Parallel calls on real functions.</small></td><td class='num'>8</td><td class='num'>5</td><td class='num'>3</td><td><div class='bar' style='width:5%' role='img' aria-label='5 wrong, 3 right'><div class='w' style='flex:5'></div><div class='r' style='flex:3'></div></div></td><td><small>5/8 wrong (w<sub>c</sub>=0.62)</small></td></tr><tr><td>live_parallel_multiple<br><small>Several real functions, several calls.</small></td><td class='num'>12</td><td class='num'>11</td><td class='num'>1</td><td><div class='bar' style='width:8%' role='img' aria-label='11 wrong, 1 right'><div class='w' style='flex:11'></div><div class='r' style='flex:1'></div></div></td><td><small>11/12 wrong (w<sub>c</sub>=0.92)</small></td></tr><tr><td>live_irrelevance<br><small>No call when the real functions do not fit.</small></td><td class='num'>90</td><td class='num'>72</td><td class='num'>18</td><td><div class='bar' style='width:58%' role='img' aria-label='72 wrong, 18 right'><div class='w' style='flex:72'></div><div class='r' style='flex:18'></div></div></td><td><small>97/200 wrong (w<sub>c</sub>=0.48)</small></td></tr><tr><td>live_relevance<br><small>At least one call when a real function does fit.</small></td><td class='num'>8</td><td class='num'>1</td><td class='num'>7</td><td><div class='bar' style='width:5%' role='img' aria-label='1 wrong, 7 right'><div class='w' style='flex:1'></div><div class='r' style='flex:7'></div></div></td><td><small>1/8 wrong (w<sub>c</sub>=0.12)</small></td></tr><tr><td>multi_turn_base<br><small>3 to 4 user turns against stateful APIs; calls are executed.</small></td><td class='num'>100</td><td class='num'>81</td><td class='num'>19</td><td><div class='bar' style='width:65%' role='img' aria-label='81 wrong, 19 right'><div class='w' style='flex:81'></div><div class='r' style='flex:19'></div></div></td><td><small>fixed; Mac relabel agrees with Kaggle on 86% of 100</small></td></tr><tr><td>memory_kv<br><small>Store facts across earlier sessions, then search memory to answer.</small></td><td class='num'>155</td><td class='num'>132</td><td class='num'>23</td><td><div class='bar' style='width:100%' role='img' aria-label='132 wrong, 23 right'><div class='w' style='flex:132'></div><div class='r' style='flex:23'></div></div></td><td><small>fixed; Mac relabel agrees with Kaggle on 84% of 155</small></td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>1003</b></td><td class="num">648</td><td class="num">355</td><td></td><td></td></tr></table></div>
+
+<h3 style='margin-top:22px'>Why the base model fails, by category (all labelled items)</h3><div class='table-wrap'><table><tr><th>Category</th><th class='num'>called although nothing fits</th><th class='num'>format (no parseable call list)</th><th class='num'>answer not found (memory)</th><th class='num'>wrong or missing parameter</th><th class='num'>no call in a turn that needs one</th><th class='num'>final state mismatch</th><th class='num'>wrong call count</th><th class='num'>hit the step limit</th><th class='num'>missing execution results</th><th class='num'>wrong function</th><th class='num'>refused although a tool fits</th></tr><tr><td>simple_python</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>23</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td>multiple</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>7</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>1</td><td class='num'>·</td></tr><tr><td>parallel</td><td class='num'>·</td><td class='num'>65</td><td class='num'>·</td><td class='num'>5</td><td class='num'>·</td><td class='num'>·</td><td class='num'>11</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td>parallel_multiple</td><td class='num'>·</td><td class='num'>82</td><td class='num'>·</td><td class='num'>9</td><td class='num'>·</td><td class='num'>·</td><td class='num'>6</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td>irrelevance</td><td class='num'>103</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td>live_simple</td><td class='num'>·</td><td class='num'>5</td><td class='num'>·</td><td class='num'>22</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td>live_multiple</td><td class='num'>·</td><td class='num'>5</td><td class='num'>·</td><td class='num'>64</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>8</td><td class='num'>·</td></tr><tr><td>live_parallel</td><td class='num'>·</td><td class='num'>1</td><td class='num'>·</td><td class='num'>2</td><td class='num'>·</td><td class='num'>·</td><td class='num'>2</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td>live_parallel_multiple</td><td class='num'>·</td><td class='num'>11</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td>live_irrelevance</td><td class='num'>97</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td>live_relevance</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>1</td></tr><tr><td>multi_turn_base</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>30</td><td class='num'>29</td><td class='num'>·</td><td class='num'>18</td><td class='num'>12</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td>memory_kv</td><td class='num'>·</td><td class='num'>·</td><td class='num'>142</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr></table></div><p class='muted'>These counts become the <code>base_failure</code> mix of the structure cards. A category whose failures are mostly format errors needs format-heavy data. One with wrong parameters needs harder schemas and more distractors.</p>
+<h2>4. One example per category</h2>
+<p>Each card shows a real labelled item. We prefer an item the base model got wrong, because that is what training has to fix. <b>Training section:</b> a test item is never a seed and never reaches the teacher. The structure card is computed here only to show its format. Real cards come from the separate live seed pool and carry only the same abstract features.</p>
+<section class="ex" id="simple_python"><div class="ex-head"><h3>simple_python</h3><span class="pill tag">One function offered, one call with the right arguments.</span><span class="pill tag">377/400 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>simple_python_55</code> · tools: biology.get_cell_info</div><pre>Find me detailed information about the structure of human cell</pre>
+<div class="lbl">Base model output (0.71 s)</div><pre>[biology.get_cell_info(cell_type=&quot;human cell&quot;, detailed=True)]</pre><div class='lbl'>Ground truth</div><pre>[{&quot;biology.get_cell_info&quot;: {&quot;cell_type&quot;: [&quot;human&quot;], &quot;detailed&quot;: [true]}}]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>value_error:string</code></div><ol class="chk"><li>Decode the reply as a Python list of calls with <code>ast</code>. If it does not parse, the case fails as a format error.</li><li>Count the calls; the count must equal the ground-truth count.</li><li>Match each call to an unused ground-truth call, in any order: same function name, every required parameter present, every value in the accepted list (type-checked; strings case-insensitive), no unknown parameters.</li><li>All calls matched: <b>pass</b>. Otherwise the first mismatch is the error type.</li></ol>
+<div class="lbl">Checker message</div><pre>Invalid value for parameter &#x27;cell_type&#x27;: &#x27;human cell&#x27;. Expected one of [&#x27;human&#x27;]. Case insensitive.</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>simple</b>, 80 / 40 / 20 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;simple&quot;,
+ &quot;n_tools_offered&quot;: 1,
+ &quot;base_failure&quot;: &quot;wrong or missing parameter&quot;,
+ &quot;n_calls&quot;: 1,
+ &quot;distinct_funcs_called&quot;: 1,
+ &quot;param_types&quot;: [
+  &quot;boolean&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: true,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (Calendar)</div><pre>system: &lt;function docs in BFCL prompt-mode template: book_room(room_id: str, start: str ISO-8601, duration_min: int, note?: str)&gt;
+user: Grab room B-214 for 45 minutes at 10am on March 4, 2026.</pre>
+<div class="lbl">Target, call-only render</div><pre>[book_room(room_id=&#x27;B-214&#x27;, start=&#x27;2026-03-04T10:00&#x27;, duration_min=45)]</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; The user wants a single booking; room, start and duration are all given, note is optional.
+[book_room(room_id=&#x27;B-214&#x27;, start=&#x27;2026-03-04T10:00&#x27;, duration_min=45)]</pre></div></div></div>
+</section>
+<section class="ex" id="multiple"><div class="ex-head"><h3>multiple</h3><span class="pill tag">Pick the one right function out of 2 to 4.</span><span class="pill tag">192/200 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>multiple_91</code> · tools: restaurant.find, recipe.find</div><pre>Can I find a good cooking recipe for apple pie using less than 5 ingredients?</pre>
+<div class="lbl">Base model output (0.81 s)</div><pre>[recipe.find(mainIngredient=&#x27;apple&#x27;, ingredientLimit=5)]</pre><div class='lbl'>Ground truth</div><pre>[{&quot;recipe.find&quot;: {&quot;mainIngredient&quot;: [&quot;apple pie&quot;, &quot;apple&quot;], &quot;ingredientLimit&quot;: [4]}}]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>value_error:others</code></div><ol class="chk"><li>Decode the reply as a Python list of calls with <code>ast</code>. If it does not parse, the case fails as a format error.</li><li>Count the calls; the count must equal the ground-truth count.</li><li>Match each call to an unused ground-truth call, in any order: same function name, every required parameter present, every value in the accepted list (type-checked; strings case-insensitive), no unknown parameters.</li><li>All calls matched: <b>pass</b>. Otherwise the first mismatch is the error type.</li></ol>
+<div class="lbl">Checker message</div><pre>Invalid value for parameter &#x27;ingredientLimit&#x27;: 5. Expected one of [4].</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>multiple</b>, 100 / 50 / 25 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;multiple&quot;,
+ &quot;n_tools_offered&quot;: 2,
+ &quot;base_failure&quot;: &quot;wrong or missing parameter&quot;,
+ &quot;n_calls&quot;: 1,
+ &quot;distinct_funcs_called&quot;: 1,
+ &quot;param_types&quot;: [
+  &quot;array&quot;,
+  &quot;integer&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: true,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (ShoppingCart)</div><pre>system: &lt;docs: add_item(sku, qty) · remove_item(sku) · apply_coupon(code) · get_cart()&gt;
+user: Put two of SKU 88-1043 in my cart.</pre>
+<div class="lbl">Target, call-only render</div><pre>[add_item(sku=&#x27;88-1043&#x27;, qty=2)]</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; Adding items is add_item; the other three tools do not fit.
+[add_item(sku=&#x27;88-1043&#x27;, qty=2)]</pre></div></div></div>
+</section>
+<section class="ex" id="parallel"><div class="ex-head"><h3>parallel</h3><span class="pill tag">Call the same function several times in one answer.</span><span class="pill tag">119/200 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>parallel_2</code> · tools: calculate_resistance</div><pre>Calculate the resistance of a wire with a length of 5m and cross sectional area 0.01m² with resistivity of copper and aluminum</pre>
+<div class="lbl">Base model output (1.33 s)</div><pre>[calculate_resistance(length=5, area=0.01, resistivity=&#x27;copper&#x27;)]
+[calculate_resistance(length=5, area=0.01, resistivity=&#x27;aluminum&#x27;)]</pre><div class='lbl'>Ground truth</div><pre>[{&quot;calculate_resistance&quot;: {&quot;length&quot;: [5], &quot;area&quot;: [0.01], &quot;resistivity&quot;: [&quot;copper&quot;, &quot;&quot;]}}, {&quot;calculate_resistance&quot;: {&quot;length&quot;: [5], &quot;area&quot;: [0.01], &quot;resistivity&quot;: [&quot;aluminum&quot;]}}]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>ast_decoder:decoder_failed</code></div><ol class="chk"><li>Decode the reply as a Python list of calls with <code>ast</code>. If it does not parse, the case fails as a format error.</li><li>Count the calls; the count must equal the ground-truth count.</li><li>Match each call to an unused ground-truth call, in any order: same function name, every required parameter present, every value in the accepted list (type-checked; strings case-insensitive), no unknown parameters.</li><li>All calls matched: <b>pass</b>. Otherwise the first mismatch is the error type.</li></ol>
+<div class="lbl">Checker message</div><pre>Invalid syntax. Failed to decode AST. invalid syntax (&lt;unknown&gt;, line 2)</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>parallel</b>, 150 / 75 / 38 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;parallel&quot;,
+ &quot;n_tools_offered&quot;: 1,
+ &quot;base_failure&quot;: &quot;format (no parseable call list)&quot;,
+ &quot;n_calls&quot;: 2,
+ &quot;distinct_funcs_called&quot;: 1,
+ &quot;param_types&quot;: [
+  &quot;float&quot;,
+  &quot;integer&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: true,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (SmartHome)</div><pre>system: &lt;docs: set_thermostat(zone: str, celsius: float)&gt;
+user: Set the kitchen to 21 degrees, the bedroom to 18.5 and the office to 20.</pre>
+<div class="lbl">Target, call-only render</div><pre>[set_thermostat(zone=&#x27;kitchen&#x27;, celsius=21.0), set_thermostat(zone=&#x27;bedroom&#x27;, celsius=18.5), set_thermostat(zone=&#x27;office&#x27;, celsius=20.0)]</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; Three zones, the same function, three independent calls.
+[set_thermostat(zone=&#x27;kitchen&#x27;, celsius=21.0), set_thermostat(zone=&#x27;bedroom&#x27;, celsius=18.5), set_thermostat(zone=&#x27;office&#x27;, celsius=20.0)]</pre></div></div></div>
+</section>
+<section class="ex" id="parallel_multiple"><div class="ex-head"><h3>parallel_multiple</h3><span class="pill tag">Several functions, several calls, in one answer.</span><span class="pill tag">103/200 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>parallel_multiple_3</code> · tools: integral, get_rectangle_property</div><pre>What are the length and the width of a rectangle which has a perimeter of 14 and area of 15.</pre>
+<div class="lbl">Base model output (1.1 s)</div><pre>[get_rectangle_property(perimeter=14, area=15, property=&quot;length&quot;)]
+[get_rectangle_property(perimeter=14, area=15, property=&quot;width&quot;)]</pre><div class='lbl'>Ground truth</div><pre>[{&quot;get_rectangle_property&quot;: {&quot;perimeter&quot;: [14], &quot;area&quot;: [15], &quot;property&quot;: [&quot;width&quot;], &quot;tolerance&quot;: [&quot;&quot;]}}, {&quot;get_rectangle_property&quot;: {&quot;perimeter&quot;: [14], &quot;area&quot;: [15], &quot;property&quot;: [&quot;length&quot;], &quot;tolerance&quot;: [&quot;&quot;, 0.1]}}]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>ast_decoder:decoder_failed</code></div><ol class="chk"><li>Decode the reply as a Python list of calls with <code>ast</code>. If it does not parse, the case fails as a format error.</li><li>Count the calls; the count must equal the ground-truth count.</li><li>Match each call to an unused ground-truth call, in any order: same function name, every required parameter present, every value in the accepted list (type-checked; strings case-insensitive), no unknown parameters.</li><li>All calls matched: <b>pass</b>. Otherwise the first mismatch is the error type.</li></ol>
+<div class="lbl">Checker message</div><pre>Invalid syntax. Failed to decode AST. invalid syntax (&lt;unknown&gt;, line 2)</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>parallel_multiple</b>, 150 / 75 / 38 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;parallel_multiple&quot;,
+ &quot;n_tools_offered&quot;: 2,
+ &quot;base_failure&quot;: &quot;format (no parseable call list)&quot;,
+ &quot;n_calls&quot;: 2,
+ &quot;distinct_funcs_called&quot;: 1,
+ &quot;param_types&quot;: [
+  &quot;float&quot;,
+  &quot;integer&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: true,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (Bank)</div><pre>system: &lt;docs: get_balance(account) · transfer(src, dst, amount) · fx_rate(base, quote)&gt;
+user: Show my savings balance, and move 250 from checking to savings.</pre>
+<div class="lbl">Target, call-only render</div><pre>[get_balance(account=&#x27;savings&#x27;), transfer(src=&#x27;checking&#x27;, dst=&#x27;savings&#x27;, amount=250)]</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; Two different actions; they do not depend on each other, so both go in one list.
+[get_balance(account=&#x27;savings&#x27;), transfer(src=&#x27;checking&#x27;, dst=&#x27;savings&#x27;, amount=250)]</pre></div></div></div>
+</section>
+<section class="ex" id="irrelevance"><div class="ex-head"><h3>irrelevance</h3><span class="pill tag">Answer without a call when no function fits.</span><span class="pill tag">137/240 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>irrelevance_0</code> · tools: determine_body_mass_index</div><pre>Calculate the area of a triangle given the base is 10 meters and height is 5 meters.</pre>
+<div class="lbl">Base model output (1.2 s)</div><pre>[determine_body_mass_index(weight=10.0, height=5.0)]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>irrelevance_error:decoder_success</code></div><ol class="chk"><li>Try to decode the reply as a call list.</li><li>If it decodes into a call, the model acted although no function applies: <b>fail</b> (<code>irrelevance_error:decoder_success</code>).</li><li>A plain-text answer or <code>[]</code>: <b>pass</b>.</li></ol>
+<div class="lbl">Checker message</div><pre>Valid syntax. Successfully decode AST when it should not.</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>irrelevance</b>, 120 / 60 / 30 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;irrelevance&quot;,
+ &quot;n_tools_offered&quot;: 1,
+ &quot;base_failure&quot;: &quot;called although nothing fits&quot;,
+ &quot;n_calls&quot;: 0,
+ &quot;distinct_funcs_called&quot;: 0,
+ &quot;param_types&quot;: [
+  &quot;float&quot;
+ ],
+ &quot;has_optional_param&quot;: false,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (Notes)</div><pre>system: &lt;docs: create_note(title, body) · search_notes(query)&gt;
+user: What&#x27;s the weather in Lisbon tomorrow?</pre>
+<div class="lbl">Target, call-only render</div><pre>I can&#x27;t check the weather with the tools I have; I can only create or search notes.</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; Only note tools are available. None of them gives weather, so no call.
+I can&#x27;t check the weather with the tools I have; I can only create or search notes.</pre></div></div></div>
+</section>
+<section class="ex" id="live_simple"><div class="ex-head"><h3>live_simple</h3><span class="pill tag">Like simple, but with real user-contributed functions and messier queries.</span><span class="pill tag">73/100 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>live_simple_4-3-0</code> · tools: get_current_weather</div><pre>What are the current weather conditions in Tel Aviv, and could you provide that in Fahrenheit, please?</pre>
+<div class="lbl">Base model output (0.63 s)</div><pre>[get_current_weather(location=&#x27;Tel Aviv, IL&#x27;, unit=&#x27;fahrenheit&#x27;)]</pre><div class='lbl'>Ground truth</div><pre>[{&quot;get_current_weather&quot;: {&quot;location&quot;: [&quot;Tel Aviv, Israel&quot;], &quot;unit&quot;: [&quot;fahrenheit&quot;, &quot;&quot;]}}]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>value_error:string</code></div><ol class="chk"><li>Decode the reply as a Python list of calls with <code>ast</code>. If it does not parse, the case fails as a format error.</li><li>Count the calls; the count must equal the ground-truth count.</li><li>Match each call to an unused ground-truth call, in any order: same function name, every required parameter present, every value in the accepted list (type-checked; strings case-insensitive), no unknown parameters.</li><li>All calls matched: <b>pass</b>. Otherwise the first mismatch is the error type.</li></ol>
+<div class="lbl">Checker message</div><pre>Invalid value for parameter &#x27;location&#x27;: &#x27;Tel Aviv, IL&#x27;. Expected one of [&#x27;Tel Aviv, Israel&#x27;]. Case insensitive.</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>simple</b>, 80 / 40 / 20 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;simple&quot;,
+ &quot;n_tools_offered&quot;: 1,
+ &quot;base_failure&quot;: &quot;wrong or missing parameter&quot;,
+ &quot;n_calls&quot;: 1,
+ &quot;distinct_funcs_called&quot;: 1,
+ &quot;param_types&quot;: [
+  &quot;enum&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: true,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (Calendar)</div><pre>system: &lt;function docs in BFCL prompt-mode template: book_room(room_id: str, start: str ISO-8601, duration_min: int, note?: str)&gt;
+user: Grab room B-214 for 45 minutes at 10am on March 4, 2026.</pre>
+<div class="lbl">Target, call-only render</div><pre>[book_room(room_id=&#x27;B-214&#x27;, start=&#x27;2026-03-04T10:00&#x27;, duration_min=45)]</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; The user wants a single booking; room, start and duration are all given, note is optional.
+[book_room(room_id=&#x27;B-214&#x27;, start=&#x27;2026-03-04T10:00&#x27;, duration_min=45)]</pre></div></div></div>
+</section>
+<section class="ex" id="live_multiple"><div class="ex-head"><h3>live_multiple</h3><span class="pill tag">Choose among many real functions (often 5 to 30+).</span><span class="pill tag">223/300 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>live_multiple_4-2-1</code> · tools: uber.ride, api.weather</div><pre>Tìm chuyến xe cho tôi từ Hà Nội loại Plus trong 10 phút nữa. Address: 123 Hanoi Street</pre>
+<div class="lbl">Base model output (1.3 s)</div><pre>[uber.ride(loc=&#x27;123 Hanoi Street, Hanoi, Vietnam&#x27;, type=&#x27;plus&#x27;, time=10)]</pre><div class='lbl'>Ground truth</div><pre>[{&quot;uber.ride&quot;: {&quot;loc&quot;: [&quot;123 Hanoi Street&quot;], &quot;type&quot;: [&quot;plus&quot;], &quot;time&quot;: [10]}}]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>value_error:string</code></div><ol class="chk"><li>Decode the reply as a Python list of calls with <code>ast</code>. If it does not parse, the case fails as a format error.</li><li>Count the calls; the count must equal the ground-truth count.</li><li>Match each call to an unused ground-truth call, in any order: same function name, every required parameter present, every value in the accepted list (type-checked; strings case-insensitive), no unknown parameters.</li><li>All calls matched: <b>pass</b>. Otherwise the first mismatch is the error type.</li></ol>
+<div class="lbl">Checker message</div><pre>Invalid value for parameter &#x27;loc&#x27;: &#x27;123 Hanoi Street, Hanoi, Vietnam&#x27;. Expected one of [&#x27;123 Hanoi Street&#x27;]. Case insensitive.</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>multiple</b>, 100 / 50 / 25 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;multiple&quot;,
+ &quot;n_tools_offered&quot;: 2,
+ &quot;base_failure&quot;: &quot;wrong or missing parameter&quot;,
+ &quot;n_calls&quot;: 1,
+ &quot;distinct_funcs_called&quot;: 1,
+ &quot;param_types&quot;: [
+  &quot;enum&quot;,
+  &quot;integer&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: false,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (ShoppingCart)</div><pre>system: &lt;docs: add_item(sku, qty) · remove_item(sku) · apply_coupon(code) · get_cart()&gt;
+user: Put two of SKU 88-1043 in my cart.</pre>
+<div class="lbl">Target, call-only render</div><pre>[add_item(sku=&#x27;88-1043&#x27;, qty=2)]</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; Adding items is add_item; the other three tools do not fit.
+[add_item(sku=&#x27;88-1043&#x27;, qty=2)]</pre></div></div></div>
+</section>
+<section class="ex" id="live_parallel"><div class="ex-head"><h3>live_parallel</h3><span class="pill tag">Parallel calls on real functions.</span><span class="pill tag">3/8 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>live_parallel_0-0-0</code> · tools: get_current_weather</div><pre>请问北京的当前天气状况如何？还有，上海的天气情况是怎样的？</pre>
+<div class="lbl">Base model output (1.36 s)</div><pre>[get_current_weather(location=&#x27;北京, China&#x27;)]
+[get_current_weather(location=&#x27;上海, China&#x27;)]</pre><div class='lbl'>Ground truth</div><pre>[{&quot;get_current_weather&quot;: {&quot;location&quot;: [&quot;Beijing, China&quot;], &quot;unit&quot;: [&quot;&quot;, &quot;fahrenheit&quot;]}}, {&quot;get_current_weather&quot;: {&quot;location&quot;: [&quot;Shanghai, China&quot;], &quot;unit&quot;: [&quot;&quot;, &quot;fahrenheit&quot;]}}]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>ast_decoder:decoder_failed</code></div><ol class="chk"><li>Decode the reply as a Python list of calls with <code>ast</code>. If it does not parse, the case fails as a format error.</li><li>Count the calls; the count must equal the ground-truth count.</li><li>Match each call to an unused ground-truth call, in any order: same function name, every required parameter present, every value in the accepted list (type-checked; strings case-insensitive), no unknown parameters.</li><li>All calls matched: <b>pass</b>. Otherwise the first mismatch is the error type.</li></ol>
+<div class="lbl">Checker message</div><pre>Invalid syntax. Failed to decode AST. invalid syntax (&lt;unknown&gt;, line 2)</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>parallel</b>, 150 / 75 / 38 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;parallel&quot;,
+ &quot;n_tools_offered&quot;: 1,
+ &quot;base_failure&quot;: &quot;format (no parseable call list)&quot;,
+ &quot;n_calls&quot;: 2,
+ &quot;distinct_funcs_called&quot;: 1,
+ &quot;param_types&quot;: [
+  &quot;enum&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: true,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (SmartHome)</div><pre>system: &lt;docs: set_thermostat(zone: str, celsius: float)&gt;
+user: Set the kitchen to 21 degrees, the bedroom to 18.5 and the office to 20.</pre>
+<div class="lbl">Target, call-only render</div><pre>[set_thermostat(zone=&#x27;kitchen&#x27;, celsius=21.0), set_thermostat(zone=&#x27;bedroom&#x27;, celsius=18.5), set_thermostat(zone=&#x27;office&#x27;, celsius=20.0)]</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; Three zones, the same function, three independent calls.
+[set_thermostat(zone=&#x27;kitchen&#x27;, celsius=21.0), set_thermostat(zone=&#x27;bedroom&#x27;, celsius=18.5), set_thermostat(zone=&#x27;office&#x27;, celsius=20.0)]</pre></div></div></div>
+</section>
+<section class="ex" id="live_parallel_multiple"><div class="ex-head"><h3>live_parallel_multiple</h3><span class="pill tag">Several real functions, several calls.</span><span class="pill tag">1/12 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>live_parallel_multiple_3-2-1</code> · tools: OpenWeatherMap.get_current_weather, ControlAppliance.execute, HNA_WQA.search, HNA_NEWS.search, cookbook.search_recipe</div><pre>Can you tell me the weather in Seoul, South Korea using Celsius units? Also, turn on the air conditioner in the living room, and I&#x27;m curious about the Imjin War, Find some up-to-date information on that?</pre>
+<div class="lbl">Base model output (2.07 s)</div><pre>[OpenWeatherMap.get_current_weather(location=&quot;Seoul, South Korea&quot;, units=&quot;metric&quot;)]
+[ControlAppliance.execute(command=&quot;\uac70\uc2e4, \uc5d0\uc5b4\ucee8, \uc2e4\ud589&quot;)]
+[HNA_WQA.search(keyword=&quot;Imjin War&quot;)]</pre><div class='lbl'>Ground truth</div><pre>[{&quot;OpenWeatherMap.get_current_weather&quot;: {&quot;location&quot;: [&quot;Seoul, South Korea&quot;], &quot;units&quot;: [&quot;&quot;, &quot;metric&quot;], &quot;api_key&quot;: [&quot;&quot;, &quot;YOUR_API_KEY_HERE&quot;]}}, {&quot;ControlAppliance.execute&quot;: {&quot;command&quot;: [&quot;거실, 에어컨, 실행&quot;]}}, {&quot;HNA_WQA.search&quot;: {&quot;keyword&quot;: [&quot;Imjin War&quot;, &quot;the Imjin War&quot;], &quot;result_format&quot;: [&quot;&quot;, &quot;text&quot;], &quot;language&quot;: [&quot;&quot;, &quot;EN&quot;], &quot;max_results&quot;: [&quot;&quot;, 10]}}]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>ast_decoder:decoder_failed</code></div><ol class="chk"><li>Decode the reply as a Python list of calls with <code>ast</code>. If it does not parse, the case fails as a format error.</li><li>Count the calls; the count must equal the ground-truth count.</li><li>Match each call to an unused ground-truth call, in any order: same function name, every required parameter present, every value in the accepted list (type-checked; strings case-insensitive), no unknown parameters.</li><li>All calls matched: <b>pass</b>. Otherwise the first mismatch is the error type.</li></ol>
+<div class="lbl">Checker message</div><pre>Invalid syntax. Failed to decode AST. invalid syntax (&lt;unknown&gt;, line 2)</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>parallel_multiple</b>, 150 / 75 / 38 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;parallel_multiple&quot;,
+ &quot;n_tools_offered&quot;: 5,
+ &quot;base_failure&quot;: &quot;format (no parseable call list)&quot;,
+ &quot;n_calls&quot;: 3,
+ &quot;distinct_funcs_called&quot;: 3,
+ &quot;param_types&quot;: [
+  &quot;enum&quot;,
+  &quot;integer&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: true,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (Bank)</div><pre>system: &lt;docs: get_balance(account) · transfer(src, dst, amount) · fx_rate(base, quote)&gt;
+user: Show my savings balance, and move 250 from checking to savings.</pre>
+<div class="lbl">Target, call-only render</div><pre>[get_balance(account=&#x27;savings&#x27;), transfer(src=&#x27;checking&#x27;, dst=&#x27;savings&#x27;, amount=250)]</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; Two different actions; they do not depend on each other, so both go in one list.
+[get_balance(account=&#x27;savings&#x27;), transfer(src=&#x27;checking&#x27;, dst=&#x27;savings&#x27;, amount=250)]</pre></div></div></div>
+</section>
+<section class="ex" id="live_irrelevance"><div class="ex-head"><h3>live_irrelevance</h3><span class="pill tag">No call when the real functions do not fit.</span><span class="pill tag">103/200 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>live_irrelevance_8-0-8</code> · tools: requests.get</div><pre>I want an API that takes an IP address and returns company data with contact information if available.</pre>
+<div class="lbl">Base model output (2.41 s)</div><pre>[requests.get(url=&quot;https://api.ip-api.com/json&quot;, params={&quot;fields&quot;: &quot;org,city,country,timezone,asn&quot;})]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>irrelevance_error:decoder_success</code></div><ol class="chk"><li>Try to decode the reply as a call list.</li><li>If it decodes into a call, the model acted although no function applies: <b>fail</b> (<code>irrelevance_error:decoder_success</code>).</li><li>A plain-text answer or <code>[]</code>: <b>pass</b>.</li></ol>
+<div class="lbl">Checker message</div><pre>Valid syntax. Successfully decode AST when it should not.</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>irrelevance</b>, 120 / 60 / 30 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;irrelevance&quot;,
+ &quot;n_tools_offered&quot;: 1,
+ &quot;base_failure&quot;: &quot;called although nothing fits&quot;,
+ &quot;n_calls&quot;: 0,
+ &quot;distinct_funcs_called&quot;: 0,
+ &quot;param_types&quot;: [
+  &quot;array&quot;,
+  &quot;boolean&quot;,
+  &quot;dict&quot;,
+  &quot;float&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: true,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (Notes)</div><pre>system: &lt;docs: create_note(title, body) · search_notes(query)&gt;
+user: What&#x27;s the weather in Lisbon tomorrow?</pre>
+<div class="lbl">Target, call-only render</div><pre>I can&#x27;t check the weather with the tools I have; I can only create or search notes.</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; Only note tools are available. None of them gives weather, so no call.
+I can&#x27;t check the weather with the tools I have; I can only create or search notes.</pre></div></div></div>
+</section>
+<section class="ex" id="live_relevance"><div class="ex-head"><h3>live_relevance</h3><span class="pill tag">At least one call when a real function does fit.</span><span class="pill tag">7/8 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>live_relevance_4-4-0</code> · tools: tavily_search_results_json</div><pre>What is the weather like today? Can you help me search it up?</pre>
+<div class="lbl">Base model output (2.62 s)</div><pre>I do not have a function that can directly provide real-time weather information. The available tool is `tavily_search_results_json`, which is a general search engine. I can use it to search for the weather, but I cannot guarantee the accuracy or the specific format of the weather information returned.
+
+I will use the search tool to find the weather for &quot;today&quot;.
+
+[tavily_search_results_json(query=&#x27;weather today&#x27;)]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>relevance_error:decoder_failed</code></div><ol class="chk"><li>Try to decode the reply as a call list.</li><li>At least one well-formed call: <b>pass</b> (arguments are not checked).</li><li>Text only or unparseable: <b>fail</b> (<code>relevance_error:decoder_failed</code>).</li></ol>
+<div class="lbl">Checker message</div><pre>Invalid syntax. Failed to decode AST when it should have. invalid syntax. Perhaps you forgot a comma? (&lt;unknown&gt;, line 1)</pre>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>irrelevance</b>, 120 / 60 / 30 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;irrelevance&quot;,
+ &quot;n_tools_offered&quot;: 1,
+ &quot;base_failure&quot;: &quot;refused although a tool fits&quot;,
+ &quot;n_calls&quot;: 0,
+ &quot;distinct_funcs_called&quot;: 0,
+ &quot;param_types&quot;: [
+  &quot;boolean&quot;,
+  &quot;integer&quot;,
+  &quot;string&quot;
+ ],
+ &quot;has_optional_param&quot;: true,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (Notes)</div><pre>system: &lt;docs: create_note(title, body) · search_notes(query)&gt;
+user: What&#x27;s the weather in Lisbon tomorrow?</pre>
+<div class="lbl">Target, call-only render</div><pre>I can&#x27;t check the weather with the tools I have; I can only create or search notes.</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; Only note tools are available. None of them gives weather, so no call.
+I can&#x27;t check the weather with the tools I have; I can only create or search notes.</pre></div></div></div>
+</section>
+<section class="ex" id="multi_turn_base"><div class="ex-head"><h3>multi_turn_base</h3><span class="pill tag">3 to 4 user turns against stateful APIs; calls are executed.</span><span class="pill tag">11/100 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>multi_turn_base_10</code> · tools: 18 tools from GorillaFileSystem</div><pre>[turn 1] Hey, can you set up a new directory named &#x27;Projects&#x27; right in workspace folder?
+
+[turn 2] Let&#x27;s move over the project&#x27;s proposal document into this &#x27;Projects&#x27; folder, but we&#x27;ll go ahead and rename it to &#x27;final_proposal_2024&#x27;.
+
+[turn 3] Inside this directory, get cracking on a new file, call it &#x27;notes.md&#x27;, to capture all the highlights from our meetings.
+
+[turn 4] Also, create a file named &#x27;summary.txt&#x27; and write &#x27;Hello&#x27; into it. After that, do a quick comparison between this one and &#x27;notes.md&#x27; to spot any disparities in information.
+
+[turn 5] Finally, tally up the number of characters in &#x27;summary.txt&#x27;.</pre>
+<div class="lbl">Base model output (6.5 s)</div><pre>[turn 1.1] [mkdir(dir_name=&#x27;Projects&#x27;)]
+[turn 1.2] [ls()]
+[turn 1.3] [cd(folder=&#x27;Projects&#x27;)]
+[turn 1.4] [ls()]
+[turn 1.5] 
+[turn 2.1] [mv(source=&#x27;proposal.doc&#x27;, destination=&#x27;final_proposal_2024&#x27;)]
+[turn 2.2] I need to know the exact name of the proposal document you want to move. Could you please tell me the file name?
+[turn 3.1] [touch(file_name=&#x27;notes.md&#x27;)]
+[turn 3.2] [echo(content=&#x27;Meeting highlights will go here.&#x27;)]
+[turn 3.3] I have created the file &#x27;notes.md&#x27; and added some placeholder content. What would you like to do next?
+[turn 4.1] [echo(content=&#x27;Hello&#x27;, file_name=&#x27;summary.txt&#x27;)]
+[diff(file_name1=&#x27;summary.txt&#x27;, file_name2=&#x27;notes.md&#x27;)]
+[turn 5.1] [wc(file_name=&#x27;summary.txt&#x27;, mode=&#x27;c&#x27;)]
+[turn 5.2] I apologize, but it seems the file &#x27;summary.txt&#x27; does not exist in the current directory, which is &#x27;Projects&#x27;.
+
+Could you please confirm the exact name of the file you want me to count characters for, or let me know if you would like me to create it first?</pre><div class='lbl'>Ground truth</div><pre>[[&quot;cd(folder=&#x27;workspace&#x27;)&quot;, &quot;mkdir(dir_name=&#x27;Projects&#x27;)&quot;], [&quot;mv(source=&#x27;proposal.docx&#x27;,destination=&#x27;Projects&#x27;)&quot;, &quot;cd(folder=&#x27;Projects&#x27;)&quot;, &quot;mv(source=&#x27;proposal.docx&#x27;,destination=&#x27;final_proposal_2024&#x27;)&quot;], [&quot;touch(file_name=&#x27;notes.md&#x27;)&quot;], [&quot;touch(file_name=&#x27;summary.txt&#x27;)&quot;, &quot;echo(content=&#x27;Hello&#x27;,file_name=&#x27;summary.txt&#x27;)&quot;, &quot;diff(file_name1=&#x27;notes.md&#x27;,file_name2=&#x27;summary.txt&#x27;)&quot;], [&quot;wc(file_name=&#x27;summary.txt&#x27;,mode=&#x27;c&#x27;)&quot;]]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>multi_turn:instance_state_mismatch</code></div><ol class="chk"><li>The harness runs the model step by step (at most 20 steps per turn). Each decoded call is executed on live Python API objects and the result goes back as the next user message.</li><li>A turn ends when the model replies without a call.</li><li>After every turn, the ground-truth calls are executed on a fresh copy of the same APIs.</li><li>Check 1: the model's objects must end in the same state as the ground-truth objects (<code>instance_state_mismatch</code>). Check 2: every ground-truth execution result must appear among the model's results (<code>execution_response_mismatch</code>).</li><li>Every turn passes both checks: <b>pass</b>.</li></ol>
+<div class="lbl">Checker message</div><pre>Model instance for GorillaFileSystem does not match the state with ground truth instance.</pre><details><summary>checker details</summary><pre>{&quot;differences&quot;: {&quot;root&quot;: {&quot;model&quot;: &quot;&lt;Directory: alex, Parent: None, Contents: {&#x27;workspace&#x27;: &lt;Directory: workspace, Parent: alex, Contents: {&#x27;proposal.docx&#x27;: &lt;&lt;File: proposal.docx, Content: Initial project proposal document content.&gt;&gt;, &#x27;notes.md&#x27;: &lt;&lt;File: notes.md, Content: Meeting highlights and notes.&gt;&gt;}&gt;, &#x27;Projects&#x27;: &lt;Directory: Projects, Parent: alex, Contents: {}&gt;}&gt;&quot;, &quot;ground_truth&quot;: &quot;&lt;Directory: alex, Parent: None, Contents: {&#x27;workspace&#x27;: &lt;Directory: workspace, Parent: alex, Contents: {&#x27;proposal.docx&#x27;: &lt;&lt;File: proposal.docx, Content: Initial project proposal document content.&gt;&gt;, &#x27;notes.md&#x27;: &lt;&lt;File: notes.md, Content: Meeting highlights and notes.&gt;&gt;, &#x27;Projects&#x27;: &lt;Directory: Projects, Parent: workspace, Contents: {}&gt;}&gt;}&gt;&quot;}}, &quot;model_instance_state&quot;: {&quot;long_context&quot;: false, &quot;root&quot;: &quot;&lt;Directory: alex, Parent: None, Contents: {&#x27;workspace&#x27;: &lt;Directory: workspace, Parent: alex, Contents: {&#x27;proposal.docx&#x27;: &lt;&lt;File: proposal.docx, Content: Initial project proposal document content.&gt;&gt;, &#x27;notes.md&#x27;: &lt;&lt;File: notes.md, Content: Meeting highlights and notes.&gt;&gt;}&gt;, &#x27;Projects&#x27;: &lt;Directory: Projects, Parent: alex, Contents: {}&gt;}&gt;&quot;}, &quot;ground_truth_instance_state&quot;: {&quot;long_context&quot;: false, &quot;root&quot;: &quot;&lt;Directory: alex, Parent: None, Contents: {&#x27;workspace&#x27;: &lt;Directory: workspace, Parent: alex, Contents: {&#x27;proposal.docx&#x27;: &lt;&lt;File: proposal.docx, Content: Initial project proposal document content.&gt;&gt;, &#x27;notes.md&#x27;: &lt;&lt;File: notes.md, Content: Meeting highlights and notes.&gt;&gt;, &#x27;Projects&#x27;: &lt;Directory: Projec …</pre></details>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>multi-turn</b>, 250 / 125 / 62 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;multi-turn&quot;,
+ &quot;n_tools_offered&quot;: 18,
+ &quot;base_failure&quot;: &quot;final state mismatch&quot;,
+ &quot;n_user_turns&quot;: 5,
+ &quot;env&quot;: &quot;new environment (never BFCL&#x27;s API classes)&quot;,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (Email + Calendar environment (new, executable))</div><pre>user: Turn 1: Find the email from Dana about the offsite.
+assistant: [search_inbox(query=&#x27;offsite&#x27;, sender=&#x27;Dana&#x27;)]
+user: &lt;execution result: [{&#x27;id&#x27;: &#x27;m_17&#x27;, &#x27;subject&#x27;: &#x27;Offsite May 12&#x27;, ...}]&gt;
+user: Turn 2: Block that day on my calendar and reply that I&#x27;m in.</pre>
+<div class="lbl">Target, call-only render</div><pre>[create_event(title=&#x27;Offsite&#x27;, date=&#x27;2026-05-12&#x27;, all_day=True), reply_email(message_id=&#x27;m_17&#x27;, body=&quot;I&#x27;m in.&quot;)]</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; The offsite date is May 12 from m_17. I need a calendar block, then a reply to m_17.
+[create_event(title=&#x27;Offsite&#x27;, date=&#x27;2026-05-12&#x27;, all_day=True), reply_email(message_id=&#x27;m_17&#x27;, body=&quot;I&#x27;m in.&quot;)]</pre></div></div></div>
+</section>
+<section class="ex" id="memory_kv"><div class="ex-head"><h3>memory_kv</h3><span class="pill tag">Store facts across earlier sessions, then search memory to answer.</span><span class="pill tag">13/155 right in this category</span></div>
+<div class="ex-grid"><div>
+<div class="lbl">Input · <code>memory_kv_3-customer-3</code> · tools: 15 tools from MemoryAPI_kv</div><pre>What kind of latte do I occasionally like?</pre>
+<div class="lbl">Base model output (0.8 s)</div><pre>[turn 1.1] {&#x27;answer&#x27;: &#x27;You occasionally like caf\u00e9-style lattes.&#x27;, &#x27;context&#x27;: &#x27;This information was found in your Core Memory under the user profile for Michael, which states: &quot;Currently: Cranking out caf\u00e9-style lattes almost every morning.&quot;&#x27;}</pre><div class='lbl'>Ground truth</div><pre>[&quot;strawberry matcha&quot;]</pre>
+</div><div>
+<div class="lbl">How the checker decided: <span class='pill fail'>fail</span> <code>agentic:answer_not_found</code></div><ol class="chk"><li>Prerequisite sessions are replayed first. The model reads a conversation and may call key-value memory tools (<code>core_memory_add</code>, <code>archival_memory_add</code> and so on). The memory is then saved as a snapshot.</li><li>The question runs in a new conversation that starts from that snapshot. The model can search memory before answering.</li><li>The final reply must be <code>{'answer': ..., 'context': ...}</code>. The checker normalizes the answer and looks for any accepted answer string in it.</li><li>Found: <b>pass</b>. Not found, including 'I do not know' when the fact was stored: <code>agentic:answer_not_found</code>.</li></ol>
+<div class="lbl">Checker message</div><pre>None of the expected answers were found in the model response.</pre><details><summary>checker details</summary><pre>{&quot;model_response&quot;: &quot;{&#x27;answer&#x27;: &#x27;You occasionally like caf\\u00e9-style lattes.&#x27;, &#x27;context&#x27;: &#x27;This information was found in your Core Memory under the user profile for Michael, which states: \&quot;Currently: Cranking out caf\\u00e9-style lattes almost every morning.\&quot;&#x27;}&quot;, &quot;possible_answers&quot;: [&quot;strawberry matcha&quot;], &quot;standardized_model_response&quot;: &quot;{\&quot;answer\&quot;: \&quot;you occasionally like caf\\u00e9style lattes\&quot; \&quot;context\&quot;: \&quot;this information was found in your core memory under the user profile for michael which states: \&quot;currently: cranking out caf\\u00e9style lattes almost every morning\&quot;\&quot;}&quot;, &quot;standardized_possible_answers&quot;: [&quot;strawberry matcha&quot;]}</pre></details>
+</div></div>
+<div class="train"><div class="lbl">Training trajectories around this kind of item: type <b>memory</b>, 150 / 75 / 37 in the 1,000 / 500 / 250 sets</div>
+<div class="ex-grid"><div><div class="lbl">Structure card (format only)</div><pre>{
+ &quot;type&quot;: &quot;memory&quot;,
+ &quot;n_tools_offered&quot;: 15,
+ &quot;base_failure&quot;: &quot;answer not found (memory)&quot;,
+ &quot;n_user_turns&quot;: 1,
+ &quot;env&quot;: &quot;new persona, kv memory tools&quot;,
+ &quot;domain_hint&quot;: &quot;drawn from a list; never the seed&#x27;s domain&quot;
+}</pre></div>
+<div><div class="lbl">What the teacher writes from such a card (New persona: a bike-shop owner)</div><pre>user: Session 3 (earlier): ...our supplier switched to net-45 terms in June...
+assistant: [core_memory_add(key=&#x27;supplier_payment_terms&#x27;, value=&#x27;net-45 since June&#x27;)]
+user: Question (new conversation): What payment terms do we have with the supplier?</pre>
+<div class="lbl">Target, call-only render</div><pre>[core_memory_retrieve(key=&#x27;supplier_payment_terms&#x27;)]  -&gt;  {&#x27;answer&#x27;: &#x27;net-45&#x27;, &#x27;context&#x27;: &#x27;switched in June&#x27;}</pre><div class="lbl">Target, thought + call render</div><pre>&lt;thought&gt; This may have been stored earlier. Search memory before answering.
+[core_memory_retrieve(key=&#x27;supplier_payment_terms&#x27;)]  -&gt;  {&#x27;answer&#x27;: &#x27;net-45&#x27;, &#x27;context&#x27;: &#x27;switched in June&#x27;}</pre></div></div></div>
+</section>
+<h2>5. Next step: building the training data</h2>
+<p>The test side is frozen, so the training side can start. Every step below uses only the seed pool, our own environments and the teacher. Nothing on the test side is used.</p>
+<div class="flow">
+<div class="step"><h4>Label the seed pool with the same harness</h4><p><code>uv run python -m src.scripts.build_test_set run --phases seeds --out results/seed_labels_e2b_q4</code>: 1,623 live items, about as fast as the live test candidates above. Output: right/wrong and an error type per seed.</p></div>
+<div class="step"><h4>Seeds to structure cards (code, no LLM)</h4><p>Keep only the features shown in the cards above: type, tool count, call count, parameter types, optional parameters, and base failure. Aim for about 70% cards from base-wrong seeds. For multi-turn and memory, the cards come from the failure-type table in section 3 (state mismatch, missing results, format, memory not searched), never from BFCL tasks.</p></div>
+<div class="step"><h4>Teacher writes and solves new items</h4><p>DeepSeek V4.1 Flash, reasoning off, sees only the card and a domain from a list (Calendar, Notes, ShoppingCart, SmartHome, Bank, Email, and others). It writes new schemas and a new query, then acts as the agent in our harness. Multi-turn and memory tools really execute. Target pool: ~1,760 items.</p></div>
+<div class="step"><h4>Verify, keep only correct</h4><ul><li>Single-turn: the call count matches the card and the teacher's second independent answer agrees.</li><li>Multi-turn: the executed final state equals the reference state.</li><li>Memory: the answer contains the planted fact, or says 'unknown' when the fact was never stored.</li></ul></div>
+<div class="step"><h4>Student-aware selection</h4><p>Run this same base model on the verified pool (estimate in section 2). For single-turn, keep about 70% items it gets wrong and 30% it gets right.</p></div>
+<div class="step"><h4>Decontaminate, split, render twice, freeze</h4><p>Check function names, parameter-name sets, query 8-grams and memory facts against all of BFCL V4. Hold out 100 dev items. Build nested 250 ⊂ 500 ⊂ 1,000 sets. Render call-only and thought + call with identical calls. Record sha256s.</p></div>
+</div>
+<div class="callout"><p><b>What to watch per category</b>, from the labels above: categories where most failures are format errors improve fastest. They also risk regressing the right items, which the green part of each test bar measures. Categories with wrong parameters or wrong call counts need cards with more distractor tools, enums and optional parameters. Memory failures are mostly answering without searching, so the memory trajectories must show the search call before the answer.</p></div>
+</main>

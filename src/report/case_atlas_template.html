@@ -1,0 +1,750 @@
+<title>BFCL Case Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~1080px) with a sticky section bar; case viewer = category chips + two side-by-side case cards */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dadfe7;
+  --fg:#18202c; --muted:#5b6678; --accent:#2f5bd3; --accent-soft:#e3eafc;
+  --ok:#1f7a4d; --ok-soft:#e1f3e9; --bad:#b4372f; --bad-soft:#fbe6e3; --warn:#8a5a00; --warn-soft:#fbf0d6;
+  --code-bg:#f1f3f7;
+  --f-display:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --surface:#1a2029; --sunk:#151a22; --line:#2c3441;
+  --fg:#e5e9f0; --muted:#97a2b4; --accent:#8aa8ff; --accent-soft:#1f2a45;
+  --ok:#5fcf93; --ok-soft:#173326; --bad:#ff8a7f; --bad-soft:#3a1c1a; --warn:#f0c060; --warn-soft:#3a2f12;
+  --code-bg:#11161d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --surface:#1a2029; --sunk:#151a22; --line:#2c3441;
+  --fg:#e5e9f0; --muted:#97a2b4; --accent:#8aa8ff; --accent-soft:#1f2a45;
+  --ok:#5fcf93; --ok-soft:#173326; --bad:#ff8a7f; --bad-soft:#3a1c1a; --warn:#f0c060; --warn-soft:#3a2f12;
+  --code-bg:#11161d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.45rem;font-weight:650}
+h3{font-size:1.08rem;font-weight:600}
+h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+p{margin:0}
+.prose{max-width:70ch;display:grid;gap:10px}
+code,pre,.mono{font-family:var(--f-mono);font-size:.82rem}
+pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+:not(pre)>code{background:var(--code-bg);padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
+a{color:var(--accent)}
+header.top{padding-block:36px 18px;display:grid;gap:10px}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{color:var(--muted);max-width:72ch}
+nav.sec{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:4px;flex-wrap:wrap;padding-block:8px;margin-bottom:8px}
+nav.sec a{text-decoration:none;color:var(--fg);font-size:.85rem;padding:5px 10px;border-radius:6px}
+nav.sec a:hover,nav.sec a:focus-visible{background:var(--accent-soft);outline:none}
+section{padding-block:34px 8px;display:grid;gap:18px;scroll-margin-top:56px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:2px}
+.stat b{font-size:1.4rem;font-family:var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.82rem}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.chip:hover{border-color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.chip .acc{font-family:var(--f-mono);font-size:.72rem;opacity:.8}
+.catinfo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+@media (max-width:760px){.catinfo{grid-template-columns:1fr}}
+.bar{height:10px;border-radius:5px;background:var(--bad-soft);overflow:hidden;display:flex}
+.bar i{display:block;background:var(--ok);height:100%}
+.etypes{display:grid;gap:4px;font-size:.8rem}
+.etypes div{display:flex;justify-content:space-between;gap:10px}
+.etypes code{border:0;background:none;padding:0;overflow-wrap:anywhere}
+.cases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.cases{grid-template-columns:1fr}}
+.cases.one{grid-template-columns:1fr}
+.raw{border-top:1px dashed var(--line);padding-top:12px}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cmd code{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.rawlist{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.78rem}
+.rawlist li{display:grid;gap:1px}
+.rawlist li span{color:var(--muted)}
+.rawlist code{overflow-wrap:anywhere;font-size:.74rem}
+.sesslist{display:grid;gap:6px}
+.sess{border:1px solid var(--line);border-radius:8px;background:var(--sunk)}
+.sess>summary{padding:7px 10px;font-size:.82rem;color:var(--fg)}
+.sess.fact{border-color:var(--warn)}
+.sessbody{padding:4px 12px 12px;display:grid;gap:8px}
+.factmark{background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:0 6px;font-weight:600}
+.user.hl,.kv.hl{outline:2px solid var(--warn);outline-offset:-2px}
+.memgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.memgrid{grid-template-columns:1fr}}
+.kv{font-size:.78rem;background:var(--code-bg);border:1px solid var(--line);border-radius:5px;padding:5px 8px;margin-top:4px;overflow-wrap:anywhere}
+code.tool{font-size:.7rem}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.case>.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+.case.right>.hd{background:var(--ok-soft)} .case.wrong>.hd{background:var(--bad-soft)}
+.pill{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 7px}
+.pill.ok{background:var(--ok);color:var(--surface)} .pill.bad{background:var(--bad);color:var(--surface)}
+.pill.muted{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.case .bd{padding:12px 14px;display:grid;gap:14px}
+.blk{display:grid;gap:6px;min-width:0}
+.user{background:var(--accent-soft);border-radius:8px;padding:8px 11px}
+.sig{font-family:var(--f-mono);font-size:.78rem;display:grid;gap:3px}
+.sig div{overflow-wrap:anywhere}
+.sig .req{font-weight:600}
+details>summary{cursor:pointer;color:var(--muted);font-size:.8rem}
+details[open]>summary{margin-bottom:6px}
+.turn{display:grid;gap:5px;border-left:2px solid var(--line);padding-left:10px}
+.turn .tn{font-size:.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.step{font-family:var(--f-mono);font-size:.76rem;border-radius:5px;padding:4px 8px;overflow-wrap:anywhere;white-space:pre-wrap}
+.step.assistant{background:var(--code-bg);border:1px solid var(--line)}
+.step.tool{background:var(--sunk);color:var(--muted)}
+.step.harness{color:var(--muted);font-style:italic;font-family:var(--f-body);padding:0 8px}
+.step.tool::before{content:"tool → ";font-weight:600}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.84rem}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px;align-items:start}
+.checks .ic{font-family:var(--f-mono);font-weight:700;text-align:center}
+.checks .pass .ic{color:var(--ok)} .checks .fail .ic{color:var(--bad)} .checks .skip{color:var(--muted)} .checks .skip .ic{color:var(--muted)}
+.errbox{background:var(--bad-soft);border-radius:6px;padding:8px 10px;font-size:.8rem;overflow-wrap:anywhere}
+.note{background:var(--warn-soft);border-radius:6px;padding:8px 11px;font-size:.84rem}
+.note b{color:var(--warn)}
+/* eval families */
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;align-content:start;min-width:0}
+.card ol{margin:0;padding-left:20px;display:grid;gap:3px;font-size:.88rem}
+.card .cats{font-size:.76rem;color:var(--muted);font-family:var(--f-mono)}
+/* training twins */
+.twin{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.twin>.hd{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.twin>.hd .cats{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.twin .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.twin .cols>div{padding:12px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.twin .cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.twin .cols{grid-template-columns:1fr}.twin .cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.twin ul{margin:0;padding-left:18px;font-size:.86rem;display:grid;gap:3px}
+.tag{display:inline-block;font-size:.7rem;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted)}
+/* loop */
+.flow{overflow-x:auto}
+.flow svg{display:block;min-width:760px;width:100%;height:auto}
+.flow text{font-family:var(--f-body);fill:var(--fg)}
+.flow .sub{fill:var(--muted);font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.sim{grid-template-columns:1fr}}
+.sim input[type=number]{width:72px;font:inherit;font-size:.85rem;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg);text-align:right}
+.sim input[type=text]{width:100%;min-width:120px;font:inherit;font-size:.85rem;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg)}
+.sim select{font:inherit;font-size:.85rem;padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg)}
+.btn{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:5px 10px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent)}
+.rounds{display:grid;gap:8px}
+.rnd{display:grid;grid-template-columns:76px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:.82rem}
+.rnd .track{height:18px;background:var(--sunk);border-radius:4px;overflow:hidden;display:flex}
+.rnd .track i{display:block;height:100%}
+.rnd .track .done{background:var(--ok);opacity:.35}
+.rnd .track .new{background:var(--ok)}
+.rnd .track .left{background:var(--bad-soft)}
+.tree{font-family:var(--f-mono);font-size:.8rem;line-height:1.6}
+.tree .c{color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.chip,.btn{transition:border-color .15s,background .15s}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">CS682 · Gemma 4 E2B · BFCL V4 · 2026-11-18</div>
+  <h1>BFCL Case Atlas</h1>
+  <p class="lede">Real right and wrong cases from the frozen 1,003-item test set, how the official checker grades each category, and a plan for building 1,000 verified training trajectories on new, look-alike tool schemas that never reuse the test schemas.</p>
+  <div class="stats">
+    <div class="stat"><b>64.2%</b><span>base E2B Q4 on 2,123 candidates (1,362 right)</span></div>
+    <div class="stat"><b>1,003</b><span>frozen test items · 702 wrong / 301 right</span></div>
+    <div class="stat"><b>13</b><span>categories, incl. multi_turn_base and memory_kv</span></div>
+    <div class="stat"><b>1,000</b><span>target verified training trajectories</span></div>
+  </div>
+</header>
+
+<nav class="sec" aria-label="Sections">
+  <a href="#cases">1 · Real cases</a>
+  <a href="#checkers">2 · How grading works</a>
+  <a href="#twins">3 · Training twins</a>
+  <a href="#loop">4 · Fill-to-1,000 loop</a>
+  <a href="#code">5 · Where the code goes</a>
+</nav>
+
+<section id="cases">
+  <div class="prose">
+    <h2>1. Real cases, one right and one wrong per category</h2>
+    <p>Every case below is taken from the base-model labelling run (<code>results/testset_labels_e2b_q4</code>, Unsloth Q4 GGUF, prompt mode, greedy, thinking off). For each category the wrong case shows the most common failure type. Picks favour short prompts so the whole case fits on screen.</p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Category"></div>
+  <div id="catinfo"></div>
+  <div class="cases" id="casegrid"></div>
+</section>
+
+<section id="checkers">
+  <div class="prose">
+    <h2>2. How grading works</h2>
+    <p>BFCL uses four checker families. Training verifiers should copy the same rules so that a trajectory counted as correct in training would also be counted as correct by BFCL. In two places we should be stricter than BFCL (marked below).</p>
+  </div>
+  <div class="fam">
+    <div class="card">
+      <h3>AST checker</h3>
+      <div class="cats">simple_python · multiple · parallel · parallel_multiple · live_simple · live_multiple · live_parallel · live_parallel_multiple</div>
+      <ol>
+        <li>Decode the reply as one Python list of calls <code>[f(a=1), g(b="x")]</code>.</li>
+        <li>Function name matches (for <i>multiple</i>, the right one of 2–4).</li>
+        <li>Call count matches. Parallel matching ignores order.</li>
+        <li>All required params present, no unknown params.</li>
+        <li>Types match (int / float / str / list / dict).</li>
+        <li>Each value is in the accepted list. Strings are compared case-insensitively after light normalisation. <code>""</code> in the list means the param may be omitted.</li>
+      </ol>
+      <p class="note"><b>Biggest failure.</b> 65 of 81 parallel and 82 of 97 parallel_multiple failures are step 1: the model writes one list per line (<code>[f(..)]\n[f(..)]</code>) instead of a single list.</p>
+    </div>
+    <div class="card">
+      <h3>Relevance checkers</h3>
+      <div class="cats">irrelevance · live_irrelevance · live_relevance</div>
+      <ol>
+        <li><b>irrelevance:</b> correct if the reply does <i>not</i> decode into a call list (a refusal sentence, or <code>[]</code>).</li>
+        <li><b>live_relevance:</b> correct if the reply decodes into at least one call. Arguments are not checked.</li>
+      </ol>
+      <p class="note"><b>Be stricter in training.</b> BFCL only checks whether decoding fails. <code>irrelevance_4</code> is graded right although the model wrote a call; it only passed because <code>c=-c</code> is not a literal. Our verifier should require "no call" plus a short reason.</p>
+    </div>
+    <div class="card">
+      <h3>Multi-turn state checker</h3>
+      <div class="cats">multi_turn_base</div>
+      <ol>
+        <li>Run the model's calls on live Python API objects (file system, trading, travel, ...). Results go back to the model, up to 20 steps per turn.</li>
+        <li>Run the reference call path on a fresh copy with the same initial config.</li>
+        <li>After each turn: the turn has at least one call, the object states are equal, and the reference execution results appear in the model's results.</li>
+      </ol>
+      <p class="note">Failure mix (89 wrong): empty turn 30 · state mismatch 29 · hit 20-step limit 18 · other 12.</p>
+    </div>
+    <div class="card">
+      <h3>Memory answer checker</h3>
+      <div class="cats">memory_kv</div>
+      <ol>
+        <li>Replay the persona's earlier sessions. The model must save facts with <code>core_memory_*</code> / <code>archival_memory_*</code>.</li>
+        <li>Snapshot the memory, then open a new session that asks one question.</li>
+        <li>The final reply must be <code>{'answer':..., 'context':...}</code>. After normalisation, one accepted string must appear in it.</li>
+      </ol>
+      <p class="note"><b>Be stricter in training.</b> BFCL only checks the answer string. Also require a memory lookup before the answer whenever the fact is not in core memory. In all 142 wrong items the model made no memory search call at all.</p>
+    </div>
+  </div>
+</section>
+
+<section id="twins">
+  <div class="prose">
+    <h2>3. Training twins: same task shape, new schema</h2>
+    <p>For each category we build a <b>twin task</b>: same structure and same difficulty, but a new function name, a new parameter set, a new domain and a newly written query. The verifier is BFCL's own checker logic run on our gold answer. The checker code is shared; BFCL data is never used. Raw material comes from <i>structure cards</i> taken from the 1,623-item live seed pool (shape only: number of functions, param types, enums, nesting), and the teacher writes new text from them.</p>
+    <p>Each task is stored as <code>{spec, gold, verifier}</code>. A rollout counts only if the verifier passes. Leak check before rollout: drop a task if its function name matches a BFCL name, its param-name set equals a BFCL function's, or its query shares an 8-gram with any BFCL query.</p>
+  </div>
+  <div id="twinlist" style="display:grid;gap:14px"></div>
+</section>
+
+<section id="loop">
+  <div class="prose">
+    <h2>4. Fill-to-1,000 loop</h2>
+    <p>The unit is a <b>task</b>, not an attempt. We keep a ledger of tasks. Each round only re-runs tasks that have no verified trajectory yet, with the next model or setting in the ladder. The first round sees all 1,000. If 70% pass, the second round sees 300, and so on. A task that fails on every rung is retired and replaced by a new task from the same family, so the family quotas still add up.</p>
+  </div>
+  <div class="flow card" style="padding:10px">
+    <svg viewBox="0 0 980 250" role="img" aria-label="Pipeline: structure cards, task writer, leak check, task ledger, rollout, verifier; failures loop back to ledger as unsolved; passes go to accepted store and two renderings">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs>
+      <g fill="none" stroke="var(--line)" stroke-width="1.5">
+        <rect x="10" y="30" width="130" height="62" rx="8" fill="var(--surface)"/>
+        <rect x="170" y="30" width="130" height="62" rx="8" fill="var(--surface)"/>
+        <rect x="330" y="30" width="130" height="62" rx="8" fill="var(--surface)"/>
+        <rect x="490" y="30" width="150" height="62" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <rect x="670" y="30" width="130" height="62" rx="8" fill="var(--surface)"/>
+        <rect x="830" y="30" width="140" height="62" rx="8" fill="var(--surface)"/>
+        <rect x="830" y="160" width="140" height="62" rx="8" fill="var(--ok-soft)" stroke="var(--ok)"/>
+        <rect x="620" y="160" width="180" height="62" rx="8" fill="var(--surface)"/>
+      </g>
+      <g stroke="var(--muted)" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+        <path d="M140 61H166"/><path d="M300 61H326"/><path d="M460 61H486"/><path d="M640 61H666"/><path d="M800 61H826"/>
+        <path d="M900 92V156"/>
+        <path d="M830 191H804"/>
+        <path d="M880 92 C 880 130, 600 130, 575 96"/>
+      </g>
+      <text x="75" y="56" text-anchor="middle" font-size="13" font-weight="600">Structure cards</text>
+      <text x="75" y="74" text-anchor="middle" class="sub">seed pool, shape only</text>
+      <text x="235" y="56" text-anchor="middle" font-size="13" font-weight="600">Task writer</text>
+      <text x="235" y="74" text-anchor="middle" class="sub">schema + query + gold</text>
+      <text x="395" y="56" text-anchor="middle" font-size="13" font-weight="600">Leak check</text>
+      <text x="395" y="74" text-anchor="middle" class="sub">name · param set · 8-gram</text>
+      <text x="565" y="56" text-anchor="middle" font-size="13" font-weight="600">Task ledger</text>
+      <text x="565" y="74" text-anchor="middle" class="sub">open / solved / retired</text>
+      <text x="735" y="56" text-anchor="middle" font-size="13" font-weight="600">Rollout</text>
+      <text x="735" y="74" text-anchor="middle" class="sub">model × effort, open only</text>
+      <text x="900" y="56" text-anchor="middle" font-size="13" font-weight="600">Verifier</text>
+      <text x="900" y="74" text-anchor="middle" class="sub">BFCL rules, stricter</text>
+      <text x="728" y="128" text-anchor="middle" class="sub">fail → stays open; next rung of the ladder</text>
+      <text x="900" y="186" text-anchor="middle" font-size="13" font-weight="600">Accepted</text>
+      <text x="900" y="204" text-anchor="middle" class="sub">1 per task</text>
+      <text x="710" y="186" text-anchor="middle" font-size="13" font-weight="600">Render ×2</text>
+      <text x="710" y="204" text-anchor="middle" class="sub">call-only · thought + call</text>
+      <text x="912" y="132" class="sub">pass</text>
+    </svg>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>Thinking and non-thinking from the same rollout</h3>
+      <p>Run the teacher with reasoning on (low or default effort) and save both the reasoning text and the final calls. From one verified rollout, write two training rows:</p>
+      <ul style="margin:0;padding-left:18px;display:grid;gap:3px;font-size:.9rem">
+        <li><b>call-only:</b> the calls, with the reasoning removed.</li>
+        <li><b>thought + call:</b> the same calls, with the reasoning placed in Gemma's thinking channel. Use low effort or cap it at about 60–150 tokens so E2B can afford to think at test time.</li>
+      </ul>
+      <p>This keeps the calls identical in both sets, so thinking is the only variable in the experiment. Running thinking on and off separately would give different calls and mix two effects.</p>
+    </div>
+    <div class="card">
+      <h3>Ladder of rungs (suggested)</h3>
+      <ol style="margin:0;padding-left:20px;display:grid;gap:3px;font-size:.9rem">
+        <li>DeepSeek V4.1 Flash, low effort (cheap, short reasoning)</li>
+        <li>DeepSeek V4.1 Flash, default effort</li>
+        <li>Stronger model (for example DeepSeek Pro, GLM or MiniMax), default effort</li>
+        <li>Same strong model, with the verifier's error message shown as feedback and one retry. Keep the retry only if the final trajectory is clean; never train on the feedback turn.</li>
+        <li>Still open → retire the task and write a new one from the same family</li>
+      </ol>
+      <p class="mono" style="color:var(--muted)">Every attempt is logged with model, effort, tokens, cost and verdict, so we can report the per-rung pass rate.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Rounds simulator</h3>
+    <p style="color:var(--muted);font-size:.88rem">Pass rate is per round, measured on the tasks still open. Leftover tasks are harder, so later rungs usually pass a smaller share. Edit the numbers to plan budget.</p>
+    <div class="sim">
+      <div class="tbl">
+        <table id="simtbl">
+          <thead><tr><th>Round</th><th>Model / setting</th><th class="num">Pass %</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div style="display:flex;gap:8px;align-items:center;padding:10px;flex-wrap:wrap">
+          <label for="simN" style="font-size:.85rem">Tasks in round 1</label>
+          <input id="simN" type="number" min="1" value="1000" style="width:84px;font:inherit;font-size:.85rem;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg);text-align:right">
+          <button class="btn" id="addR" type="button">Add round</button>
+          <button class="btn" id="delR" type="button">Remove last</button>
+        </div>
+      </div>
+      <div class="rounds" id="simbars"></div>
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="prose">
+    <h2>5. Where the code goes</h2>
+    <p>A new package <code>src/traingen/</code> sits next to <code>src/bench/</code>. It reuses the model clients in <code>configs/models.json</code> and BFCL's prompt-mode system prompt, so training trajectories have exactly the format that is scored at test time.</p>
+  </div>
+  <div class="two">
+    <div class="card tree">
+<div>src/traingen/</div>
+<div>├─ cards.py        <span class="c"># seed pool → structure cards (shape only)</span></div>
+<div>├─ write_tasks.py  <span class="c"># teacher writes spec + gold per family</span></div>
+<div>├─ leakcheck.py    <span class="c"># name / param-set / 8-gram vs all BFCL</span></div>
+<div>├─ envs/           <span class="c"># new stateful APIs for multi-turn</span></div>
+<div>│  ├─ calendar.py  notes.py  cart.py</div>
+<div>│  └─ smarthome.py bank.py   email.py</div>
+<div>├─ memory_env.py   <span class="c"># kv memory backend + new personas</span></div>
+<div>├─ rollout.py      <span class="c"># agent loop, BFCL prompt mode, exec tools</span></div>
+<div>├─ verify.py       <span class="c"># AST / relevance / state / memory verifiers</span></div>
+<div>├─ ledger.py       <span class="c"># tasks + attempts, open/solved/retired</span></div>
+<div>├─ render.py       <span class="c"># → sft_call.jsonl, sft_think.jsonl</span></div>
+<div>└─ __main__.py     <span class="c"># CLI below</span></div>
+<div>&nbsp;</div>
+<div>data/train/</div>
+<div>├─ cards/*.json</div>
+<div>├─ tasks/&lt;family&gt;.jsonl     <span class="c"># spec + gold + status</span></div>
+<div>├─ attempts.jsonl           <span class="c"># append-only log of every rollout</span></div>
+<div>├─ accepted.jsonl           <span class="c"># 1 verified rollout per task</span></div>
+<div>└─ sft_call.jsonl · sft_think.jsonl</div>
+    </div>
+    <div class="card">
+      <h3>CLI</h3>
+<pre># 1. write tasks (oversample about 1.3x)
+python -m src.traingen tasks --family parallel --n 200
+python -m src.traingen leakcheck
+
+# 2. one round = one rung, open tasks only
+python -m src.traingen rollout \
+  --model openrouter-deepseek-v4.1-flash \
+  --effort low --only-open --workers 8
+
+python -m src.traingen status    # solved / open per family
+python -m src.traingen rollout --model ... --effort default --only-open
+python -m src.traingen retire --max-attempts 4 --refill
+
+# 3. render both variants from accepted rollouts
+python -m src.traingen render --variant call
+python -m src.traingen render --variant think --max-thought-tokens 150</pre>
+      <p style="font-size:.88rem;color:var(--muted)">The rollout writes each attempt to <code>attempts.jsonl</code> as soon as it finishes and can resume after a crash. <code>status</code> reads the ledger, so stopping and restarting is safe.</p>
+    </div>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Family</th><th class="num">Keep</th><th class="num">Write</th><th>Verifier</th><th>Rollout shape</th></tr></thead>
+      <tbody>
+        <tr><td>simple (+ live_simple style)</td><td class="num">80</td><td class="num">~110</td><td>AST, single call</td><td>1 step</td></tr>
+        <tr><td>multiple</td><td class="num">100</td><td class="num">~130</td><td>AST + right function among 2–4</td><td>1 step</td></tr>
+        <tr><td>parallel</td><td class="num">150</td><td class="num">~200</td><td>AST no-order, count = entities, one list</td><td>1 step</td></tr>
+        <tr><td>parallel_multiple</td><td class="num">150</td><td class="num">~200</td><td>AST no-order across functions</td><td>1 step</td></tr>
+        <tr><td>irrelevance (+ relevance)</td><td class="num">120</td><td class="num">~150</td><td>no call + reason / ≥1 call</td><td>1 step</td></tr>
+        <tr><td>multi-turn</td><td class="num">250</td><td class="num">~450</td><td>state + response per turn</td><td>3–4 turns, ≤20 steps each</td></tr>
+        <tr><td>memory</td><td class="num">150</td><td class="num">~250</td><td>answer string + lookup made</td><td>prereq sessions + question</td></tr>
+        <tr><td><b>total</b></td><td class="num"><b>1,000</b></td><td class="num"><b>~1,490</b></td><td colspan="2" style="color:var(--muted)">Keep counts come from the 2026-11-15 plan. Write = Keep ÷ expected solve rate after all rungs.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+
+<script>
+const CASES = /*CASES*/;
+const CAT_INFO = {
+  simple_python:{fam:"ast",what:"One function is given. Write one call with the correct arguments."},
+  multiple:{fam:"ast",what:"2–4 functions are given. Pick the right one and fill in its arguments."},
+  parallel:{fam:"ast",what:"One function, called several times in one reply (one call per entity)."},
+  parallel_multiple:{fam:"ast",what:"Several functions, several calls in one reply."},
+  irrelevance:{fam:"irr",what:"No function fits the request. The model must not call anything."},
+  live_simple:{fam:"ast",what:"User-contributed real API, one call. Schemas are messier: enums, nested dicts, long descriptions."},
+  live_multiple:{fam:"ast",what:"User-contributed functions, pick one among several."},
+  live_parallel:{fam:"ast",what:"User-contributed, same function several times."},
+  live_parallel_multiple:{fam:"ast",what:"User-contributed, several functions, several calls."},
+  live_irrelevance:{fam:"irr",what:"User-contributed functions, none of which fit."},
+  live_relevance:{fam:"rel",what:"A function fits. The model must make at least one call; arguments are not checked."},
+  multi_turn_base:{fam:"mt",what:"3–4 user turns against stateful Python APIs. Calls are executed and the final state is compared."},
+  memory_kv:{fam:"mem",what:"Earlier sessions are replayed so the model can save facts. A new session then asks a question, and the answer must contain the saved fact."}
+};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtVal = v => JSON.stringify(v);
+
+function sigHTML(fns, n){
+  const rows = fns.map(f=>{
+    const req = new Set(f.parameters.required||[]);
+    const ps = Object.entries(f.parameters.properties||{}).map(([k,v])=>{
+      let t = v.type || "?"; if (v.enum) t = v.enum.map(x=>JSON.stringify(x)).join("|");
+      return `<span class="${req.has(k)?'req':''}">${esc(k)}${req.has(k)?'':'?'}: ${esc(t)}</span>`;
+    }).join(", ");
+    return `<div><b>${esc(f.name)}</b>(${ps})</div>`;
+  }).join("");
+  const more = n > fns.length ? `<div style="color:var(--muted)">+ ${n-fns.length} more functions</div>` : "";
+  return `<div class="sig">${rows}${more}</div>
+    <details><summary>full schema JSON</summary><pre>${esc(JSON.stringify(fns,null,1))}</pre></details>`;
+}
+function gtHTML(cat, ex){
+  const fam = CAT_INFO[cat].fam;
+  if (fam==="irr") return `<p>No call. Any reply that does not decode as a call list is accepted.</p>`;
+  if (fam==="rel") return `<p>Any decodable call. Arguments are not checked.</p>`;
+  if (fam==="mt") return ex.ground_truth.map((t,i)=>`<div class="turn"><span class="tn">turn ${i+1}</span>${t.map(c=>`<div class="step assistant">${esc(c)}</div>`).join("")}</div>`).join("");
+  if (fam==="mem") return `<p>Accepted strings: ${ex.ground_truth.map(a=>`<code>${esc(a)}</code>`).join(" ")}</p>${ex.fact_source?`<p style="color:var(--muted);font-size:.84rem">Planted in an earlier session: “${esc(ex.fact_source)}”</p>`:""}`;
+  if (!ex.ground_truth) return "<p>—</p>";
+  return `<div class="sig">${ex.ground_truth.map(g=>{const [name,args]=Object.entries(g)[0];
+    return `<div><b>${esc(name)}</b>(${Object.entries(args).map(([k,v])=>`${esc(k)} ∈ ${esc(v.map(fmtVal).join(" | "))}`).join(", ")})</div>`}).join("")}</div>
+    <p style="color:var(--muted);font-size:.78rem">Each param must equal one of the listed values. <code>""</code> means it may be left out.</p>`;
+}
+function stepsHTML(turns, labels){
+  return turns.map((steps,i)=>`<div class="turn"><span class="tn">${labels?esc(labels[i]):'turn '+(i+1)}</span>${steps.length?steps.map(s=>`<div class="step ${s.role}">${esc(s.content)}</div>`).join(""):'<div class="step harness">(no steps)</div>'}</div>`).join("");
+}
+const STEP_SETS = {
+  ast:["Decode reply as one Python call list","Function name(s) match","Number of calls matches","Required params present, none unknown","Param types match","Values in accepted set"],
+  irr:["Reply decodes into a call list?","If it decodes into a call, the item is wrong"],
+  rel:["Reply decodes into at least one call"],
+  mt:["Every turn has at least one call","Model state == reference state after each turn","Reference results appear in model results","Finished within 20 steps per turn"],
+  mem:["Prereq sessions replayed (facts saved by the model)","Final reply in {'answer','context'} format","Accepted string found in the normalised answer"]
+};
+function failIndex(fam, et){
+  if (!et) return -1; et = et.toLowerCase();
+  if (fam==="ast"){
+    if (et.startsWith("ast_decoder")) return 0;
+    if (et.includes("wrong_func_name")) return 1;
+    if (et.includes("wrong_count")) return 2;
+    if (et.includes("missing_required")||et.includes("missing_optional")||et.includes("unexpected_param")) return 3;
+    if (et.startsWith("type_error")) return 4;
+    return 5;
+  }
+  if (fam==="irr") return 1;
+  if (fam==="rel") return 0;
+  if (fam==="mt"){
+    if (et.includes("empty_turn")) return 0;
+    if (et.includes("state_mismatch")) return 1;
+    if (et.includes("response")) return 2;
+    if (et.includes("force_terminated")) return 3;
+    return 1;
+  }
+  if (fam==="mem") return 2;
+  return -1;
+}
+function evalHTML(cat, ex){
+  const fam = CAT_INFO[cat].fam, steps = STEP_SETS[fam];
+  const fi = ex.eval.valid ? -1 : failIndex(fam, ex.eval.error_type);
+  let li = steps.map((s,i)=>{
+    let cls="pass", ic="✓";
+    if (fi>=0 && i===fi){cls="fail";ic="✗"} else if (fi>=0 && i>fi){cls="skip";ic="·"}
+    if (fam==="irr" && ex.eval.valid){ if(i===0){cls="pass";ic="✓"; s="Reply did not decode as a call list";} if(i===1){cls="skip";ic="·"} }
+    if (fam==="irr" && !ex.eval.valid){ if(i===0){cls="fail";ic="✗"; s="Reply decoded as a call list (it should not)";} if(i===1){cls="fail";ic="✗"} }
+    return `<li class="${cls}"><span class="ic">${ic}</span><span>${esc(s)}</span></li>`;
+  }).join("");
+  let err = "";
+  if (!ex.eval.valid){
+    const msgs = Array.isArray(ex.eval.error) ? ex.eval.error : [ex.eval.error];
+    err = `<div class="errbox"><code style="background:none;border:0;padding:0">${esc(ex.eval.error_type)}</code><br>${msgs.map(esc).join("<br>")}</div>`;
+    if (ex.eval.details) err += `<details><summary>checker details</summary><pre>${esc(ex.eval.details)}</pre></details>`;
+  }
+  let quirk = "";
+  if (cat==="irrelevance" && ex.eval.valid && /\w+\(/.test(ex.model_output||"")) quirk = `<p class="note"><b>Checker quirk.</b> The model did write a call, but <code>c=-c</code> is not a literal, so decoding failed and BFCL counted it as “no call”. Our training verifier should not accept this.</p>`;
+  return `<ul class="checks">${li}</ul>${err}${quirk}`;
+}
+function rawHTML(ex){
+  const cmd = `python src/report/show_case.py ${ex.id}`;
+  return `<div class="blk raw"><h4>Raw files for sanity check</h4>
+    <div class="cmd"><code>${esc(cmd)}</code><button class="btn copy" type="button" data-copy="${esc(cmd)}">Copy</button></div>
+    <p style="font-size:.78rem;color:var(--muted)">Prints every record below. Add <code>--full</code> for untruncated strings. Paths are relative to the repo root.</p>
+    <ul class="rawlist">${ex.raw.map(r=>`<li><span>${esc(r.what)}</span><code>${esc(r.path)}${r.line?` : line ${r.line}`:""}</code></li>`).join("")}</ul></div>`;
+}
+function memSessionHTML(s, open){
+  const w = [...s.written.core_memory.map(k=>"core: "+k), ...s.written.archival_memory.map(k=>"archival: "+k)];
+  return `<details class="sess${s.has_fact?' fact':''}"${open?" open":""}>
+    <summary><b>${esc(s.id.replace("memory_kv_prereq_",""))}</b> · ${esc(s.topic||"")} · ${s.turns.length} turns · <b>${s.n_calls}</b> memory call(s) · ${s.n_text_replies} text replies${s.has_fact?' · <span class="factmark">user states the fact</span>':''}</summary>
+    <div class="sessbody">
+      <p style="font-size:.8rem"><b>Keys written in this session:</b> ${w.length?w.map(k=>`<code>${esc(k)}</code>`).join(" "):'<span style="color:var(--muted)">none</span>'}</p>
+      ${s.turns.map((t,i)=>`<div class="turn"><span class="tn">turn ${i+1}</span>
+        <div class="user${t.has_fact?' hl':''}">${esc(t.user)}</div>
+        ${t.steps.map(st=>`<div class="step ${st.role}">${esc(st.role==="harness"&&/Error decoding/.test(st.content)?"no call decoded → turn ends (a plain text reply)":st.content)}</div>`).join("")}</div>`).join("")}
+      ${s.checkpoint?`<p style="font-size:.76rem;color:var(--muted)">Memory after this session: <code>${esc(s.checkpoint)}</code></p>`:""}
+    </div></details>`;
+}
+function memHTML(ex){
+  const ss = ex.sessions;
+  const factWritten = ss.find(s=>s.has_fact && (s.written.core_memory.length||s.written.archival_memory.length)) || ss.find(s=>s.has_fact);
+  const core = ex.snapshot.core_memory, arch = ex.snapshot.archival_memory;
+  const factCore = core.filter(k=>k.has_fact), factArch = arch.filter(k=>k.has_fact);
+  const finalCalls = ex.model_turns[0].filter(s=>s.role==="assistant" && /\w+_memory_\w+\(/.test(s.content)).length;
+  const where = factCore.length ? `core memory (<code>${esc(factCore[0].key)}</code>), which is pasted into the final prompt`
+               : factArch.length ? `archival memory only (<code>${esc(factArch.map(k=>k.key).join(", "))}</code>), which is <b>not</b> in the prompt, so the model must search it`
+               : `neither memory: the model never saved it`;
+  const summary = `<div class="note"><b>What happened.</b> The fact (${ex.ground_truth.map(g=>`“${esc(g)}”`).join(" / ")}) was said in the earlier sessions. At question time it is in ${where}. In the final session the model made <b>${finalCalls}</b> memory call(s)${finalCalls?"":" and answered straight from the prompt"}.</div>`;
+  const totalCalls = ss.reduce((a,s)=>a+s.n_calls,0);
+  return `${summary}
+    <div class="blk"><h4>Stage 1 · Earlier sessions (${ss.length}, scenario “${esc(ex.scenario)}”): the user talks, and the model should save facts</h4>
+      <p style="font-size:.82rem;color:var(--muted)">These sessions run once per scenario before any question. The model has the 15 memory tools here too. Total: ${totalCalls} memory calls across ${ss.reduce((a,s)=>a+s.turns.length,0)} turns. Sessions where the user states the fact are marked; the first one where the model wrote memory is open.</p>
+      <div class="sesslist">${ss.map(s=>memSessionHTML(s, s===factWritten)).join("")}</div></div>
+    <div class="blk"><h4>Stage 2 · Memory the final question sees</h4>
+      <div class="memgrid">
+        <div><p style="font-size:.8rem"><b>core_memory</b> (${core.length} keys, <b>in the prompt</b>)</p>${core.length?core.map(k=>`<div class="kv${k.has_fact?' hl':''}"><code>${esc(k.key)}</code> ${esc(k.value)}</div>`).join(""):'<p style="color:var(--muted);font-size:.8rem">empty</p>'}</div>
+        <div><p style="font-size:.8rem"><b>archival_memory</b> (${arch.length} keys, <b>not in the prompt</b>, reachable only through search tools)</p>
+          ${factArch.map(k=>`<div class="kv hl"><code>${esc(k.key)}</code> ${esc(k.value)}</div>`).join("")}
+          <details><summary>all ${arch.length} archival keys</summary>${arch.map(k=>`<div class="kv${k.has_fact?' hl':''}"><code>${esc(k.key)}</code> ${esc(k.value)}</div>`).join("")}</details></div>
+      </div></div>
+    <div class="blk"><h4>Stage 3 · Final session (new context)</h4>
+      <p style="font-size:.8rem">Tools offered: ${ex.final_tools.map(t=>`<code class="tool">${esc(t)}</code>`).join(" ")}</p>
+      <details><summary>core memory as written into the system prompt</summary><pre>${esc(ex.core_memory||"(empty)")}</pre></details>
+      <div class="turn"><span class="tn">question</span><div class="user">${esc(ex.turns[0])}</div>
+        ${ex.model_turns[0].map(st=>`<div class="step ${st.role}">${esc(st.role==="harness"&&/Error decoding/.test(st.content)?"no call decoded → this is taken as the final answer":st.content)}</div>`).join("")}
+        ${finalCalls===0?'<div class="step harness">(no tool call in this session)</div>':''}</div></div>`;
+}
+function caseHTML(cat, ex){
+  const fam = CAT_INFO[cat].fam;
+  let body = "";
+  if (fam==="mt"){
+    body = `<div class="blk"><h4>Environment</h4><p class="mono">${esc((ex.classes||[]).join(" + "))}</p><details><summary>initial_config (truncated)</summary><pre>${esc(ex.initial_config)}</pre></details></div>
+      <div class="blk"><h4>Trajectory (user turn → model calls → tool results)</h4>${ex.turns.map((t,i)=>`<div class="turn"><span class="tn">turn ${i+1}</span><div class="user">${esc(t)}</div>
+        ${(ex.model_turns[i]||[]).map(st=>`<div class="step ${st.role}">${esc(st.role==="harness"&&/Error decoding/.test(st.content)?"no call decoded → turn ends":st.content)}</div>`).join("")||'<div class="step harness">(no steps)</div>'}</div>`).join("")}</div>`;
+  } else if (fam==="mem"){
+    body = memHTML(ex);
+  } else {
+    body = `<div class="blk"><h4>User</h4><div class="user">${esc(ex.turns[0])}</div></div>
+      <div class="blk"><h4>Tools given (${ex.n_functions})</h4>${sigHTML(ex.functions, ex.n_functions)}</div>
+      <div class="blk"><h4>Agent response (one step, no tool execution)</h4><pre>${esc(ex.model_output)}</pre>
+        ${ex.exact_prompt?`<details><summary>exact messages sent to the model</summary><pre>${esc(ex.exact_prompt)}</pre></details>`:""}</div>`;
+  }
+  const right = ex.label==="right";
+  return `<article class="case ${right?'right':'wrong'}">
+    <div class="hd"><span class="pill ${right?'ok':'bad'}">${right?'Right':'Wrong'}</span><code style="background:none;border:0;padding:0">${esc(ex.id)}</code>
+      ${ex.in_test?'<span class="pill muted">in test set</span>':'<span class="pill muted">pool only (test set has no right item)</span>'}</div>
+    <div class="bd">${body}
+      <div class="blk"><h4>Ground truth</h4>${gtHTML(cat, ex)}</div>
+      <div class="blk"><h4>Evaluation</h4>${evalHTML(cat, ex)}</div>
+      ${rawHTML(ex)}
+    </div></article>`;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest(".copy"); if (!b) return;
+  const t = b.dataset.copy;
+  const done = ()=>{b.textContent="Copied"; setTimeout(()=>b.textContent="Copy",1500)};
+  try { navigator.clipboard.writeText(t).then(done, ()=>{selectCmd(b)}); } catch(err){ selectCmd(b) }
+});
+function selectCmd(b){ const c=b.parentElement.querySelector("code"); const r=document.createRange(); r.selectNodeContents(c); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+function showCat(cat){
+  document.querySelectorAll("#chips .chip").forEach(b=>b.setAttribute("aria-pressed", b.dataset.cat===cat));
+  const c = CASES[cat], acc = c.right/c.n;
+  document.getElementById("catinfo").innerHTML = `<div class="catinfo">
+    <div style="display:grid;gap:8px;min-width:0"><h3>${esc(cat)}</h3><p>${esc(CAT_INFO[cat].what)}</p>
+      <div class="bar" title="right ${c.right} / wrong ${c.wrong}"><i style="width:${(acc*100).toFixed(1)}%"></i></div>
+      <p style="font-size:.84rem;color:var(--muted)">Pool: <b style="color:var(--fg)">${c.right}</b> right / <b style="color:var(--fg)">${c.wrong}</b> wrong (${(acc*100).toFixed(1)}%). In the 1,003 test set: ${c.test_wrong} wrong + ${c.test_right} right.</p></div>
+    <div style="display:grid;gap:6px;min-width:0"><h4>Failure types in the pool</h4><div class="etypes">${c.error_types.map(([t,n])=>`<div><code>${esc(t)}</code><span class="mono">${n}</span></div>`).join("")}</div></div></div>`;
+  const grid = document.getElementById("casegrid");
+  grid.classList.toggle("one", cat==="memory_kv" || cat==="multi_turn_base");
+  grid.innerHTML = c.examples.map(ex=>caseHTML(cat, ex)).join("");
+}
+(function initChips(){
+  const box = document.getElementById("chips");
+  Object.keys(CASES).forEach(cat=>{
+    const c = CASES[cat], b = document.createElement("button");
+    b.className="chip"; b.type="button"; b.dataset.cat=cat; b.setAttribute("aria-pressed","false");
+    b.innerHTML = `${esc(cat)} <span class="acc">${Math.round(100*c.right/c.n)}%</span>`;
+    b.addEventListener("click",()=>{showCat(cat); try{localStorage.setItem("atlas-cat",cat)}catch(e){}});
+    box.appendChild(b);
+  });
+  let start = "parallel"; try{const s=localStorage.getItem("atlas-cat"); if(s && CASES[s]) start=s}catch(e){}
+  showCat(start);
+})();
+
+/* ---------- training twins ---------- */
+const TWINS = [
+ {name:"Single call", cats:"simple_python · live_simple", tags:["AST","1 step"],
+  bench:`biology.get_cell_info(
+  cell_type: string*, detailed: boolean=false)
+Q: "Find me detailed information about
+    the structure of human cell"
+gold: cell_type ∈ {"human"}, detailed ∈ {true}`,
+  benchNote:"Base wrong: wrote cell_type=\"human cell\" (value_error:string). Most single-call failures are value-format slips like this.",
+  train:`botany.leaf_profile(
+  species: string*, include_venation: boolean=false)
+Q: "Pull a full profile of the red maple leaf,
+    vein layout included."
+gold: species ∈ {"red maple","Acer rubrum"},
+      include_venation ∈ {true}`,
+  trainNote:"live_simple style twin: copy the shape of the seed card (enum, nested dict, ISO date, long description) into a new domain such as parking, lab booking or a CRM.",
+  verify:["Reuse the BFCL AST checker on our gold","Gold lists every acceptable surface form (the task writer must list aliases)","Task writer and solver run blind; agreement = pass"]},
+ {name:"Pick one of several", cats:"multiple · live_multiple", tags:["AST","distractors"],
+  bench:`restaurant.find(cuisine, price[])
+recipe.find(main_ingredient*, ingredient_limit*)
+Q: "...apple pie recipe using less
+    than 5 ingredients?"`,
+  benchNote:"Failures here are mostly argument slips (missing optional, value string), only 1 wrong function name.",
+  train:`pantry.find_dish(dish*, max_items:int*)
+pantry.nearby_grocers(zip*, open_now:bool)
+pantry.convert_units(qty*, from_unit*, to_unit*)
+Q: "Need a banana bread I can bake with
+    at most 6 ingredients."`,
+  trainNote:"Distractors come from the same domain with overlapping parameter names, so the model must read the descriptions.",
+  verify:["AST checker; wrong function = fail","Mix 2, 3 and 4 functions in the same proportions as BFCL"]},
+ {name:"Same function, many entities", cats:"parallel · live_parallel", tags:["AST no-order","format"],
+  bench:`recipe_search.find(dish*, diet: enum=Keto)
+Q: "Search for a Chicken Noodle Soup recipe
+    and a Vegan Salad recipe."
+model: [f(...)]\\n[f(...)]   ← two lists`,
+  benchNote:"65 of 81 failures are this format error: one list per line. Training rows must always use a single list.",
+  train:`ferry.schedule(route*, date*, vehicle: enum=none)
+Q: "When do ferries leave on the Seattle–Bainbridge
+    and Edmonds–Kingston routes on 14 March?
+    I'll bring a car on the second one."
+gold: 2 calls, order-free`,
+  trainNote:"Vary the number of entities (2–4), and mix defaults with explicit values in the same query.",
+  verify:["Single list (one decode) is required","Call count = entity count","Order-free matching, as in BFCL"]},
+ {name:"Many functions, many calls", cats:"parallel_multiple · live_parallel_multiple", tags:["AST no-order","hardest single-turn"],
+  bench:`2–4 functions, each called 1–3 times
+base: 51.5% (non-live), 1 of 12 (live)`,
+  benchNote:"82 of 97 non-live failures and all 11 live failures are decode errors.",
+  train:`clinic.book_slot(...) · clinic.lab_order(...)
+clinic.notify(...)
+Q: "Book Dr. Rao Tue 9am and Thu 2pm, order a
+    CBC for both visits, text me confirmations."
+gold: 2 + 2 + 1 calls`,
+  trainNote:"Write the gold as a call multiset. Dependencies between calls are not allowed here (that belongs to multi-turn).",
+  verify:["Order-free match across all functions","Exact call counts per function"]},
+ {name:"Abstain / must call", cats:"irrelevance · live_irrelevance · live_relevance", tags:["relevance","near-miss tools"],
+  bench:`linear_equation_solver(equation*, variable*)
+Q: "Calculate the power of 2 raise to 5."
+model: [linear_equation_solver(equation="2^5", ...)]`,
+  benchNote:"103 of 240 wrong: the model forces the nearest tool. live_irrelevance has a similar wrong rate (97 of 200).",
+  train:`currency.convert(amount*, from*, to*)
+Q: "What was the euro's exchange rate on
+    the day it launched in 1999?"
+gold: no call + one-line reason
+(historical lookup ≠ live convert)`,
+  trainNote:"Near-miss tools only: same domain, wrong capability. Add about 15% must-call twins so the model does not learn to refuse everything.",
+  verify:["Stricter than BFCL: no parsable call and a non-empty reason","relevance twins: at least one call that also passes the AST check"]},
+ {name:"Stateful multi-turn", cats:"multi_turn_base", tags:["executed","state compare"],
+  bench:`GorillaFileSystem + TwitterAPI
+T1 "Move final_report.pdf into temp..."
+ref: cd(document) → mkdir(temp) → mv(...)
+model: 2 lists on 2 lines → decode error → empty turn;
+       later turns: "file does not exist"`,
+  benchNote:"Base 11 of 100. Failures: empty turn 30, state mismatch 29, 20-step limit 18. BFCL's 8 API classes are off limits for training.",
+  train:`NotesApp + Calendar   (new classes, new method names)
+init: notebooks{work:{...}}, events{...}
+T1 "Open the work notebook and file the standup
+    note under 'Q4'; create the folder first."
+ref: open_notebook(work) → new_folder(Q4) → file_note(...)
+T2 "Block 30 min after the standup tomorrow."`,
+  trainNote:"Each env is a Python class with load_scenario(config), methods that return dicts, and errors as {\"error\": ...}. The task writer outputs init + turns + ref path; we execute the ref path to make sure it runs.",
+  verify:["Run ref and model on fresh copies","Per turn: non-empty, equal state, ref results ⊆ model results","Aim for ~15% of kept tasks with one env error that the model recovers from"]},
+ {name:"Memory recall", cats:"memory_kv", tags:["executed","answer match"],
+  bench:`persona: student (BFCL)
+Q: "What's my dog's name?"
+model: {'answer': 'I do not know', ...}
+gold: "Archie"   (it was in archival memory)`,
+  benchNote:"Base 13 of 155. In all 142 wrong items the model never called a memory search tool before answering.",
+  train:`persona: "Ines, marine-biology grad student"
+  (new: 8 personas, 3–5 prereq sessions each)
+S1 "...my cat Pistachio hates the boat trips..."
+   → archival_memory_add(...)
+Q: "Remind me what my cat is called?"
+   → archival_memory_key_search("cat") → answer`,
+  trainNote:"Keep the core_/archival_memory_* tool interface (it is part of the harness, a stated choice). Personas and facts must be new; fact strings are checked against the BFCL prereq conversations.",
+  verify:["Accepted string in normalised answer","Stricter: a search call before answering if the fact is not in core memory","Store sessions are trajectories too (teach saving)"]}
+];
+document.getElementById("twinlist").innerHTML = TWINS.map(t=>`<article class="twin">
+  <div class="hd"><h3>${esc(t.name)}</h3><span class="cats">${esc(t.cats)}</span>${t.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}</div>
+  <div class="cols">
+    <div><h4>BFCL test item (never trained on)</h4><pre>${esc(t.bench)}</pre><p style="font-size:.84rem;color:var(--muted)">${esc(t.benchNote)}</p></div>
+    <div><h4>Training twin (new schema)</h4><pre>${esc(t.train)}</pre><p style="font-size:.84rem;color:var(--muted)">${esc(t.trainNote)}</p></div>
+    <div><h4>Verifier</h4><ul>${t.verify.map(v=>`<li>${esc(v)}</li>`).join("")}</ul></div>
+  </div></article>`).join("");
+
+/* ---------- simulator ---------- */
+let ROUNDS = [
+  {m:"DeepSeek V4.1 Flash · low effort", p:70},
+  {m:"DeepSeek V4.1 Flash · default effort", p:40},
+  {m:"Stronger model · default effort", p:35},
+  {m:"Stronger model + verifier feedback retry", p:25}
+];
+function drawSim(){
+  const tb = document.querySelector("#simtbl tbody");
+  tb.innerHTML = ROUNDS.map((r,i)=>`<tr><td>R${i+1}</td><td><input type="text" id="simm${i}" value="${esc(r.m)}" aria-label="Round ${i+1} model"></td><td class="num"><input type="number" id="simp${i}" min="0" max="100" value="${r.p}" aria-label="Round ${i+1} pass percent"></td></tr>`).join("");
+  ROUNDS.forEach((r,i)=>{
+    document.getElementById("simm"+i).addEventListener("input",e=>{r.m=e.target.value});
+    document.getElementById("simp"+i).addEventListener("input",e=>{r.p=Math.max(0,Math.min(100,+e.target.value||0)); bars()});
+  });
+  bars();
+}
+function bars(){
+  const N = Math.max(1, +document.getElementById("simN").value || 1000);
+  let open = N, solved = 0, out = "";
+  ROUNDS.forEach((r,i)=>{
+    const s = Math.round(open * r.p/100);
+    out += `<div class="rnd"><span>R${i+1} · ${open} run</span>
+      <div class="track" title="${esc(r.m)}"><i class="done" style="width:${100*solved/N}%"></i><i class="new" style="width:${100*s/N}%"></i><i class="left" style="width:${100*(open-s)/N}%"></i></div>
+      <span class="mono" style="text-align:right">+${s}</span></div>`;
+    solved += s; open -= s;
+  });
+  out += `<p style="font-size:.86rem">Solved <b>${solved}</b> of ${N} (${(100*solved/N).toFixed(1)}%). <b>${open}</b> still open → retire and write ${open} new tasks from the same families, then run them through the ladder again.</p>
+  <p style="font-size:.8rem;color:var(--muted)">Total rollouts ≈ ${(()=>{let o=N,t=0;ROUNDS.forEach(r=>{t+=o;o-=Math.round(o*r.p/100)});return t})()} (each open task runs once per round). Each solved task gives one call-only row and one thought + call row.</p>`;
+  document.getElementById("simbars").innerHTML = out;
+}
+document.getElementById("simN").addEventListener("input", bars);
+document.getElementById("addR").addEventListener("click",()=>{ROUNDS.push({m:"Next model",p:20}); drawSim()});
+document.getElementById("delR").addEventListener("click",()=>{if(ROUNDS.length>1){ROUNDS.pop(); drawSim()}});
+drawSim();
+</script>

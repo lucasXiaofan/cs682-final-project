@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><title>CS682 base model 验收</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--text:#1d1d1b;--muted:#5f5d57;--border:#e2dfd7;--good:#2e7d4f;--good-soft:#e5f3ea;--bad:#b23b3b;--bad-soft:#f8e5e5;--accent:#2f6db5;--code:#f5f3ee}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1e2024;--text:#e7e6e3;--muted:#a3a19b;--border:#33363c;--good:#73c493;--good-soft:#1b3326;--bad:#e88b8b;--bad-soft:#3d2323;--accent:#7fb0ea;--code:#1a1c20;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif;padding:0 16px}
+main{max-width:960px;margin:0 auto;padding:32px 0 80px}h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.2rem;margin:40px 0 10px;padding-top:10px;border-top:1px solid var(--border)}
+.sub,.muted{color:var(--muted)}a{color:var(--accent)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:var(--code);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
+pre{padding:8px 10px;white-space:pre-wrap}
+.verdict{font-size:1.25rem;font-weight:700;padding:14px 18px;border-radius:10px;margin:16px 0}.verdict.ok{background:var(--good-soft);color:var(--good)}.verdict.no{background:var(--bad-soft);color:var(--bad)}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;font-size:.93rem}th,td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.big td{font-size:1.05rem}.big td.n{font-weight:700}
+.pill{font-size:.78rem;font-weight:600;padding:1px 8px;border-radius:999px}.pass{background:var(--good-soft);color:var(--good)}.fail{background:var(--bad-soft);color:var(--bad)}
+</style><main>
+<h1>CS682 base model 跑题 + 70/30 测试集：验收</h1>
+<p class="sub">由 <code>src/report/acceptance_page.py</code> 生成于 2026-11-18 10:23；所有数字都从原始 BFCL 逐题结果/判分文件重新计算。机器可读版本：<a href="base_model_acceptance.json">base_model_acceptance.json</a></p>
+<div class="verdict ok">✅ 满足验收：全部跑完，测试集 702 错 / 301 对</div>
+<table class="big">
+<tr><td>完成状态</td><td class="n">已跑完</td></tr>
+<tr><td>完成数 / 总数</td><td class="n">2,123 / 2,123</td></tr>
+<tr><td>正确数</td><td class="n">1,362</td></tr>
+<tr><td>错误数</td><td class="n">761</td></tr>
+<tr><td>正确率（正确 ÷ 2,123）</td><td class="n">64.15%</td></tr>
+<tr><td>推理失败（服务/harness 报错）</td><td class="n">0</td></tr>
+<tr><td>未完成 / 缺失</td><td class="n">0</td></tr>
+<tr><td>最终测试集总量</td><td class="n">1,003</td></tr>
+<tr><td>其中 错题 / 对题</td><td class="n">702 / 301（69.99% / 30.01%）</td></tr>
+<tr><td>是否满足验收</td><td class="n"><span class="pill pass">通过</span></td></tr>
+</table>
+<p class="muted">模型：<code>unsloth/gemma-4-E2B-it-qat-GGUF</code> UD-Q4_K_XL，BFCL prompt mode, greedy, thinking off，bfcl-eval 2026.3.23，运行开始 2026-11-16 15:12。
+1,003 × 70% = 702.1，取最近整数 702 错 + 301 对，所以是 69.99% / 30.01%，不是精确的 70/30。</p>
+
+<h2>证据与链接</h2>
+<ul>
+<li>测试集 ID 清单：<a href="../data/eval_sets/eval_ids_v4_1003_w70.json">data/eval_sets/eval_ids_v4_1003_w70.json</a>（sha256 <code>f05bdfe52de8cc5d…</code>）</li>
+<li>原始逐题输出（每类一个文件）：<a href="../results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/">results/testset_labels_e2b_q4/raw/result/</a></li>
+<li>官方 checker 判分（每类错题清单 + 准确率表头）：<a href="../results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/">results/testset_labels_e2b_q4/raw/score/</a></li>
+<li>逐题标签：<a href="../results/testset_labels_e2b_q4/labels.jsonl">labels.jsonl</a>，运行配置：<a href="../results/testset_labels_e2b_q4/run_config.json">run_config.json</a>，运行日志：<a href="../results/testset_labels_e2b_q4/progress.log">progress.log</a></li>
+<li>任务/验收模板（以后给 agent 派活用）：<a href="agent_task_template.md">agent_task_template.md</a></li>
+<li>详细报告（耗时、每类示例、训练数据计划）：<a href="2026-11-16_test_set_walkthrough.html">2026-11-16_test_set_walkthrough.html</a>（注意：其中的 1,003 题集是旧规则，见下文）</li>
+</ul>
+<p class="muted"><code>results/</code> 在 .gitignore 里，原始输出只在这台机器上。</p>
+<h3>复现 / 验证命令</h3>
+<p>独立重算 + 校验 + 重建本页（不调用模型，几秒）</p><pre>python3 -m src.report.acceptance_page</pre>
+<p>重建 70/30 测试集（已存在则拒绝覆盖）</p><pre>python3 -m src.scripts.build_test_set select-ratio</pre>
+<p>从头重跑全部 2,123 题（需本机 Unsloth Studio，约 1 小时；结果已齐全，不需要）</p><pre>uv run python -m src.scripts.build_test_set run</pre>
+<h2>测试集校验</h2><table><tr><th>检查</th><th>结果</th><th>细节</th></tr>
+<tr><td>全部候选题都有输出和判分</td><td><span class="pill pass">通过</span></td><td>2123/2123，缺失 0</td></tr>
+<tr><td>没有推理失败</td><td><span class="pill pass">通过</span></td><td>题目 0，prerequisite 0</td></tr>
+<tr><td>labels.jsonl 与原始判分一致</td><td><span class="pill pass">通过</span></td><td>不一致 0</td></tr>
+<tr><td>原始文件无重复/越界 ID</td><td><span class="pill pass">通过</span></td><td>无</td></tr>
+<tr><td>总数 = 目标规模</td><td><span class="pill pass">通过</span></td><td>1003 / 1003</td></tr>
+<tr><td>错题数 = round(70% × 总数)</td><td><span class="pill pass">通过</span></td><td>错 702，对 301（目标 错 702，对 301）</td></tr>
+<tr><td>ID 唯一</td><td><span class="pill pass">通过</span></td><td>1003 个唯一 ID</td></tr>
+<tr><td>全部来自本次判分的候选池</td><td><span class="pill pass">通过</span></td><td>池外 0</td></tr>
+<tr><td>对/错标签与原始判分文件一致</td><td><span class="pill pass">通过</span></td><td>不一致 0</td></tr>
+<tr><td>不含 memory prerequisite session</td><td><span class="pill pass">通过</span></td><td>0</td></tr>
+<tr><td>与训练 seed pool 无重叠</td><td><span class="pill pass">通过</span></td><td>重叠 0</td></tr>
+<tr><td>固定种子可复现（重跑抽样得到同一份 ID）</td><td><span class="pill pass">通过</span></td><td>seed=0</td></tr>
+</table>
+<h2>任务约定（本次验收口径）</h2><ul>
+<li><b>目标</b>：指定 base model 跑完全部候选题，算真实正确率，再从这个模型自己的判分里抽 70% 错 / 30% 对 的测试集。</li>
+<li><b>候选范围（分母）</b>：<code>data/kaggle_test_candidates/out</code> 的全部 2,123 题 = 单轮 1,868 + multi_turn_base 100 + memory_kv 155。memory 的 37 个 prerequisite session 只是前置对话，会被重放，但<b>不是题目，不计入分母，也不进测试集</b>。</li>
+<li><b>判分</b>：官方 bfcl-eval 2026.3.23 checker；出现在该类 score 文件失败清单里 = 错。模型输出无法解析（decoder_failed、空回复等）算模型答错，不算推理失败。</li>
+<li><b>推理失败 / 未完成</b>：结果里是 <code>Error during inference</code> = 推理失败；候选题没有结果行或没有 score 文件 = 未完成。两者都必须为 0 才算跑完；不从分母里剔除。</li>
+<li><b>测试集</b>：沿用已有规模 1,003；错题 = round(0.7×1,003) = 702，对题 = 301。multi_turn_base 和 memory_kv 整类保留（用本次模型的标签），剩余配额按各单轮类别的错/对题数量比例分配（最大余数法），类内用固定种子 <code>random.Random("0:&lt;类别&gt;:&lt;标签&gt;")</code> 抽。</li>
+<li><b>隔离</b>：测试集不得包含训练 seed pool（1,623 题）或被排除的 100 道 multi_turn_base。</li></ul>
+<h2>各类别明细（来自原始判分文件）</h2><table><tr><th>类别</th><th class=n>题数</th><th class=n>对</th><th class=n>错</th><th class=n>正确率</th><th class=n>推理失败</th><th class=n>缺失</th><th class=n>进测试集 错/对</th></tr>
+<tr><td>simple_python</td><td class=n>400</td><td class=n>377</td><td class=n>23</td><td class=n>94.2%</td><td class=n>0</td><td class=n>0</td><td class=n>20 / 78</td></tr>
+<tr><td>multiple</td><td class=n>200</td><td class=n>192</td><td class=n>8</td><td class=n>96.0%</td><td class=n>0</td><td class=n>0</td><td class=n>7 / 40</td></tr>
+<tr><td>parallel</td><td class=n>200</td><td class=n>119</td><td class=n>81</td><td class=n>59.5%</td><td class=n>0</td><td class=n>0</td><td class=n>72 / 25</td></tr>
+<tr><td>parallel_multiple</td><td class=n>200</td><td class=n>103</td><td class=n>97</td><td class=n>51.5%</td><td class=n>0</td><td class=n>0</td><td class=n>86 / 21</td></tr>
+<tr><td>irrelevance</td><td class=n>240</td><td class=n>137</td><td class=n>103</td><td class=n>57.1%</td><td class=n>0</td><td class=n>0</td><td class=n>92 / 28</td></tr>
+<tr><td>live_simple</td><td class=n>100</td><td class=n>73</td><td class=n>27</td><td class=n>73.0%</td><td class=n>0</td><td class=n>0</td><td class=n>24 / 15</td></tr>
+<tr><td>live_multiple</td><td class=n>300</td><td class=n>223</td><td class=n>77</td><td class=n>74.3%</td><td class=n>0</td><td class=n>0</td><td class=n>68 / 46</td></tr>
+<tr><td>live_parallel</td><td class=n>8</td><td class=n>3</td><td class=n>5</td><td class=n>37.5%</td><td class=n>0</td><td class=n>0</td><td class=n>5 / 1</td></tr>
+<tr><td>live_parallel_multiple</td><td class=n>12</td><td class=n>1</td><td class=n>11</td><td class=n>8.3%</td><td class=n>0</td><td class=n>0</td><td class=n>10 / 0</td></tr>
+<tr><td>live_irrelevance</td><td class=n>200</td><td class=n>103</td><td class=n>97</td><td class=n>51.5%</td><td class=n>0</td><td class=n>0</td><td class=n>86 / 21</td></tr>
+<tr><td>live_relevance</td><td class=n>8</td><td class=n>7</td><td class=n>1</td><td class=n>87.5%</td><td class=n>0</td><td class=n>0</td><td class=n>1 / 2</td></tr>
+<tr><td>multi_turn_base</td><td class=n>100</td><td class=n>11</td><td class=n>89</td><td class=n>11.0%</td><td class=n>0</td><td class=n>0</td><td class=n>89 / 11</td></tr>
+<tr><td>memory_kv</td><td class=n>155</td><td class=n>13</td><td class=n>142</td><td class=n>8.4%</td><td class=n>0</td><td class=n>0</td><td class=n>142 / 13</td></tr>
+<tr><th>合计</th><th class=n>2123</th><th class=n>1362</th><th class=n>761</th><th class=n>64.15%</th><th class=n>0</th><th class=n>0</th><th class=n>702 / 301</th></tr></table>
+<p class="muted">注意：multi_turn_base 这 100 题本身是 2026-11-03 用 Kaggle bnb-4bit 模型的标签挑过的（该模型的 19 道对题 + 81 道错题），所以 2,123 题的总正确率不是 BFCL 官方全集上的正确率，只是这个候选池上的正确率。</p>
+<h2>相对旧测试集的变更</h2>
+<p>旧文件 <code>data/eval_sets/eval_ids_v4_1003.json</code>（2026-11-16，保留未改）规则是“单轮每类 90 题、每类最多 80% 错题；multi-turn/memory 固定且用 Kaggle bnb-4bit 的标签”。
+按它自己的标签是 648/1003 = 64.6% 错；按本次 Mac Q4 模型的判分是 666/1003 = 66.4% 错。两者都不是 70/30。</p>
+<p>新文件 <code>eval_ids_v4_1003_w70.json</code> 改为：全部标签来自本次模型；整体 702 错 / 301 对；不再有“每类 90 题”的上限。旧的 walkthrough 页面和旧 ID 文件都保留作历史记录。</p>
+<h2>耗时与训练数据讨论</h2><p>见详细报告 <a href="2026-11-16_test_set_walkthrough.html">2026-11-16_test_set_walkthrough.html</a> 第 1、2、5 节（这些内容与验收无关，放在这里）。</p></main>

@@ -1,0 +1,14 @@
+[project]
+name = "cs682-final-project"
+version = "0.1.0"
+description = "CS682: distilling tool use into Gemma 4 E2B, evaluated on BFCL V4"
+requires-python = ">=3.11,<3.13"   # bfcl-eval pins numpy 1.26
+dependencies = [
+    "bfcl-eval==2026.3.23",   # official BFCL V4 data + checkers (same version as the Kaggle dataset)
+    "soundfile",
+    "psutil",                 # memory / server monitoring in the test-set runner
+    "kaggle>=1.7",            # dataset download / notebook push
+]
+
+[tool.uv]
+package = false

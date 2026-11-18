@@ -1,0 +1,227 @@
+{
+ "generated": "2026-11-18 10:23",
+ "accepted": true,
+ "model": {
+  "id": "unsloth/gemma-4-E2B-it-qat-GGUF",
+  "quant": "UD-Q4_K_XL (QAT GGUF)",
+  "server": "Unsloth Studio / llama-server, Mac",
+  "mode": "BFCL prompt mode, greedy, thinking off",
+  "bfcl_eval": "2026.3.23",
+  "started": "2026-11-16 15:12"
+ },
+ "run": {
+  "candidates": 2123,
+  "done": 2123,
+  "right": 1362,
+  "wrong": 761,
+  "missing": 0,
+  "inference_errors": 0,
+  "accuracy": 0.6415449835138954,
+  "prereq_sessions": 37,
+  "prereq_inference_errors": 0,
+  "labels_jsonl_rows": 2123,
+  "labels_jsonl_mismatches": 0,
+  "run_complete": true
+ },
+ "per_category": {
+  "simple_python": {
+   "n": 400,
+   "done": 400,
+   "right": 377,
+   "wrong": 23,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.9425,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/non_live/BFCL_v4_simple_python_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/non_live/BFCL_v4_simple_python_score.json"
+  },
+  "multiple": {
+   "n": 200,
+   "done": 200,
+   "right": 192,
+   "wrong": 8,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.96,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/non_live/BFCL_v4_multiple_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/non_live/BFCL_v4_multiple_score.json"
+  },
+  "parallel": {
+   "n": 200,
+   "done": 200,
+   "right": 119,
+   "wrong": 81,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.595,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/non_live/BFCL_v4_parallel_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/non_live/BFCL_v4_parallel_score.json"
+  },
+  "parallel_multiple": {
+   "n": 200,
+   "done": 200,
+   "right": 103,
+   "wrong": 97,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.515,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/non_live/BFCL_v4_parallel_multiple_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/non_live/BFCL_v4_parallel_multiple_score.json"
+  },
+  "irrelevance": {
+   "n": 240,
+   "done": 240,
+   "right": 137,
+   "wrong": 103,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.5708333333333333,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/non_live/BFCL_v4_irrelevance_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/non_live/BFCL_v4_irrelevance_score.json"
+  },
+  "live_simple": {
+   "n": 100,
+   "done": 100,
+   "right": 73,
+   "wrong": 27,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.73,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/live/BFCL_v4_live_simple_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/live/BFCL_v4_live_simple_score.json"
+  },
+  "live_multiple": {
+   "n": 300,
+   "done": 300,
+   "right": 223,
+   "wrong": 77,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.7433333333333333,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/live/BFCL_v4_live_multiple_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/live/BFCL_v4_live_multiple_score.json"
+  },
+  "live_parallel": {
+   "n": 8,
+   "done": 8,
+   "right": 3,
+   "wrong": 5,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.375,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/live/BFCL_v4_live_parallel_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/live/BFCL_v4_live_parallel_score.json"
+  },
+  "live_parallel_multiple": {
+   "n": 12,
+   "done": 12,
+   "right": 1,
+   "wrong": 11,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.08333333333333333,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/live/BFCL_v4_live_parallel_multiple_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/live/BFCL_v4_live_parallel_multiple_score.json"
+  },
+  "live_irrelevance": {
+   "n": 200,
+   "done": 200,
+   "right": 103,
+   "wrong": 97,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.515,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/live/BFCL_v4_live_irrelevance_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/live/BFCL_v4_live_irrelevance_score.json"
+  },
+  "live_relevance": {
+   "n": 8,
+   "done": 8,
+   "right": 7,
+   "wrong": 1,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.875,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/live/BFCL_v4_live_relevance_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/live/BFCL_v4_live_relevance_score.json"
+  },
+  "multi_turn_base": {
+   "n": 100,
+   "done": 100,
+   "right": 11,
+   "wrong": 89,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.11,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/multi_turn/BFCL_v4_multi_turn_base_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/multi_turn/BFCL_v4_multi_turn_base_score.json"
+  },
+  "memory_kv": {
+   "n": 155,
+   "done": 155,
+   "right": 13,
+   "wrong": 142,
+   "missing": 0,
+   "inference_errors": 0,
+   "checker_accuracy": 0.08387096774193549,
+   "result_file": "results/testset_labels_e2b_q4/raw/result/cs682-e2b-q4-prompt/agentic/memory/kv/BFCL_v4_memory_kv_result.json",
+   "score_file": "results/testset_labels_e2b_q4/raw/score/cs682-e2b-q4-prompt/agentic/memory/kv/BFCL_v4_memory_kv_score.json"
+  }
+ },
+ "problems": [],
+ "test_set": {
+  "file": "data/eval_sets/eval_ids_v4_1003_w70.json",
+  "sha256": "f05bdfe52de8cc5d3894005e9ef5a15782a30a9c3f9b75ede3be5ca705ebfa0c",
+  "total": 1003,
+  "wrong": 702,
+  "right": 301,
+  "wrong_pct": 0.6999002991026919,
+  "checks": [
+   {
+    "check": "总数 = 目标规模",
+    "ok": true,
+    "detail": "1003 / 1003"
+   },
+   {
+    "check": "错题数 = round(70% × 总数)",
+    "ok": true,
+    "detail": "错 702，对 301（目标 错 702，对 301）"
+   },
+   {
+    "check": "ID 唯一",
+    "ok": true,
+    "detail": "1003 个唯一 ID"
+   },
+   {
+    "check": "全部来自本次判分的候选池",
+    "ok": true,
+    "detail": "池外 0"
+   },
+   {
+    "check": "对/错标签与原始判分文件一致",
+    "ok": true,
+    "detail": "不一致 0"
+   },
+   {
+    "check": "不含 memory prerequisite session",
+    "ok": true,
+    "detail": "0"
+   },
+   {
+    "check": "与训练 seed pool 无重叠",
+    "ok": true,
+    "detail": "重叠 0"
+   },
+   {
+    "check": "固定种子可复现（重跑抽样得到同一份 ID）",
+    "ok": true,
+    "detail": "seed=0"
+   }
+  ]
+ },
+ "old_set_1003": {
+  "n": 1003,
+  "wrong_own_label": 648,
+  "wrong_this_run": 666
+ }
+}

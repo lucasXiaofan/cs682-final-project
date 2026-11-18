@@ -45,7 +45,7 @@ while [ $# -gt 0 ]; do case "$1" in
   -b|--backends) BACKENDS=$2; shift 2;; -t|--threads) THREADS=$2; shift 2;; -i|--ids-from) IDS_FROM=$2; shift 2;; -h|--help) usage; exit 0;;
   *) echo "unknown option $1 (try -h)"; exit 1;; esac; done
 
-cd "$(dirname "$0")/../.."; PY=.venv/bin/python
+cd "$(dirname "$0")/../.."; PY="uv run python"
 [ -f .env ] && { set -a; . ./.env; set +a; }   # API keys (OPENROUTER_API_KEY, ...)
 if $PY -c "from src.llm.registry import load_config as c;import sys;sys.exit(0 if 'localhost' in c()['$MODEL']['base_url'] else 1)"; then curl -s -m 3 localhost:1234/v1/models >/dev/null || { echo "LM Studio server not reachable on :1234 (run: lms server start)"; exit 1; }; fi
 TAG=mt${MT_N}-mem${MEM_N}; [ -n "$IDS_FROM" ] && TAG=same-cases-as-$(basename $IDS_FROM | cut -c1-13)

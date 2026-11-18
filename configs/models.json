@@ -62,5 +62,19 @@
       }
     },
     "note": "OpenRouter, thinking OFF, saves top-5 logprobs of text outputs (require_parameters forces a provider that supports them)"
+  },
+  "unsloth-studio-gemma-4-e2b-q4": {
+    "kind": "openai_compat",
+    "base_url": "http://127.0.0.1:8888/v1",
+    "model": "auto",
+    "api_key_env": "UNSLOTH_TOKEN",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": true
+    },
+    "max_prompt_tokens": 28000,
+    "note": "Unsloth Studio (llama-server) on the Mac: unsloth/gemma-4-E2B-it-qat-GGUF UD-Q4_K_XL, 4 slots, 64K shared KV. model=auto -> first id from /v1/models. Key: Studio -> API keys, put UNSLOTH_TOKEN=sk-unsloth-... in .env"
   }
 }
