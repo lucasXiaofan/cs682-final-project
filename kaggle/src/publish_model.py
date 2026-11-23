@@ -19,7 +19,7 @@ name says how it was trained:
 
 | part | values |
 |---|---|
-| data | `pilot200v2` = `langzhelu/cs682-train-pilot-200-v2` (200 rows) · `train800v3` = `langzhelu/cs682-train-800-v3` (800 new rows) · `train1000` = both |
+| data | `pilot200v2` = `langzhelu/cs682-train-pilot-200-v2` (200 rows) · `train800v3` = `langzhelu/cs682-train-800-v3` (800 new rows) · `train1000` = `langzhelu/cs682-train-1000` (all 1,000 rows) |
 | variant | `call` = answers only (thinking off) · `think` = teacher reasoning in Gemma's thought channel (thinking on) |
 | method | `qlora` = 4-bit base + LoRA |
 | r / ep | LoRA rank / epochs |

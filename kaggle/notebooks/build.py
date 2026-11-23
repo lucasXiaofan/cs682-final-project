@@ -217,15 +217,16 @@ TRAIN = [
 md("""
 # CS682 train: QLoRA Gemma 4 E2B on BFCL-style trajectories → public Kaggle Model
 **Base:** `unsloth/gemma-4-E2B-it-unsloth-bnb-4bit` (4-bit), LoRA on attention + MLP, loss on model turns only.
-**Data:** one or more training datasets with `sft_call.jsonl` / `sft_think.jsonl` (all attached files are combined):
-[`langzhelu/cs682-train-pilot-200-v2`](https://www.kaggle.com/datasets/langzhelu/cs682-train-pilot-200-v2) (200 rows) and
-[`langzhelu/cs682-train-800-v3`](https://www.kaggle.com/datasets/langzhelu/cs682-train-800-v3) (800 new rows, no overlap); attach both = 1,000 rows (`DATA="train1000"`).
+**Data:** pick it with `DATA`; the matching dataset is already attached (each has `sft_call.jsonl` / `sft_think.jsonl`):
+- `DATA="pilot200v2"`: [`langzhelu/cs682-train-pilot-200-v2`](https://www.kaggle.com/datasets/langzhelu/cs682-train-pilot-200-v2), 200 rows
+- `DATA="train1000"`: [`langzhelu/cs682-train-1000`](https://www.kaggle.com/datasets/langzhelu/cs682-train-1000), all 1,000 rows (the 200 + 800 new, no overlap)
+- `DATA="train800v3"`: [`langzhelu/cs682-train-800-v3`](https://www.kaggle.com/datasets/langzhelu/cs682-train-800-v3), only the 800 new rows
 - `VARIANT="call"`: answers only, trains the model with thinking **off**
 - `VARIANT="think"`: teacher reasoning in Gemma's thought channel, trains with thinking **on**
 
 Fits one T4 in 4-bit: the longest row is 7.9k tokens, `MAX_LEN=8192` keeps every row (longer rows are dropped, never cut).
 
-**How to use** (Kaggle UI): *Copy & Edit* (the copy keeps the attached inputs: both training datasets, the offline packages
+**How to use** (Kaggle UI): *Copy & Edit* (the copy keeps the attached inputs: the three training datasets, the offline packages
 `langzhelu/cs682-offline-packages`, the base model `langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit`) → Settings: **GPU T4 x2**,
 Internet can stay **off** → set the parameters → **Save Version → Save & Run All**.
 
@@ -239,7 +240,7 @@ Use `TAG` for anything else you change (`lr2e-4`, `abd`, `seed2`, ...), so every
 """),
 code("""
 # ---- parameters ----
-DATA = "pilot200v2"     # data tag in the model name = the attached set(s): pilot200v2 | train800v3 | train1000 (both attached)
+DATA = "pilot200v2"     # "pilot200v2" (200 rows) | "train1000" (all 1,000) | "train800v3" (the 800 new only); also the model-name tag
 VARIANT = "call"        # "call" (thinking off) or "think" (thought channel on every model turn)
 TYPES = "ABCD"          # task types to keep: A call, B abstain, C multi-turn, D memory
 MAX_LEN = 8192
@@ -259,10 +260,12 @@ writefile("/kaggle/working/sft_qlora.py", read("src/train/sft_qlora.py")),
 code("""
 import glob, subprocess
 import json
-found = sorted(glob.glob(f"/kaggle/input/**/sft_{VARIANT}.jsonl", recursive=True))
-assert found, "attach a training dataset (Add Input)"
-rows = [json.loads(l) for f in found for l in open(f) if l.strip()]
-ids = [r["id"] for r in rows]; assert len(ids) == len(set(ids)), "duplicate row ids across the attached datasets"
+DATASETS = {"pilot200v2": ("cs682-train-pilot-200-v2", 200), "train1000": ("cs682-train-1000", 1000), "train800v3": ("cs682-train-800-v3", 800)}
+slug, n_expected = DATASETS[DATA]
+found = sorted(glob.glob(f"/kaggle/input/**/{slug}/**/sft_{VARIANT}.jsonl", recursive=True))
+assert len(found) == 1, f"DATA={DATA!r} needs the dataset langzhelu/{slug} attached (Add Input); found {found}"
+rows = [json.loads(l) for l in open(found[0]) if l.strip()]
+assert len(rows) == n_expected and len({r["id"] for r in rows}) == len(rows), (len(rows), n_expected)
 DATA_FILE = "/kaggle/working/train_rows.jsonl"
 with open(DATA_FILE, "w") as f:
     for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\\n")

@@ -17,13 +17,14 @@ kaggle/
 experiment results live here. Data published to Kaggle is built in `data/kaggle_dataset/`.
 
 ## Team workflow (public, Kaggle UI only, no repo needed)
-Everything lives in the Kaggle collection **cs682-final-project-model-distillation**.
+Everything lives in the Kaggle collection **cs682-final-project-bfcl-distillation**.
 
 | what | Kaggle ref |
 |---|---|
 | test set (1,003 ids, 70% base-wrong / 30% base-right) | dataset `langzhelu/cs682-bfcl-v4-test-w70-1003` |
 | training set, 200 trajectories (`sft_call.jsonl`, `sft_think.jsonl`) | dataset `langzhelu/cs682-train-pilot-200-v2` |
 | training set, 800 new trajectories (no overlap; attach both for 1,000) | dataset `langzhelu/cs682-train-800-v3` |
+| training set, all 1,000 (the 200 + the 800) | dataset `langzhelu/cs682-train-1000` |
 | offline packages (Unsloth + bfcl-eval wheels, Python 3.11) | dataset `langzhelu/cs682-offline-packages` |
 | base model (copy of `unsloth/gemma-4-E2B-it-unsloth-bnb-4bit`) | model `langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit` |
 | training code | notebook `langzhelu/cs682-train-qlora` |
@@ -35,7 +36,7 @@ Everything lives in the Kaggle collection **cs682-final-project-model-distillati
 public notebooks, so *Copy & Edit* keeps them). GPU sessions with internet on can sit in Kaggle's queue for hours.
 
 1. **Train:** open `cs682-train-qlora` → *Copy & Edit* → GPU T4 x2 (Internet off) → set `DATA` / `VARIANT` (`call` / `think`)
-   → Save & Run All. Inputs attached: both training sets (= `train1000`; remove one and set `DATA` for a single set).
+   → Save & Run All. All training sets are attached; `DATA` picks one: `pilot200v2` (200), `train1000` (1,000), `train800v3` (800).
 2. **Publish:** open `cs682-publish-adapter` → *Copy & Edit* → Add Input: your training run's output → Accelerator None,
    Internet on → Add-ons → Secrets: `KAGGLE_API_TOKEN` → Save & Run All. Creates `<you>/cs682-gemma4-e2b-distill/transformers/<VARIATION>`.
 3. **Evaluate:** open `cs682-eval-bfcl-w70` → *Copy & Edit* → Add Input: your model variation (or the training run's output)

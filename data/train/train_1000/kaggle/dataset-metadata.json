@@ -1,0 +1,14 @@
+{
+ "title": "CS682 train 1000",
+ "id": "langzhelu/cs682-train-1000",
+ "subtitle": "All 1,000 teacher tool-calling trajectories for Gemma 4 E2B, think + no-think",
+ "description": "# CS682 training set: all 1,000 trajectories for Gemma 4 E2B tool calling\n\nThe full training set in one dataset: the 200-row pilot\n([`langzhelu/cs682-train-pilot-200-v2`](https://www.kaggle.com/datasets/langzhelu/cs682-train-pilot-200-v2)) followed by the\n800 new rows ([`langzhelu/cs682-train-800-v3`](https://www.kaggle.com/datasets/langzhelu/cs682-train-800-v3)), no overlap.\nTeacher trajectories (DeepSeek V4.1 Flash, Kimi K3.1 Pro fallback), each passed BFCL's own checkers, leak-checked against all of BFCL V4.\n\n| file | what the model learns | train with |\n|---|---|---|\n| `sft_call.jsonl` | answers only | thinking **off** (`VARIANT=\"call\"`) |\n| `sft_think.jsonl` | teacher reasoning in Gemma's thought channel on every model turn | thinking **on** (`VARIANT=\"think\"`) |\n\n| type | rows | what it teaches |\n|---|---|---|\n| A | 416 | call the right function(s) with the right arguments |\n| B | 255 | abstain: no listed tool fits |\n| C | 127 | multi-turn on simulated apps with state |\n| D | 202 | memory across sessions |\n\nEvery row fits `MAX_LEN=8192` (longest 7,894 Gemma tokens, none over 8,000). Format = BFCL prompt mode, same as the evaluation.\n\n## Train\nPublic notebook **cs682-train-qlora** with `DATA=\"train1000\"`, pick `VARIANT`, Save & Run All. Evaluate with **cs682-eval-bfcl-w70**.\n",
+ "licenses": [
+  {
+   "name": "Apache 2.0"
+  }
+ ],
+ "keywords": [
+  "nlp"
+ ]
+}
