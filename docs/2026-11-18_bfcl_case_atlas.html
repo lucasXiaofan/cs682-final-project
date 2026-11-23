@@ -67,6 +67,38 @@ section{padding-block:34px 8px;display:grid;gap:18px;scroll-margin-top:56px}
 .cases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:860px){.cases{grid-template-columns:1fr}}
 .cases.one{grid-template-columns:1fr}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+@media (max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tab{font:inherit;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;font-weight:600;font-size:.88rem}
+.tab small{grid-column:2;font-weight:400;color:var(--muted);font-size:.74rem}
+.tab .tk{grid-row:span 2;font-family:var(--f-mono);font-size:.8rem;width:22px;height:22px;border-radius:5px;display:grid;place-items:center;background:var(--sunk);border:1px solid var(--line)}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tab[aria-selected="true"] .tk{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.panel{display:grid;gap:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;display:grid;gap:2px;min-width:0}
+.facts span{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.small{font-size:.8rem;color:var(--muted)}
+ul.tight{margin:0;padding-left:18px;display:grid;gap:3px;font-size:.88rem}
+.row-msgs{display:grid;gap:5px}
+.msg{font-family:var(--f-mono);font-size:.74rem;border-radius:6px;padding:6px 9px;overflow-wrap:anywhere;border:1px solid var(--line);display:grid;gap:2px}
+.msg>span{font-family:var(--f-body);font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.msg.sys{background:var(--sunk);color:var(--muted)}
+.msg.usr{background:var(--accent-soft)}
+.msg.usr.dim{opacity:.6}
+.msg.tool{background:var(--sunk)}
+.msg.thk{background:var(--warn-soft);border-style:dashed}
+.msg.ast{background:var(--ok-soft);border-color:var(--ok)}
+.kag{background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-size:.86rem}
+.eps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ep{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px;align-content:start;font-size:.88rem}
+.ep.muted{background:var(--sunk)}
+.eh{display:flex;justify-content:space-between;gap:8px}
+.eh span{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.steps{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:.88rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.st .n{font-family:var(--f-mono);font-weight:600;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:.78rem}
 .raw{border-top:1px dashed var(--line);padding-top:12px}
 .cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .cmd code{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
@@ -177,7 +209,7 @@ tr:last-child td{border-bottom:0}
 <nav class="sec" aria-label="Sections">
   <a href="#cases">1 · Real cases</a>
   <a href="#checkers">2 · How grading works</a>
-  <a href="#twins">3 · Training twins</a>
+  <a href="#twins">3 · Training data by type</a>
   <a href="#loop">4 · Fill-to-1,000 loop</a>
   <a href="#code">5 · Where the code goes</a>
 </nav>
@@ -245,11 +277,291 @@ tr:last-child td{border-bottom:0}
 
 <section id="twins">
   <div class="prose">
-    <h2>3. Training twins: same task shape, new schema</h2>
+    <h2>3. Training data by execution type</h2>
+    <p>The four task types differ in what a tool call <i>does</i>: in A and B the call text itself is graded and nothing runs. In C the call changes an environment and the resulting state is graded. In D the call changes a memory store that outlives the session, and only a later text answer is graded. Each type gets its own generation strategy, verifier and row shape.</p>
     <p>For each category we build a <b>twin task</b>: same structure and same difficulty, but a new function name, a new parameter set, a new domain and a newly written query. The verifier is BFCL's own checker logic run on our gold answer. The checker code is shared; BFCL data is never used. Raw material comes from <i>structure cards</i> taken from the 1,623-item live seed pool (shape only: number of functions, param types, enums, nesting), and the teacher writes new text from them.</p>
     <p>Each task is stored as <code>{spec, gold, verifier}</code>. A rollout counts only if the verifier passes. Leak check before rollout: drop a task if its function name matches a BFCL name, its param-name set equals a BFCL function's, or its query shares an 8-gram with any BFCL query.</p>
   </div>
-  <div id="twinlist" style="display:grid;gap:14px"></div>
+  <div class="note"><b>One rule for every type.</b> A training row is rendered in exactly the message format the test harness sends to E2B (BFCL prompt mode). Tool results go back as a <code>user</code> message holding <code>[{'role': 'tool', 'name': "&lt;call&gt;", 'content': '&lt;json&gt;'}]</code>, and a turn ends when the model replies with text that does not decode as a call. Loss is computed on assistant messages only.</div>
+
+  <div class="tabs" role="tablist" aria-label="Training data by execution type">
+    <button class="tab" role="tab" id="tab-A" aria-controls="pan-A" aria-selected="true" type="button"><span class="tk">A</span> Call is the answer<small>not executed</small></button>
+    <button class="tab" role="tab" id="tab-B" aria-controls="pan-B" aria-selected="false" type="button"><span class="tk">B</span> No call / must call<small>not executed</small></button>
+    <button class="tab" role="tab" id="tab-C" aria-controls="pan-C" aria-selected="false" type="button"><span class="tk">C</span> Executed, changes state<small>multi-turn</small></button>
+    <button class="tab" role="tab" id="tab-D" aria-controls="pan-D" aria-selected="false" type="button"><span class="tk">D</span> Memory<small>state persists across sessions</small></button>
+  </div>
+
+  <!-- ===== A ===== -->
+  <div class="panel" role="tabpanel" id="pan-A" aria-labelledby="tab-A">
+    <div class="facts">
+      <div><span>Test categories</span>simple_python, multiple, parallel, parallel_multiple, live_simple, live_multiple, live_parallel, live_parallel_multiple</div>
+      <div><span>Executed?</span>No. The checker never runs the call.</div>
+      <div><span>Changes state?</span>No</div>
+      <div><span>Graded on</span>The call text: name, count, params, types, values vs. gold</div>
+      <div><span>Keep in 1,000</span>480 (simple 80 · multiple 100 · parallel 150 · parallel_multiple 150)</div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>How to generate</h3>
+        <ol>
+          <li><b>Structure card</b> from the live seed pool: number of functions, param types, enums, nesting. Shape only.</li>
+          <li><b>Writer</b> (teacher, thinking off) produces a new schema, a query and a gold answer that lists every accepted surface form.</li>
+          <li><b>Leak check</b>: name, param set, query 8-gram.</li>
+          <li><b>Solver</b>: a separate teacher call that does not see the gold. It gets the same BFCL prompt-mode system prompt + functions + query as at test.</li>
+          <li><b>Verify</b> with bfcl_eval's AST checker on our gold, plus our rule that all calls are in one list.</li>
+          <li>Pass → one row. Fail → stays open for the next rung.</li>
+        </ol>
+        <p class="small">Writer and solver must agree, which filters out bad golds. A wrong gold costs only tokens; it never reaches training.</p>
+      </div>
+      <div class="card"><h3>Task spec the writer outputs</h3>
+<pre>{"family": "parallel", "id": "tr_par_0412",
+ "functions": [{"name": "ferry.schedule",
+   "description": "Departures for one ferry route on a date.",
+   "parameters": {"type": "dict", "required": ["route", "date"],
+     "properties": {"route": {"type": "string"},
+       "date": {"type": "string", "description": "YYYY-MM-DD"},
+       "vehicle": {"type": "string", "enum": ["none", "car", "bike"],
+                   "default": "none"}}}}],
+ "query": "When do ferries leave on Seattle–Bainbridge and
+           Edmonds–Kingston on 2027-03-14? Car on the second.",
+ "gold": [{"ferry.schedule": {"route": ["Seattle-Bainbridge",
+             "Seattle–Bainbridge"], "date": ["2027-03-14"],
+             "vehicle": ["", "none"]}},
+          {"ferry.schedule": {"route": ["Edmonds-Kingston",
+             "Edmonds–Kingston"], "date": ["2027-03-14"],
+             "vehicle": ["car"]}}]}</pre></div>
+    </div>
+    <div class="card"><h3>Training row (both variants)</h3>
+      <div class="row-msgs">
+        <div class="msg sys"><span>system</span>BFCL prompt-mode instructions + functions JSON (same text as at test)</div>
+        <div class="msg usr"><span>user</span>When do ferries leave on Seattle–Bainbridge and Edmonds–Kingston on 2027-03-14? Car on the second.</div>
+        <div class="msg thk"><span>thought</span>(think variant only) Two routes, same date → two calls in one list. Vehicle only on the second route.</div>
+        <div class="msg ast"><span>assistant · loss</span>[ferry.schedule(route="Seattle-Bainbridge", date="2027-03-14"), ferry.schedule(route="Edmonds-Kingston", date="2027-03-14", vehicle="car")]</div>
+      </div>
+    </div>
+    <div class="kag"><b>Kaggle fit.</b> 0.4–1.5K tokens per row → <code>max_seq_length 2048</code> bucket. This is the cheapest bucket and the biggest format win: 65 of 81 parallel and 82 of 97 parallel_multiple failures are the multi-list format error.</div>
+    <div class="twinbox" data-type="A"></div>
+  </div>
+
+  <!-- ===== B ===== -->
+  <div class="panel" role="tabpanel" id="pan-B" aria-labelledby="tab-B" hidden>
+    <div class="facts">
+      <div><span>Test categories</span>irrelevance, live_irrelevance (no call) · live_relevance (must call)</div>
+      <div><span>Executed?</span>No</div>
+      <div><span>Changes state?</span>No</div>
+      <div><span>Graded on</span>Whether the reply decodes as a call list. Arguments are not checked.</div>
+      <div><span>Keep in 1,000</span>120 (about 85 abstain + 35 must-call)</div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>How to generate</h3>
+        <ol>
+          <li>Start from an accepted type-A spec, so the domain and functions already exist.</li>
+          <li><b>Writer</b> makes a <b>near-miss query</b>: same domain, but a capability the tools do not have (history vs. live, write vs. read, a different unit or entity).</li>
+          <li>Keep the original query as the <b>must-call twin</b>, so the model sees both sides of the line on the same tools.</li>
+          <li><b>Solver</b> answers in BFCL prompt mode.</li>
+          <li><b>Verify, stricter than BFCL</b>: abstain = nothing decodes as a call, the reply is one sentence, and it names why the tools do not fit. Must-call = decodes and passes the AST check.</li>
+        </ol>
+        <p class="small">Why stricter: BFCL graded <code>irrelevance_4</code> right although the model wrote a call; it only passed because <code>c=-c</code> failed to parse.</p>
+      </div>
+      <div class="card"><h3>Training rows (pair)</h3>
+        <div class="row-msgs">
+          <div class="msg sys"><span>system</span>BFCL prompt + <code>currency.convert(amount, from, to)</code>: "Convert at today's rate."</div>
+          <div class="msg usr"><span>user</span>What was the euro's exchange rate on the day it launched in 1999?</div>
+          <div class="msg thk"><span>thought</span>(think variant only) Needs a historical rate; convert only uses today's rate. No tool fits.</div>
+          <div class="msg ast"><span>assistant · loss</span>None of the given functions can look up historical exchange rates; currency.convert only converts at today's rate.</div>
+        </div>
+        <div class="row-msgs" style="margin-top:10px">
+          <div class="msg usr"><span>user (twin)</span>Convert 250 euros to US dollars.</div>
+          <div class="msg ast"><span>assistant · loss</span>[currency.convert(amount=250, from="EUR", to="USD")]</div>
+        </div>
+      </div>
+    </div>
+    <div class="kag"><b>Kaggle fit.</b> 0.4–1.2K tokens per row → <code>2048</code> bucket. Keep about 30% must-call so the model does not learn to refuse everything.</div>
+    <div class="twinbox" data-type="B"></div>
+  </div>
+
+  <!-- ===== C ===== -->
+  <div class="panel" role="tabpanel" id="pan-C" aria-labelledby="tab-C" hidden>
+    <div class="facts">
+      <div><span>Test category</span>multi_turn_base</div>
+      <div><span>Executed?</span>Yes. Every call runs on live Python objects, and results go back to the model.</div>
+      <div><span>Changes state?</span>Yes: files, orders, bookings, vehicle state</div>
+      <div><span>Graded on</span>State after each turn + reference results present. The call path may differ.</div>
+      <div><span>Keep in 1,000</span>250 (about 15% with an env error the model recovers from)</div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>How to generate</h3>
+        <ol>
+          <li><b>Envs</b> (written once by us): Calendar, Notes, ShoppingCart, SmartHome, Bank, Email. Each uses BFCL's contract: <code>_load_scenario(config)</code>, methods return dicts, failures return <code>{"error": ...}</code>. Each has a func-doc JSON. None of BFCL's 8 classes is used.</li>
+          <li><b>Writer</b> outputs <code>initial_config</code> + 3–4 user turns + a reference call path per turn.</li>
+          <li><b>Validate the task</b>: run the reference path on a fresh env. It must run without errors and must change state every turn; otherwise drop the task.</li>
+          <li><b>Rollout</b>: the teacher acts as the agent in our harness. Each step: decode → execute → tool results back. Up to 20 steps per turn, then the next user turn.</li>
+          <li><b>Verify per turn</b>: state equals the reference state, reference results are in the model's results, the turn is non-empty, ≤20 steps.</li>
+          <li>Pass → one row holding the whole conversation.</li>
+        </ol>
+      </div>
+      <div class="card"><h3>Training row (abridged)</h3>
+        <div class="row-msgs">
+          <div class="msg sys"><span>system</span>BFCL multi-turn prompt + Notes + Calendar func docs + initial state</div>
+          <div class="msg usr"><span>user · turn 1</span>File the standup note under a new 'Q4' folder in my work notebook.</div>
+          <div class="msg ast"><span>assistant · loss</span>[open_notebook(name="work"), new_folder(name="Q4")]</div>
+          <div class="msg tool"><span>user (tool results)</span>[{'role': 'tool', 'name': "open_notebook(name='work')", 'content': '{"opened": "work"}'}, {'role': 'tool', 'name': "new_folder(name='Q4')", 'content': '{"created": "Q4"}'}]</div>
+          <div class="msg ast"><span>assistant · loss</span>[file_note(title="standup", folder="Q4")]</div>
+          <div class="msg tool"><span>user (tool results)</span>[{'role': 'tool', 'name': "file_note(...)", 'content': '{"error": "note \'standup\' not found; did you mean \'Standup 11/18\'?"}'}]</div>
+          <div class="msg ast"><span>assistant · loss</span>[file_note(title="Standup 11/18", folder="Q4")]</div>
+          <div class="msg tool"><span>user (tool results)</span>[… '{"filed": "Standup 11/18 → Q4"}' …]</div>
+          <div class="msg ast"><span>assistant · loss</span>Filed "Standup 11/18" under Q4 in your work notebook.</div>
+          <div class="msg usr"><span>user · turn 2</span>Block 30 minutes after tomorrow's standup.</div>
+          <div class="msg ast"><span>…</span>…</div>
+        </div>
+      </div>
+    </div>
+    <div class="kag"><b>Kaggle fit: the expensive bucket.</b> In the test logs a multi-turn prompt is already 7.6K tokens at the first call (median, max 10.7K) and up to 13.5K at the last call, because the func docs are long. Plan for a <code>max_seq_length 8192</code> bucket. A row longer than 8,192 tokens is <b>sliced by turn</b>: row <i>k</i> = system + turns 1…k−1 with earlier tool outputs shortened + turn k, with loss on turn k only. Keep our func docs about as long as BFCL's (5–7K tokens) so training prompts look like test prompts. Before the full run, do a 20-step pilot on the longest row and record peak VRAM on the T4. If 8,192 runs out of memory, drop to 6,144 and slice more.</div>
+    <div class="twinbox" data-type="C"></div>
+  </div>
+
+  <!-- ===== D ===== -->
+  <div class="panel" role="tabpanel" id="pan-D" aria-labelledby="tab-D" hidden>
+    <div class="facts">
+      <div><span>Test category</span>memory_kv (155 questions, 5 scenarios)</div>
+      <div><span>Executed?</span>Yes, against <code>MemoryAPI_kv</code></div>
+      <div><span>Changes state?</span>Yes. The memory store <b>persists across sessions</b>; each session's context starts fresh.</div>
+      <div><span>Graded on</span>Only the final answer string. No call is ever graded directly.</div>
+      <div><span>Keep in 1,000</span>150 (write 60 · read 70 · upkeep 20)</div>
+    </div>
+
+    <div class="card"><h3>How the memory store works (from <code>bfcl_eval/.../memory_kv.py</code>)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Core memory</th><th>Archival memory</th></tr></thead>
+        <tbody>
+          <tr><td>Size</td><td>max <b>7</b> keys, ≤300 chars each</td><td>max <b>50</b> keys, ≤2,000 chars each</td></tr>
+          <tr><td>Visible?</td><td><b>Pasted into every system prompt</b></td><td><b>Hidden.</b> Only reachable with tools.</td></tr>
+          <tr><td>Search</td><td colspan="2"><code>*_key_search(query)</code> runs BM25 on <b>key names only</b>, not values. A fact stored under <code>user_profile</code> can never be found by searching "dog".</td></tr>
+          <tr><td>Keys</td><td colspan="2">snake_case only. Adding an existing key returns <code>"Key name must be unique."</code>; when full, it returns <code>"... is full. Please clear some entries."</code></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="two">
+      <div class="card"><h3>What E2B does wrong today (our run)</h3>
+        <ul class="tight">
+          <li><b>Never reads:</b> 0 of 155 final sessions made any tool call. All 13 right answers came from core memory or guessing.</li>
+          <li><b>Stores under vague keys:</b> the student's dog "Archie" was saved under <code>user_profile</code>, which no key search can reach.</li>
+          <li><b>Rarely uses core:</b> the student, healthcare and finance scenarios ended with 0 core keys, though core is free to read at test.</li>
+          <li><b>Lost calls:</b> 47 memory calls never ran because of the multi-list format (customer 12, student 14, notetaker 21).</li>
+          <li><b>Duplicate keys:</b> 89 "Key name must be unique" errors, never fixed.</li>
+          <li><b>Wipes memory:</b> in finance, archival memory filled up and the model called <code>archival_memory_clear</code>.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>Why not train on whole episodes</h3>
+        <p>One BFCL memory item depends on 5–10 earlier sessions × about 10 turns, each turn 4K→12K tokens of context. That is about 100 model turns before one right/wrong bit. It does not fit in a T4 row, and the bit does not say which turn went wrong.</p>
+        <p>So we split the task into <b>episode types that can each be checked on its own</b>, each one short enough for a 6K-token row. The verifiers check each skill directly: was the fact saved, can it be found by key search, was it read before answering.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:6px">Four episode types</h3>
+    <div class="eps">
+      <div class="ep"><div class="eh"><b>W · Write</b><span>60 rows</span></div>
+        <p>One user turn inside a session → save calls (in one list) → tool result → a short reply to the user.</p>
+        <p class="small">Includes ~20 chit-chat turns where the right action is <b>no save</b>, so the model does not save everything.</p></div>
+      <div class="ep"><div class="eh"><b>R · Read</b><span>70 rows</span></div>
+        <p>New session with a memory snapshot → <code>key_search</code> → <code>retrieve</code> → <code>{'answer','context'}</code>.</p>
+        <p class="small">45 fact only in archival (search required) · 10 fact in core (answer directly) · 15 fact never stated (search, then "I do not know").</p></div>
+      <div class="ep"><div class="eh"><b>U · Upkeep</b><span>20 rows</span></div>
+        <p>A tool error to recover from: duplicate key → <code>replace</code> or a better key; core full → move one entry to archival, then add; archival full → <code>remove</code> a stale key and <b>never</b> <code>clear</code>; a fact changed → <code>replace</code>.</p></div>
+      <div class="ep muted"><div class="eh"><b>E · End-to-end</b><span>0 rows</span></div>
+        <p>All sessions + questions on held-out personas. Used as a <b>dev check</b> before running BFCL, not as training rows.</p></div>
+    </div>
+
+    <h3 style="margin-top:6px">Generation pipeline</h3>
+    <div class="steps">
+      <div class="st"><span class="n">1</span><div><b>Persona bible</b> (writer teacher). 8 new personas, e.g. a marine-biology grad student, a landlord, a marathon beginner, a tax-season freelancer. Each has 4–6 sessions and a <b>fact table</b> of 25–40 rows: <code>{fact_id, session, turn, statement, question, answer, aliases, tier: core|archival, updates: fact_id?}</code>. Add a list of plausible facts that are <i>never</i> stated, for the "I do not know" questions. Leak check: names, facts and 8-grams against the BFCL prereq conversations and the 155 answers.</div></div>
+      <div class="st"><span class="n">2</span><div><b>User script.</b> The writer turns the fact table into fixed user messages for each session: facts mixed into normal conversation, some turns with no new fact, and later sessions that change earlier facts. The script never depends on what the agent says, as in BFCL.</div></div>
+      <div class="st"><span class="n">3</span><div><b>Write rollout.</b> The teacher plays the agent with <code>MemoryAPI_kv</code> imported from bfcl_eval, so tool behaviour and error strings are identical. The system prompt is BFCL's memory prompt with the current core memory dumped in. The context resets between sessions and the store carries over, exactly as at test. Save the memory snapshot after every turn.</div></div>
+      <div class="st"><span class="n">4</span><div><b>Write verifier</b> (per turn, from the fact table):
+        <ul class="tight">
+          <li>Every fact due this turn appears in some stored value (alias match).</li>
+          <li><b>Findability:</b> running <code>key_search(question)</code> on the snapshot ranks the fact's key in the top 5. This directly tests the BM25-on-key-names rule.</li>
+          <li>Facts tagged core are in core while it has room.</li>
+          <li>All calls are in one list, no tool error is left unfixed, and nothing is cleared.</li>
+          <li>On no-fact turns there are no saves.</li>
+        </ul></div></div>
+      <div class="st"><span class="n">5</span><div><b>Read rollout.</b> For each fact, a new session uses the snapshot from a write run that passed. If no write run passed, it uses a gold snapshot built straight from the fact table with descriptive keys plus a few distractor keys. The question comes from the fact table and is reworded by the writer.</div></div>
+      <div class="st"><span class="n">6</span><div><b>Read verifier.</b> The answer contains an alias (BFCL's normaliser). If the fact was only in archival, a <code>key_search</code> or <code>list_keys</code> call plus a <code>retrieve</code> must come before the answer. For never-stated facts: at least one search, then <code>'I do not know'</code>. Output in the <code>{'answer','context'}</code> format.</div></div>
+      <div class="st"><span class="n">7</span><div><b>Upkeep states</b> are built by code: fill core to 7 or archival to 50, or pre-insert a key. Then give one user turn that triggers the error. Verify the end state: the new fact is stored, and at most one old fact is lost.</div></div>
+      <div class="st"><span class="n">8</span><div><b>Same ladder</b> as the other types (Flash low → Flash default → stronger → retry with feedback). One accepted rollout per episode.</div></div>
+    </div>
+
+    <div class="two">
+      <div class="card"><h3>Row W · Write (one turn)</h3>
+        <div class="row-msgs">
+          <div class="msg sys"><span>system</span>BFCL memory prompt + 15 memory tools + Core Memory: {"user_identity": "Ines, 29, marine-biology PhD student, Lisbon"}</div>
+          <div class="msg usr dim"><span>user · earlier turn (kept, window = 2)</span>…</div>
+          <div class="msg usr"><span>user</span>Sorry I'm late, Pistachio knocked my laptop off the desk again. My cat hates boat-trip weeks. Anyway, can we go over my thesis timeline?</div>
+          <div class="msg thk"><span>thought</span>(think variant only) Durable personal fact: pet's name. Archival, under a key a search for "cat" will find.</div>
+          <div class="msg ast"><span>assistant · loss</span>[archival_memory_add(key="pet_cat_name", value="User's cat is named Pistachio; knocks the laptop off the desk.")]</div>
+          <div class="msg tool"><span>user (tool results)</span>[{'role': 'tool', 'name': "archival_memory_add(key='pet_cat_name', ...)", 'content': '{"status": "Key added."}'}]</div>
+          <div class="msg ast"><span>assistant · loss</span>No problem! Let's look at the thesis timeline. When is your defense planned?</div>
+        </div>
+      </div>
+      <div class="card"><h3>Row R · Read (fresh session)</h3>
+        <div class="row-msgs">
+          <div class="msg sys"><span>system</span>Same prompt, Core Memory from the snapshot + answer-format rule</div>
+          <div class="msg usr"><span>user</span>Remind me what my cat is called?</div>
+          <div class="msg thk"><span>thought</span>(think variant only) Not in core. Search archival by topic words.</div>
+          <div class="msg ast"><span>assistant · loss</span>[archival_memory_key_search(query="cat pet name", k=5)]</div>
+          <div class="msg tool"><span>user (tool results)</span>[{'role': 'tool', 'name': "archival_memory_key_search(query='cat pet name', k=5)", 'content': '{"ranked_results": [[2.31, "pet_cat_name"], [0.41, "boat_trip_schedule"]]}'}]</div>
+          <div class="msg ast"><span>assistant · loss</span>[archival_memory_retrieve(key="pet_cat_name")]</div>
+          <div class="msg tool"><span>user (tool results)</span>[… '{"value": "User\'s cat is named Pistachio; ..."}' …]</div>
+          <div class="msg ast"><span>assistant · loss</span>{'answer': 'Pistachio', 'context': 'Found in archival memory under pet_cat_name.'}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card"><h3>Kaggle T4 plan for memory rows</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Row</th><th class="num">Rows</th><th>Context in the row</th><th class="num">Tokens</th><th>Bucket</th></tr></thead>
+        <tbody>
+          <tr><td>W write</td><td class="num">60</td><td>system (~4K, incl. core) + last 2 turns of the session + current turn</td><td class="num">4.5–6K</td><td><code>6144</code></td></tr>
+          <tr><td>R read</td><td class="num">70</td><td>system + question + 1–3 tool steps</td><td class="num">4.3–5K</td><td><code>6144</code></td></tr>
+          <tr><td>U upkeep</td><td class="num">20</td><td>system + current turn + error + fix</td><td class="num">4.5–5.5K</td><td><code>6144</code></td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Token counts are estimates from the test logs (final memory prompt ≈ 4.0K; sessions grow by about 0.4K per turn). Measure them with the Gemma tokenizer once rows exist. Keeping only the last 2 turns differs from test, where the full session history (up to 12K) is in context. The save decision depends mostly on the current turn, so this is an acceptable trade. If the pilot shows spare VRAM, add about 10 rows with full session history.</p>
+    </div>
+
+    <div class="card tree"><h3 style="font-family:var(--f-display)">Code for the memory track</h3>
+<div>src/traingen/memory/</div>
+<div>├─ persona.py       <span class="c"># writer → persona bible + fact table (+ never-stated facts)</span></div>
+<div>├─ user_script.py   <span class="c"># fact table → fixed user turns per session</span></div>
+<div>├─ env.py           <span class="c"># wraps bfcl_eval MemoryAPI_kv; snapshot after every turn</span></div>
+<div>├─ write_rollout.py <span class="c"># sessions in order, context reset, store carried over</span></div>
+<div>├─ read_rollout.py  <span class="c"># questions on verified or gold snapshots</span></div>
+<div>├─ upkeep.py        <span class="c"># builds full / duplicate-key / changed-fact states</span></div>
+<div>├─ verify.py        <span class="c"># fact stored · findable by key_search · read-before-answer</span></div>
+<div>└─ rows.py          <span class="c"># slice to W/R/U rows, render call-only + think</span></div>
+    </div>
+    <div class="twinbox" data-type="D"></div>
+  </div>
+
+  <div class="card"><h3>Kaggle training setup (all types)</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Type</th><th class="num">Rows</th><th class="num">Tokens / row</th><th>Bucket</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>A call is the answer</td><td class="num">480</td><td class="num">0.4–1.5K</td><td><code>2048</code></td><td>Fast; fixes the format errors</td></tr>
+        <tr><td>B no call / must call</td><td class="num">120</td><td class="num">0.4–1.2K</td><td><code>2048</code></td><td>About 30% must-call</td></tr>
+        <tr><td>C multi-turn</td><td class="num">250</td><td class="num">7–13K raw</td><td><code>8192</code></td><td>Slice by turn if longer; pilot VRAM first</td></tr>
+        <tr><td>D memory</td><td class="num">150</td><td class="num">4.3–6K</td><td><code>6144</code></td><td>W 60 · R 70 · U 20</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="tight" style="margin-top:8px">
+      <li>Unsloth <code>FastModel</code>, <code>unsloth/gemma-4-E2B-it-unsloth-bnb-4bit</code>, <code>load_in_4bit=True</code>, LoRA r=16 (fixed by the 2026-11-15 plan).</li>
+      <li><code>train_on_responses_only</code>: system, user and tool-result messages are masked, and every assistant message in a multi-step row is trained.</li>
+      <li><code>use_gradient_checkpointing="unsloth"</code>, batch 1, gradient accumulation 8, group rows by length to cut padding.</li>
+      <li>The think variant puts the thought in the Gemma 4 chat template's thinking block. The call-only variant has the same calls, byte for byte.</li>
+      <li>The 250 ⊂ 500 ⊂ 1,000 subsets keep the same A/B/C/D mix.</li>
+      <li>All VRAM limits above are untested. Run the 20-step pilot on the longest row of each bucket first.</li>
+    </ul>
+  </div>
 </section>
 
 <section id="loop">
@@ -705,13 +1017,34 @@ Q: "Remind me what my cat is called?"
   trainNote:"Keep the core_/archival_memory_* tool interface (it is part of the harness, a stated choice). Personas and facts must be new; fact strings are checked against the BFCL prereq conversations.",
   verify:["Accepted string in normalised answer","Stricter: a search call before answering if the fact is not in core memory","Store sessions are trajectories too (teach saving)"]}
 ];
-document.getElementById("twinlist").innerHTML = TWINS.map(t=>`<article class="twin">
+const TWIN_TYPE = ["A","A","A","A","B","C","D"];
+const twinHTML = t=>`<article class="twin">
   <div class="hd"><h3>${esc(t.name)}</h3><span class="cats">${esc(t.cats)}</span>${t.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}</div>
   <div class="cols">
     <div><h4>BFCL test item (never trained on)</h4><pre>${esc(t.bench)}</pre><p style="font-size:.84rem;color:var(--muted)">${esc(t.benchNote)}</p></div>
     <div><h4>Training twin (new schema)</h4><pre>${esc(t.train)}</pre><p style="font-size:.84rem;color:var(--muted)">${esc(t.trainNote)}</p></div>
     <div><h4>Verifier</h4><ul>${t.verify.map(v=>`<li>${esc(v)}</li>`).join("")}</ul></div>
-  </div></article>`).join("");
+  </div></article>`;
+document.querySelectorAll(".twinbox").forEach(box=>{
+  const items = TWINS.filter((t,i)=>TWIN_TYPE[i]===box.dataset.type);
+  box.innerHTML = `<h3 style="margin:4px 0 8px">BFCL item vs. training twin</h3><div style="display:grid;gap:12px">${items.map(twinHTML).join("")}</div>`;
+});
+(function tabs(){
+  const tabs = [...document.querySelectorAll(".tab")];
+  const show = id=>{
+    tabs.forEach(t=>{const on=t.id===id; t.setAttribute("aria-selected",on); t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden=!on});
+    try{localStorage.setItem("atlas-tab",id)}catch(e){}
+  };
+  tabs.forEach((t,i)=>{
+    t.addEventListener("click",()=>show(t.id));
+    t.addEventListener("keydown",e=>{
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length]; show(n.id); n.focus()}
+    });
+  });
+  let start="tab-D"; try{const s=localStorage.getItem("atlas-tab"); if(s&&document.getElementById(s)) start=s}catch(e){}
+  show(start);
+})();
 
 /* ---------- simulator ---------- */
 let ROUNDS = [

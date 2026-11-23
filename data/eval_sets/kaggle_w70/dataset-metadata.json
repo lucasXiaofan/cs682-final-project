@@ -1,0 +1,14 @@
+{
+ "title": "CS682 BFCL V4 test set w70 1003",
+ "id": "langzhelu/cs682-bfcl-v4-test-w70-1003",
+ "subtitle": "Frozen BFCL V4 test: 1,003 ids, 70% base-wrong / 30% base-right",
+ "description": "# CS682 BFCL V4 frozen test set: 1,003 items, 70% base-wrong / 30% base-right\n\nThe frozen test set of the CS682 final project (distilling tool calling into **Gemma 4 E2B**). One file,\n`eval_ids_v4_1003_w70.json`: **ids only**, the items themselves come from the official `bfcl-eval` package (version 2026.3.23),\nwhich the evaluation notebook installs and runs.\n\n- **702 items the 4-bit base model fails, 301 it solves** (69.99% / 30.01%), so the base model scores about **30%**\n  and a better fine-tune moves the number up.\n- Labels: `unsloth/gemma-4-E2B-it` 4-bit (Q4), BFCL **prompt mode**, greedy, thinking off, official `bfcl-eval` checker.\n- `multi_turn_base` (100) and `memory_kv` (155) are kept whole; the other quota is split across single-turn categories in\n  proportion to each category's wrong/right count, ids shuffled with a fixed seed. 37 memory prerequisite sessions run\n  too but are not scored.\n- Frozen 2026-11-18. No checkpoint or hyperparameter is chosen on this set. Training data is decontaminated against all of BFCL V4.\n\n| category | items | base wrong | base right |\n|---|---|---|---|\n| simple_python | 98 | 20 | 78 |\n| multiple | 47 | 7 | 40 |\n| parallel | 97 | 72 | 25 |\n| parallel_multiple | 107 | 86 | 21 |\n| irrelevance | 120 | 92 | 28 |\n| live_simple | 39 | 24 | 15 |\n| live_multiple | 114 | 68 | 46 |\n| live_parallel | 6 | 5 | 1 |\n| live_parallel_multiple | 10 | 10 | 0 |\n| live_irrelevance | 107 | 86 | 21 |\n| live_relevance | 3 | 1 | 2 |\n| multi_turn_base | 100 | 89 | 11 |\n| memory_kv | 155 | 142 | 13 |\n| **total** | **1003** | **702** | **301** |\n\nEach entry: `{\"id\", \"bfcl_id\", \"label\": \"wrong\"|\"right\"}`, grouped by category under `ids`.\n\n## How to evaluate a model\nPublic notebook **cs682-eval-bfcl-w70** (by langzhelu): attach this dataset (and optionally a LoRA adapter from\n`cs682-gemma4-e2b-distill`), set `THINKING`, Save & Run All. It writes `summary.json` with overall accuracy and accuracy on\nbase-wrong / base-right items.\n\n## Citation\nPatil et al., *The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models*,\nICML 2025. Data under Apache 2.0 from https://github.com/ShishirPatil/gorilla.\n",
+ "licenses": [
+  {
+   "name": "Apache 2.0"
+  }
+ ],
+ "keywords": [
+  "nlp"
+ ]
+}

@@ -76,3 +76,33 @@ CLI sketch: `tasks` → `leakcheck` → `rollout --only-open --model ... --effor
 2. Write `ledger.py` and `rollout.py` with resumable, append-only `attempts.jsonl`, and connect them to `configs/models.json` (`openrouter-deepseek-v4.1-flash-*`).
 3. Build one family end to end (parallel is the best first target because its failures are mostly format), then run a 50-task pilot to measure the rung-1 pass rate.
 4. Build the multi-turn envs and memory personas. They need the most authoring work.
+
+## Update: training data by execution type (artifact section 3, tabs)
+
+| Tab | Categories | Executed / state | Graded on | Rows | Kaggle bucket |
+|---|---|---|---|---|---|
+| A call is the answer | simple, multiple, parallel, parallel_multiple, live_* calls | no / no | call text vs gold | 480 | 2048 |
+| B no call / must call | irrelevance, live_irrelevance, live_relevance | no / no | decodes as a call or not | 120 | 2048 |
+| C executed, changes state | multi_turn_base | yes / env state | state per turn + results | 250 | 8192 (slice by turn) |
+| D memory | memory_kv | yes / store persists across sessions | final answer string only | 150 | 6144 |
+
+**Memory store rules** (from `bfcl_eval/.../memory_kv.py`):
+- Core memory: at most 7 keys of 300 chars each, pasted into every prompt.
+- Archival memory: at most 50 keys of 2,000 chars each, hidden from the prompt.
+- **`key_search` runs BM25 on key names only, not values.** E2B stored "Archie" under `user_profile`, which no search can reach.
+
+**What E2B does wrong on memory:**
+- 0 of 155 final sessions made any tool call.
+- 47 memory calls were lost to the multi-list format.
+- 89 "Key name must be unique" errors were never fixed.
+- In finance it called `archival_memory_clear` once archival memory was full.
+
+**Memory plan.** Split the task into episodes that can each be checked on their own, instead of whole multi-session episodes (about 100 turns per graded bit):
+- **W write (60 rows):** includes about 20 no-save turns. Checks: fact stored, findable by `key_search(question)` in the top 5, one list, no errors left, no clear.
+- **R read (70 rows):** 45 archival, 10 core, 15 never stated. Checks: search and retrieve happen before the answer; the answer matches an alias, or is "I do not know" for never-stated facts.
+- **U upkeep (20 rows):** duplicate key, core or archival full, a fact that changed.
+- **End-to-end:** a dev check only, not training rows.
+
+Data comes from 8 new personas, each with a fact table and a fixed user script. The env uses bfcl_eval's `MemoryAPI_kv`. W rows keep only the last 2 turns of the session so they fit in about 6K tokens.
+
+All VRAM limits are untested. Run a 20-step T4 pilot on the longest row of each bucket first.

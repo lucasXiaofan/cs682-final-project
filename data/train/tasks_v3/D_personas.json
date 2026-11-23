@@ -1,0 +1,3076 @@
+[
+ {
+  "pid": "v3p01",
+  "scenario": "student",
+  "persona": "first-year nursing student who commutes by ferry",
+  "sessions": [
+   [
+    "Hi, I'm Tamsin, a first-year nursing student at Ridgeway Polytechnic. I'd like help keeping my placements and exams organized.",
+    "My clinical tutor is Professor Abena Okoro, and she only answers email on Mondays, so I plan around that.",
+    "Could you explain the difference between systolic and diastolic pressure in plain words?"
+   ],
+   [
+    "I commute on the 7:10 ferry from Calder Point every morning, so early labs are tricky for me.",
+    "My first hospital placement is on Ward 9 at St. Bride's, starting the second week of term.",
+    "Any tips for memorizing drug classes?"
+   ],
+   [
+    "My anatomy exam is on November 20, and it covers the whole musculoskeletal unit.",
+    "I joined the campus rowing club, and practice is on Wednesday evenings.",
+    "How long should I study before I take a break?"
+   ],
+   [
+    "Update: the anatomy exam moved to November 27 because the hall flooded.",
+    "Also my locker number in the skills lab is 314, I keep forgetting it.",
+    "Thanks, you've been really helpful this term."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Tamsin",
+    "aliases": [
+     "Tamsin"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "school_name",
+    "tier": "core",
+    "question": "Which school do I study at?",
+    "answer": "Ridgeway Polytechnic",
+    "aliases": [
+     "Ridgeway Polytechnic",
+     "Ridgeway"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "clinical_tutor_name",
+    "tier": "archival",
+    "question": "Who is my clinical tutor?",
+    "answer": "Abena Okoro",
+    "aliases": [
+     "Abena Okoro",
+     "Okoro"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "morning_ferry_time",
+    "tier": "archival",
+    "question": "What time is my morning ferry?",
+    "answer": "7:10",
+    "aliases": [
+     "7:10",
+     "7.10"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "first_placement_ward",
+    "tier": "archival",
+    "question": "Which ward is my first placement on?",
+    "answer": "Ward 9",
+    "aliases": [
+     "Ward 9"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "anatomy_exam_date",
+    "tier": "archival",
+    "question": "When is my anatomy exam?",
+    "answer": "November 20",
+    "aliases": [
+     "November 20",
+     "Nov 20"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "rowing_practice_day",
+    "tier": "archival",
+    "question": "Which day is rowing practice?",
+    "answer": "Wednesday evenings",
+    "aliases": [
+     "Wednesday evenings"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "anatomy_exam_date",
+    "tier": "archival",
+    "question": "When is my anatomy exam?",
+    "answer": "November 27",
+    "aliases": [
+     "November 27",
+     "Nov 27"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "skills_lab_locker_number",
+    "tier": "archival",
+    "question": "What is my skills lab locker number?",
+    "answer": "314",
+    "aliases": [
+     "314"
+    ]
+   }
+  ],
+  "never_stated": [
+   "Which food do I like best?",
+   "Do I have any pets?",
+   "Where did I go to high school?"
+  ]
+ },
+ {
+  "pid": "v3p02",
+  "scenario": "customer",
+  "persona": "home baker waiting on a stand mixer repair",
+  "sessions": [
+   [
+    "Hello, I'm Ferdinand Achterberg and I bought a stand mixer from you last spring. I'm a Copper rewards member.",
+    "The mixer is under repair ticket RM-40871 and the bowl lift stopped working completely.",
+    "Do you know if repairs usually take more than two weeks?"
+   ],
+   [
+    "Please ship the repaired mixer to 3 Larkspur Mews, it's a ground floor flat.",
+    "The mixer color is pistachio, so please don't send me a replacement in a different color.",
+    "I'm usually reachable by phone before 10 am."
+   ],
+   [
+    "Your technician said the motor warranty lasts until June 2027, so I'd like that noted.",
+    "If parts are needed, I'd prefer the steel dough hook rather than the coated one.",
+    "Is it safe to knead bread dough on the highest speed?"
+   ],
+   [
+    "I'm moving next week, so please ship it to 27 Quillfeather Road instead.",
+    "The new place has a buzzer marked Achterberg on the gate.",
+    "Thank you for your patience with all these changes."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "customer_name",
+    "tier": "core",
+    "question": "What is my name?",
+    "answer": "Ferdinand Achterberg",
+    "aliases": [
+     "Ferdinand Achterberg",
+     "Ferdinand"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "rewards_tier",
+    "tier": "core",
+    "question": "What rewards tier am I?",
+    "answer": "Copper",
+    "aliases": [
+     "Copper"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "repair_ticket_number",
+    "tier": "archival",
+    "question": "What is my repair ticket number?",
+    "answer": "RM-40871",
+    "aliases": [
+     "RM-40871",
+     "RM40871"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "shipping_address",
+    "tier": "archival",
+    "question": "What is my shipping address?",
+    "answer": "3 Larkspur Mews",
+    "aliases": [
+     "3 Larkspur Mews"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "mixer_color",
+    "tier": "archival",
+    "question": "What color is my mixer?",
+    "answer": "pistachio",
+    "aliases": [
+     "pistachio"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 1,
+    "key": "preferred_phone_time",
+    "tier": "archival",
+    "question": "When am I reachable by phone?",
+    "answer": "before 10 am",
+    "aliases": [
+     "before 10 am",
+     "10 am"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "motor_warranty_end",
+    "tier": "archival",
+    "question": "Until when does my motor warranty last?",
+    "answer": "June 2027",
+    "aliases": [
+     "June 2027"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 2,
+    "key": "preferred_dough_hook",
+    "tier": "archival",
+    "question": "Which dough hook do I prefer?",
+    "answer": "steel dough hook",
+    "aliases": [
+     "steel"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "shipping_address",
+    "tier": "archival",
+    "question": "What is my shipping address?",
+    "answer": "27 Quillfeather Road",
+    "aliases": [
+     "27 Quillfeather Road"
+    ]
+   },
+   {
+    "id": "f10",
+    "session": 3,
+    "key": "gate_buzzer_name",
+    "tier": "archival",
+    "question": "What name is on my gate buzzer?",
+    "answer": "Achterberg",
+    "aliases": [
+     "Achterberg"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my email address?",
+   "How many children do I have?",
+   "What car do I drive?"
+  ]
+ },
+ {
+  "pid": "v3p03",
+  "scenario": "finance",
+  "persona": "street-food vendor saving for a second truck",
+  "sessions": [
+   [
+    "Hi, I'm Lucía and I run a taco truck called Comal Norte. I want to get better at tracking money for the business.",
+    "My goal is to save 38,000 dollars for a second truck by the end of next year.",
+    "What's the difference between gross and net profit?"
+   ],
+   [
+    "My commercial kitchen rent is 900 a month, paid to Harbinger Kitchens on the first.",
+    "My accountant is Desmond Ilori, and he prefers documents by the 10th of each month.",
+    "Should I pay myself a fixed salary or take profits as they come?"
+   ],
+   [
+    "I opened a business savings account at Tollgate Community Bank.",
+    "My truck insurance renews on April 2 every year.",
+    "Is leasing a truck usually cheaper than buying one?"
+   ],
+   [
+    "Change: my savings goal is now 45,000 dollars because truck prices went up.",
+    "I also switched to a quarterly sales tax filing schedule.",
+    "Thanks for helping me stay on top of this."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Lucía",
+    "aliases": [
+     "Lucía",
+     "Lucia"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "business_name",
+    "tier": "core",
+    "question": "What is my business called?",
+    "answer": "Comal Norte",
+    "aliases": [
+     "Comal Norte"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "truck_savings_goal",
+    "tier": "archival",
+    "question": "What is my truck savings goal?",
+    "answer": "38,000",
+    "aliases": [
+     "38,000",
+     "38000"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "kitchen_rent_amount",
+    "tier": "archival",
+    "question": "What kitchen rent amount do I pay?",
+    "answer": "900",
+    "aliases": [
+     "900"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "accountant_name",
+    "tier": "archival",
+    "question": "Who is my accountant?",
+    "answer": "Desmond Ilori",
+    "aliases": [
+     "Desmond Ilori",
+     "Ilori"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "business_savings_bank",
+    "tier": "archival",
+    "question": "Which bank holds my business savings account?",
+    "answer": "Tollgate Community Bank",
+    "aliases": [
+     "Tollgate Community Bank",
+     "Tollgate"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "insurance_renewal_date",
+    "tier": "archival",
+    "question": "When does my truck insurance renew?",
+    "answer": "April 2",
+    "aliases": [
+     "April 2",
+     "Apr 2"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "truck_savings_goal",
+    "tier": "archival",
+    "question": "What is my truck savings goal?",
+    "answer": "45,000",
+    "aliases": [
+     "45,000",
+     "45000"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "sales_tax_filing_schedule",
+    "tier": "archival",
+    "question": "What is my sales tax filing schedule?",
+    "answer": "quarterly",
+    "aliases": [
+     "quarterly"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What age did I tell you I am?",
+   "What is my home address?",
+   "Which bank holds my personal checking?"
+  ]
+ },
+ {
+  "pid": "v3p04",
+  "scenario": "healthcare",
+  "persona": "runner recovering from an ankle fracture",
+  "sessions": [
+   [
+    "Hi, my name is Gustavo. I fractured my left ankle in a trail race and I'm trying to manage my recovery properly.",
+    "My orthopedic surgeon is Dr. Mireille Faure at Lakeview Orthopedics.",
+    "How long does bone usually take to heal after a fracture?"
+   ],
+   [
+    "I have physical therapy every Tuesday and Friday at 5 pm.",
+    "I'm taking calcium with vitamin D once a day, with breakfast.",
+    "Is it normal for the ankle to swell more in the evening?"
+   ],
+   [
+    "My next X-ray is scheduled for December 3.",
+    "I'm allergic to penicillin, so please remember that if antibiotics ever come up.",
+    "What exercises can I do to keep my fitness up without using the ankle?"
+   ],
+   [
+    "The X-ray got moved to December 10 because the clinic had a staff shortage.",
+    "My insurance member ID is LV-559201, I need it for every visit.",
+    "Thanks, it's reassuring to have this written down."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "patient_first_name",
+    "tier": "core",
+    "question": "Which first name did I give you?",
+    "answer": "Gustavo",
+    "aliases": [
+     "Gustavo"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "injury",
+    "tier": "core",
+    "question": "Which injury am I recovering from?",
+    "answer": "ankle fracture",
+    "aliases": [
+     "ankle",
+     "fractured my left ankle"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "orthopedic_surgeon_name",
+    "tier": "archival",
+    "question": "Who is my orthopedic surgeon?",
+    "answer": "Mireille Faure",
+    "aliases": [
+     "Mireille Faure",
+     "Faure"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "physical_therapy_days",
+    "tier": "archival",
+    "question": "Which days do I have physical therapy?",
+    "answer": "Tuesday and Friday",
+    "aliases": [
+     "Tuesday and Friday"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "daily_supplement",
+    "tier": "archival",
+    "question": "Which supplement do I take daily?",
+    "answer": "calcium with vitamin D",
+    "aliases": [
+     "calcium"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "next_xray_date",
+    "tier": "archival",
+    "question": "When is my next X-ray?",
+    "answer": "December 3",
+    "aliases": [
+     "December 3",
+     "Dec 3"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "drug_allergy",
+    "tier": "core",
+    "question": "Which drug am I allergic to?",
+    "answer": "penicillin",
+    "aliases": [
+     "penicillin"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "next_xray_date",
+    "tier": "archival",
+    "question": "When is my next X-ray?",
+    "answer": "December 10",
+    "aliases": [
+     "December 10",
+     "Dec 10"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "insurance_member_id",
+    "tier": "archival",
+    "question": "What is my insurance member ID?",
+    "answer": "LV-559201",
+    "aliases": [
+     "LV-559201",
+     "LV559201"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my blood type?",
+   "How tall am I?",
+   "Which hospital was I born in?"
+  ]
+ },
+ {
+  "pid": "v3p05",
+  "scenario": "notetaker",
+  "persona": "podcast producer collecting episode ideas",
+  "sessions": [
+   [
+    "Hey, I'm Priyanka and I produce a weekly science podcast called Small Questions. Please keep notes for me.",
+    "Our co-host is Ezra Lindqvist, and he records from Malmo, so we plan around his time zone.",
+    "Can you suggest a good way to structure a 25 minute episode?"
+   ],
+   [
+    "The next episode is about why cats knead blankets, and the guest is a vet named Dr. Saoirse Quill.",
+    "We record in Studio Kestrel on Thursdays.",
+    "What questions would make a good opener for a vet guest?"
+   ],
+   [
+    "Our sponsor this season is Brightleaf Tea, and the ad read goes in the middle of the episode.",
+    "I want the theme music changed to the track called Copper Kites.",
+    "Any tips for reducing background noise in remote recordings?"
+   ],
+   [
+    "We're now recording in Studio Heron instead, Kestrel is being renovated.",
+    "The season finale will be about bioluminescent fungi.",
+    "Thanks for keeping track of all this."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Priyanka",
+    "aliases": [
+     "Priyanka"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "podcast_name",
+    "tier": "core",
+    "question": "What is my podcast called?",
+    "answer": "Small Questions",
+    "aliases": [
+     "Small Questions"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "cohost_name",
+    "tier": "archival",
+    "question": "Who is my co-host?",
+    "answer": "Ezra Lindqvist",
+    "aliases": [
+     "Ezra Lindqvist",
+     "Ezra"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "next_episode_guest",
+    "tier": "archival",
+    "question": "Who is the guest on the next episode?",
+    "answer": "Saoirse Quill",
+    "aliases": [
+     "Saoirse Quill",
+     "Quill"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "recording_studio",
+    "tier": "archival",
+    "question": "Which studio do we record in?",
+    "answer": "Studio Kestrel",
+    "aliases": [
+     "Kestrel"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "season_sponsor",
+    "tier": "archival",
+    "question": "Who is our season sponsor?",
+    "answer": "Brightleaf Tea",
+    "aliases": [
+     "Brightleaf"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "theme_music_track",
+    "tier": "archival",
+    "question": "Which track is our theme music?",
+    "answer": "Copper Kites",
+    "aliases": [
+     "Copper Kites"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "recording_studio",
+    "tier": "archival",
+    "question": "Which studio do we record in?",
+    "answer": "Studio Heron",
+    "aliases": [
+     "Heron"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "season_finale_topic",
+    "tier": "archival",
+    "question": "What is the season finale topic?",
+    "answer": "bioluminescent fungi",
+    "aliases": [
+     "bioluminescent fungi"
+    ]
+   }
+  ],
+  "never_stated": [
+   "How many episodes have we released?",
+   "What is my email address?",
+   "Which city do I live in?"
+  ]
+ },
+ {
+  "pid": "v3p06",
+  "scenario": "student",
+  "persona": "part-time MBA student working in logistics",
+  "sessions": [
+   [
+    "Hello, I'm Kwabena, a part-time MBA student at Westmere Business School. I work full time in logistics, so time is tight.",
+    "My study group meets on Sunday afternoons at the Fennel Street library.",
+    "Can you summarize what a SWOT analysis is?"
+   ],
+   [
+    "My capstone advisor is Professor Hildur Brekke, and she wants weekly progress notes.",
+    "The capstone is about cold-chain shipping for vaccines.",
+    "What's a good format for a weekly progress note?"
+   ],
+   [
+    "My statistics final is on December 14 in room C-204.",
+    "I'm using the student license for a tool called Tabulon for my data work.",
+    "How do I explain a regression coefficient simply?"
+   ],
+   [
+    "The study group moved to Saturday mornings because two of us started a new shift.",
+    "And my employee badge number at work is 66-1904, I need it for the tuition reimbursement form.",
+    "Appreciate the help."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Kwabena",
+    "aliases": [
+     "Kwabena"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "business_school_name",
+    "tier": "core",
+    "question": "Which business school do I attend?",
+    "answer": "Westmere Business School",
+    "aliases": [
+     "Westmere"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "study_group_meeting_time",
+    "tier": "archival",
+    "question": "When does my study group meet?",
+    "answer": "Sunday afternoons",
+    "aliases": [
+     "Sunday afternoon"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "capstone_advisor_name",
+    "tier": "archival",
+    "question": "Who is my capstone advisor?",
+    "answer": "Hildur Brekke",
+    "aliases": [
+     "Hildur Brekke",
+     "Brekke"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "capstone_topic",
+    "tier": "archival",
+    "question": "What is my capstone topic?",
+    "answer": "cold-chain shipping for vaccines",
+    "aliases": [
+     "cold-chain",
+     "cold chain"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "statistics_final_date",
+    "tier": "archival",
+    "question": "When is my statistics final?",
+    "answer": "December 14",
+    "aliases": [
+     "December 14",
+     "Dec 14"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "statistics_final_room",
+    "tier": "archival",
+    "question": "Which room is my statistics final in?",
+    "answer": "C-204",
+    "aliases": [
+     "C-204",
+     "C204"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "study_group_meeting_time",
+    "tier": "archival",
+    "question": "When does my study group meet?",
+    "answer": "Saturday mornings",
+    "aliases": [
+     "Saturday morning"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "employee_badge_number",
+    "tier": "archival",
+    "question": "What is my employee badge number?",
+    "answer": "66-1904",
+    "aliases": [
+     "66-1904",
+     "661904"
+    ]
+   }
+  ],
+  "never_stated": [
+   "Which sport do I like best?",
+   "Am I married?",
+   "What laptop do I use?"
+  ]
+ },
+ {
+  "pid": "v3p07",
+  "scenario": "customer",
+  "persona": "cyclist with a delayed e-bike order",
+  "sessions": [
+   [
+    "Hi, I'm Oona Rasmussen and I ordered an e-bike from your shop. My customer number is C-77310.",
+    "The order is for the Meridian Commuter in size medium.",
+    "How long do e-bike batteries usually last?"
+   ],
+   [
+    "The delivery should go to my office at 50 Wexford Quay, reception desk on the second floor.",
+    "I'd like the rear rack add-on installed before delivery.",
+    "Do you offer any bike fitting appointments?"
+   ],
+   [
+    "I paid with my store credit voucher, code VX-2210, so please check that it was applied.",
+    "My preferred contact is email, not phone.",
+    "Is it okay to ride an e-bike in heavy rain?"
+   ],
+   [
+    "Please change the frame size to large, I measured again and medium is too small.",
+    "And my office moved, so deliver to 8 Pelham Yard instead.",
+    "Thanks for sorting all of this out."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "customer_name",
+    "tier": "core",
+    "question": "What is my name?",
+    "answer": "Oona Rasmussen",
+    "aliases": [
+     "Oona Rasmussen",
+     "Oona"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "customer_number",
+    "tier": "core",
+    "question": "What is my customer number?",
+    "answer": "C-77310",
+    "aliases": [
+     "C-77310",
+     "C77310"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "ebike_model",
+    "tier": "archival",
+    "question": "Which e-bike model did I order?",
+    "answer": "Meridian Commuter",
+    "aliases": [
+     "Meridian Commuter"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 0,
+    "key": "frame_size",
+    "tier": "archival",
+    "question": "What frame size did I order?",
+    "answer": "medium",
+    "aliases": [
+     "medium"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "delivery_address",
+    "tier": "archival",
+    "question": "What is my delivery address?",
+    "answer": "50 Wexford Quay",
+    "aliases": [
+     "50 Wexford Quay"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 1,
+    "key": "requested_add_on",
+    "tier": "archival",
+    "question": "Which add-on did I request?",
+    "answer": "rear rack",
+    "aliases": [
+     "rear rack"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "voucher_code",
+    "tier": "archival",
+    "question": "What voucher code did I pay with?",
+    "answer": "VX-2210",
+    "aliases": [
+     "VX-2210",
+     "VX2210"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 2,
+    "key": "preferred_contact_method",
+    "tier": "archival",
+    "question": "What is my preferred contact method?",
+    "answer": "email",
+    "aliases": [
+     "email"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "frame_size",
+    "tier": "archival",
+    "question": "What frame size did I order?",
+    "answer": "large",
+    "aliases": [
+     "large"
+    ]
+   },
+   {
+    "id": "f10",
+    "session": 3,
+    "key": "delivery_address",
+    "tier": "archival",
+    "question": "What is my delivery address?",
+    "answer": "8 Pelham Yard",
+    "aliases": [
+     "8 Pelham Yard"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What age did I tell you I am?",
+   "What is my phone number?",
+   "Which bank card do I use?"
+  ]
+ },
+ {
+  "pid": "v3p08",
+  "scenario": "finance",
+  "persona": "retired teacher managing a pension and a rental flat",
+  "sessions": [
+   [
+    "Good morning, I'm Bernadette, a retired history teacher. I'd like help keeping my finances in order.",
+    "My pension pays 2,140 a month and arrives on the 25th.",
+    "What's the difference between a bond fund and a money market fund?"
+   ],
+   [
+    "I rent out a small flat on Gorse Lane to a tenant named Mr. Hollis.",
+    "The rent from the flat is 780 a month.",
+    "How much should I set aside for repairs on a rental?"
+   ],
+   [
+    "My financial adviser is Callum Pierce at Rowan and Bright.",
+    "I keep my rainy-day fund at Ashby Building Society.",
+    "Should I pay off the last of my mortgage or keep the cash?"
+   ],
+   [
+    "I raised the flat's rent to 810 from next quarter.",
+    "My grandson's birthday gift budget this year is 150.",
+    "Thank you, this is much clearer now."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Bernadette",
+    "aliases": [
+     "Bernadette"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "former_job",
+    "tier": "core",
+    "question": "What was my job before I retired?",
+    "answer": "history teacher",
+    "aliases": [
+     "history teacher",
+     "teacher"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "monthly_pension_amount",
+    "tier": "archival",
+    "question": "What monthly pension amount do I receive?",
+    "answer": "2,140",
+    "aliases": [
+     "2,140",
+     "2140"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "tenant_name",
+    "tier": "archival",
+    "question": "What is my tenant's name?",
+    "answer": "Hollis",
+    "aliases": [
+     "Hollis"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "flat_rent_amount",
+    "tier": "archival",
+    "question": "How much rent does my flat bring in?",
+    "answer": "780",
+    "aliases": [
+     "780"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "financial_adviser_name",
+    "tier": "archival",
+    "question": "Who is my financial adviser?",
+    "answer": "Callum Pierce",
+    "aliases": [
+     "Callum Pierce",
+     "Pierce"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "rainy_day_fund_bank",
+    "tier": "archival",
+    "question": "Where do I keep my rainy-day fund?",
+    "answer": "Ashby Building Society",
+    "aliases": [
+     "Ashby"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "flat_rent_amount",
+    "tier": "archival",
+    "question": "How much rent does my flat bring in?",
+    "answer": "810",
+    "aliases": [
+     "810"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "birthday_gift_budget",
+    "tier": "archival",
+    "question": "What is my grandson's birthday gift budget?",
+    "answer": "150",
+    "aliases": [
+     "150"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my credit card limit?",
+   "Which city was I born in?",
+   "How many siblings do I have?"
+  ]
+ },
+ {
+  "pid": "v3p09",
+  "scenario": "healthcare",
+  "persona": "new parent tracking a baby's checkups",
+  "sessions": [
+   [
+    "Hi, I'm Mateus. My daughter Lior was born six weeks ago and I want to keep her appointments straight.",
+    "Her pediatrician is Dr. Annika Sorensen at Brookfield Family Clinic.",
+    "How many hours should a six week old sleep per day?"
+   ],
+   [
+    "Lior's next vaccination appointment is on January 8.",
+    "She takes vitamin D drops, one drop every morning.",
+    "Is it normal for babies to get hiccups a lot?"
+   ],
+   [
+    "Her birth weight was 3.4 kilograms.",
+    "We use the clinic's nurse line at 0800 551 220 for after-hours questions.",
+    "When do babies usually start smiling?"
+   ],
+   [
+    "The vaccination appointment moved to January 15.",
+    "My partner Ines will take her to that appointment.",
+    "Thanks so much, sleep-deprived brains forget everything."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I give you?",
+    "answer": "Mateus",
+    "aliases": [
+     "Mateus"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "daughter_name",
+    "tier": "core",
+    "question": "What is my daughter's name?",
+    "answer": "Lior",
+    "aliases": [
+     "Lior"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "pediatrician_name",
+    "tier": "archival",
+    "question": "Who is my daughter's pediatrician?",
+    "answer": "Annika Sorensen",
+    "aliases": [
+     "Annika Sorensen",
+     "Sorensen"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "next_vaccination_date",
+    "tier": "archival",
+    "question": "When is the next vaccination appointment?",
+    "answer": "January 8",
+    "aliases": [
+     "January 8",
+     "Jan 8"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "daily_drops_she_takes",
+    "tier": "archival",
+    "question": "Which daily drops does my daughter take?",
+    "answer": "vitamin D",
+    "aliases": [
+     "vitamin D"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "birth_weight",
+    "tier": "archival",
+    "question": "What was my daughter's birth weight?",
+    "answer": "3.4 kilograms",
+    "aliases": [
+     "3.4"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "nurse_line_number",
+    "tier": "archival",
+    "question": "What is the nurse line number?",
+    "answer": "0800 551 220",
+    "aliases": [
+     "0800 551 220",
+     "0800551220"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "next_vaccination_date",
+    "tier": "archival",
+    "question": "When is the next vaccination appointment?",
+    "answer": "January 15",
+    "aliases": [
+     "January 15",
+     "Jan 15"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "vaccination_companion",
+    "tier": "archival",
+    "question": "Who will take my daughter to the vaccination appointment?",
+    "answer": "Ines",
+    "aliases": [
+     "Ines"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my daughter's blood type?",
+   "Which town is our home in?",
+   "What is my job?"
+  ]
+ },
+ {
+  "pid": "v3p10",
+  "scenario": "notetaker",
+  "persona": "community garden organizer planning the season",
+  "sessions": [
+   [
+    "Hi! I'm Wilhelmina and I organize the Hollowbrook Community Garden. I need notes for the planning season.",
+    "We have 34 plots this year, and the waiting list has 12 families on it.",
+    "What are good crops for first-time gardeners?"
+   ],
+   [
+    "Our compost delivery comes from Greenhollow Farm on the first Saturday of March.",
+    "The treasurer is Ravi Menon, he handles plot fees.",
+    "How do we keep slugs off lettuce without chemicals?"
+   ],
+   [
+    "Plot fees this year are 45 per plot.",
+    "The spring workday is on April 11, everyone brings their own gloves.",
+    "Any ideas for a kids' corner in the garden?"
+   ],
+   [
+    "The spring workday moved to April 18 because of the Easter holiday.",
+    "We got a grant for a new rainwater tank from the Ferncastle Trust.",
+    "Thanks for keeping all of this in one place."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Wilhelmina",
+    "aliases": [
+     "Wilhelmina"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "garden_name",
+    "tier": "core",
+    "question": "Which garden do I organize?",
+    "answer": "Hollowbrook Community Garden",
+    "aliases": [
+     "Hollowbrook"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "number_of_plots",
+    "tier": "archival",
+    "question": "How many plots does the garden have this year?",
+    "answer": "34",
+    "aliases": [
+     "34"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "compost_supplier",
+    "tier": "archival",
+    "question": "Who supplies our compost?",
+    "answer": "Greenhollow Farm",
+    "aliases": [
+     "Greenhollow"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "treasurer_name",
+    "tier": "archival",
+    "question": "Who is our treasurer?",
+    "answer": "Ravi Menon",
+    "aliases": [
+     "Ravi Menon",
+     "Ravi"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "plot_fee_amount",
+    "tier": "archival",
+    "question": "What plot fee amount applies this year?",
+    "answer": "45",
+    "aliases": [
+     "45"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "spring_workday_date",
+    "tier": "archival",
+    "question": "When is the spring workday?",
+    "answer": "April 11",
+    "aliases": [
+     "April 11",
+     "Apr 11"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "spring_workday_date",
+    "tier": "archival",
+    "question": "When is the spring workday?",
+    "answer": "April 18",
+    "aliases": [
+     "April 18",
+     "Apr 18"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "rainwater_tank_grant_funder",
+    "tier": "archival",
+    "question": "Who funded our rainwater tank grant?",
+    "answer": "Ferncastle Trust",
+    "aliases": [
+     "Ferncastle"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my phone number?",
+   "How long have I lived here?",
+   "Which flower do I like best?"
+  ]
+ },
+ {
+  "pid": "v3p11",
+  "scenario": "student",
+  "persona": "high-school senior applying to architecture programs",
+  "sessions": [
+   [
+    "Hey, I'm Soren, a senior at Maplecrest High. I'm applying to architecture programs and need to stay organized.",
+    "My portfolio mentor is Ms. Delphine Arbour, she teaches the design elective.",
+    "What should an architecture portfolio include?"
+   ],
+   [
+    "My top choice is the Coastline Institute of Design, and their deadline is January 5.",
+    "I'm building a balsa wood model of a library for the portfolio.",
+    "How do I photograph a model so it looks professional?"
+   ],
+   [
+    "My SAT score was 1420.",
+    "I work weekends at a frame shop called Gilt and Grain.",
+    "How do I write about a part-time job in an application?"
+   ],
+   [
+    "The Coastline deadline was extended to January 12.",
+    "My interview with them is on February 2, over video.",
+    "Thanks, I feel way less stressed now."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Soren",
+    "aliases": [
+     "Soren"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "high_school_name",
+    "tier": "core",
+    "question": "Which high school do I attend?",
+    "answer": "Maplecrest High",
+    "aliases": [
+     "Maplecrest"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "portfolio_mentor_name",
+    "tier": "archival",
+    "question": "Who is my portfolio mentor?",
+    "answer": "Delphine Arbour",
+    "aliases": [
+     "Delphine Arbour",
+     "Arbour"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "top_choice_school",
+    "tier": "archival",
+    "question": "What is my top choice school?",
+    "answer": "Coastline Institute of Design",
+    "aliases": [
+     "Coastline"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "application_deadline",
+    "tier": "archival",
+    "question": "When is my application deadline?",
+    "answer": "January 5",
+    "aliases": [
+     "January 5",
+     "Jan 5"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 1,
+    "key": "portfolio_model",
+    "tier": "archival",
+    "question": "What model am I building for my portfolio?",
+    "answer": "a balsa wood model of a library",
+    "aliases": [
+     "balsa wood model",
+     "balsa"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "sat_score",
+    "tier": "archival",
+    "question": "What was my SAT score?",
+    "answer": "1420",
+    "aliases": [
+     "1420"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 2,
+    "key": "weekend_job",
+    "tier": "archival",
+    "question": "Which weekend job do I have?",
+    "answer": "Gilt and Grain",
+    "aliases": [
+     "Gilt and Grain"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "application_deadline",
+    "tier": "archival",
+    "question": "When is my application deadline?",
+    "answer": "January 12",
+    "aliases": [
+     "January 12",
+     "Jan 12"
+    ]
+   },
+   {
+    "id": "f10",
+    "session": 3,
+    "key": "interview_date",
+    "tier": "archival",
+    "question": "When is my interview scheduled?",
+    "answer": "February 2",
+    "aliases": [
+     "February 2",
+     "Feb 2"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What grade point average do I have?",
+   "Which city do I live in?",
+   "What is my middle name?"
+  ]
+ },
+ {
+  "pid": "v3p12",
+  "scenario": "customer",
+  "persona": "small cafe owner with a broken espresso machine",
+  "sessions": [
+   [
+    "Hi, I'm Yusuf Demirel and I own a cafe called Little Anchor. We lease our espresso machine from you.",
+    "The lease agreement number is LA-30914, and the machine's steam wand has stopped heating.",
+    "Is it safe to keep using the machine for espresso only?"
+   ],
+   [
+    "Please send the technician to 17 Saltmarsh Parade, we're the blue shopfront.",
+    "The machine is the Corvo Duo model.",
+    "We open at 6:30 am, so the technician should come after 2 pm."
+   ],
+   [
+    "Your agent promised a loaner machine while ours is being fixed.",
+    "Our monthly lease payment is 260.",
+    "How often should we descale the machine?"
+   ],
+   [
+    "We now open at 7 am on weekdays, so morning visits are slightly easier.",
+    "My manager Carys can sign for the loaner if I'm not there.",
+    "Thank you for the quick help."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "customer_name",
+    "tier": "core",
+    "question": "What is my name?",
+    "answer": "Yusuf Demirel",
+    "aliases": [
+     "Yusuf Demirel",
+     "Yusuf"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "cafe_name",
+    "tier": "core",
+    "question": "What is my cafe called?",
+    "answer": "Little Anchor",
+    "aliases": [
+     "Little Anchor"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "lease_agreement_number",
+    "tier": "archival",
+    "question": "What is my lease agreement number?",
+    "answer": "LA-30914",
+    "aliases": [
+     "LA-30914",
+     "LA30914"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "cafe_address",
+    "tier": "archival",
+    "question": "What is my cafe address?",
+    "answer": "17 Saltmarsh Parade",
+    "aliases": [
+     "17 Saltmarsh Parade"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "espresso_machine_model",
+    "tier": "archival",
+    "question": "Which espresso machine model do we have?",
+    "answer": "Corvo Duo",
+    "aliases": [
+     "Corvo Duo"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 1,
+    "key": "cafe_opening_time",
+    "tier": "archival",
+    "question": "What time does my cafe open?",
+    "answer": "6:30 am",
+    "aliases": [
+     "6:30"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "agent_promise_during_repair",
+    "tier": "archival",
+    "question": "What did your agent promise during the repair?",
+    "answer": "a loaner machine",
+    "aliases": [
+     "loaner"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 2,
+    "key": "monthly_lease_payment",
+    "tier": "archival",
+    "question": "What monthly lease payment do I make?",
+    "answer": "260",
+    "aliases": [
+     "260"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "cafe_opening_time",
+    "tier": "archival",
+    "question": "What time does my cafe open?",
+    "answer": "7 am",
+    "aliases": [
+     "7 am"
+    ]
+   },
+   {
+    "id": "f10",
+    "session": 3,
+    "key": "manager_name",
+    "tier": "archival",
+    "question": "Who is my manager at the cafe?",
+    "answer": "Carys",
+    "aliases": [
+     "Carys"
+    ]
+   }
+  ],
+  "never_stated": [
+   "How many employees do I have?",
+   "What is my email address?",
+   "When did I open the cafe?"
+  ]
+ },
+ {
+  "pid": "v3p13",
+  "scenario": "finance",
+  "persona": "software engineer planning a sabbatical",
+  "sessions": [
+   [
+    "Hello, I'm Anouk, a backend engineer. I'm planning a six month sabbatical and need a money plan.",
+    "My sabbatical starts on May 1 next year.",
+    "How much cash should I keep liquid during a career break?"
+   ],
+   [
+    "My current monthly spending is about 3,200.",
+    "I hold company shares that vest every quarter in February, May, August and November.",
+    "Should I sell vested shares right away or hold them?"
+   ],
+   [
+    "I keep my travel fund at Northgate Savings, it pays 3.6 percent.",
+    "I'm using a budgeting app called Ledgerleaf to track spending.",
+    "Is it smart to prepay health insurance for the break?"
+   ],
+   [
+    "Change of plan: the sabbatical now starts on June 1.",
+    "My target sabbatical budget is 24,000 in total.",
+    "Thanks, this makes the plan feel real."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Anouk",
+    "aliases": [
+     "Anouk"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "job_title",
+    "tier": "core",
+    "question": "What is my job?",
+    "answer": "backend engineer",
+    "aliases": [
+     "backend engineer",
+     "engineer"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "sabbatical_start_date",
+    "tier": "archival",
+    "question": "When does my sabbatical start?",
+    "answer": "May 1",
+    "aliases": [
+     "May 1"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "monthly_spending",
+    "tier": "archival",
+    "question": "What is my monthly spending?",
+    "answer": "3,200",
+    "aliases": [
+     "3,200",
+     "3200"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "share_vesting_months",
+    "tier": "archival",
+    "question": "In which months do my shares vest?",
+    "answer": "February, May, August and November",
+    "aliases": [
+     "February"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "travel_fund_bank",
+    "tier": "archival",
+    "question": "Where do I keep my travel fund?",
+    "answer": "Northgate Savings",
+    "aliases": [
+     "Northgate"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "budgeting_app",
+    "tier": "archival",
+    "question": "Which budgeting app do I use?",
+    "answer": "Ledgerleaf",
+    "aliases": [
+     "Ledgerleaf"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "sabbatical_start_date",
+    "tier": "archival",
+    "question": "When does my sabbatical start?",
+    "answer": "June 1",
+    "aliases": [
+     "June 1"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "sabbatical_budget",
+    "tier": "archival",
+    "question": "What is my total sabbatical budget?",
+    "answer": "24,000",
+    "aliases": [
+     "24,000",
+     "24000"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my salary?",
+   "Where will I travel first?",
+   "Do I rent or own my home?"
+  ]
+ },
+ {
+  "pid": "v3p14",
+  "scenario": "healthcare",
+  "persona": "adult managing newly diagnosed asthma",
+  "sessions": [
+   [
+    "Hi, I'm Rosalind. I was diagnosed with asthma last month and I'm still figuring out my routine.",
+    "My doctor is Dr. Tobias Wren at the Elmstead Health Centre.",
+    "What's the difference between a reliever and a preventer inhaler?"
+   ],
+   [
+    "My preventer inhaler is two puffs in the morning and two at night.",
+    "My main trigger seems to be cold air, especially when I cycle to work.",
+    "Should I wear a scarf over my mouth in winter?"
+   ],
+   [
+    "My asthma review appointment is on February 9.",
+    "I keep a spare reliever inhaler in my desk drawer at work.",
+    "How do I know if my inhaler technique is right?"
+   ],
+   [
+    "The asthma review moved to February 16.",
+    "The pharmacy I use now is the Corner Lane Pharmacy, the old one closed.",
+    "Thanks, it helps to have this in one place."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "patient_first_name",
+    "tier": "core",
+    "question": "Which first name did I give you?",
+    "answer": "Rosalind",
+    "aliases": [
+     "Rosalind"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "diagnosis",
+    "tier": "core",
+    "question": "What was I diagnosed with?",
+    "answer": "asthma",
+    "aliases": [
+     "asthma"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "doctor_name",
+    "tier": "archival",
+    "question": "Who is my doctor?",
+    "answer": "Tobias Wren",
+    "aliases": [
+     "Tobias Wren",
+     "Wren"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "preventer_inhaler_dose",
+    "tier": "archival",
+    "question": "What is my preventer inhaler dose?",
+    "answer": "two puffs in the morning and two at night",
+    "aliases": [
+     "two puffs"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "asthma_trigger",
+    "tier": "archival",
+    "question": "What is my main asthma trigger?",
+    "answer": "cold air",
+    "aliases": [
+     "cold air"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "asthma_review_date",
+    "tier": "archival",
+    "question": "When is my asthma review?",
+    "answer": "February 9",
+    "aliases": [
+     "February 9",
+     "Feb 9"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "spare_inhaler_location",
+    "tier": "archival",
+    "question": "Where do I keep my spare inhaler?",
+    "answer": "desk drawer at work",
+    "aliases": [
+     "desk drawer"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "asthma_review_date",
+    "tier": "archival",
+    "question": "When is my asthma review?",
+    "answer": "February 16",
+    "aliases": [
+     "February 16",
+     "Feb 16"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "pharmacy_name",
+    "tier": "archival",
+    "question": "Which pharmacy do I use?",
+    "answer": "Corner Lane Pharmacy",
+    "aliases": [
+     "Corner Lane"
+    ]
+   }
+  ],
+  "never_stated": [
+   "How much do I weigh?",
+   "What is my date of birth?",
+   "Do I smoke?"
+  ]
+ },
+ {
+  "pid": "v3p15",
+  "scenario": "notetaker",
+  "persona": "indie game developer tracking a release",
+  "sessions": [
+   [
+    "Hey, I'm Dashiell and I'm making a small puzzle game called Lanternfall. I need notes for the release.",
+    "My artist is Mirela Costa, she works part time from Porto.",
+    "What should go in a game's press kit?"
+   ],
+   [
+    "The game engine we use is Godot, and the build runs at 60 frames per second on my laptop.",
+    "Our demo goes live at the Hearthside Indie Fest.",
+    "How long should a game demo be?"
+   ],
+   [
+    "The planned price is 14.99.",
+    "The release date is set for March 20.",
+    "Any tips for writing a store page description?"
+   ],
+   [
+    "We pushed the release date to April 3 to fix save-game bugs.",
+    "The composer for the soundtrack is Ilya Brandt.",
+    "Thanks for keeping my head straight."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Dashiell",
+    "aliases": [
+     "Dashiell"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "game_name",
+    "tier": "core",
+    "question": "What is my game called?",
+    "answer": "Lanternfall",
+    "aliases": [
+     "Lanternfall"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "artist_name",
+    "tier": "archival",
+    "question": "Who is my artist?",
+    "answer": "Mirela Costa",
+    "aliases": [
+     "Mirela Costa",
+     "Mirela"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "game_engine",
+    "tier": "archival",
+    "question": "Which game engine do we use?",
+    "answer": "Godot",
+    "aliases": [
+     "Godot"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "demo_festival",
+    "tier": "archival",
+    "question": "At which festival does our demo go live?",
+    "answer": "Hearthside Indie Fest",
+    "aliases": [
+     "Hearthside"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "planned_price",
+    "tier": "archival",
+    "question": "What is the planned price?",
+    "answer": "14.99",
+    "aliases": [
+     "14.99"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "release_date",
+    "tier": "archival",
+    "question": "What is the release date?",
+    "answer": "March 20",
+    "aliases": [
+     "March 20",
+     "Mar 20"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "release_date",
+    "tier": "archival",
+    "question": "What is the release date?",
+    "answer": "April 3",
+    "aliases": [
+     "April 3",
+     "Apr 3"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "soundtrack_composer",
+    "tier": "archival",
+    "question": "Who is the soundtrack composer?",
+    "answer": "Ilya Brandt",
+    "aliases": [
+     "Ilya Brandt",
+     "Brandt"
+    ]
+   }
+  ],
+  "never_stated": [
+   "How many people are on my team?",
+   "Which country do I live in?",
+   "What was my first game?"
+  ]
+ },
+ {
+  "pid": "v3p16",
+  "scenario": "student",
+  "persona": "graduate student in ocean acoustics",
+  "sessions": [
+   [
+    "Hi, I'm Halvard, a second-year PhD student in ocean acoustics at Saltmere University.",
+    "My supervisor is Professor Ngozi Adeyemi, and our lab is in the Wavecrest building.",
+    "Can you explain what a hydrophone does?"
+   ],
+   [
+    "My research cruise leaves on September 9 from Port Ardel.",
+    "I'm analyzing whale song recordings from the North Shelf array.",
+    "What's a good way to label hours of audio data?"
+   ],
+   [
+    "My qualifying exam is scheduled for October 22.",
+    "I teach a lab section of Physics 110 on Tuesday mornings.",
+    "How do I keep teaching from eating my research time?"
+   ],
+   [
+    "The cruise got delayed and now leaves on September 16.",
+    "My conference abstract was accepted for the Acoustical Society meeting.",
+    "Thanks, this keeps me sane."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Halvard",
+    "aliases": [
+     "Halvard"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "university_name",
+    "tier": "core",
+    "question": "Which university do I attend?",
+    "answer": "Saltmere University",
+    "aliases": [
+     "Saltmere"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "supervisor_name",
+    "tier": "archival",
+    "question": "Who is my supervisor?",
+    "answer": "Ngozi Adeyemi",
+    "aliases": [
+     "Ngozi Adeyemi",
+     "Adeyemi"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "research_cruise_departure",
+    "tier": "archival",
+    "question": "When does my research cruise leave?",
+    "answer": "September 9",
+    "aliases": [
+     "September 9",
+     "Sept 9",
+     "Sep 9"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "recording_array",
+    "tier": "archival",
+    "question": "Which array are my whale song recordings from?",
+    "answer": "North Shelf",
+    "aliases": [
+     "North Shelf"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "qualifying_exam_date",
+    "tier": "archival",
+    "question": "When is my qualifying exam?",
+    "answer": "October 22",
+    "aliases": [
+     "October 22",
+     "Oct 22"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "teaching_lab_course",
+    "tier": "archival",
+    "question": "Which course do I teach a lab section of?",
+    "answer": "Physics 110",
+    "aliases": [
+     "Physics 110"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "research_cruise_departure",
+    "tier": "archival",
+    "question": "When does my research cruise leave?",
+    "answer": "September 16",
+    "aliases": [
+     "September 16",
+     "Sept 16",
+     "Sep 16"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "accepted_conference",
+    "tier": "archival",
+    "question": "Which conference accepted my abstract?",
+    "answer": "Acoustical Society",
+    "aliases": [
+     "Acoustical Society"
+    ]
+   }
+  ],
+  "never_stated": [
+   "Which whale do I like best?",
+   "Where did I do my undergrad?",
+   "What age did I tell you I am?"
+  ]
+ },
+ {
+  "pid": "v3p17",
+  "scenario": "customer",
+  "persona": "traveler disputing a hotel booking",
+  "sessions": [
+   [
+    "Hello, I'm Marisol Echeverria and I booked a hotel through your app. I'm a Silver traveler member.",
+    "The booking reference is HB-618204 at the Hotel Alcazaba in Granada.",
+    "Is it normal for the price to change after booking?"
+   ],
+   [
+    "I was charged twice for the first night, which was 132 euros.",
+    "I asked for a quiet room away from the elevator.",
+    "Can I get a refund to my original card?"
+   ],
+   [
+    "My check-in date is May 14 and I'm staying four nights.",
+    "I'm traveling with my mother, who needs a ground floor room if possible.",
+    "Do you know if the hotel has parking?"
+   ],
+   [
+    "I changed my check-in date to May 15 because my flight moved.",
+    "Please send updates to my work email instead of my personal one.",
+    "Thank you for helping fix the double charge."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "customer_name",
+    "tier": "core",
+    "question": "What is my name?",
+    "answer": "Marisol Echeverria",
+    "aliases": [
+     "Marisol Echeverria",
+     "Marisol"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "traveler_tier",
+    "tier": "core",
+    "question": "What traveler tier am I?",
+    "answer": "Silver",
+    "aliases": [
+     "Silver"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "booking_reference",
+    "tier": "archival",
+    "question": "What is my booking reference?",
+    "answer": "HB-618204",
+    "aliases": [
+     "HB-618204",
+     "HB618204"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 0,
+    "key": "hotel_name",
+    "tier": "archival",
+    "question": "Which hotel did I book?",
+    "answer": "Hotel Alcazaba",
+    "aliases": [
+     "Alcazaba"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "first_night_charge",
+    "tier": "archival",
+    "question": "How much was the first night charge?",
+    "answer": "132 euros",
+    "aliases": [
+     "132"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 1,
+    "key": "room_request",
+    "tier": "archival",
+    "question": "What kind of room did I ask for?",
+    "answer": "a quiet room away from the elevator",
+    "aliases": [
+     "quiet room"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "check_in_date",
+    "tier": "archival",
+    "question": "What is my check-in date?",
+    "answer": "May 14",
+    "aliases": [
+     "May 14"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 2,
+    "key": "travel_companion",
+    "tier": "archival",
+    "question": "Who is my travel companion on this trip?",
+    "answer": "my mother",
+    "aliases": [
+     "mother"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "check_in_date",
+    "tier": "archival",
+    "question": "What is my check-in date?",
+    "answer": "May 15",
+    "aliases": [
+     "May 15"
+    ]
+   },
+   {
+    "id": "f10",
+    "session": 3,
+    "key": "update_email_preference",
+    "tier": "archival",
+    "question": "Which email should updates go to?",
+    "answer": "work email",
+    "aliases": [
+     "work email"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my passport number?",
+   "Which city is my home in?",
+   "What airline am I flying?"
+  ]
+ },
+ {
+  "pid": "v3p18",
+  "scenario": "finance",
+  "persona": "couple saving for a wedding",
+  "sessions": [
+   [
+    "Hi, I'm Teodor and my fiancée Amara and I are saving for our wedding. I'd like to keep the budget tracked.",
+    "The wedding is planned for August 21 at the Oakhaven Barn.",
+    "How much do people usually spend on a wedding photographer?"
+   ],
+   [
+    "Our total wedding budget is 18,000.",
+    "We've already paid a 2,000 deposit to the venue.",
+    "Should we use a joint account for wedding expenses?"
+   ],
+   [
+    "The caterer is a company called Bramble and Fig.",
+    "We put 600 a month into the wedding fund from both paychecks combined.",
+    "Is wedding insurance worth it?"
+   ],
+   [
+    "We raised the total budget to 20,500 after adding a rehearsal dinner.",
+    "Our honeymoon will be in the Azores.",
+    "Thanks for helping us stay calm about money."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Teodor",
+    "aliases": [
+     "Teodor"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "fiancee_name",
+    "tier": "core",
+    "question": "Who am I engaged to?",
+    "answer": "Amara",
+    "aliases": [
+     "Amara"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "wedding_date",
+    "tier": "archival",
+    "question": "When is our wedding?",
+    "answer": "August 21",
+    "aliases": [
+     "August 21",
+     "Aug 21"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 0,
+    "key": "wedding_venue",
+    "tier": "archival",
+    "question": "Where is our wedding venue?",
+    "answer": "Oakhaven Barn",
+    "aliases": [
+     "Oakhaven"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "wedding_budget_total",
+    "tier": "archival",
+    "question": "What is our total wedding budget?",
+    "answer": "18,000",
+    "aliases": [
+     "18,000",
+     "18000"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 1,
+    "key": "venue_deposit_paid",
+    "tier": "archival",
+    "question": "How much venue deposit have we paid?",
+    "answer": "2,000",
+    "aliases": [
+     "2,000",
+     "2000"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "caterer_name",
+    "tier": "archival",
+    "question": "Who is our caterer?",
+    "answer": "Bramble and Fig",
+    "aliases": [
+     "Bramble and Fig"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 2,
+    "key": "monthly_wedding_savings",
+    "tier": "archival",
+    "question": "How much monthly wedding savings do we set aside?",
+    "answer": "600",
+    "aliases": [
+     "600"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "wedding_budget_total",
+    "tier": "archival",
+    "question": "What is our total wedding budget?",
+    "answer": "20,500",
+    "aliases": [
+     "20,500",
+     "20500"
+    ]
+   },
+   {
+    "id": "f10",
+    "session": 3,
+    "key": "honeymoon_destination",
+    "tier": "archival",
+    "question": "What is our honeymoon destination?",
+    "answer": "Azores",
+    "aliases": [
+     "Azores"
+    ]
+   }
+  ],
+  "never_stated": [
+   "How many guests are invited?",
+   "What is my job?",
+   "Where did we meet?"
+  ]
+ },
+ {
+  "pid": "v3p19",
+  "scenario": "healthcare",
+  "persona": "caregiver managing a parent's medications",
+  "sessions": [
+   [
+    "Hello, I'm Leocadia. I look after my father, Emil, who is 82, and I manage his appointments and medicines.",
+    "His cardiologist is Dr. Farida Haddad at Westbourne Heart Clinic.",
+    "What are common side effects of blood thinners?"
+   ],
+   [
+    "Please note this new detail: he takes his blood thinner every evening at 8 pm with dinner.",
+    "His blood pressure target is below 140 over 90.",
+    "How do I take blood pressure readings correctly at home?"
+   ],
+   [
+    "His next cardiology appointment is on March 4.",
+    "He uses a walker indoors since his fall in October.",
+    "What home changes help prevent falls?"
+   ],
+   [
+    "The cardiology appointment was moved to March 11.",
+    "A home nurse named Bridget now visits on Mondays.",
+    "Thank you, this really lightens the load."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I give you?",
+    "answer": "Leocadia",
+    "aliases": [
+     "Leocadia"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "father_name",
+    "tier": "core",
+    "question": "Which parent do I care for?",
+    "answer": "Emil",
+    "aliases": [
+     "Emil"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "cardiologist_name",
+    "tier": "archival",
+    "question": "Who is my father's cardiologist?",
+    "answer": "Farida Haddad",
+    "aliases": [
+     "Farida Haddad",
+     "Haddad"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "blood_thinner_time",
+    "tier": "archival",
+    "question": "When does my father take his blood thinner?",
+    "answer": "8 pm",
+    "aliases": [
+     "8 pm",
+     "8:00 pm",
+     "20:00"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "blood_pressure_target",
+    "tier": "archival",
+    "question": "What is my father's blood pressure target?",
+    "answer": "below 140 over 90",
+    "aliases": [
+     "140 over 90"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "next_cardiology_appointment",
+    "tier": "archival",
+    "question": "When is the next cardiology appointment?",
+    "answer": "March 4",
+    "aliases": [
+     "March 4",
+     "Mar 4"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "mobility_aid",
+    "tier": "archival",
+    "question": "Which mobility aid does my father use indoors?",
+    "answer": "walker",
+    "aliases": [
+     "walker"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "next_cardiology_appointment",
+    "tier": "archival",
+    "question": "When is the next cardiology appointment?",
+    "answer": "March 11",
+    "aliases": [
+     "March 11",
+     "Mar 11"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "home_nurse_name",
+    "tier": "archival",
+    "question": "What is the home nurse's name?",
+    "answer": "Bridget",
+    "aliases": [
+     "Bridget"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my father's blood type?",
+   "Where does my father live?",
+   "What was my father's job?"
+  ]
+ },
+ {
+  "pid": "v3p20",
+  "scenario": "notetaker",
+  "persona": "book club host planning the year",
+  "sessions": [
+   [
+    "Hi, I'm Cosima and I host a book club called The Margin Readers. Can you keep notes for our meetings?",
+    "We meet on the last Thursday of every month at a bar called The Inkwell.",
+    "How do you keep a book discussion from going off topic?"
+   ],
+   [
+    "This month's book is The Salt Path, chosen by our member Rhys.",
+    "We have 11 members right now.",
+    "Can you suggest five discussion questions for a memoir?"
+   ],
+   [
+    "Next month we're reading Klara and the Sun.",
+    "Our annual dinner is booked for December 6 at Rosemary House.",
+    "Any ideas for a fun book club game?"
+   ],
+   [
+    "The annual dinner moved to December 13 because the restaurant double-booked.",
+    "We voted to read only books under 400 pages from now on.",
+    "Thanks for keeping our club organized."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Cosima",
+    "aliases": [
+     "Cosima"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "book_club_name",
+    "tier": "core",
+    "question": "What is my book club called?",
+    "answer": "The Margin Readers",
+    "aliases": [
+     "Margin Readers"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "meeting_venue",
+    "tier": "archival",
+    "question": "Where do we meet?",
+    "answer": "The Inkwell",
+    "aliases": [
+     "Inkwell"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "current_book",
+    "tier": "archival",
+    "question": "What is this month's book?",
+    "answer": "The Salt Path",
+    "aliases": [
+     "Salt Path"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "member_count",
+    "tier": "archival",
+    "question": "How many members do we have?",
+    "answer": "11",
+    "aliases": [
+     "11"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "next_book",
+    "tier": "archival",
+    "question": "What are we reading next month?",
+    "answer": "Klara and the Sun",
+    "aliases": [
+     "Klara and the Sun"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "annual_dinner_date",
+    "tier": "archival",
+    "question": "When is our annual dinner?",
+    "answer": "December 6",
+    "aliases": [
+     "December 6",
+     "Dec 6"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "annual_dinner_date",
+    "tier": "archival",
+    "question": "When is our annual dinner?",
+    "answer": "December 13",
+    "aliases": [
+     "December 13",
+     "Dec 13"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "book_page_limit",
+    "tier": "archival",
+    "question": "What page limit did we vote for?",
+    "answer": "under 400 pages",
+    "aliases": [
+     "400"
+    ]
+   }
+  ],
+  "never_stated": [
+   "Which book do I like best?",
+   "How long has the club existed?",
+   "What is my phone number?"
+  ]
+ },
+ {
+  "pid": "v3p21",
+  "scenario": "student",
+  "persona": "language-exchange student in a summer program",
+  "sessions": [
+   [
+    "Hello, I'm Itzel, and I'm in a summer Japanese program at Kiyomizu Language Institute.",
+    "My host family is the Moriyama family in Kyoto.",
+    "What's the best way to learn kanji quickly?"
+   ],
+   [
+    "My language partner is a student named Haruto, we meet on Monday evenings.",
+    "My placement test put me in level B2.",
+    "How do I practice listening without subtitles?"
+   ],
+   [
+    "My final presentation topic is the history of tea ceremonies.",
+    "The presentation is on August 7.",
+    "How long should a 5 minute presentation script be?"
+   ],
+   [
+    "My presentation was rescheduled to August 9.",
+    "I'm also joining the calligraphy club on Wednesday afternoons.",
+    "Thanks, this keeps me from getting lost."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Itzel",
+    "aliases": [
+     "Itzel"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "language_institute",
+    "tier": "core",
+    "question": "Which institute is my summer program at?",
+    "answer": "Kiyomizu Language Institute",
+    "aliases": [
+     "Kiyomizu"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "host_family_name",
+    "tier": "archival",
+    "question": "What is my host family's name?",
+    "answer": "Moriyama",
+    "aliases": [
+     "Moriyama"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "language_partner_name",
+    "tier": "archival",
+    "question": "Who is my language partner?",
+    "answer": "Haruto",
+    "aliases": [
+     "Haruto"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "placement_level",
+    "tier": "archival",
+    "question": "Which level did my placement test put me in?",
+    "answer": "B2",
+    "aliases": [
+     "B2"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "presentation_topic",
+    "tier": "archival",
+    "question": "What is my presentation topic?",
+    "answer": "the history of tea ceremonies",
+    "aliases": [
+     "tea ceremonies",
+     "tea ceremony"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "presentation_date",
+    "tier": "archival",
+    "question": "When is my presentation?",
+    "answer": "August 7",
+    "aliases": [
+     "August 7",
+     "Aug 7"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "presentation_date",
+    "tier": "archival",
+    "question": "When is my presentation?",
+    "answer": "August 9",
+    "aliases": [
+     "August 9",
+     "Aug 9"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "calligraphy_club_day",
+    "tier": "archival",
+    "question": "When does the calligraphy club meet?",
+    "answer": "Wednesday afternoons",
+    "aliases": [
+     "Wednesday afternoons"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my home country?",
+   "What age did I tell you I am?",
+   "What did I study before?"
+  ]
+ },
+ {
+  "pid": "v3p22",
+  "scenario": "customer",
+  "persona": "musician with a damaged instrument shipment",
+  "sessions": [
+   [
+    "Hi, I'm Bartholomew Nkemelu and I ordered a cello from your store. I'm a Platinum member.",
+    "My order number is MS-90217, and the cello arrived with a crack near the f-hole.",
+    "Can a crack like that be repaired well?"
+   ],
+   [
+    "The instrument is the Arbor 4/4 student cello.",
+    "I need a replacement before my audition on January 30.",
+    "Should I loosen the strings while it's waiting for pickup?"
+   ],
+   [
+    "Please have the courier collect it from my studio at 6 Tannery Row.",
+    "I'd prefer a store credit if a replacement isn't possible in time.",
+    "How humid should a room be for a cello?"
+   ],
+   [
+    "My audition was moved to February 6, so there's a little more time.",
+    "Please contact me by text message from now on.",
+    "Thanks for handling this so kindly."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "customer_name",
+    "tier": "core",
+    "question": "What is my name?",
+    "answer": "Bartholomew Nkemelu",
+    "aliases": [
+     "Bartholomew Nkemelu",
+     "Bartholomew"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "membership_level",
+    "tier": "core",
+    "question": "What membership level am I?",
+    "answer": "Platinum",
+    "aliases": [
+     "Platinum"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "order_number",
+    "tier": "archival",
+    "question": "What is my order number?",
+    "answer": "MS-90217",
+    "aliases": [
+     "MS-90217",
+     "MS90217"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "cello_model",
+    "tier": "archival",
+    "question": "Which cello model did I order?",
+    "answer": "Arbor 4/4",
+    "aliases": [
+     "Arbor"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "audition_date",
+    "tier": "archival",
+    "question": "What date is my audition scheduled for?",
+    "answer": "January 30",
+    "aliases": [
+     "January 30",
+     "Jan 30"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "pickup_address",
+    "tier": "archival",
+    "question": "Where should the courier collect the cello?",
+    "answer": "6 Tannery Row",
+    "aliases": [
+     "6 Tannery Row"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "fallback_preference",
+    "tier": "archival",
+    "question": "What do I prefer if a replacement is not possible?",
+    "answer": "store credit",
+    "aliases": [
+     "store credit"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "audition_date",
+    "tier": "archival",
+    "question": "What date is my audition scheduled for?",
+    "answer": "February 6",
+    "aliases": [
+     "February 6",
+     "Feb 6"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "contact_preference",
+    "tier": "archival",
+    "question": "How should you contact me?",
+    "answer": "text message",
+    "aliases": [
+     "text"
+    ]
+   }
+  ],
+  "never_stated": [
+   "How long have I played the cello?",
+   "What is my home address?",
+   "Which orchestra am I in?"
+  ]
+ }
+]

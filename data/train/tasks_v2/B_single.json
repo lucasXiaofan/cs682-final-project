@@ -1,0 +1,3178 @@
+[
+ {
+  "task_id": "ir1",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "elo_expected_score",
+    "description": "Expected score of player A against player B under the Elo rating system.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rating_a": {
+       "type": "integer",
+       "description": "Elo rating of player A."
+      },
+      "rating_b": {
+       "type": "integer",
+       "description": "Elo rating of player B."
+      }
+     },
+     "required": [
+      "rating_a",
+      "rating_b"
+     ]
+    }
+   }
+  ],
+  "query": "Who won the 1972 world chess championship match?",
+  "why_no_tool": "the tool computes expected scores, it has no chess history"
+ },
+ {
+  "task_id": "ir2",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "tide_window",
+    "description": "Find the times on a date when the tide at a harbor stays above a minimum height.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "harbor": {
+       "type": "string",
+       "description": "Harbor or tide-station name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "min_height_m": {
+       "type": "float",
+       "description": "Minimum water height in meters.",
+       "default": 1.0
+      }
+     },
+     "required": [
+      "harbor",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "Why are there two high tides most days?",
+  "why_no_tool": "the tool gives tide windows, not an explanation of tides"
+ },
+ {
+  "task_id": "ir3",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "pet_dose_by_weight",
+    "description": "Look up the standard dose of a veterinary drug for an animal of a given weight.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "drug": {
+       "type": "string",
+       "description": "Drug name."
+      },
+      "weight_kg": {
+       "type": "float",
+       "description": "Body weight in kilograms."
+      },
+      "species": {
+       "type": "string",
+       "description": "Animal species.",
+       "enum": [
+        "dog",
+        "cat",
+        "rabbit"
+       ]
+      }
+     },
+     "required": [
+      "drug",
+      "weight_kg",
+      "species"
+     ]
+    }
+   }
+  ],
+  "query": "Can rabbits safely eat raw potato peels?",
+  "why_no_tool": "the tool gives drug doses, not diet safety"
+ },
+ {
+  "task_id": "ir4",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "panel_output_estimate",
+    "description": "Estimate daily energy (kWh) produced by a set of solar panels.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "panel_watts": {
+       "type": "integer",
+       "description": "Rated power of one panel in watts."
+      },
+      "panel_count": {
+       "type": "integer",
+       "description": "Number of panels."
+      },
+      "sun_hours": {
+       "type": "float",
+       "description": "Peak sun hours per day."
+      },
+      "loss_pct": {
+       "type": "float",
+       "description": "System losses in percent.",
+       "default": 14.0
+      }
+     },
+     "required": [
+      "panel_watts",
+      "panel_count",
+      "sun_hours"
+     ]
+    }
+   }
+  ],
+  "query": "How do I clean bird droppings off solar panels?",
+  "why_no_tool": "the tool estimates output, not cleaning advice"
+ },
+ {
+  "task_id": "ir5",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "kiln_firing_schedule",
+    "description": "Build a firing schedule (ramp rates and holds) for a ceramics kiln.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cone": {
+       "type": "integer",
+       "description": "Target pyrometric cone number, e.g. 6 or 10."
+      },
+      "clay_body": {
+       "type": "string",
+       "description": "Clay body being fired.",
+       "enum": [
+        "stoneware",
+        "porcelain",
+        "earthenware"
+       ]
+      },
+      "glaze_count": {
+       "type": "integer",
+       "description": "Number of glaze layers on the pieces.",
+       "default": 1
+      }
+     },
+     "required": [
+      "cone",
+      "clay_body"
+     ]
+    }
+   }
+  ],
+  "query": "Recommend a beginner pottery wheel under 400 dollars.",
+  "why_no_tool": "the tool makes firing schedules, not product picks"
+ },
+ {
+  "task_id": "ir6",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "tank_stocking_capacity",
+    "description": "Estimate how many fish of a given adult length an aquarium can hold.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "volume_liters": {
+       "type": "float",
+       "description": "Water volume of the tank in liters."
+      },
+      "fish_length_cm": {
+       "type": "float",
+       "description": "Adult body length of one fish in centimeters."
+      },
+      "planted": {
+       "type": "boolean",
+       "description": "Whether the tank is heavily planted.",
+       "default": false
+      }
+     },
+     "required": [
+      "volume_liters",
+      "fish_length_cm"
+     ]
+    }
+   }
+  ],
+  "query": "What water temperature do neon tetras prefer?",
+  "why_no_tool": "the tool estimates stocking, not species care"
+ },
+ {
+  "task_id": "ir7",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "cadence_to_speed",
+    "description": "Convert pedalling cadence and gearing into road speed in km/h.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "chainring_teeth": {
+       "type": "integer",
+       "description": "Teeth on the front chainring."
+      },
+      "cog_teeth": {
+       "type": "integer",
+       "description": "Teeth on the rear cog."
+      },
+      "cadence_rpm": {
+       "type": "integer",
+       "description": "Pedal revolutions per minute."
+      },
+      "wheel_circumference_mm": {
+       "type": "integer",
+       "description": "Wheel circumference in millimeters.",
+       "default": 2105
+      }
+     },
+     "required": [
+      "chainring_teeth",
+      "cog_teeth",
+      "cadence_rpm"
+     ]
+    }
+   }
+  ],
+  "query": "How do I stop my bike chain from squeaking?",
+  "why_no_tool": "the tool converts cadence to speed, not maintenance"
+ },
+ {
+  "task_id": "ir8",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "starter_feed_amounts",
+    "description": "Compute flour and water amounts to feed a sourdough starter at a feeding ratio.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "starter_grams": {
+       "type": "float",
+       "description": "Grams of starter kept."
+      },
+      "ratio": {
+       "type": "string",
+       "description": "Feeding ratio starter:flour:water, e.g. '1:2:2'."
+      },
+      "flour": {
+       "type": "string",
+       "description": "Flour used for the feed.",
+       "enum": [
+        "white",
+        "whole wheat",
+        "rye"
+       ],
+       "default": "white"
+      }
+     },
+     "required": [
+      "starter_grams",
+      "ratio"
+     ]
+    }
+   }
+  ],
+  "query": "Why does my sourdough starter smell like nail polish?",
+  "why_no_tool": "the tool computes feed amounts, not troubleshooting"
+ },
+ {
+  "task_id": "ir9",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "moon_phase_on",
+    "description": "Moon phase and illuminated fraction on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "hemisphere": {
+       "type": "string",
+       "description": "Observer hemisphere.",
+       "enum": [
+        "north",
+        "south"
+       ],
+       "default": "north"
+      }
+     },
+     "required": [
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "When is the next total solar eclipse visible from Spain?",
+  "why_no_tool": "the tool gives moon phases, not eclipse paths"
+ },
+ {
+  "task_id": "ir10",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "weighted_grade",
+    "description": "Weighted average of scores; weights are relative and need not sum to 1.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "scores": {
+       "type": "array",
+       "description": "Scores in whole percent points.",
+       "items": {
+        "type": "integer"
+       }
+      },
+      "weights": {
+       "type": "array",
+       "description": "Weight of each score, same order.",
+       "items": {
+        "type": "float"
+       }
+      }
+     },
+     "required": [
+      "scores",
+      "weights"
+     ]
+    }
+   }
+  ],
+  "query": "What score do I need to pass the Ohio bar exam?",
+  "why_no_tool": "the tool averages given scores, it has no exam rules"
+ },
+ {
+  "task_id": "ir11",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "loan_payoff_months",
+    "description": "Months needed to pay off a balance with a fixed monthly payment.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "balance": {
+       "type": "float",
+       "description": "Current balance."
+      },
+      "apr_pct": {
+       "type": "float",
+       "description": "Annual percentage rate."
+      },
+      "monthly_payment": {
+       "type": "float",
+       "description": "Fixed monthly payment."
+      }
+     },
+     "required": [
+      "balance",
+      "apr_pct",
+      "monthly_payment"
+     ]
+    }
+   }
+  ],
+  "query": "What is the current US prime interest rate?",
+  "why_no_tool": "the tool computes payoff months, it has no market rates"
+ },
+ {
+  "task_id": "ir12",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "frost_date_lookup",
+    "description": "Average last spring frost and first autumn frost dates for a postal code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "postal_code": {
+       "type": "string",
+       "description": "Postal or ZIP code."
+      },
+      "country": {
+       "type": "string",
+       "description": "Two-letter country code.",
+       "default": "US"
+      }
+     },
+     "required": [
+      "postal_code"
+     ]
+    }
+   }
+  ],
+  "query": "Is December too late to plant tulip bulbs?",
+  "why_no_tool": "the tool gives frost dates for a postal code, not planting advice"
+ },
+ {
+  "task_id": "ir13",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "seed_spacing_plan",
+    "description": "Plan how many plants of a crop fit in a rectangular garden bed.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "crop": {
+       "type": "string",
+       "description": "Crop name, e.g. 'carrot'."
+      },
+      "bed_length_cm": {
+       "type": "integer",
+       "description": "Bed length in centimeters."
+      },
+      "bed_width_cm": {
+       "type": "integer",
+       "description": "Bed width in centimeters."
+      }
+     },
+     "required": [
+      "crop",
+      "bed_length_cm",
+      "bed_width_cm"
+     ]
+    }
+   }
+  ],
+  "query": "Which vegetables grow well next to tomatoes?",
+  "why_no_tool": "the tool plans spacing, not companion planting"
+ },
+ {
+  "task_id": "ir14",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "brew_ratio_calc",
+    "description": "Water needed for a coffee dose with a standard brew ratio for the method.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "coffee_grams": {
+       "type": "float",
+       "description": "Ground coffee in grams."
+      },
+      "method": {
+       "type": "string",
+       "description": "Brewing method.",
+       "enum": [
+        "pour over",
+        "french press",
+        "espresso",
+        "cold brew"
+       ]
+      }
+     },
+     "required": [
+      "coffee_grams",
+      "method"
+     ]
+    }
+   }
+  ],
+  "query": "How much caffeine is in one shot of espresso?",
+  "why_no_tool": "the tool gives brew water, not caffeine content"
+ },
+ {
+  "task_id": "ir15",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "rainwater_harvest_volume",
+    "description": "Liters of rainwater a roof collects from one rainfall.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "roof_area_m2": {
+       "type": "float",
+       "description": "Roof catchment area in square meters."
+      },
+      "rainfall_mm": {
+       "type": "float",
+       "description": "Rainfall in millimeters."
+      },
+      "runoff_coefficient": {
+       "type": "float",
+       "description": "Share of rain that runs off the roof (0-1).",
+       "default": 0.85
+      }
+     },
+     "required": [
+      "roof_area_m2",
+      "rainfall_mm"
+     ]
+    }
+   }
+  ],
+  "query": "Is collected rainwater safe to drink unfiltered?",
+  "why_no_tool": "the tool estimates volume, not water safety"
+ },
+ {
+  "task_id": "ir16",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "tile_count_estimate",
+    "description": "Number of square floor tiles needed for a rectangular floor, including waste.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "floor_length_m": {
+       "type": "float",
+       "description": "Floor length in meters."
+      },
+      "floor_width_m": {
+       "type": "float",
+       "description": "Floor width in meters."
+      },
+      "tile_cm": {
+       "type": "integer",
+       "description": "Side of one square tile in centimeters."
+      },
+      "waste_pct": {
+       "type": "float",
+       "description": "Extra tiles for cuts and breakage, percent.",
+       "default": 10.0
+      }
+     },
+     "required": [
+      "floor_length_m",
+      "floor_width_m",
+      "tile_cm"
+     ]
+    }
+   }
+  ],
+  "query": "What grout color hides dirt best?",
+  "why_no_tool": "the tool counts tiles, not design advice"
+ },
+ {
+  "task_id": "ir17",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "paint_cans_needed",
+    "description": "Number of paint cans needed to cover a wall area.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "wall_area_m2": {
+       "type": "float",
+       "description": "Total wall area in square meters."
+      },
+      "coats": {
+       "type": "integer",
+       "description": "Number of coats.",
+       "default": 2
+      },
+      "coverage_m2_per_liter": {
+       "type": "float",
+       "description": "Coverage of the paint in m2 per liter.",
+       "default": 10.0
+      },
+      "can_size_liters": {
+       "type": "float",
+       "description": "Size of one can in liters.",
+       "default": 2.5
+      }
+     },
+     "required": [
+      "wall_area_m2"
+     ]
+    }
+   }
+  ],
+  "query": "How long should paint dry between coats?",
+  "why_no_tool": "the tool counts cans, not drying times"
+ },
+ {
+  "task_id": "ir18",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "parcel_rate_quote",
+    "description": "Quote the shipping price of a parcel.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "weight_kg": {
+       "type": "float",
+       "description": "Parcel weight in kilograms."
+      },
+      "length_cm": {
+       "type": "integer",
+       "description": "Length in centimeters."
+      },
+      "width_cm": {
+       "type": "integer",
+       "description": "Width in centimeters."
+      },
+      "height_cm": {
+       "type": "integer",
+       "description": "Height in centimeters."
+      },
+      "destination_country": {
+       "type": "string",
+       "description": "Destination country name."
+      },
+      "service": {
+       "type": "string",
+       "description": "Shipping service level.",
+       "enum": [
+        "economy",
+        "express"
+       ],
+       "default": "economy"
+      }
+     },
+     "required": [
+      "weight_kg",
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "destination_country"
+     ]
+    }
+   }
+  ],
+  "query": "Where is my parcel LX449102837CN right now?",
+  "why_no_tool": "the tool quotes prices, it cannot track parcels"
+ },
+ {
+  "task_id": "ir19",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "trail_time_estimate",
+    "description": "Estimate hiking time for a trail from distance and total ascent.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "distance_km": {
+       "type": "float",
+       "description": "Trail distance in kilometers."
+      },
+      "ascent_m": {
+       "type": "integer",
+       "description": "Total ascent in meters."
+      },
+      "pace": {
+       "type": "string",
+       "description": "Walking pace.",
+       "enum": [
+        "relaxed",
+        "steady",
+        "fast"
+       ],
+       "default": "steady"
+      }
+     },
+     "required": [
+      "distance_km",
+      "ascent_m"
+     ]
+    }
+   }
+  ],
+  "query": "Are dogs allowed on trails in Zion National Park?",
+  "why_no_tool": "the tool estimates hiking time, not park rules"
+ },
+ {
+  "task_id": "ir20",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "commute_emissions",
+    "description": "Weekly CO2 emissions of a commute in kilograms.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "mode": {
+       "type": "string",
+       "description": "Transport mode.",
+       "enum": [
+        "car",
+        "bus",
+        "train",
+        "ebike"
+       ]
+      },
+      "km_per_day": {
+       "type": "float",
+       "description": "Round-trip distance per day in kilometers."
+      },
+      "days_per_week": {
+       "type": "integer",
+       "description": "Commuting days per week.",
+       "default": 5
+      }
+     },
+     "required": [
+      "mode",
+      "km_per_day"
+     ]
+    }
+   }
+  ],
+  "query": "Is a hybrid or a diesel car cheaper to insure?",
+  "why_no_tool": "the tool estimates emissions, not insurance"
+ },
+ {
+  "task_id": "ir21",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "scale_ingredient",
+    "description": "Scale one recipe ingredient from one number of servings to another.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "amount": {
+       "type": "float",
+       "description": "Amount in the original recipe."
+      },
+      "unit": {
+       "type": "string",
+       "description": "Unit of the amount, e.g. 'g', 'cup', 'tbsp'."
+      },
+      "servings_from": {
+       "type": "integer",
+       "description": "Servings the recipe is written for."
+      },
+      "servings_to": {
+       "type": "integer",
+       "description": "Servings wanted."
+      }
+     },
+     "required": [
+      "amount",
+      "unit",
+      "servings_from",
+      "servings_to"
+     ]
+    }
+   }
+  ],
+  "query": "What can I use instead of buttermilk in pancakes?",
+  "why_no_tool": "the tool scales amounts, not substitutions"
+ },
+ {
+  "task_id": "ir22",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "transpose_chords",
+    "description": "Transpose a chord progression by a number of semitones.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "chords": {
+       "type": "array",
+       "description": "Chord symbols in order, e.g. ['Am', 'F', 'C', 'G'].",
+       "items": {
+        "type": "string"
+       }
+      },
+      "semitones": {
+       "type": "integer",
+       "description": "Semitones to shift; negative shifts down."
+      },
+      "prefer_flats": {
+       "type": "boolean",
+       "description": "Spell accidentals with flats instead of sharps.",
+       "default": false
+      }
+     },
+     "required": [
+      "chords",
+      "semitones"
+     ]
+    }
+   }
+  ],
+  "query": "What key was Hallelujah by Leonard Cohen written in?",
+  "why_no_tool": "the tool transposes given chords, it has no song data"
+ },
+ {
+  "task_id": "ir23",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "sleep_cycle_wake_times",
+    "description": "Suggested wake-up times after whole 90-minute sleep cycles.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bedtime": {
+       "type": "string",
+       "description": "Time you fall asleep, HH:MM 24h."
+      },
+      "cycles": {
+       "type": "integer",
+       "description": "Number of sleep cycles.",
+       "default": 5
+      }
+     },
+     "required": [
+      "bedtime"
+     ]
+    }
+   }
+  ],
+  "query": "Why do I keep waking up at 3 am?",
+  "why_no_tool": "the tool suggests wake times, not sleep diagnosis"
+ },
+ {
+  "task_id": "ir24",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "knit_gauge_stitches",
+    "description": "Stitches to cast on for a target width at a measured gauge.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "target_width_cm": {
+       "type": "float",
+       "description": "Finished width in centimeters."
+      },
+      "stitches_per_10cm": {
+       "type": "float",
+       "description": "Measured gauge: stitches per 10 cm."
+      }
+     },
+     "required": [
+      "target_width_cm",
+      "stitches_per_10cm"
+     ]
+    }
+   }
+  ],
+  "query": "How do I fix a dropped stitch three rows down?",
+  "why_no_tool": "the tool computes cast-on counts, not repair steps"
+ },
+ {
+  "task_id": "ir25",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "dew_point_from_reading",
+    "description": "Dew point from air temperature and relative humidity (Magnus formula).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "temp_c": {
+       "type": "float",
+       "description": "Air temperature in Celsius."
+      },
+      "relative_humidity_pct": {
+       "type": "float",
+       "description": "Relative humidity in percent."
+      }
+     },
+     "required": [
+      "temp_c",
+      "relative_humidity_pct"
+     ]
+    }
+   }
+  ],
+  "query": "What will the humidity be in Lisbon tomorrow?",
+  "why_no_tool": "the tool computes dew point from a reading, not forecasts"
+ },
+ {
+  "task_id": "ir26",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "caffeine_half_life_left",
+    "description": "Caffeine still in the body after some hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "mg": {
+       "type": "float",
+       "description": "Caffeine taken, in milligrams."
+      },
+      "hours_elapsed": {
+       "type": "float",
+       "description": "Hours since it was taken."
+      },
+      "half_life_h": {
+       "type": "float",
+       "description": "Caffeine half-life in hours.",
+       "default": 5.0
+      }
+     },
+     "required": [
+      "mg",
+      "hours_elapsed"
+     ]
+    }
+   }
+  ],
+  "query": "Is green tea healthier than black tea?",
+  "why_no_tool": "the tool computes caffeine left, not health comparisons"
+ },
+ {
+  "task_id": "li1",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   }
+  ],
+  "query": "hey there!",
+  "why_no_tool": "greeting, nothing to do"
+ },
+ {
+  "task_id": "li2",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   }
+  ],
+  "query": "thanks, that's all for now",
+  "why_no_tool": "closing remark"
+ },
+ {
+  "task_id": "li3",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "bank.freeze_card",
+    "description": "Temporarily freezes a debit or credit card so new purchases are declined.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_last4": {
+       "type": "string",
+       "description": "Last four digits of the card."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the card is frozen.",
+       "enum": [
+        "lost",
+        "stolen",
+        "travel",
+        "other"
+       ]
+      }
+     },
+     "required": [
+      "card_last4",
+      "reason"
+     ]
+    }
+   }
+  ],
+  "query": "which river runs through ulaanbaatar?",
+  "why_no_tool": "general knowledge"
+ },
+ {
+  "task_id": "li4",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   }
+  ],
+  "query": "got any penguin puns for my niece's birthday card?",
+  "why_no_tool": "chit-chat"
+ },
+ {
+  "task_id": "li5",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "pharmacy.refill_request",
+    "description": "Requests a refill of a prescription for pickup at a pharmacy store.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rx_number": {
+       "type": "string",
+       "description": "Prescription number printed on the label."
+      },
+      "pickup_store": {
+       "type": "string",
+       "description": "Store name or number for pickup."
+      }
+     },
+     "required": [
+      "rx_number",
+      "pickup_store"
+     ]
+    }
+   }
+  ],
+  "query": "what are common side effects of ibuprofen?",
+  "why_no_tool": "medical information, not a refill"
+ },
+ {
+  "task_id": "li6",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "fit.log_session",
+    "description": "Logs a workout session in the fitness tracker.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "activity": {
+       "type": "string",
+       "description": "Activity, e.g. 'rowing'."
+      },
+      "minutes": {
+       "type": "integer",
+       "description": "Duration in minutes."
+      },
+      "intensity": {
+       "type": "string",
+       "description": "Perceived intensity.",
+       "enum": [
+        "light",
+        "moderate",
+        "hard"
+       ],
+       "default": "moderate"
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "activity",
+      "minutes"
+     ]
+    }
+   }
+  ],
+  "query": "how many calories in an avocado",
+  "why_no_tool": "nutrition fact, the tool only logs workouts"
+ },
+ {
+  "task_id": "li7",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "cinema.showtimes",
+    "description": "Lists showtimes of a film at one cinema on a date, with showtime ids.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cinema": {
+       "type": "string",
+       "description": "Cinema name."
+      },
+      "film": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "cinema",
+      "film",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "who directed the movie Arrival",
+  "why_no_tool": "film trivia"
+ },
+ {
+  "task_id": "li8",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "events.rsvp",
+    "description": "Registers an attendee for a community event using the event code from the invitation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "event_code": {
+       "type": "string",
+       "description": "Event code, e.g. 'GLN-442'."
+      },
+      "attendee_name": {
+       "type": "string",
+       "description": "Name of the attendee."
+      },
+      "plus_ones": {
+       "type": "integer",
+       "description": "Additional guests.",
+       "default": 0
+      },
+      "dietary_note": {
+       "type": "string",
+       "description": "Dietary requirement, if any.",
+       "default": ""
+      }
+     },
+     "required": [
+      "event_code",
+      "attendee_name"
+     ]
+    }
+   }
+  ],
+  "query": "write a haiku about autumn rain",
+  "why_no_tool": "creative writing"
+ },
+ {
+  "task_id": "li9",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "travel.hotel_hold",
+    "description": "Places a 24-hour hold on a hotel room in a city (cheapest available).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date YYYY-MM-DD."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests.",
+       "default": 1
+      }
+     },
+     "required": [
+      "city",
+      "check_in",
+      "nights"
+     ]
+    }
+   }
+  ],
+  "query": "how do you say thank you in korean",
+  "why_no_tool": "translation"
+ },
+ {
+  "task_id": "li10",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "park.reserve_spot",
+    "description": "Reserves a parking spot in a city garage for a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "garage": {
+       "type": "string",
+       "description": "Garage name."
+      },
+      "plate": {
+       "type": "string",
+       "description": "Vehicle license plate."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Number of hours."
+      }
+     },
+     "required": [
+      "garage",
+      "plate",
+      "start_time",
+      "hours"
+     ]
+    }
+   }
+  ],
+  "query": "can I park in front of a fire hydrant for 5 minutes?",
+  "why_no_tool": "legal question, not a reservation"
+ },
+ {
+  "task_id": "li11",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "it.check_license_seats",
+    "description": "Shows how many license seats of a software product are assigned and free.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "product": {
+       "type": "string",
+       "description": "Product name as in the license catalog."
+      }
+     },
+     "required": [
+      "product"
+     ]
+    }
+   }
+  ],
+  "query": "what's 17 times 23",
+  "why_no_tool": "arithmetic, not license seats"
+ },
+ {
+  "task_id": "li12",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "pharmacy.store_hours",
+    "description": "Opening hours of a pharmacy store today and this week.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "store": {
+       "type": "string",
+       "description": "Store name or number."
+      }
+     },
+     "required": [
+      "store"
+     ]
+    }
+   }
+  ],
+  "query": "good morning! how's your day going?",
+  "why_no_tool": "small talk"
+ },
+ {
+  "task_id": "li13",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "it.open_ticket",
+    "description": "Opens an IT helpdesk ticket and returns its number.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "One-line description of the problem."
+      },
+      "category": {
+       "type": "string",
+       "description": "Ticket category.",
+       "enum": [
+        "hardware",
+        "software",
+        "access",
+        "network"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "description": "Ticket priority.",
+       "enum": [
+        "low",
+        "normal",
+        "high"
+       ],
+       "default": "normal"
+      }
+     },
+     "required": [
+      "summary",
+      "category"
+     ]
+    }
+   }
+  ],
+  "query": "explain what DNS is in simple words",
+  "why_no_tool": "explanation, not a ticket"
+ },
+ {
+  "task_id": "li14",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "fit.weekly_summary",
+    "description": "Returns total minutes, sessions and calories for the week starting on a Monday.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "week_start": {
+       "type": "string",
+       "description": "Monday of the week, YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "week_start"
+     ]
+    }
+   }
+  ],
+  "query": "recommend a podcast about ancient history",
+  "why_no_tool": "recommendation"
+ },
+ {
+  "task_id": "li15",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "bank.transfer_funds",
+    "description": "Moves money between two of the customer's own accounts immediately.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_account": {
+       "type": "string",
+       "description": "Source account nickname or number."
+      },
+      "to_account": {
+       "type": "string",
+       "description": "Destination account nickname or number."
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in the account currency."
+      },
+      "memo": {
+       "type": "string",
+       "description": "Optional note on the transfer.",
+       "default": ""
+      }
+     },
+     "required": [
+      "from_account",
+      "to_account",
+      "amount"
+     ]
+    }
+   },
+   {
+    "name": "bank.list_transactions",
+    "description": "Lists transactions on an account between two dates, optionally above a minimum amount.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account": {
+       "type": "string",
+       "description": "Account nickname or number."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "Start date YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "End date YYYY-MM-DD."
+      },
+      "min_amount": {
+       "type": "float",
+       "description": "Only transactions at least this large.",
+       "default": 0.0
+      }
+     },
+     "required": [
+      "account",
+      "start_date",
+      "end_date"
+     ]
+    }
+   }
+  ],
+  "query": "what's a good savings interest rate these days?",
+  "why_no_tool": "market information"
+ },
+ {
+  "task_id": "li16",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "travel.train_search",
+    "description": "Searches intercity train connections on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_city": {
+       "type": "string",
+       "description": "Departure city."
+      },
+      "to_city": {
+       "type": "string",
+       "description": "Arrival city."
+      },
+      "date": {
+       "type": "string",
+       "description": "Travel date YYYY-MM-DD."
+      },
+      "depart_after": {
+       "type": "string",
+       "description": "Earliest departure HH:MM.",
+       "default": "00:00"
+      },
+      "fare_class": {
+       "type": "string",
+       "description": "Fare class.",
+       "enum": [
+        "standard",
+        "first"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "from_city",
+      "to_city",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "travel.hotel_hold",
+    "description": "Places a 24-hour hold on a hotel room in a city (cheapest available).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date YYYY-MM-DD."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests.",
+       "default": 1
+      }
+     },
+     "required": [
+      "city",
+      "check_in",
+      "nights"
+     ]
+    }
+   }
+  ],
+  "query": "best time of year to visit iceland?",
+  "why_no_tool": "travel advice"
+ },
+ {
+  "task_id": "li17",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "dining.allergen_check",
+    "description": "Checks a partner restaurant's ingredient sheet for an allergen in one dish.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "dish": {
+       "type": "string",
+       "description": "Dish name as on the menu."
+      },
+      "allergen": {
+       "type": "string",
+       "description": "Allergen to check, e.g. 'sesame'."
+      }
+     },
+     "required": [
+      "venue",
+      "dish",
+      "allergen"
+     ]
+    }
+   },
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   }
+  ],
+  "query": "give me a recipe for vegan lasagna",
+  "why_no_tool": "recipe"
+ },
+ {
+  "task_id": "li18",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   },
+   {
+    "name": "hr.submit_leave",
+    "description": "Files a leave request for an employee in the HR portal. The manager gets a notification for approval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "First day of leave, YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "Last day of leave, YYYY-MM-DD."
+      },
+      "leave_type": {
+       "type": "string",
+       "description": "Kind of leave.",
+       "enum": [
+        "vacation",
+        "sick",
+        "unpaid"
+       ]
+      }
+     },
+     "required": [
+      "employee_id",
+      "start_date",
+      "end_date",
+      "leave_type"
+     ]
+    }
+   },
+   {
+    "name": "hr.find_colleague",
+    "description": "Searches the company directory for a colleague by name; returns title, desk location and contact.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Full or partial name."
+      },
+      "department": {
+       "type": "string",
+       "description": "Optional department filter.",
+       "default": ""
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   },
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   },
+   {
+    "name": "it.open_ticket",
+    "description": "Opens an IT helpdesk ticket and returns its number.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "One-line description of the problem."
+      },
+      "category": {
+       "type": "string",
+       "description": "Ticket category.",
+       "enum": [
+        "hardware",
+        "software",
+        "access",
+        "network"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "description": "Ticket priority.",
+       "enum": [
+        "low",
+        "normal",
+        "high"
+       ],
+       "default": "normal"
+      }
+     },
+     "required": [
+      "summary",
+      "category"
+     ]
+    }
+   }
+  ],
+  "query": "how should I ask my manager for a raise?",
+  "why_no_tool": "career advice"
+ },
+ {
+  "task_id": "li19",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   },
+   {
+    "name": "dining.allergen_check",
+    "description": "Checks a partner restaurant's ingredient sheet for an allergen in one dish.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "dish": {
+       "type": "string",
+       "description": "Dish name as on the menu."
+      },
+      "allergen": {
+       "type": "string",
+       "description": "Allergen to check, e.g. 'sesame'."
+      }
+     },
+     "required": [
+      "venue",
+      "dish",
+      "allergen"
+     ]
+    }
+   },
+   {
+    "name": "events.rsvp",
+    "description": "Registers an attendee for a community event using the event code from the invitation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "event_code": {
+       "type": "string",
+       "description": "Event code, e.g. 'GLN-442'."
+      },
+      "attendee_name": {
+       "type": "string",
+       "description": "Name of the attendee."
+      },
+      "plus_ones": {
+       "type": "integer",
+       "description": "Additional guests.",
+       "default": 0
+      },
+      "dietary_note": {
+       "type": "string",
+       "description": "Dietary requirement, if any.",
+       "default": ""
+      }
+     },
+     "required": [
+      "event_code",
+      "attendee_name"
+     ]
+    }
+   },
+   {
+    "name": "park.reserve_spot",
+    "description": "Reserves a parking spot in a city garage for a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "garage": {
+       "type": "string",
+       "description": "Garage name."
+      },
+      "plate": {
+       "type": "string",
+       "description": "Vehicle license plate."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Number of hours."
+      }
+     },
+     "required": [
+      "garage",
+      "plate",
+      "start_time",
+      "hours"
+     ]
+    }
+   },
+   {
+    "name": "cinema.showtimes",
+    "description": "Lists showtimes of a film at one cinema on a date, with showtime ids.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cinema": {
+       "type": "string",
+       "description": "Cinema name."
+      },
+      "film": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "cinema",
+      "film",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "ok cool",
+  "why_no_tool": "acknowledgement"
+ },
+ {
+  "task_id": "li20",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "bank.transfer_funds",
+    "description": "Moves money between two of the customer's own accounts immediately.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_account": {
+       "type": "string",
+       "description": "Source account nickname or number."
+      },
+      "to_account": {
+       "type": "string",
+       "description": "Destination account nickname or number."
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in the account currency."
+      },
+      "memo": {
+       "type": "string",
+       "description": "Optional note on the transfer.",
+       "default": ""
+      }
+     },
+     "required": [
+      "from_account",
+      "to_account",
+      "amount"
+     ]
+    }
+   },
+   {
+    "name": "bank.freeze_card",
+    "description": "Temporarily freezes a debit or credit card so new purchases are declined.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_last4": {
+       "type": "string",
+       "description": "Last four digits of the card."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the card is frozen.",
+       "enum": [
+        "lost",
+        "stolen",
+        "travel",
+        "other"
+       ]
+      }
+     },
+     "required": [
+      "card_last4",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "bank.list_transactions",
+    "description": "Lists transactions on an account between two dates, optionally above a minimum amount.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account": {
+       "type": "string",
+       "description": "Account nickname or number."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "Start date YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "End date YYYY-MM-DD."
+      },
+      "min_amount": {
+       "type": "float",
+       "description": "Only transactions at least this large.",
+       "default": 0.0
+      }
+     },
+     "required": [
+      "account",
+      "start_date",
+      "end_date"
+     ]
+    }
+   },
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   },
+   {
+    "name": "hr.submit_leave",
+    "description": "Files a leave request for an employee in the HR portal. The manager gets a notification for approval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "First day of leave, YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "Last day of leave, YYYY-MM-DD."
+      },
+      "leave_type": {
+       "type": "string",
+       "description": "Kind of leave.",
+       "enum": [
+        "vacation",
+        "sick",
+        "unpaid"
+       ]
+      }
+     },
+     "required": [
+      "employee_id",
+      "start_date",
+      "end_date",
+      "leave_type"
+     ]
+    }
+   }
+  ],
+  "query": "summarize the plot of Hamlet in two sentences",
+  "why_no_tool": "literature summary"
+ },
+ {
+  "task_id": "li21",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "travel.train_search",
+    "description": "Searches intercity train connections on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_city": {
+       "type": "string",
+       "description": "Departure city."
+      },
+      "to_city": {
+       "type": "string",
+       "description": "Arrival city."
+      },
+      "date": {
+       "type": "string",
+       "description": "Travel date YYYY-MM-DD."
+      },
+      "depart_after": {
+       "type": "string",
+       "description": "Earliest departure HH:MM.",
+       "default": "00:00"
+      },
+      "fare_class": {
+       "type": "string",
+       "description": "Fare class.",
+       "enum": [
+        "standard",
+        "first"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "from_city",
+      "to_city",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "travel.hotel_hold",
+    "description": "Places a 24-hour hold on a hotel room in a city (cheapest available).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date YYYY-MM-DD."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests.",
+       "default": 1
+      }
+     },
+     "required": [
+      "city",
+      "check_in",
+      "nights"
+     ]
+    }
+   },
+   {
+    "name": "park.reserve_spot",
+    "description": "Reserves a parking spot in a city garage for a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "garage": {
+       "type": "string",
+       "description": "Garage name."
+      },
+      "plate": {
+       "type": "string",
+       "description": "Vehicle license plate."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Number of hours."
+      }
+     },
+     "required": [
+      "garage",
+      "plate",
+      "start_time",
+      "hours"
+     ]
+    }
+   },
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   },
+   {
+    "name": "cinema.showtimes",
+    "description": "Lists showtimes of a film at one cinema on a date, with showtime ids.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cinema": {
+       "type": "string",
+       "description": "Cinema name."
+      },
+      "film": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "cinema",
+      "film",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "events.rsvp",
+    "description": "Registers an attendee for a community event using the event code from the invitation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "event_code": {
+       "type": "string",
+       "description": "Event code, e.g. 'GLN-442'."
+      },
+      "attendee_name": {
+       "type": "string",
+       "description": "Name of the attendee."
+      },
+      "plus_ones": {
+       "type": "integer",
+       "description": "Additional guests.",
+       "default": 0
+      },
+      "dietary_note": {
+       "type": "string",
+       "description": "Dietary requirement, if any.",
+       "default": ""
+      }
+     },
+     "required": [
+      "event_code",
+      "attendee_name"
+     ]
+    }
+   }
+  ],
+  "query": "what's the weather in bristol right now",
+  "why_no_tool": "no weather tool"
+ },
+ {
+  "task_id": "li22",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "fit.log_session",
+    "description": "Logs a workout session in the fitness tracker.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "activity": {
+       "type": "string",
+       "description": "Activity, e.g. 'rowing'."
+      },
+      "minutes": {
+       "type": "integer",
+       "description": "Duration in minutes."
+      },
+      "intensity": {
+       "type": "string",
+       "description": "Perceived intensity.",
+       "enum": [
+        "light",
+        "moderate",
+        "hard"
+       ],
+       "default": "moderate"
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "activity",
+      "minutes"
+     ]
+    }
+   },
+   {
+    "name": "fit.weekly_summary",
+    "description": "Returns total minutes, sessions and calories for the week starting on a Monday.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "week_start": {
+       "type": "string",
+       "description": "Monday of the week, YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "week_start"
+     ]
+    }
+   },
+   {
+    "name": "pharmacy.refill_request",
+    "description": "Requests a refill of a prescription for pickup at a pharmacy store.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rx_number": {
+       "type": "string",
+       "description": "Prescription number printed on the label."
+      },
+      "pickup_store": {
+       "type": "string",
+       "description": "Store name or number for pickup."
+      }
+     },
+     "required": [
+      "rx_number",
+      "pickup_store"
+     ]
+    }
+   },
+   {
+    "name": "pharmacy.store_hours",
+    "description": "Opening hours of a pharmacy store today and this week.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "store": {
+       "type": "string",
+       "description": "Store name or number."
+      }
+     },
+     "required": [
+      "store"
+     ]
+    }
+   },
+   {
+    "name": "vet.book_visit",
+    "description": "Books an appointment at a veterinary clinic.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pet_name": {
+       "type": "string",
+       "description": "Pet's name."
+      },
+      "clinic": {
+       "type": "string",
+       "description": "Clinic name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Reason for the visit."
+      }
+     },
+     "required": [
+      "pet_name",
+      "clinic",
+      "date",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   }
+  ],
+  "query": "which cat breeds shed the least?",
+  "why_no_tool": "pet trivia, not a booking"
+ },
+ {
+  "task_id": "li23",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   },
+   {
+    "name": "it.open_ticket",
+    "description": "Opens an IT helpdesk ticket and returns its number.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "One-line description of the problem."
+      },
+      "category": {
+       "type": "string",
+       "description": "Ticket category.",
+       "enum": [
+        "hardware",
+        "software",
+        "access",
+        "network"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "description": "Ticket priority.",
+       "enum": [
+        "low",
+        "normal",
+        "high"
+       ],
+       "default": "normal"
+      }
+     },
+     "required": [
+      "summary",
+      "category"
+     ]
+    }
+   },
+   {
+    "name": "it.check_license_seats",
+    "description": "Shows how many license seats of a software product are assigned and free.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "product": {
+       "type": "string",
+       "description": "Product name as in the license catalog."
+      }
+     },
+     "required": [
+      "product"
+     ]
+    }
+   },
+   {
+    "name": "print.submit_job",
+    "description": "Sends a file from the user's cloud drive to an office printer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "file_name": {
+       "type": "string",
+       "description": "File name in the cloud drive."
+      },
+      "printer": {
+       "type": "string",
+       "description": "Printer name, e.g. '3F-East'."
+      },
+      "options": {
+       "type": "dict",
+       "description": "Print options with keys 'copies' (integer) and 'duplex' (boolean).",
+       "properties": {
+        "copies": {
+         "type": "integer",
+         "description": "Number of copies."
+        },
+        "duplex": {
+         "type": "boolean",
+         "description": "Print on both sides."
+        }
+       }
+      }
+     },
+     "required": [
+      "file_name",
+      "printer",
+      "options"
+     ]
+    }
+   },
+   {
+    "name": "hr.find_colleague",
+    "description": "Searches the company directory for a colleague by name; returns title, desk location and contact.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Full or partial name."
+      },
+      "department": {
+       "type": "string",
+       "description": "Optional department filter.",
+       "default": ""
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   },
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   }
+  ],
+  "query": "translate 'good night' into portuguese",
+  "why_no_tool": "translation"
+ },
+ {
+  "task_id": "li24",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "bank.transfer_funds",
+    "description": "Moves money between two of the customer's own accounts immediately.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_account": {
+       "type": "string",
+       "description": "Source account nickname or number."
+      },
+      "to_account": {
+       "type": "string",
+       "description": "Destination account nickname or number."
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in the account currency."
+      },
+      "memo": {
+       "type": "string",
+       "description": "Optional note on the transfer.",
+       "default": ""
+      }
+     },
+     "required": [
+      "from_account",
+      "to_account",
+      "amount"
+     ]
+    }
+   },
+   {
+    "name": "bank.freeze_card",
+    "description": "Temporarily freezes a debit or credit card so new purchases are declined.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_last4": {
+       "type": "string",
+       "description": "Last four digits of the card."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the card is frozen.",
+       "enum": [
+        "lost",
+        "stolen",
+        "travel",
+        "other"
+       ]
+      }
+     },
+     "required": [
+      "card_last4",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "bank.list_transactions",
+    "description": "Lists transactions on an account between two dates, optionally above a minimum amount.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account": {
+       "type": "string",
+       "description": "Account nickname or number."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "Start date YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "End date YYYY-MM-DD."
+      },
+      "min_amount": {
+       "type": "float",
+       "description": "Only transactions at least this large.",
+       "default": 0.0
+      }
+     },
+     "required": [
+      "account",
+      "start_date",
+      "end_date"
+     ]
+    }
+   },
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   },
+   {
+    "name": "hr.submit_leave",
+    "description": "Files a leave request for an employee in the HR portal. The manager gets a notification for approval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "First day of leave, YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "Last day of leave, YYYY-MM-DD."
+      },
+      "leave_type": {
+       "type": "string",
+       "description": "Kind of leave.",
+       "enum": [
+        "vacation",
+        "sick",
+        "unpaid"
+       ]
+      }
+     },
+     "required": [
+      "employee_id",
+      "start_date",
+      "end_date",
+      "leave_type"
+     ]
+    }
+   },
+   {
+    "name": "hr.find_colleague",
+    "description": "Searches the company directory for a colleague by name; returns title, desk location and contact.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Full or partial name."
+      },
+      "department": {
+       "type": "string",
+       "description": "Optional department filter.",
+       "default": ""
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   },
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   },
+   {
+    "name": "it.open_ticket",
+    "description": "Opens an IT helpdesk ticket and returns its number.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "One-line description of the problem."
+      },
+      "category": {
+       "type": "string",
+       "description": "Ticket category.",
+       "enum": [
+        "hardware",
+        "software",
+        "access",
+        "network"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "description": "Ticket priority.",
+       "enum": [
+        "low",
+        "normal",
+        "high"
+       ],
+       "default": "normal"
+      }
+     },
+     "required": [
+      "summary",
+      "category"
+     ]
+    }
+   }
+  ],
+  "query": "can you recommend a good book on stoicism?",
+  "why_no_tool": "book recommendation"
+ },
+ {
+  "task_id": "li25",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   },
+   {
+    "name": "dining.allergen_check",
+    "description": "Checks a partner restaurant's ingredient sheet for an allergen in one dish.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "dish": {
+       "type": "string",
+       "description": "Dish name as on the menu."
+      },
+      "allergen": {
+       "type": "string",
+       "description": "Allergen to check, e.g. 'sesame'."
+      }
+     },
+     "required": [
+      "venue",
+      "dish",
+      "allergen"
+     ]
+    }
+   },
+   {
+    "name": "events.rsvp",
+    "description": "Registers an attendee for a community event using the event code from the invitation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "event_code": {
+       "type": "string",
+       "description": "Event code, e.g. 'GLN-442'."
+      },
+      "attendee_name": {
+       "type": "string",
+       "description": "Name of the attendee."
+      },
+      "plus_ones": {
+       "type": "integer",
+       "description": "Additional guests.",
+       "default": 0
+      },
+      "dietary_note": {
+       "type": "string",
+       "description": "Dietary requirement, if any.",
+       "default": ""
+      }
+     },
+     "required": [
+      "event_code",
+      "attendee_name"
+     ]
+    }
+   },
+   {
+    "name": "park.reserve_spot",
+    "description": "Reserves a parking spot in a city garage for a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "garage": {
+       "type": "string",
+       "description": "Garage name."
+      },
+      "plate": {
+       "type": "string",
+       "description": "Vehicle license plate."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Number of hours."
+      }
+     },
+     "required": [
+      "garage",
+      "plate",
+      "start_time",
+      "hours"
+     ]
+    }
+   },
+   {
+    "name": "cinema.showtimes",
+    "description": "Lists showtimes of a film at one cinema on a date, with showtime ids.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cinema": {
+       "type": "string",
+       "description": "Cinema name."
+      },
+      "film": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "cinema",
+      "film",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "travel.train_search",
+    "description": "Searches intercity train connections on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_city": {
+       "type": "string",
+       "description": "Departure city."
+      },
+      "to_city": {
+       "type": "string",
+       "description": "Arrival city."
+      },
+      "date": {
+       "type": "string",
+       "description": "Travel date YYYY-MM-DD."
+      },
+      "depart_after": {
+       "type": "string",
+       "description": "Earliest departure HH:MM.",
+       "default": "00:00"
+      },
+      "fare_class": {
+       "type": "string",
+       "description": "Fare class.",
+       "enum": [
+        "standard",
+        "first"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "from_city",
+      "to_city",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "travel.hotel_hold",
+    "description": "Places a 24-hour hold on a hotel room in a city (cheapest available).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date YYYY-MM-DD."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests.",
+       "default": 1
+      }
+     },
+     "required": [
+      "city",
+      "check_in",
+      "nights"
+     ]
+    }
+   },
+   {
+    "name": "cinema.buy_seats",
+    "description": "Buys specific seats for a showtime.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "showtime_id": {
+       "type": "string",
+       "description": "Showtime id from cinema.showtimes."
+      },
+      "seats": {
+       "type": "array",
+       "description": "Seat labels such as 'F7'.",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "showtime_id",
+      "seats"
+     ]
+    }
+   }
+  ],
+  "query": "how old is the eiffel tower?",
+  "why_no_tool": "general knowledge"
+ }
+]

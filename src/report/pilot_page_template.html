@@ -1,0 +1,366 @@
+<title>Pilot-200 Training Set</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~1080px), sticky section bar; same tokens as the BFCL Case Atlas so the project's pages read as one set.
+   Task types A/B/C/D get one semantic hue each, used for bars, tags and tabs only. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f4; --line:#dadfe7;
+  --fg:#18202c; --muted:#5b6678; --accent:#2f5bd3; --accent-soft:#e3eafc;
+  --ok:#1f7a4d; --ok-soft:#e1f3e9; --bad:#b4372f; --bad-soft:#fbe6e3; --warn:#8a5a00; --warn-soft:#fbf0d6;
+  --tA:#2f5bd3; --tB:#8a5a00; --tC:#1f7a4d; --tD:#8b3fb0; --on-t:#ffffff;
+  --code-bg:#f1f3f7;
+  --f-display:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --surface:#1a2029; --sunk:#151a22; --line:#2c3441;
+  --fg:#e5e9f0; --muted:#97a2b4; --accent:#8aa8ff; --accent-soft:#1f2a45;
+  --ok:#5fcf93; --ok-soft:#173326; --bad:#ff8a7f; --bad-soft:#3a1c1a; --warn:#f0c060; --warn-soft:#3a2f12;
+  --tA:#7f9dff; --tB:#e0b050; --tC:#5fcf93; --tD:#c89be0; --on-t:#10141a;
+  --code-bg:#11161d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --surface:#1a2029; --sunk:#151a22; --line:#2c3441;
+  --fg:#e5e9f0; --muted:#97a2b4; --accent:#8aa8ff; --accent-soft:#1f2a45;
+  --ok:#5fcf93; --ok-soft:#173326; --bad:#ff8a7f; --bad-soft:#3a1c1a; --warn:#f0c060; --warn-soft:#3a2f12;
+  --tA:#7f9dff; --tB:#e0b050; --tC:#5fcf93; --tD:#c89be0; --on-t:#10141a;
+  --code-bg:#11161d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.45rem;font-weight:650}
+h3{font-size:1.05rem;font-weight:600}
+h3 small{font-weight:400;color:var(--muted);font-size:.78rem;margin-left:6px}
+p{margin:0}
+.prose{max-width:70ch;display:grid;gap:10px}
+code,pre{font-family:var(--f-mono);font-size:.82rem}
+pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+:not(pre)>code{background:var(--code-bg);padding:1px 5px;border-radius:4px;border:1px solid var(--line);overflow-wrap:anywhere}
+a{color:var(--accent)}
+header.top{padding-block:36px 18px;display:grid;gap:10px}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{color:var(--muted);max-width:74ch}
+nav.sec{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;flex-wrap:wrap;padding-block:8px;margin-bottom:8px}
+nav.sec a{text-decoration:none;color:var(--fg);font-size:.85rem;padding:5px 10px;border-radius:6px}
+nav.sec a:hover,nav.sec a:focus-visible{background:var(--accent-soft);outline:none}
+section{padding-block:34px 8px;display:grid;gap:18px;scroll-margin-top:56px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.stat b{font-size:1.4rem;font-family:var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.82rem}
+.answer{background:var(--surface);border:1px solid var(--line);border-left:0;border-radius:10px;padding:14px 16px;display:grid;gap:8px}
+.answer ol{margin:0;padding-left:20px;display:grid;gap:5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.two,.three{grid-template-columns:1fr}}
+.small{font-size:.8rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.note{background:var(--warn-soft);border-radius:6px;padding:8px 11px;font-size:.86rem}
+.note b{color:var(--warn)}
+.good{background:var(--ok-soft);border-radius:6px;padding:8px 11px;font-size:.86rem}
+.good b{color:var(--ok)}
+ul.tight,ol.tight{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.88rem}
+/* tables */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{color:var(--muted)}
+tr:last-child td{border-bottom:0}
+tr.tot td{font-weight:600;background:var(--sunk)}
+tr.tr-A td:first-child{box-shadow:inset 3px 0 0 var(--tA)} tr.tr-B td:first-child{box-shadow:inset 3px 0 0 var(--tB)}
+tr.tr-C td:first-child{box-shadow:inset 3px 0 0 var(--tC)} tr.tr-D td:first-child{box-shadow:inset 3px 0 0 var(--tD)}
+.tg{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;font-size:.68rem;font-weight:700;color:var(--on-t)}
+.tA{background:var(--tA)} .tB{background:var(--tB)} .tC{background:var(--tC)} .tD{background:var(--tD)}
+/* stacked share bars */
+.bars{display:grid;gap:8px}
+.bl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:center;font-size:.82rem}
+@media (max-width:600px){.bl{grid-template-columns:1fr;gap:3px}}
+.stack{display:flex;height:26px;border-radius:5px;overflow:hidden;background:var(--sunk)}
+.seg{display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--on-t);font-size:.72rem;white-space:nowrap;overflow:hidden;min-width:0}
+.seg b{font-weight:600;padding:0 4px}
+.sA{background:var(--tA)} .sB{background:var(--tB)} .sC{background:var(--tC)} .sD{background:var(--tD)}
+/* histogram */
+.hist{display:flex;gap:6px;align-items:flex-end;height:130px;padding:8px 4px 0}
+.hb{flex:1;display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font-size:.72rem;color:var(--muted);min-width:0}
+.hb i{align-self:end;display:block;background:var(--accent);border-radius:3px 3px 0 0;min-height:1px}
+.hb em{font-style:normal;color:var(--fg);font-variant-numeric:tabular-nums}
+.hb.cut i{background:var(--bad)}
+/* pipeline svg */
+.flow{overflow-x:auto}
+.flow svg{display:block;min-width:820px;width:100%;height:auto}
+.flow text{font-family:var(--f-body);fill:var(--fg);font-size:13px}
+.flow .sub{fill:var(--muted);font-size:11px}
+.flow .bx{fill:var(--surface);stroke:var(--line)}
+.flow .bx.bf{fill:var(--accent-soft);stroke:var(--accent)}
+.flow .ln{stroke:var(--muted);fill:none;stroke-width:1.4}
+.flow .ln.bad{stroke:var(--bad);stroke-dasharray:4 3}
+.flow .ar{fill:var(--muted)} .flow .ar.bad{fill:var(--bad)}
+.flow .badt{fill:var(--bad);font-size:11px}
+/* sample rows */
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px}
+.tab{font:inherit;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center;font-weight:600;font-size:.86rem}
+.tab small{grid-column:2;font-weight:400;color:var(--muted);font-size:.7rem;font-family:var(--f-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab .tk{grid-row:span 2;width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-size:.75rem;color:var(--on-t)}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.panel{display:grid;gap:12px}
+.row-msgs{display:grid;gap:5px;max-height:620px;overflow-y:auto;padding-right:2px}
+.msg{font-family:var(--f-mono);font-size:.72rem;border-radius:6px;padding:6px 9px;overflow-wrap:anywhere;white-space:pre-wrap;border:1px solid var(--line);display:grid;gap:2px}
+.msg>span{font-family:var(--f-body);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;white-space:normal}
+.msg .cut{color:var(--muted);font-style:italic}
+.msg.sys{background:var(--sunk);color:var(--muted)}
+.msg.usr{background:var(--accent-soft)}
+.msg.tool{background:var(--sunk)}
+.msg.thk{background:var(--warn-soft);border-style:dashed}
+.msg.ast{background:var(--ok-soft);border-color:var(--ok)}
+details>summary{cursor:pointer;color:var(--muted);font-size:.82rem}
+details[open]>summary{margin-bottom:6px}
+.where{display:grid;gap:8px}
+.where .card h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 7px}
+.pill.kg{background:var(--accent);color:var(--surface)} .pill.rp{background:var(--tD);color:var(--on-t)} .pill.mac{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.cmd{display:grid;gap:6px}
+.cmd pre{font-size:.76rem}
+.btn{font:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:3px 9px;cursor:pointer;justify-self:start}
+.btn:hover{border-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.tab,.btn{transition:border-color .15s,background .15s}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">CS682 · Gemma 4 E2B · BFCL V4 · 2026-11-22</div>
+  <h1>Pilot-200 Training Set</h1>
+  <p class="lede">The training mix follows what the base model actually gets wrong. Of the 702 wrong test cases, 41.6% are type A, 25.5% B, 12.7% C and 20.2% D. This pilot builds {{N}} verified trajectories in that ratio. Each was written fresh by DeepSeek V4.1 Flash, run through BFCL's own prompt-mode loop, graded by BFCL's own checkers and leak-checked against all of BFCL V4. Each one becomes two SFT rows, thinking off and thinking on.</p>
+  <div class="stats">
+    <div class="stat"><b>702 / 301</b><span>wrong / right test cases (frozen w70 set); the 301 right ones are the regression check</span></div>
+    <div class="stat"><b>{{ROWS}} × 2</b><span>verified trajectories → call rows + think rows</span></div>
+    <div class="stat"><b>0</b><span>overlap rules fired on {{OV_CHECKED}} accepted rows (max TF-IDF {{TFIDF_MAX}})</span></div>
+    <div class="stat"><b>{{COST}}</b><span>teacher cost of the build ({{CALLS}} OpenRouter calls)</span></div>
+  </div>
+</header>
+
+<nav class="sec" aria-label="Sections">
+  <a href="#ratio">1 · Ratio</a>
+  <a href="#build">2 · How a row is made</a>
+  <a href="#overlap">3 · Overlap & relevance</a>
+  <a href="#samples">4 · Real rows</a>
+  <a href="#train">5 · Kaggle or RunPod</a>
+  <a href="#files">6 · Files</a>
+</nav>
+
+<section id="ratio">
+  <div class="prose">
+    <h2>1. The ratio comes from the wrong cases</h2>
+    <p>The task types differ in what a call does. In A the call is the answer. In B the right answer is no call. C calls run on live environments that change state. D calls change a memory store that outlives the session. Counting the 702 base-wrong items of the frozen test set by type gives the shares below. The 11-18 plan over-weighted C (25% of rows for 12.7% of errors) and under-weighted B (12% for 25.5%). The new mix follows the errors.</p>
+  </div>
+  <div class="card bars">{{BARS}}</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th class="num">Wrong in test</th><th class="num">Share</th><th class="num">Old 1,000 plan</th><th class="num">New 1,000</th><th class="num">Pilot</th><th class="num">Built</th></tr></thead>
+    <tbody>{{RATIO_TBL}}</tbody>
+  </table></div>
+  <div class="answer">
+    <h3>Answer: build a pilot of {{N}} tasks first, in the same ratio</h3>
+    <ol>
+      <li><b>{{N}} tasks = 20% of 1,000</b>, split per category by the same largest-remainder rule. Pilot 200 is a strict scale-down of the 1,000: A 84 · B 51 · C 25 · D 40.</li>
+      <li>Each task gives <b>two rows</b> with byte-identical calls: <code>sft_call.jsonl</code> (thinking off, as at test) and <code>sft_think.jsonl</code> (the teacher's thought before every step). That makes 2 × {{N}} rows, and two adapters to compare.</li>
+      <li>Within D, the 11-18 split is kept: {{MEM_SPLIT}} (W write a session, R read with search + retrieve, U recover from a full or duplicate store).</li>
+      <li>200 is enough to see whether the cheap fixes land: the one-list format (most parallel failures), abstaining on irrelevance, and searching memory before answering. The build cost {{COST}}, so the 1,000-row run can be planned from measured pass rates, costs and token counts.</li>
+    </ol>
+  </div>
+  <details><summary>Per-category numbers</summary>
+    <div class="tbl"><table>
+      <thead><tr><th>Category</th><th class="num">Wrong in test</th><th class="num">New 1,000</th><th class="num">Pilot</th><th class="num">Built</th></tr></thead>
+      <tbody>{{CAT_ROWS}}</tbody>
+    </table></div>
+    <p class="small" style="margin-top:8px">live_relevance has 1 wrong case, so it gets 0 pilot rows and 1 row in the 1,000. Each A row is already a must-call example, which balances the 51 abstain rows. The 301 base-right test items will show any over-refusal.</p>
+  </details>
+</section>
+
+<section id="build">
+  <div class="prose">
+    <h2>2. How a row is made</h2>
+    <p>Every step that touches the model reuses BFCL code. The teacher sits inside a subclass of BFCL's own <code>OpenAICompletionsHandler</code> in prompt mode, so it gets the same system prompt, function JSON, tool-result message and turn loop as E2B at test. Only the HTTP call goes to OpenRouter. The checker is BFCL's checker, run on our gold.</p>
+  </div>
+  <div class="flow card" style="padding:10px">
+    <svg viewBox="0 0 980 214" role="img" aria-label="Pipeline: teacher writes a task, leak check, gold validation for multi-turn, rollout through BFCL's prompt-mode loop, BFCL checker plus stricter rules, accept and render two variants; failures go back for a second attempt or a new task">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0,0L10,5L0,10z"/></marker>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar bad" d="M0,0L10,5L0,10z"/></marker>
+      </defs>
+      <rect class="bx" x="8" y="24" width="140" height="78" rx="8"/>
+      <text x="78" y="50" text-anchor="middle">Writer</text><text class="sub" x="78" y="68" text-anchor="middle">DeepSeek, thinking off</text><text class="sub" x="78" y="84" text-anchor="middle">shape + new domain</text>
+      <rect class="bx" x="176" y="24" width="140" height="78" rx="8"/>
+      <text x="246" y="50" text-anchor="middle">Leak check</text><text class="sub" x="246" y="68" text-anchor="middle">all BFCL V4 data</text><text class="sub" x="246" y="84" text-anchor="middle">name · params · 8-gram · TF-IDF</text>
+      <rect class="bx" x="344" y="24" width="140" height="78" rx="8"/>
+      <text x="414" y="50" text-anchor="middle">Gold validation</text><text class="sub" x="414" y="68" text-anchor="middle">C: gold path runs clean</text><text class="sub" x="414" y="84" text-anchor="middle">on a fresh env</text>
+      <rect class="bx bf" x="512" y="24" width="150" height="78" rx="8"/>
+      <text x="587" y="50" text-anchor="middle">Rollout</text><text class="sub" x="587" y="68" text-anchor="middle">BFCL prompt-mode loop</text><text class="sub" x="587" y="84" text-anchor="middle">teacher, thinking on</text>
+      <rect class="bx bf" x="690" y="24" width="140" height="78" rx="8"/>
+      <text x="760" y="50" text-anchor="middle">Verify</text><text class="sub" x="760" y="68" text-anchor="middle">BFCL checker on our gold</text><text class="sub" x="760" y="84" text-anchor="middle">+ stricter rules</text>
+      <rect class="bx" x="858" y="24" width="114" height="78" rx="8"/>
+      <text x="915" y="50" text-anchor="middle">Accept</text><text class="sub" x="915" y="68" text-anchor="middle">call row</text><text class="sub" x="915" y="84" text-anchor="middle">+ think row</text>
+      <path class="ln" d="M148 63H174" marker-end="url(#a1)"/><path class="ln" d="M316 63H342" marker-end="url(#a1)"/>
+      <path class="ln" d="M484 63H510" marker-end="url(#a1)"/><path class="ln" d="M662 63H688" marker-end="url(#a1)"/><path class="ln" d="M830 63H856" marker-end="url(#a1)"/>
+      <path class="ln bad" d="M760 102V150H587V104" marker-end="url(#a2)"/>
+      <text class="badt" x="674" y="166" text-anchor="middle">fail → 2nd attempt, temperature 0.9</text>
+      <path class="ln bad" d="M246 102V196H78V104" marker-end="url(#a2)"/>
+      <path class="ln bad" d="M414 102V196H246" />
+      <path class="ln bad" d="M587 150V196H414" />
+      <text class="badt" x="330" y="190" text-anchor="middle">leak / invalid gold / 2 fails → retire task, write a new one for the same slot</text>
+    </svg>
+  </div>
+  <div class="stats">{{FUNNEL}}</div>
+  <p class="small">Rollout pass rate by type: {{PASSRATE}}. {{FIRST_ACC}} of {{ROWS}} accepted rows passed on the first attempt.</p>
+  <div class="three">
+    <div class="card"><h3>A / B · single turn</h3>
+      <ul class="tight">
+        <li>The shape is drawn from the real category: number of functions offered and number of gold calls, as counts only. Parameter types come from a seed-pool card. The domain is new (74 domains, from ferry timetables to kiln firing).</li>
+        <li>The solver never sees the gold. The checker is BFCL's <code>ast_checker</code>, plus the <b>one-list rule</b>: the whole reply must be a single <code>[f(..), g(..)]</code> literal.</li>
+        <li>B (abstain) is stricter than BFCL. The reply must not decode as a call and must be a short reason of at most 400 characters. When a long reply opens with a clean refusal, the first paragraph is kept.</li>
+      </ul></div>
+    <div class="card"><h3>C · multi-turn</h3>
+      <ul class="tight">
+        <li>Four new envs written for this: NotebookAPI, AgendaAPI, PantryShopAPI and HomeHubAPI. They use BFCL's executor contract, and none of BFCL's 8 classes or method names is reused (the leak check renamed 3 methods).</li>
+        <li>The gold path must run with no error, change state in at least 2 turns, and pass BFCL's checker against itself.</li>
+        <li>Rollouts are checked by BFCL's <code>multi_turn_checker</code> (state and results per turn), plus the one-list rule on every call step and a text reply at the end of every turn.</li>
+      </ul></div>
+    <div class="card"><h3>D · memory</h3>
+      <ul class="tight">
+        <li>BFCL's own <code>MemoryAPI_kv</code>, so tools, limits, BM25 key search and error strings are identical. Only snapshot loading is inline. It uses new personas under BFCL's 5 agent settings.</li>
+        <li><b>W</b>: every due fact is stored, and BFCL's key search on the question finds it in the top 5. <b>R</b>: BFCL's <code>agentic_checker</code>, plus search and retrieve of the right key before answering. A never-stated question must be searched, then answered with "I do not know".</li>
+        <li><b>U</b>: core memory is full or the key already exists. The new fact must be stored and nothing cleared.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="overlap">
+  <div class="prose">
+    <h2>3. No overlap, still relevant</h2>
+    <p>Overlap is checked against <b>every</b> BFCL V4 item (all 13 categories, test and non-test, including the multi-turn env docs and the memory prerequisite conversations), not only the 1,003 test items. A task is dropped if any rule fires. The check was rerun on the final rows.</p>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Overlap rules <small>dropped at build: {{LEAK_N}} ({{LEAK_BUILD}})</small></h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Rule</th><th>Drops a task when</th><th class="num">Accepted rows hit</th></tr></thead>
+        <tbody>
+          <tr><td>name</td><td>a function name equals a BFCL name (case-insensitive, <code>.</code> = <code>_</code>), including all multi-turn env methods</td><td class="num">0</td></tr>
+          <tr><td>params</td><td>its set of 2 or more parameter names equals a BFCL function's set</td><td class="num">0</td></tr>
+          <tr><td>8-gram</td><td>the user text shares any 8-word sequence with a BFCL question or memory conversation</td><td class="num">0</td></tr>
+          <tr><td>TF-IDF</td><td>cosine similarity to the nearest BFCL question is 0.6 or more (word 1–2 grams)</td><td class="num">0</td></tr>
+          <tr><td>answer</td><td>a memory fact's answer equals a BFCL memory answer</td><td class="num">0</td></tr>
+        </tbody></table></div>
+      <p class="good"><b>{{OV_RULES}} rules fired</b> on {{OV_CHECKED}} accepted rows. Median nearest-neighbour TF-IDF is {{TFIDF_P50}}, and the maximum is {{TFIDF_MAX}}.</p>
+    </div>
+    <div class="card"><h3>Nearest BFCL question, TF-IDF cosine <small>accepted rows per 0.1 bin</small></h3>
+      <div class="hist" aria-label="Histogram of nearest-neighbour similarity">{{HIST}}</div>
+      <p class="small">0.6 and above would be dropped. The closest pairs share a topic word or two, not a task:</p>
+      <div class="tbl"><table><thead><tr><th class="num">Sim</th><th>Training row</th><th>Nearest BFCL text</th></tr></thead><tbody>{{PAIRS}}</tbody></table></div>
+    </div>
+  </div>
+  <div class="prose"><h3>Relevance: same shapes as the test, different content</h3>
+    <p>Tasks are relevant when their structure matches what the test asks: how many functions are offered, how many calls are needed, how big the schemas are, how long the request is. The cells below show the training median, with the median of the category's test items after the slash.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Category</th><th class="num">Rows</th><th class="num">Functions offered</th><th class="num">Gold calls</th><th class="num">Params / function</th><th class="num">Words in request</th></tr></thead>
+    <tbody>{{REL_ROWS}}</tbody></table></div>
+  <p class="note"><b>Known gap.</b> Type A matches the test shapes closely. The abstain rows are wordier than the test's (irrelevance: 26 vs 9 words; live_irrelevance: 25 vs 8) and offer 2–3 functions where the test usually offers 1, because the writer ignored the requested count. The 1,000 build now rejects any task whose function count differs from the sampled shape, and caps abstain requests at 20 words.</p>
+  <div class="three">
+    <div class="card"><h3>Structural nearest neighbour</h3><p>For each single-turn row, we took the nearest of the test items by shape. It has the <b>same task type for {{NN_TYPE}}</b> of rows, and the <b>same category for {{NN_CAT}}</b>. Categories such as parallel and live_parallel have near-identical shapes, so the category match is the stricter number.</p></div>
+    <div class="card"><h3>Multi-turn ({{MT_N}} rows)</h3><p>Turns per task: {{MT_TURNS}} (train / test). Gold calls per turn: {{MT_CALLS}}. The model takes a median of {{MT_STEPS}} steps per turn. Env combos: {{MT_COMBOS}}.</p></div>
+    <div class="card"><h3>Memory ({{MEM_ROWS}} rows)</h3><p>{{MEM_PERSONAS}} new personas across BFCL's agent settings ({{MEM_SCEN}}). Read rows that call a memory tool before answering: <b>{{MEM_READ}}</b>. The other 3 are the core-fact rows, which answer from the core memory shown in the prompt. At test, E2B made a memory call in 0 of 155 final sessions.</p></div>
+  </div>
+</section>
+
+<section id="samples">
+  <div class="prose">
+    <h2>4. Real rows from the pilot</h2>
+    <p>Picked automatically: for each kind, the row at the 33rd percentile of length. The left side is exactly what the student sees and is trained on in the call variant. The right side is the think variant: the same messages, with the teacher's thought before each assistant step. Loss is on assistant messages only.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Sample rows">{{TABS}}</div>
+  {{PANES}}
+</section>
+
+<section id="train">
+  <div class="prose">
+    <h2>5. What runs on Kaggle, what needs RunPod</h2>
+    <p>These are exact token counts from the Gemma 4 tokenizer on the rendered rows (<code>report.json → tokens</code>). Training uses QLoRA on <code>unsloth/gemma-4-E2B-it-unsloth-bnb-4bit</code>, LoRA r=16, batch 1 × grad-accum 8, Unsloth gradient checkpointing. Rows longer than the length cap are dropped, never truncated.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th class="num">Rows</th><th class="num">call p50</th><th class="num">call p95</th><th class="num">call max</th><th class="num">think p50</th><th class="num">think max</th></tr></thead>
+    <tbody>{{TOK_ROWS}}</tbody></table></div>
+  <p class="small">One epoch is {{TOK_CALL}} tokens (call) or {{TOK_THINK}} tokens (think). Thoughts: {{THOUGHT}}.</p>
+  <div class="where">
+    <div class="card"><h3><span class="pill kg">Kaggle T4</span> Pilot training: both variants, A/B/D rows, then C after a VRAM pilot</h3>
+      <ul class="tight">
+        <li>A and B rows (max {{MAX_AB}} tokens) are small. The long rows are C (max {{MAX_C}} call, {{MAX_CT}} think) and D (max {{MAX_D}} call), because memory and multi-turn prompts carry 15–30 tool docs. Unsloth trains on one GPU, so the second T4 is unused.</li>
+        <li><b>Length cap.</b> <code>MAX_LEN=11264</code> keeps all 400 rows. At 8192, 1 call row and 7 think rows are dropped. Run <code>PILOT_STEPS=20</code> first: it trains on the longest rows and prints peak VRAM. If 11264 runs out of memory on the T4, use 8192 and accept the drops, or train the think variant on RunPod.</li>
+        <li>The T4 has no bf16, so training runs in fp16 (Unsloth picks it). The 30 h weekly quota covers both pilot adapters and the BFCL evaluation of both with <code>gemma4_e2b_bfcl_v4_baseline.ipynb</code> (<code>ADAPTER=</code>). That keeps base vs fine-tune on the same 4-bit weights and the same harness.</li>
+      </ul></div>
+    <div class="card"><h3><span class="pill rp">RunPod RTX 4090 / L40S</span> The 1,000-row run, long multi-turn rows, GGUF export</h3>
+      <ul class="tight">
+        <li>24–48 GB with bf16 means 8K–16K-token multi-turn rows train without slicing, and the think variant (longer rows) fits.</li>
+        <li>At the pilot's average of {{TOK_CALL}} tokens per 200 rows, 1,000 rows × 2 variants × 3 epochs is about 16 M training tokens. That is a rough estimate of 1–2 h on a 4090 against 4–6 h on a T4; replace it with the pilot's measured <code>minutes</code> from <code>train_info.json</code>.</li>
+        <li>Use <code>--gguf q4_k_m</code> to export a merged GGUF for the Mac Unsloth Studio harness that labelled the base model. A RunPod box has the disk and CPU for the llama.cpp build; Kaggle is slow at it.</li>
+      </ul></div>
+    <div class="card"><h3><span class="pill mac">Mac</span> Data building and the final comparison</h3>
+      <ul class="tight">
+        <li>The data factory runs here: no GPU, OpenRouter only. The pilot took about 5 minutes of build time with 24 threads, at {{COST}}.</li>
+        <li>For a like-for-like comparison with the 64.2% base labels, evaluate the fine-tune as GGUF in Unsloth Studio. The base was a QAT GGUF, so also run the base bnb-4bit model in the Kaggle harness: base 4-bit vs base 4-bit + adapter isolates the LoRA effect.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="files">
+  <div class="prose"><h2>6. Files and commands</h2></div>
+  <div class="two">
+    <div class="card cmd"><h3>Build (Mac)</h3>
+<pre id="c1">uv run python -m src.traingen plan                 # ratio -> data/train/composition.json
+uv run python -m src.traingen build --n 200 --workers 24   # resumable
+uv run python -m src.traingen render --n 200       # sft_call.jsonl + sft_think.jsonl
+uv run python -m src.traingen report --n 200       # overlap, relevance, tokens
+uv run python src/report/pilot_page.py 200         # this page</pre>
+      <button class="btn" type="button" data-copy="c1">Copy</button></div>
+    <div class="card cmd"><h3>Train (Kaggle or RunPod)</h3>
+<pre id="c2">kaggle/run.sh upload-data data/train/pilot_200/kaggle --public
+kaggle/run.sh run kaggle/notebooks/gemma4_e2b_sft_pilot.ipynb \
+  gemma4-e2b-sft-pilot --dataset langzhelu/cs682-train-pilot-200 --internet
+# RunPod: pip install unsloth, then
+python src/train/sft_qlora.py --data data/train/pilot_200/sft_call.jsonl \
+  --out lora_call --max-len 16384 --gguf q4_k_m</pre>
+      <button class="btn" type="button" data-copy="c2">Copy</button></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Path</th><th>What</th></tr></thead>
+    <tbody>
+      <tr><td><code>src/traingen/bfcl_bridge.py</code></td><td>teacher inside BFCL's prompt-mode handler; BFCL checkers + one-list / abstain rules</td></tr>
+      <tr><td><code>src/traingen/gen_single.py · gen_multiturn.py · gen_memory.py</code></td><td>writers, validators and solve/verify for A+B, C, D</td></tr>
+      <tr><td><code>src/traingen/envs/</code> · <code>memory_env.py</code></td><td>4 new stateful envs; BFCL MemoryAPI_kv with inline snapshots</td></tr>
+      <tr><td><code>src/traingen/leakcheck.py</code> · <code>report.py</code> · <code>render.py</code></td><td>overlap + relevance; report.json; Gemma 4 rendering (official template, vendored in <code>configs/</code>)</td></tr>
+      <tr><td><code>data/train/pilot_200/</code></td><td><code>accepted.jsonl</code> (full trajectories), <code>sft_call.jsonl</code>, <code>sft_think.jsonl</code>, <code>attempts.jsonl</code>, <code>tasks.jsonl</code>, <code>personas.jsonl</code>, <code>report.json</code></td></tr>
+      <tr><td><code>src/train/sft_qlora.py</code> · <code>kaggle/notebooks/gemma4_e2b_sft_pilot.ipynb</code></td><td>QLoRA training (standalone), Kaggle wrapper</td></tr>
+    </tbody></table></div>
+</section>
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');
+    var p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(ev){var k=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!k)return;
+      var n=tabs[(i+k+tabs.length)%tabs.length];sel(n);n.focus();});});
+  [].slice.call(document.querySelectorAll('[data-copy]')).forEach(function(b){b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy'));var txt=el.textContent;
+    function sel2(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+    try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied'},sel2);}catch(e){sel2();}});});
+  document.querySelectorAll('.hb').forEach(function(h){var s=parseFloat(h.querySelector('span').textContent);if(s>=0.6)h.classList.add('cut');});
+})();
+</script>

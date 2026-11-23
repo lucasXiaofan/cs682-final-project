@@ -1,0 +1,541 @@
+{
+ "n_target": 200,
+ "accepted": 200,
+ "composition": {
+  "plan_per_type": {
+   "A": 84,
+   "B": 51,
+   "C": 25,
+   "D": 40
+  },
+  "actual_per_type": {
+   "A": 84,
+   "B": 51,
+   "C": 25,
+   "D": 40
+  },
+  "plan_per_category": {
+   "simple_python": 6,
+   "multiple": 2,
+   "parallel": 21,
+   "parallel_multiple": 25,
+   "live_simple": 7,
+   "live_multiple": 19,
+   "live_parallel": 1,
+   "live_parallel_multiple": 3,
+   "irrelevance": 26,
+   "live_irrelevance": 25,
+   "live_relevance": 0,
+   "multi_turn_base": 25,
+   "memory_kv": 40
+  },
+  "actual_per_category": {
+   "simple_python": 6,
+   "live_irrelevance": 25,
+   "irrelevance": 26,
+   "multi_turn_base": 25,
+   "parallel": 21,
+   "multiple": 2,
+   "parallel_multiple": 25,
+   "live_simple": 7,
+   "live_multiple": 19,
+   "live_parallel_multiple": 3,
+   "live_parallel": 1,
+   "memory_kv": 40
+  },
+  "plan_memory": {
+   "W": 16,
+   "R_archival": 12,
+   "R_core": 3,
+   "R_none": 4,
+   "U": 5
+  },
+  "actual_memory": {
+   "R_archival": 12,
+   "W": 16,
+   "R_core": 3,
+   "U": 5,
+   "R_none": 4
+  }
+ },
+ "teachers": {
+  "tasks_written_by": "Claude Code (hand-written, src/traingen/tasks_v2)",
+  "trajectory_teachers": {
+   "deepseek": "deepseek/deepseek-v4.1-flash-1017",
+   "kimi": "moonshotai/kimi-k3.1-pro"
+  },
+  "accepted_by_teacher": {
+   "deepseek": 197,
+   "kimi": 3
+  },
+  "accepted_by_type_teacher": {
+   "A": {
+    "deepseek": 81,
+    "kimi": 3
+   },
+   "B": {
+    "deepseek": 51
+   },
+   "C": {
+    "deepseek": 25
+   },
+   "D": {
+    "deepseek": 40
+   }
+  },
+  "accepted_attempt_index": {
+   "0": 189,
+   "1": 6,
+   "2": 2,
+   "4": 1,
+   "5": 1,
+   "3": 1
+  },
+  "rollouts_by_teacher": {
+   "deepseek": {
+    "rollouts": 272,
+    "passed": 232
+   },
+   "kimi": {
+    "rollouts": 26,
+    "passed": 5
+   }
+  },
+  "pass_rate_by_type_teacher": {
+   "A": {
+    "deepseek": 0.692,
+    "kimi": 0.217
+   },
+   "B": {
+    "deepseek": 0.981,
+    "kimi": 0.0
+   },
+   "C": {
+    "deepseek": 1.0,
+    "kimi": 0.0
+   },
+   "D": {
+    "deepseek": 0.961,
+    "kimi": 0.0
+   }
+  },
+  "needed_kimi": [
+   "live_multiple_lm11",
+   "parallel_multiple_pm24",
+   "parallel_pa12"
+  ],
+  "hard_unsolved": [],
+  "deepseek_failure_reasons_on_kimi_tasks": {
+   "live_multiple_lm11": [
+    "Invalid value for parameter 'duplex': 'true'. Expected one of [True].",
+    "Invalid value for parameter 'duplex': 'true'. Expected one of [True].",
+    "Invalid value for parameter 'duplex': 'true'. Expected one of [True]."
+   ],
+   "parallel_multiple_pm24": [
+    "Could not find a matching function among index [0, 1, 2, 3] of model output for index 0 of possible answers.; {'Model Result Index 0': {'sub_error': [\"Incorrect",
+    "Could not find a matching function among index [0, 1, 2, 3] of model output for index 0 of possible answers.; {'Model Result Index 0': {'sub_error': [\"Incorrect",
+    "Could not find a matching function among index [0, 1, 2, 3] of model output for index 0 of possible answers.; {'Model Result Index 0': {'sub_error': [\"Incorrect"
+   ],
+   "parallel_pa12": [
+    "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.; {'Model Result Index 0': {'sub_error': [\"Incorrect type ",
+    "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.; {'Model Result Index 0': {'sub_error': [\"Incorrect type ",
+    "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.; {'Model Result Index 0': {'sub_error': [\"Incorrect type ",
+    "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.; {'Model Result Index 0': {'sub_error': [\"Incorrect type ",
+    "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.; {'Model Result Index 0': {'sub_error': [\"Incorrect type ",
+    "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.; {'Model Result Index 0': {'sub_error': [\"Incorrect type "
+   ]
+  }
+ },
+ "funnel": {
+  "tasks_written": 200,
+  "by_status": {},
+  "rollouts": 298,
+  "rollouts_passed": 237,
+  "pass_rate_by_type": {
+   "A": 0.614,
+   "B": 0.981,
+   "C": 1.0,
+   "D": 0.925
+  },
+  "first_attempt_accepts": 189
+ },
+ "overlap": {
+  "rules_fired_on_accepted": {},
+  "rows_checked": 200,
+  "tfidf_max": 0.598,
+  "tfidf_p50": 0.187,
+  "tfidf_hist_0.1_bins": {
+   "0.0": 4,
+   "0.1": 109,
+   "0.2": 51,
+   "0.3": 23,
+   "0.4": 8,
+   "0.5": 5
+  },
+  "most_similar_pairs": [
+   {
+    "sim": 0.598,
+    "id": "live_irrelevance_li24",
+    "train": "can you recommend a good book on stoicism?",
+    "nearest_bfcl": "Can you recommend a good movie to watch?"
+   },
+   {
+    "sim": 0.582,
+    "id": "live_irrelevance_li1",
+    "train": "hey there!",
+    "nearest_bfcl": "hey"
+   },
+   {
+    "sim": 0.576,
+    "id": "irrelevance_ir11",
+    "train": "What is the current US prime interest rate?",
+    "nearest_bfcl": "What's the current interest rate"
+   },
+   {
+    "sim": 0.553,
+    "id": "memory_kv_v2rcore3",
+    "train": "What is my name?",
+    "nearest_bfcl": "What is my first name?"
+   },
+   {
+    "sim": 0.515,
+    "id": "live_irrelevance_li21",
+    "train": "what's the weather in bristol right now",
+    "nearest_bfcl": "what's the weather in london"
+   },
+   {
+    "sim": 0.484,
+    "id": "live_irrelevance_li25",
+    "train": "how old is the eiffel tower?",
+    "nearest_bfcl": "What is the Eiffel Tower's height in feet?"
+   }
+  ],
+  "dropped_as_leak_at_build": 0,
+  "leak_reasons_at_build": {}
+ },
+ "relevance": {
+  "single_turn_shape": {
+   "irrelevance": {
+    "train_n": 26,
+    "test_n": 120,
+    "n_funcs_train": 1.0,
+    "n_calls_train": 0.0,
+    "params_per_func_train": 3.0,
+    "words_train": 8.0,
+    "n_funcs_test": 1.0,
+    "n_calls_test": 0.0,
+    "params_per_func_test": 3.0,
+    "words_test": 9.0
+   },
+   "live_irrelevance": {
+    "train_n": 25,
+    "test_n": 107,
+    "n_funcs_train": 1,
+    "n_calls_train": 0,
+    "params_per_func_train": 3.0,
+    "words_train": 7,
+    "n_funcs_test": 1,
+    "n_calls_test": 0,
+    "params_per_func_test": 4.0,
+    "words_test": 8
+   },
+   "live_multiple": {
+    "train_n": 19,
+    "test_n": 114,
+    "n_funcs_train": 3,
+    "n_calls_train": 1,
+    "params_per_func_train": 3.0,
+    "words_train": 15,
+    "n_funcs_test": 4.0,
+    "n_calls_test": 1.0,
+    "params_per_func_test": 4.0,
+    "words_test": 18.0
+   },
+   "live_parallel": {
+    "train_n": 1,
+    "test_n": 6,
+    "n_funcs_train": 1,
+    "n_calls_train": 2,
+    "params_per_func_train": 1.0,
+    "words_train": 10,
+    "n_funcs_test": 1.0,
+    "n_calls_test": 2.0,
+    "params_per_func_test": 2.0,
+    "words_test": 14.5
+   },
+   "live_parallel_multiple": {
+    "train_n": 3,
+    "test_n": 10,
+    "n_funcs_train": 5,
+    "n_calls_train": 2,
+    "params_per_func_train": 3.2,
+    "words_train": 22,
+    "n_funcs_test": 2.5,
+    "n_calls_test": 2.0,
+    "params_per_func_test": 3.0,
+    "words_test": 25.0
+   },
+   "live_simple": {
+    "train_n": 7,
+    "test_n": 39,
+    "n_funcs_train": 1,
+    "n_calls_train": 1,
+    "params_per_func_train": 2.0,
+    "words_train": 14,
+    "n_funcs_test": 1,
+    "n_calls_test": 1,
+    "params_per_func_test": 2.0,
+    "words_test": 20
+   },
+   "multiple": {
+    "train_n": 2,
+    "test_n": 47,
+    "n_funcs_train": 3.0,
+    "n_calls_train": 1.0,
+    "params_per_func_train": 3.0,
+    "words_train": 21.0,
+    "n_funcs_test": 3,
+    "n_calls_test": 1,
+    "params_per_func_test": 3.0,
+    "words_test": 15
+   },
+   "parallel": {
+    "train_n": 21,
+    "test_n": 97,
+    "n_funcs_train": 1,
+    "n_calls_train": 2,
+    "params_per_func_train": 3.0,
+    "words_train": 35,
+    "n_funcs_test": 1,
+    "n_calls_test": 3,
+    "params_per_func_test": 3.0,
+    "words_test": 47
+   },
+   "parallel_multiple": {
+    "train_n": 25,
+    "test_n": 107,
+    "n_funcs_train": 3,
+    "n_calls_train": 3,
+    "params_per_func_train": 2.8,
+    "words_train": 56,
+    "n_funcs_test": 3,
+    "n_calls_test": 3,
+    "params_per_func_test": 3.0,
+    "words_test": 84
+   },
+   "simple_python": {
+    "train_n": 6,
+    "test_n": 98,
+    "n_funcs_train": 1.0,
+    "n_calls_train": 1.0,
+    "params_per_func_train": 3.0,
+    "words_train": 16.5,
+    "n_funcs_test": 1.0,
+    "n_calls_test": 1.0,
+    "params_per_func_test": 3.0,
+    "words_test": 14.0
+   }
+  },
+  "single_turn_nearest_test_item": {
+   "type_same": 135,
+   "cat_same": 109,
+   "cat_diff": 26
+  },
+  "multi_turn": {
+   "train_tasks": 25,
+   "test_items": 100,
+   "turns_train_median": 3,
+   "turns_test_median": 4.0,
+   "gold_calls_per_turn_train_median": 1.0,
+   "gold_calls_per_turn_test_median": 1,
+   "model_steps_per_turn_train_median": 2.0,
+   "env_combos": {
+    "PantryShopAPI": 3,
+    "NotebookAPI": 3,
+    "HomeHubAPI": 3,
+    "NotebookAPI+AgendaAPI": 3,
+    "HomeHubAPI+AgendaAPI": 3,
+    "PantryShopAPI+NotebookAPI": 3,
+    "PantryShopAPI+AgendaAPI": 2,
+    "AgendaAPI": 3,
+    "HomeHubAPI+NotebookAPI": 2
+   }
+  },
+  "memory": {
+   "rows": 40,
+   "by_slot": {
+    "R_archival": 12,
+    "W": 16,
+    "R_core": 3,
+    "U": 5,
+    "R_none": 4
+   },
+   "scenarios": {
+    "customer": 10,
+    "student": 10,
+    "finance": 7,
+    "healthcare": 9,
+    "notetaker": 4
+   },
+   "personas": 8,
+   "read_rows_with_tool_call_before_answer": 16,
+   "read_rows": 19
+  }
+ },
+ "tokens": {
+  "call": {
+   "A": {
+    "rows": 84,
+    "p50": 796,
+    "p95": 1465,
+    "max": 1994,
+    "sum": 70901
+   },
+   "B": {
+    "rows": 51,
+    "p50": 535,
+    "p95": 1794,
+    "max": 2158,
+    "sum": 36269
+   },
+   "C": {
+    "rows": 25,
+    "p50": 6066,
+    "p95": 7091,
+    "max": 7165,
+    "sum": 130688
+   },
+   "D": {
+    "rows": 40,
+    "p50": 4672,
+    "p95": 5597,
+    "max": 5693,
+    "sum": 189490
+   }
+  },
+  "think": {
+   "A": {
+    "rows": 84,
+    "p50": 863,
+    "p95": 1512,
+    "max": 2022,
+    "sum": 76674
+   },
+   "B": {
+    "rows": 51,
+    "p50": 645,
+    "p95": 1916,
+    "max": 2186,
+    "sum": 41393
+   },
+   "C": {
+    "rows": 25,
+    "p50": 6360,
+    "p95": 7534,
+    "max": 7586,
+    "sum": 140009
+   },
+   "D": {
+    "rows": 40,
+    "p50": 4958,
+    "p95": 6323,
+    "max": 6370,
+    "sum": 204644
+   }
+  }
+ },
+ "thought_words": {
+  "p50": 28,
+  "p95": 148,
+  "max": 209
+ },
+ "cost": {
+  "build_usd": 0.378,
+  "calls": 818,
+  "build_seconds": 185,
+  "by_stage": [
+   {
+    "stage": "run",
+    "usd": 0.0076,
+    "calls": 30,
+    "seconds": 17,
+    "by_model": {
+     "deepseek": {
+      "usd": 0.004,
+      "calls": 29
+     },
+     "kimi": {
+      "usd": 0.0035,
+      "calls": 1
+     }
+    }
+   },
+   {
+    "stage": "run",
+    "usd": 0.336,
+    "calls": 562,
+    "seconds": 132,
+    "by_model": {
+     "deepseek": {
+      "usd": 0.0725,
+      "calls": 518
+     },
+     "kimi": {
+      "usd": 0.2635,
+      "calls": 44
+     }
+    }
+   },
+   {
+    "stage": "run",
+    "usd": 0.0054,
+    "calls": 16,
+    "seconds": 10,
+    "by_model": {
+     "deepseek": {
+      "usd": 0.0019,
+      "calls": 15
+     },
+     "kimi": {
+      "usd": 0.0035,
+      "calls": 1
+     }
+    }
+   },
+   {
+    "stage": "run",
+    "usd": 0.0002,
+    "calls": 1,
+    "seconds": 2,
+    "by_model": {
+     "deepseek": {
+      "usd": 0.0002,
+      "calls": 1
+     }
+    }
+   },
+   {
+    "stage": "render",
+    "usd": 0.0017,
+    "calls": 27
+   },
+   {
+    "stage": "run",
+    "usd": 0.0246,
+    "calls": 150,
+    "seconds": 24,
+    "by_model": {
+     "deepseek": {
+      "usd": 0.0246,
+      "calls": 150
+     }
+    }
+   },
+   {
+    "stage": "render",
+    "usd": 0.0027,
+    "calls": 32
+   }
+  ]
+ }
+}

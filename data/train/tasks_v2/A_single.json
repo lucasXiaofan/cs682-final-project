@@ -1,0 +1,8509 @@
+[
+ {
+  "task_id": "sp1",
+  "category": "simple_python",
+  "type": "A",
+  "functions": [
+   {
+    "name": "kiln_firing_schedule",
+    "description": "Build a firing schedule (ramp rates and holds) for a ceramics kiln.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cone": {
+       "type": "integer",
+       "description": "Target pyrometric cone number, e.g. 6 or 10."
+      },
+      "clay_body": {
+       "type": "string",
+       "description": "Clay body being fired.",
+       "enum": [
+        "stoneware",
+        "porcelain",
+        "earthenware"
+       ]
+      },
+      "glaze_count": {
+       "type": "integer",
+       "description": "Number of glaze layers on the pieces.",
+       "default": 1
+      }
+     },
+     "required": [
+      "cone",
+      "clay_body"
+     ]
+    }
+   }
+  ],
+  "query": "Make a firing schedule for porcelain pieces going to cone 10 with two layers of glaze.",
+  "gold": [
+   {
+    "kiln_firing_schedule": {
+     "cone": [
+      10
+     ],
+     "clay_body": [
+      "porcelain"
+     ],
+     "glaze_count": [
+      2
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "sp2",
+  "category": "simple_python",
+  "type": "A",
+  "functions": [
+   {
+    "name": "tank_stocking_capacity",
+    "description": "Estimate how many fish of a given adult length an aquarium can hold.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "volume_liters": {
+       "type": "float",
+       "description": "Water volume of the tank in liters."
+      },
+      "fish_length_cm": {
+       "type": "float",
+       "description": "Adult body length of one fish in centimeters."
+      },
+      "planted": {
+       "type": "boolean",
+       "description": "Whether the tank is heavily planted.",
+       "default": false
+      }
+     },
+     "required": [
+      "volume_liters",
+      "fish_length_cm"
+     ]
+    }
+   }
+  ],
+  "query": "How many fish that grow to 4.5 cm can live in a 120 liter planted aquarium?",
+  "gold": [
+   {
+    "tank_stocking_capacity": {
+     "volume_liters": [
+      120.0
+     ],
+     "fish_length_cm": [
+      4.5
+     ],
+     "planted": [
+      true
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "sp3",
+  "category": "simple_python",
+  "type": "A",
+  "functions": [
+   {
+    "name": "elo_expected_score",
+    "description": "Expected score of player A against player B under the Elo rating system.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rating_a": {
+       "type": "integer",
+       "description": "Elo rating of player A."
+      },
+      "rating_b": {
+       "type": "integer",
+       "description": "Elo rating of player B."
+      }
+     },
+     "required": [
+      "rating_a",
+      "rating_b"
+     ]
+    }
+   }
+  ],
+  "query": "What is the expected score of a 1840-rated player facing an opponent rated 2015?",
+  "gold": [
+   {
+    "elo_expected_score": {
+     "rating_a": [
+      1840
+     ],
+     "rating_b": [
+      2015
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "sp4",
+  "category": "simple_python",
+  "type": "A",
+  "functions": [
+   {
+    "name": "rainwater_harvest_volume",
+    "description": "Liters of rainwater a roof collects from one rainfall.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "roof_area_m2": {
+       "type": "float",
+       "description": "Roof catchment area in square meters."
+      },
+      "rainfall_mm": {
+       "type": "float",
+       "description": "Rainfall in millimeters."
+      },
+      "runoff_coefficient": {
+       "type": "float",
+       "description": "Share of rain that runs off the roof (0-1).",
+       "default": 0.85
+      }
+     },
+     "required": [
+      "roof_area_m2",
+      "rainfall_mm"
+     ]
+    }
+   }
+  ],
+  "query": "Estimate the rainwater a 64 square meter roof collects from 22 mm of rain.",
+  "gold": [
+   {
+    "rainwater_harvest_volume": {
+     "roof_area_m2": [
+      64.0
+     ],
+     "rainfall_mm": [
+      22.0
+     ],
+     "runoff_coefficient": [
+      "",
+      0.85
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "sp5",
+  "category": "simple_python",
+  "type": "A",
+  "functions": [
+   {
+    "name": "dew_point_from_reading",
+    "description": "Dew point from air temperature and relative humidity (Magnus formula).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "temp_c": {
+       "type": "float",
+       "description": "Air temperature in Celsius."
+      },
+      "relative_humidity_pct": {
+       "type": "float",
+       "description": "Relative humidity in percent."
+      }
+     },
+     "required": [
+      "temp_c",
+      "relative_humidity_pct"
+     ]
+    }
+   }
+  ],
+  "query": "Find the dew point when the air is 27.5 degrees Celsius at 68 percent relative humidity.",
+  "gold": [
+   {
+    "dew_point_from_reading": {
+     "temp_c": [
+      27.5
+     ],
+     "relative_humidity_pct": [
+      68.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "sp6",
+  "category": "simple_python",
+  "type": "A",
+  "functions": [
+   {
+    "name": "loan_payoff_months",
+    "description": "Months needed to pay off a balance with a fixed monthly payment.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "balance": {
+       "type": "float",
+       "description": "Current balance."
+      },
+      "apr_pct": {
+       "type": "float",
+       "description": "Annual percentage rate."
+      },
+      "monthly_payment": {
+       "type": "float",
+       "description": "Fixed monthly payment."
+      }
+     },
+     "required": [
+      "balance",
+      "apr_pct",
+      "monthly_payment"
+     ]
+    }
+   }
+  ],
+  "query": "How many months will it take to clear a 4300 dollar card balance at 19.9% APR if I pay 250 a month?",
+  "gold": [
+   {
+    "loan_payoff_months": {
+     "balance": [
+      4300.0
+     ],
+     "apr_pct": [
+      19.9
+     ],
+     "monthly_payment": [
+      250.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "mu1",
+  "category": "multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "brew_ratio_calc",
+    "description": "Water needed for a coffee dose with a standard brew ratio for the method.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "coffee_grams": {
+       "type": "float",
+       "description": "Ground coffee in grams."
+      },
+      "method": {
+       "type": "string",
+       "description": "Brewing method.",
+       "enum": [
+        "pour over",
+        "french press",
+        "espresso",
+        "cold brew"
+       ]
+      }
+     },
+     "required": [
+      "coffee_grams",
+      "method"
+     ]
+    }
+   },
+   {
+    "name": "caffeine_half_life_left",
+    "description": "Caffeine still in the body after some hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "mg": {
+       "type": "float",
+       "description": "Caffeine taken, in milligrams."
+      },
+      "hours_elapsed": {
+       "type": "float",
+       "description": "Hours since it was taken."
+      },
+      "half_life_h": {
+       "type": "float",
+       "description": "Caffeine half-life in hours.",
+       "default": 5.0
+      }
+     },
+     "required": [
+      "mg",
+      "hours_elapsed"
+     ]
+    }
+   },
+   {
+    "name": "sleep_cycle_wake_times",
+    "description": "Suggested wake-up times after whole 90-minute sleep cycles.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bedtime": {
+       "type": "string",
+       "description": "Time you fall asleep, HH:MM 24h."
+      },
+      "cycles": {
+       "type": "integer",
+       "description": "Number of sleep cycles.",
+       "default": 5
+      }
+     },
+     "required": [
+      "bedtime"
+     ]
+    }
+   }
+  ],
+  "query": "I had 180 mg of caffeine three hours ago. How much of it is still in my body?",
+  "gold": [
+   {
+    "caffeine_half_life_left": {
+     "mg": [
+      180.0
+     ],
+     "hours_elapsed": [
+      3.0
+     ],
+     "half_life_h": [
+      "",
+      5.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "mu2",
+  "category": "multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "paint_cans_needed",
+    "description": "Number of paint cans needed to cover a wall area.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "wall_area_m2": {
+       "type": "float",
+       "description": "Total wall area in square meters."
+      },
+      "coats": {
+       "type": "integer",
+       "description": "Number of coats.",
+       "default": 2
+      },
+      "coverage_m2_per_liter": {
+       "type": "float",
+       "description": "Coverage of the paint in m2 per liter.",
+       "default": 10.0
+      },
+      "can_size_liters": {
+       "type": "float",
+       "description": "Size of one can in liters.",
+       "default": 2.5
+      }
+     },
+     "required": [
+      "wall_area_m2"
+     ]
+    }
+   },
+   {
+    "name": "tile_count_estimate",
+    "description": "Number of square floor tiles needed for a rectangular floor, including waste.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "floor_length_m": {
+       "type": "float",
+       "description": "Floor length in meters."
+      },
+      "floor_width_m": {
+       "type": "float",
+       "description": "Floor width in meters."
+      },
+      "tile_cm": {
+       "type": "integer",
+       "description": "Side of one square tile in centimeters."
+      },
+      "waste_pct": {
+       "type": "float",
+       "description": "Extra tiles for cuts and breakage, percent.",
+       "default": 10.0
+      }
+     },
+     "required": [
+      "floor_length_m",
+      "floor_width_m",
+      "tile_cm"
+     ]
+    }
+   },
+   {
+    "name": "rainwater_harvest_volume",
+    "description": "Liters of rainwater a roof collects from one rainfall.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "roof_area_m2": {
+       "type": "float",
+       "description": "Roof catchment area in square meters."
+      },
+      "rainfall_mm": {
+       "type": "float",
+       "description": "Rainfall in millimeters."
+      },
+      "runoff_coefficient": {
+       "type": "float",
+       "description": "Share of rain that runs off the roof (0-1).",
+       "default": 0.85
+      }
+     },
+     "required": [
+      "roof_area_m2",
+      "rainfall_mm"
+     ]
+    }
+   }
+  ],
+  "query": "How many 30 cm square tiles do I need for a kitchen floor that is 4.2 m long and 3.6 m wide?",
+  "gold": [
+   {
+    "tile_count_estimate": {
+     "floor_length_m": [
+      4.2
+     ],
+     "floor_width_m": [
+      3.6
+     ],
+     "tile_cm": [
+      30
+     ],
+     "waste_pct": [
+      "",
+      10.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa1",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "dew_point_from_reading",
+    "description": "Dew point from air temperature and relative humidity (Magnus formula).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "temp_c": {
+       "type": "float",
+       "description": "Air temperature in Celsius."
+      },
+      "relative_humidity_pct": {
+       "type": "float",
+       "description": "Relative humidity in percent."
+      }
+     },
+     "required": [
+      "temp_c",
+      "relative_humidity_pct"
+     ]
+    }
+   }
+  ],
+  "query": "I logged two readings on my balcony today: in the morning it was 14 degrees Celsius with 91 percent humidity, and at noon it was 23.5 degrees with 52 percent humidity. Work out the dew point for each reading so I can see when condensation was likely.",
+  "gold": [
+   {
+    "dew_point_from_reading": {
+     "temp_c": [
+      14.0
+     ],
+     "relative_humidity_pct": [
+      91.0
+     ]
+    }
+   },
+   {
+    "dew_point_from_reading": {
+     "temp_c": [
+      23.5
+     ],
+     "relative_humidity_pct": [
+      52.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa2",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "elo_expected_score",
+    "description": "Expected score of player A against player B under the Elo rating system.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rating_a": {
+       "type": "integer",
+       "description": "Elo rating of player A."
+      },
+      "rating_b": {
+       "type": "integer",
+       "description": "Elo rating of player B."
+      }
+     },
+     "required": [
+      "rating_a",
+      "rating_b"
+     ]
+    }
+   }
+  ],
+  "query": "Our club ladder has two matches tonight. Give me the expected score for a 1420 player against a 1675 player, and for a 2210 player against a 2188 player, using Elo.",
+  "gold": [
+   {
+    "elo_expected_score": {
+     "rating_a": [
+      1420
+     ],
+     "rating_b": [
+      1675
+     ]
+    }
+   },
+   {
+    "elo_expected_score": {
+     "rating_a": [
+      2210
+     ],
+     "rating_b": [
+      2188
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa3",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "trail_time_estimate",
+    "description": "Estimate hiking time for a trail from distance and total ascent.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "distance_km": {
+       "type": "float",
+       "description": "Trail distance in kilometers."
+      },
+      "ascent_m": {
+       "type": "integer",
+       "description": "Total ascent in meters."
+      },
+      "pace": {
+       "type": "string",
+       "description": "Walking pace.",
+       "enum": [
+        "relaxed",
+        "steady",
+        "fast"
+       ],
+       "default": "steady"
+      }
+     },
+     "required": [
+      "distance_km",
+      "ascent_m"
+     ]
+    }
+   }
+  ],
+  "query": "I'm choosing a hike for Saturday. Estimate the time at a relaxed pace for three options: the 9.5 km ridge loop with 640 m of ascent, the 14 km lake trail with 310 m of ascent, and the 6.2 km summit path with 880 m of ascent.",
+  "gold": [
+   {
+    "trail_time_estimate": {
+     "distance_km": [
+      9.5
+     ],
+     "ascent_m": [
+      640
+     ],
+     "pace": [
+      "relaxed"
+     ]
+    }
+   },
+   {
+    "trail_time_estimate": {
+     "distance_km": [
+      14.0
+     ],
+     "ascent_m": [
+      310
+     ],
+     "pace": [
+      "relaxed"
+     ]
+    }
+   },
+   {
+    "trail_time_estimate": {
+     "distance_km": [
+      6.2
+     ],
+     "ascent_m": [
+      880
+     ],
+     "pace": [
+      "relaxed"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa4",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "commute_emissions",
+    "description": "Weekly CO2 emissions of a commute in kilograms.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "mode": {
+       "type": "string",
+       "description": "Transport mode.",
+       "enum": [
+        "car",
+        "bus",
+        "train",
+        "ebike"
+       ]
+      },
+      "km_per_day": {
+       "type": "float",
+       "description": "Round-trip distance per day in kilometers."
+      },
+      "days_per_week": {
+       "type": "integer",
+       "description": "Commuting days per week.",
+       "default": 5
+      }
+     },
+     "required": [
+      "mode",
+      "km_per_day"
+     ]
+    }
+   }
+  ],
+  "query": "Compare the weekly CO2 of two ways I could get to work four days a week: driving a car for a 38 km round trip, or taking the train for the same 38 km.",
+  "gold": [
+   {
+    "commute_emissions": {
+     "mode": [
+      "car"
+     ],
+     "km_per_day": [
+      38.0
+     ],
+     "days_per_week": [
+      4
+     ]
+    }
+   },
+   {
+    "commute_emissions": {
+     "mode": [
+      "train"
+     ],
+     "km_per_day": [
+      38.0
+     ],
+     "days_per_week": [
+      4
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa5",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "scale_ingredient",
+    "description": "Scale one recipe ingredient from one number of servings to another.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "amount": {
+       "type": "float",
+       "description": "Amount in the original recipe."
+      },
+      "unit": {
+       "type": "string",
+       "description": "Unit of the amount, e.g. 'g', 'cup', 'tbsp'."
+      },
+      "servings_from": {
+       "type": "integer",
+       "description": "Servings the recipe is written for."
+      },
+      "servings_to": {
+       "type": "integer",
+       "description": "Servings wanted."
+      }
+     },
+     "required": [
+      "amount",
+      "unit",
+      "servings_from",
+      "servings_to"
+     ]
+    }
+   }
+  ],
+  "query": "My stew recipe serves 4 but I'm cooking for 10. Scale these three ingredients for me: 600 g of beef, 2.5 cups of stock, and 3 tbsp of tomato paste.",
+  "gold": [
+   {
+    "scale_ingredient": {
+     "amount": [
+      600.0
+     ],
+     "unit": [
+      "g"
+     ],
+     "servings_from": [
+      4
+     ],
+     "servings_to": [
+      10
+     ]
+    }
+   },
+   {
+    "scale_ingredient": {
+     "amount": [
+      2.5
+     ],
+     "unit": [
+      "cup"
+     ],
+     "servings_from": [
+      4
+     ],
+     "servings_to": [
+      10
+     ]
+    }
+   },
+   {
+    "scale_ingredient": {
+     "amount": [
+      3.0
+     ],
+     "unit": [
+      "tbsp"
+     ],
+     "servings_from": [
+      4
+     ],
+     "servings_to": [
+      10
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa6",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "transpose_chords",
+    "description": "Transpose a chord progression by a number of semitones.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "chords": {
+       "type": "array",
+       "description": "Chord symbols in order, e.g. ['Am', 'F', 'C', 'G'].",
+       "items": {
+        "type": "string"
+       }
+      },
+      "semitones": {
+       "type": "integer",
+       "description": "Semitones to shift; negative shifts down."
+      },
+      "prefer_flats": {
+       "type": "boolean",
+       "description": "Spell accidentals with flats instead of sharps.",
+       "default": false
+      }
+     },
+     "required": [
+      "chords",
+      "semitones"
+     ]
+    }
+   }
+  ],
+  "query": "Our singer wants two songs lower. Transpose the progression Em, C, G, D down 2 semitones, and the progression A, E, F#m, D down 3 semitones, spelling with flats for both.",
+  "gold": [
+   {
+    "transpose_chords": {
+     "chords": [
+      [
+       "Em",
+       "C",
+       "G",
+       "D"
+      ]
+     ],
+     "semitones": [
+      -2
+     ],
+     "prefer_flats": [
+      true
+     ]
+    }
+   },
+   {
+    "transpose_chords": {
+     "chords": [
+      [
+       "A",
+       "E",
+       "F#m",
+       "D"
+      ]
+     ],
+     "semitones": [
+      -3
+     ],
+     "prefer_flats": [
+      true
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa7",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "moon_phase_on",
+    "description": "Moon phase and illuminated fraction on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "hemisphere": {
+       "type": "string",
+       "description": "Observer hemisphere.",
+       "enum": [
+        "north",
+        "south"
+       ],
+       "default": "north"
+      }
+     },
+     "required": [
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "We are planning two night-sky photo trips from New Zealand, in the southern hemisphere. What will the moon phase be on 2026-12-19 and on 2027-01-08?",
+  "gold": [
+   {
+    "moon_phase_on": {
+     "date": [
+      "2026-12-19"
+     ],
+     "hemisphere": [
+      "south"
+     ]
+    }
+   },
+   {
+    "moon_phase_on": {
+     "date": [
+      "2027-01-08"
+     ],
+     "hemisphere": [
+      "south"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa8",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "panel_output_estimate",
+    "description": "Estimate daily energy (kWh) produced by a set of solar panels.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "panel_watts": {
+       "type": "integer",
+       "description": "Rated power of one panel in watts."
+      },
+      "panel_count": {
+       "type": "integer",
+       "description": "Number of panels."
+      },
+      "sun_hours": {
+       "type": "float",
+       "description": "Peak sun hours per day."
+      },
+      "loss_pct": {
+       "type": "float",
+       "description": "System losses in percent.",
+       "default": 14.0
+      }
+     },
+     "required": [
+      "panel_watts",
+      "panel_count",
+      "sun_hours"
+     ]
+    }
+   }
+  ],
+  "query": "Estimate the daily output for two roof setups: twelve 410 W panels with 4.8 sun hours, and eighteen 365 W panels with 3.9 sun hours. Use the default losses for both.",
+  "gold": [
+   {
+    "panel_output_estimate": {
+     "panel_watts": [
+      410
+     ],
+     "panel_count": [
+      12
+     ],
+     "sun_hours": [
+      4.8
+     ],
+     "loss_pct": [
+      "",
+      14.0
+     ]
+    }
+   },
+   {
+    "panel_output_estimate": {
+     "panel_watts": [
+      365
+     ],
+     "panel_count": [
+      18
+     ],
+     "sun_hours": [
+      3.9
+     ],
+     "loss_pct": [
+      "",
+      14.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa9",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "frost_date_lookup",
+    "description": "Average last spring frost and first autumn frost dates for a postal code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "postal_code": {
+       "type": "string",
+       "description": "Postal or ZIP code."
+      },
+      "country": {
+       "type": "string",
+       "description": "Two-letter country code.",
+       "default": "US"
+      }
+     },
+     "required": [
+      "postal_code"
+     ]
+    }
+   }
+  ],
+  "query": "My cousins garden in three places and asked me when the frost dates are. Look them up for postal code 59718 in the US, for V8W 1N4 in Canada (CA), and for 3012 in Switzerland (CH).",
+  "gold": [
+   {
+    "frost_date_lookup": {
+     "postal_code": [
+      "59718"
+     ],
+     "country": [
+      "",
+      "US"
+     ]
+    }
+   },
+   {
+    "frost_date_lookup": {
+     "postal_code": [
+      "V8W 1N4"
+     ],
+     "country": [
+      "CA"
+     ]
+    }
+   },
+   {
+    "frost_date_lookup": {
+     "postal_code": [
+      "3012"
+     ],
+     "country": [
+      "CH"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa10",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "tide_window",
+    "description": "Find the times on a date when the tide at a harbor stays above a minimum height.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "harbor": {
+       "type": "string",
+       "description": "Harbor or tide-station name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "min_height_m": {
+       "type": "float",
+       "description": "Minimum water height in meters.",
+       "default": 1.0
+      }
+     },
+     "required": [
+      "harbor",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "I want to launch my kayak where the water is at least 1.6 m. Check the tide windows at Port Ellery harbor for 2026-08-14 and again for 2026-08-15.",
+  "gold": [
+   {
+    "tide_window": {
+     "harbor": [
+      "Port Ellery"
+     ],
+     "date": [
+      "2026-08-14"
+     ],
+     "min_height_m": [
+      1.6
+     ]
+    }
+   },
+   {
+    "tide_window": {
+     "harbor": [
+      "Port Ellery"
+     ],
+     "date": [
+      "2026-08-15"
+     ],
+     "min_height_m": [
+      1.6
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa11",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "kiln_firing_schedule",
+    "description": "Build a firing schedule (ramp rates and holds) for a ceramics kiln.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cone": {
+       "type": "integer",
+       "description": "Target pyrometric cone number, e.g. 6 or 10."
+      },
+      "clay_body": {
+       "type": "string",
+       "description": "Clay body being fired.",
+       "enum": [
+        "stoneware",
+        "porcelain",
+        "earthenware"
+       ]
+      },
+      "glaze_count": {
+       "type": "integer",
+       "description": "Number of glaze layers on the pieces.",
+       "default": 1
+      }
+     },
+     "required": [
+      "cone",
+      "clay_body"
+     ]
+    }
+   }
+  ],
+  "query": "I have two loads to fire this week. One is stoneware mugs to cone 6 with three glaze layers, and the other is earthenware planters to cone 4 with no glaze at all. Give me a schedule for each.",
+  "gold": [
+   {
+    "kiln_firing_schedule": {
+     "cone": [
+      6
+     ],
+     "clay_body": [
+      "stoneware"
+     ],
+     "glaze_count": [
+      3
+     ]
+    }
+   },
+   {
+    "kiln_firing_schedule": {
+     "cone": [
+      4
+     ],
+     "clay_body": [
+      "earthenware"
+     ],
+     "glaze_count": [
+      0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa12",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "tank_stocking_capacity",
+    "description": "Estimate how many fish of a given adult length an aquarium can hold.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "volume_liters": {
+       "type": "float",
+       "description": "Water volume of the tank in liters."
+      },
+      "fish_length_cm": {
+       "type": "float",
+       "description": "Adult body length of one fish in centimeters."
+      },
+      "planted": {
+       "type": "boolean",
+       "description": "Whether the tank is heavily planted.",
+       "default": false
+      }
+     },
+     "required": [
+      "volume_liters",
+      "fish_length_cm"
+     ]
+    }
+   }
+  ],
+  "query": "Check stocking for two unplanted tanks I own: the 75 liter one with fish that reach 6 cm, and the 200 liter one with fish that reach 11.5 cm.",
+  "gold": [
+   {
+    "tank_stocking_capacity": {
+     "volume_liters": [
+      75.0
+     ],
+     "fish_length_cm": [
+      6.0
+     ],
+     "planted": [
+      "",
+      false
+     ]
+    }
+   },
+   {
+    "tank_stocking_capacity": {
+     "volume_liters": [
+      200.0
+     ],
+     "fish_length_cm": [
+      11.5
+     ],
+     "planted": [
+      "",
+      false
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa13",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "starter_feed_amounts",
+    "description": "Compute flour and water amounts to feed a sourdough starter at a feeding ratio.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "starter_grams": {
+       "type": "float",
+       "description": "Grams of starter kept."
+      },
+      "ratio": {
+       "type": "string",
+       "description": "Feeding ratio starter:flour:water, e.g. '1:2:2'."
+      },
+      "flour": {
+       "type": "string",
+       "description": "Flour used for the feed.",
+       "enum": [
+        "white",
+        "whole wheat",
+        "rye"
+       ],
+       "default": "white"
+      }
+     },
+     "required": [
+      "starter_grams",
+      "ratio"
+     ]
+    }
+   }
+  ],
+  "query": "I keep two starters. Feed the 40 g rye one at 1:5:5 with rye flour, and the 25 g white one at 1:2:2 with white flour. How much flour and water does each need?",
+  "gold": [
+   {
+    "starter_feed_amounts": {
+     "starter_grams": [
+      40.0
+     ],
+     "ratio": [
+      "1:5:5"
+     ],
+     "flour": [
+      "rye"
+     ]
+    }
+   },
+   {
+    "starter_feed_amounts": {
+     "starter_grams": [
+      25.0
+     ],
+     "ratio": [
+      "1:2:2"
+     ],
+     "flour": [
+      "white",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa14",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "parcel_rate_quote",
+    "description": "Quote the shipping price of a parcel.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "weight_kg": {
+       "type": "float",
+       "description": "Parcel weight in kilograms."
+      },
+      "length_cm": {
+       "type": "integer",
+       "description": "Length in centimeters."
+      },
+      "width_cm": {
+       "type": "integer",
+       "description": "Width in centimeters."
+      },
+      "height_cm": {
+       "type": "integer",
+       "description": "Height in centimeters."
+      },
+      "destination_country": {
+       "type": "string",
+       "description": "Destination country name."
+      },
+      "service": {
+       "type": "string",
+       "description": "Shipping service level.",
+       "enum": [
+        "economy",
+        "express"
+       ],
+       "default": "economy"
+      }
+     },
+     "required": [
+      "weight_kg",
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "destination_country"
+     ]
+    }
+   }
+  ],
+  "query": "I'm sending three gifts by economy shipping: a 2.3 kg box of 40 by 30 by 20 cm to Portugal, a 0.8 kg box of 25 by 20 by 10 cm to Japan, and a 5.1 kg box of 50 by 40 by 35 cm to Chile. Quote each one.",
+  "gold": [
+   {
+    "parcel_rate_quote": {
+     "weight_kg": [
+      2.3
+     ],
+     "length_cm": [
+      40
+     ],
+     "width_cm": [
+      30
+     ],
+     "height_cm": [
+      20
+     ],
+     "destination_country": [
+      "Portugal"
+     ],
+     "service": [
+      "economy",
+      ""
+     ]
+    }
+   },
+   {
+    "parcel_rate_quote": {
+     "weight_kg": [
+      0.8
+     ],
+     "length_cm": [
+      25
+     ],
+     "width_cm": [
+      20
+     ],
+     "height_cm": [
+      10
+     ],
+     "destination_country": [
+      "Japan"
+     ],
+     "service": [
+      "economy",
+      ""
+     ]
+    }
+   },
+   {
+    "parcel_rate_quote": {
+     "weight_kg": [
+      5.1
+     ],
+     "length_cm": [
+      50
+     ],
+     "width_cm": [
+      40
+     ],
+     "height_cm": [
+      35
+     ],
+     "destination_country": [
+      "Chile"
+     ],
+     "service": [
+      "economy",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa15",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "caffeine_half_life_left",
+    "description": "Caffeine still in the body after some hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "mg": {
+       "type": "float",
+       "description": "Caffeine taken, in milligrams."
+      },
+      "hours_elapsed": {
+       "type": "float",
+       "description": "Hours since it was taken."
+      },
+      "half_life_h": {
+       "type": "float",
+       "description": "Caffeine half-life in hours.",
+       "default": 5.0
+      }
+     },
+     "required": [
+      "mg",
+      "hours_elapsed"
+     ]
+    }
+   }
+  ],
+  "query": "I drink a 95 mg coffee at 7 am and a 160 mg energy drink at 1 pm. By 10 pm that's 15 hours after the coffee and 9 hours after the energy drink. How much caffeine is left from each one?",
+  "gold": [
+   {
+    "caffeine_half_life_left": {
+     "mg": [
+      95.0
+     ],
+     "hours_elapsed": [
+      15.0
+     ],
+     "half_life_h": [
+      "",
+      5.0
+     ]
+    }
+   },
+   {
+    "caffeine_half_life_left": {
+     "mg": [
+      160.0
+     ],
+     "hours_elapsed": [
+      9.0
+     ],
+     "half_life_h": [
+      "",
+      5.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa16",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "knit_gauge_stitches",
+    "description": "Stitches to cast on for a target width at a measured gauge.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "target_width_cm": {
+       "type": "float",
+       "description": "Finished width in centimeters."
+      },
+      "stitches_per_10cm": {
+       "type": "float",
+       "description": "Measured gauge: stitches per 10 cm."
+      }
+     },
+     "required": [
+      "target_width_cm",
+      "stitches_per_10cm"
+     ]
+    }
+   }
+  ],
+  "query": "My swatch shows 22 stitches per 10 cm. How many stitches should I cast on for a 48 cm sweater front and for a 19 cm sleeve cuff?",
+  "gold": [
+   {
+    "knit_gauge_stitches": {
+     "target_width_cm": [
+      48.0
+     ],
+     "stitches_per_10cm": [
+      22.0
+     ]
+    }
+   },
+   {
+    "knit_gauge_stitches": {
+     "target_width_cm": [
+      19.0
+     ],
+     "stitches_per_10cm": [
+      22.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa17",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "paint_cans_needed",
+    "description": "Number of paint cans needed to cover a wall area.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "wall_area_m2": {
+       "type": "float",
+       "description": "Total wall area in square meters."
+      },
+      "coats": {
+       "type": "integer",
+       "description": "Number of coats.",
+       "default": 2
+      },
+      "coverage_m2_per_liter": {
+       "type": "float",
+       "description": "Coverage of the paint in m2 per liter.",
+       "default": 10.0
+      },
+      "can_size_liters": {
+       "type": "float",
+       "description": "Size of one can in liters.",
+       "default": 2.5
+      }
+     },
+     "required": [
+      "wall_area_m2"
+     ]
+    }
+   }
+  ],
+  "query": "We're painting three rooms with one coat each: the hallway is 31 m2, the study 42.5 m2 and the nursery 27 m2. How many cans do we need for each room?",
+  "gold": [
+   {
+    "paint_cans_needed": {
+     "wall_area_m2": [
+      31.0
+     ],
+     "coats": [
+      1
+     ],
+     "coverage_m2_per_liter": [
+      "",
+      10.0
+     ],
+     "can_size_liters": [
+      "",
+      2.5
+     ]
+    }
+   },
+   {
+    "paint_cans_needed": {
+     "wall_area_m2": [
+      42.5
+     ],
+     "coats": [
+      1
+     ],
+     "coverage_m2_per_liter": [
+      "",
+      10.0
+     ],
+     "can_size_liters": [
+      "",
+      2.5
+     ]
+    }
+   },
+   {
+    "paint_cans_needed": {
+     "wall_area_m2": [
+      27.0
+     ],
+     "coats": [
+      1
+     ],
+     "coverage_m2_per_liter": [
+      "",
+      10.0
+     ],
+     "can_size_liters": [
+      "",
+      2.5
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa18",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "weighted_grade",
+    "description": "Weighted average of scores; weights are relative and need not sum to 1.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "scores": {
+       "type": "array",
+       "description": "Scores in whole percent points.",
+       "items": {
+        "type": "integer"
+       }
+      },
+      "weights": {
+       "type": "array",
+       "description": "Weight of each score, same order.",
+       "items": {
+        "type": "float"
+       }
+      }
+     },
+     "required": [
+      "scores",
+      "weights"
+     ]
+    }
+   }
+  ],
+  "query": "Work out two weighted grades for me. In chemistry I scored 78, 91 and 85 with weights 0.2, 0.3 and 0.5. In history I scored 88 and 72 with weights 0.6 and 0.4.",
+  "gold": [
+   {
+    "weighted_grade": {
+     "scores": [
+      [
+       78,
+       91,
+       85
+      ]
+     ],
+     "weights": [
+      [
+       0.2,
+       0.3,
+       0.5
+      ]
+     ]
+    }
+   },
+   {
+    "weighted_grade": {
+     "scores": [
+      [
+       88,
+       72
+      ]
+     ],
+     "weights": [
+      [
+       0.6,
+       0.4
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa19",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "seed_spacing_plan",
+    "description": "Plan how many plants of a crop fit in a rectangular garden bed.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "crop": {
+       "type": "string",
+       "description": "Crop name, e.g. 'carrot'."
+      },
+      "bed_length_cm": {
+       "type": "integer",
+       "description": "Bed length in centimeters."
+      },
+      "bed_width_cm": {
+       "type": "integer",
+       "description": "Bed width in centimeters."
+      }
+     },
+     "required": [
+      "crop",
+      "bed_length_cm",
+      "bed_width_cm"
+     ]
+    }
+   }
+  ],
+  "query": "I have one raised bed that is 240 cm by 90 cm. How many plants fit if I fill it with garlic, with lettuce, or with bush beans? Give me the plan for each crop.",
+  "gold": [
+   {
+    "seed_spacing_plan": {
+     "crop": [
+      "garlic"
+     ],
+     "bed_length_cm": [
+      240
+     ],
+     "bed_width_cm": [
+      90
+     ]
+    }
+   },
+   {
+    "seed_spacing_plan": {
+     "crop": [
+      "lettuce"
+     ],
+     "bed_length_cm": [
+      240
+     ],
+     "bed_width_cm": [
+      90
+     ]
+    }
+   },
+   {
+    "seed_spacing_plan": {
+     "crop": [
+      "bush beans",
+      "bush bean"
+     ],
+     "bed_length_cm": [
+      240
+     ],
+     "bed_width_cm": [
+      90
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa20",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "loan_payoff_months",
+    "description": "Months needed to pay off a balance with a fixed monthly payment.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "balance": {
+       "type": "float",
+       "description": "Current balance."
+      },
+      "apr_pct": {
+       "type": "float",
+       "description": "Annual percentage rate."
+      },
+      "monthly_payment": {
+       "type": "float",
+       "description": "Fixed monthly payment."
+      }
+     },
+     "required": [
+      "balance",
+      "apr_pct",
+      "monthly_payment"
+     ]
+    }
+   }
+  ],
+  "query": "I have four debts and pay a fixed amount on each: the store card has 1250 at 26.4% APR and I pay 90 a month; the car loan has 8900 at 6.1% and I pay 310; the student loan has 15400 at 4.5% and I pay 180; and the medical bill has 2100 at 0% and I pay 75. How many months is each one?",
+  "gold": [
+   {
+    "loan_payoff_months": {
+     "balance": [
+      1250.0
+     ],
+     "apr_pct": [
+      26.4
+     ],
+     "monthly_payment": [
+      90.0
+     ]
+    }
+   },
+   {
+    "loan_payoff_months": {
+     "balance": [
+      8900.0
+     ],
+     "apr_pct": [
+      6.1
+     ],
+     "monthly_payment": [
+      310.0
+     ]
+    }
+   },
+   {
+    "loan_payoff_months": {
+     "balance": [
+      15400.0
+     ],
+     "apr_pct": [
+      4.5
+     ],
+     "monthly_payment": [
+      180.0
+     ]
+    }
+   },
+   {
+    "loan_payoff_months": {
+     "balance": [
+      2100.0
+     ],
+     "apr_pct": [
+      0.0
+     ],
+     "monthly_payment": [
+      75.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pa21",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "brew_ratio_calc",
+    "description": "Water needed for a coffee dose with a standard brew ratio for the method.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "coffee_grams": {
+       "type": "float",
+       "description": "Ground coffee in grams."
+      },
+      "method": {
+       "type": "string",
+       "description": "Brewing method.",
+       "enum": [
+        "pour over",
+        "french press",
+        "espresso",
+        "cold brew"
+       ]
+      }
+     },
+     "required": [
+      "coffee_grams",
+      "method"
+     ]
+    }
+   }
+  ],
+  "query": "For a tasting I'm brewing five coffees side by side: 18 g as espresso, 30 g as pour over, 55 g in the french press, 100 g as cold brew, and 22 g as pour over. How much water does each need?",
+  "gold": [
+   {
+    "brew_ratio_calc": {
+     "coffee_grams": [
+      18.0
+     ],
+     "method": [
+      "espresso"
+     ]
+    }
+   },
+   {
+    "brew_ratio_calc": {
+     "coffee_grams": [
+      30.0
+     ],
+     "method": [
+      "pour over"
+     ]
+    }
+   },
+   {
+    "brew_ratio_calc": {
+     "coffee_grams": [
+      55.0
+     ],
+     "method": [
+      "french press"
+     ]
+    }
+   },
+   {
+    "brew_ratio_calc": {
+     "coffee_grams": [
+      100.0
+     ],
+     "method": [
+      "cold brew"
+     ]
+    }
+   },
+   {
+    "brew_ratio_calc": {
+     "coffee_grams": [
+      22.0
+     ],
+     "method": [
+      "pour over"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm1",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "rainwater_harvest_volume",
+    "description": "Liters of rainwater a roof collects from one rainfall.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "roof_area_m2": {
+       "type": "float",
+       "description": "Roof catchment area in square meters."
+      },
+      "rainfall_mm": {
+       "type": "float",
+       "description": "Rainfall in millimeters."
+      },
+      "runoff_coefficient": {
+       "type": "float",
+       "description": "Share of rain that runs off the roof (0-1).",
+       "default": 0.85
+      }
+     },
+     "required": [
+      "roof_area_m2",
+      "rainfall_mm"
+     ]
+    }
+   },
+   {
+    "name": "tile_count_estimate",
+    "description": "Number of square floor tiles needed for a rectangular floor, including waste.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "floor_length_m": {
+       "type": "float",
+       "description": "Floor length in meters."
+      },
+      "floor_width_m": {
+       "type": "float",
+       "description": "Floor width in meters."
+      },
+      "tile_cm": {
+       "type": "integer",
+       "description": "Side of one square tile in centimeters."
+      },
+      "waste_pct": {
+       "type": "float",
+       "description": "Extra tiles for cuts and breakage, percent.",
+       "default": 10.0
+      }
+     },
+     "required": [
+      "floor_length_m",
+      "floor_width_m",
+      "tile_cm"
+     ]
+    }
+   }
+  ],
+  "query": "We're redoing the garden shed this spring. The shed roof is 9.5 square meters, and last night we had 31 mm of rain, so tell me how much water the barrel could have caught. Inside, the shed floor measures 2.8 m by 2.4 m and I want 40 cm square tiles; how many tiles should I buy with the usual waste allowance?",
+  "gold": [
+   {
+    "rainwater_harvest_volume": {
+     "roof_area_m2": [
+      9.5
+     ],
+     "rainfall_mm": [
+      31.0
+     ],
+     "runoff_coefficient": [
+      "",
+      0.85
+     ]
+    }
+   },
+   {
+    "tile_count_estimate": {
+     "floor_length_m": [
+      2.8
+     ],
+     "floor_width_m": [
+      2.4
+     ],
+     "tile_cm": [
+      40
+     ],
+     "waste_pct": [
+      "",
+      10.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm2",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "elo_expected_score",
+    "description": "Expected score of player A against player B under the Elo rating system.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rating_a": {
+       "type": "integer",
+       "description": "Elo rating of player A."
+      },
+      "rating_b": {
+       "type": "integer",
+       "description": "Elo rating of player B."
+      }
+     },
+     "required": [
+      "rating_a",
+      "rating_b"
+     ]
+    }
+   },
+   {
+    "name": "sleep_cycle_wake_times",
+    "description": "Suggested wake-up times after whole 90-minute sleep cycles.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bedtime": {
+       "type": "string",
+       "description": "Time you fall asleep, HH:MM 24h."
+      },
+      "cycles": {
+       "type": "integer",
+       "description": "Number of sleep cycles.",
+       "default": 5
+      }
+     },
+     "required": [
+      "bedtime"
+     ]
+    }
+   }
+  ],
+  "query": "Big day tomorrow: I play a rated chess game at 9 am and need to be sharp. My rating is 1755 and my opponent's is 1912, so first tell me my expected score. Then, if I fall asleep at 23:15 tonight, what wake-up times would give me complete sleep cycles? Use the default number of cycles.",
+  "gold": [
+   {
+    "elo_expected_score": {
+     "rating_a": [
+      1755
+     ],
+     "rating_b": [
+      1912
+     ]
+    }
+   },
+   {
+    "sleep_cycle_wake_times": {
+     "bedtime": [
+      "23:15"
+     ],
+     "cycles": [
+      "",
+      5
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm3",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "cadence_to_speed",
+    "description": "Convert pedalling cadence and gearing into road speed in km/h.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "chainring_teeth": {
+       "type": "integer",
+       "description": "Teeth on the front chainring."
+      },
+      "cog_teeth": {
+       "type": "integer",
+       "description": "Teeth on the rear cog."
+      },
+      "cadence_rpm": {
+       "type": "integer",
+       "description": "Pedal revolutions per minute."
+      },
+      "wheel_circumference_mm": {
+       "type": "integer",
+       "description": "Wheel circumference in millimeters.",
+       "default": 2105
+      }
+     },
+     "required": [
+      "chainring_teeth",
+      "cog_teeth",
+      "cadence_rpm"
+     ]
+    }
+   },
+   {
+    "name": "trail_time_estimate",
+    "description": "Estimate hiking time for a trail from distance and total ascent.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "distance_km": {
+       "type": "float",
+       "description": "Trail distance in kilometers."
+      },
+      "ascent_m": {
+       "type": "integer",
+       "description": "Total ascent in meters."
+      },
+      "pace": {
+       "type": "string",
+       "description": "Walking pace.",
+       "enum": [
+        "relaxed",
+        "steady",
+        "fast"
+       ],
+       "default": "steady"
+      }
+     },
+     "required": [
+      "distance_km",
+      "ascent_m"
+     ]
+    }
+   }
+  ],
+  "query": "Training plan check. On the road bike I ride a 50-tooth chainring with a 17-tooth cog at 88 rpm; what speed is that with the default wheel? And on Sunday I'm walking an 11.3 km trail with 520 m of climbing at a fast pace; how long should that take me?",
+  "gold": [
+   {
+    "cadence_to_speed": {
+     "chainring_teeth": [
+      50
+     ],
+     "cog_teeth": [
+      17
+     ],
+     "cadence_rpm": [
+      88
+     ],
+     "wheel_circumference_mm": [
+      "",
+      2105
+     ]
+    }
+   },
+   {
+    "trail_time_estimate": {
+     "distance_km": [
+      11.3
+     ],
+     "ascent_m": [
+      520
+     ],
+     "pace": [
+      "fast"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm4",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "pet_dose_by_weight",
+    "description": "Look up the standard dose of a veterinary drug for an animal of a given weight.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "drug": {
+       "type": "string",
+       "description": "Drug name."
+      },
+      "weight_kg": {
+       "type": "float",
+       "description": "Body weight in kilograms."
+      },
+      "species": {
+       "type": "string",
+       "description": "Animal species.",
+       "enum": [
+        "dog",
+        "cat",
+        "rabbit"
+       ]
+      }
+     },
+     "required": [
+      "drug",
+      "weight_kg",
+      "species"
+     ]
+    }
+   },
+   {
+    "name": "tank_stocking_capacity",
+    "description": "Estimate how many fish of a given adult length an aquarium can hold.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "volume_liters": {
+       "type": "float",
+       "description": "Water volume of the tank in liters."
+      },
+      "fish_length_cm": {
+       "type": "float",
+       "description": "Adult body length of one fish in centimeters."
+      },
+      "planted": {
+       "type": "boolean",
+       "description": "Whether the tank is heavily planted.",
+       "default": false
+      }
+     },
+     "required": [
+      "volume_liters",
+      "fish_length_cm"
+     ]
+    }
+   }
+  ],
+  "query": "Two pet questions from our house. Our cat Biscuit weighs 4.6 kg and the vet mentioned gabapentin; what's the standard dose for her weight? Also, my son wants to add fish that grow to 3 cm to his 54 liter planted tank. How many would that tank hold?",
+  "gold": [
+   {
+    "pet_dose_by_weight": {
+     "drug": [
+      "gabapentin"
+     ],
+     "weight_kg": [
+      4.6
+     ],
+     "species": [
+      "cat"
+     ]
+    }
+   },
+   {
+    "tank_stocking_capacity": {
+     "volume_liters": [
+      54.0
+     ],
+     "fish_length_cm": [
+      3.0
+     ],
+     "planted": [
+      true
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm5",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "moon_phase_on",
+    "description": "Moon phase and illuminated fraction on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "hemisphere": {
+       "type": "string",
+       "description": "Observer hemisphere.",
+       "enum": [
+        "north",
+        "south"
+       ],
+       "default": "north"
+      }
+     },
+     "required": [
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "tide_window",
+    "description": "Find the times on a date when the tide at a harbor stays above a minimum height.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "harbor": {
+       "type": "string",
+       "description": "Harbor or tide-station name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "min_height_m": {
+       "type": "float",
+       "description": "Minimum water height in meters.",
+       "default": 1.0
+      }
+     },
+     "required": [
+      "harbor",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "I'm planning a night fishing trip on 2026-10-26. What's the moon phase that night (we're in the northern hemisphere)? And at Gull Rock harbor on the same date, when is the water above 2.2 meters?",
+  "gold": [
+   {
+    "moon_phase_on": {
+     "date": [
+      "2026-10-26"
+     ],
+     "hemisphere": [
+      "north",
+      ""
+     ]
+    }
+   },
+   {
+    "tide_window": {
+     "harbor": [
+      "Gull Rock"
+     ],
+     "date": [
+      "2026-10-26"
+     ],
+     "min_height_m": [
+      2.2
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm6",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "scale_ingredient",
+    "description": "Scale one recipe ingredient from one number of servings to another.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "amount": {
+       "type": "float",
+       "description": "Amount in the original recipe."
+      },
+      "unit": {
+       "type": "string",
+       "description": "Unit of the amount, e.g. 'g', 'cup', 'tbsp'."
+      },
+      "servings_from": {
+       "type": "integer",
+       "description": "Servings the recipe is written for."
+      },
+      "servings_to": {
+       "type": "integer",
+       "description": "Servings wanted."
+      }
+     },
+     "required": [
+      "amount",
+      "unit",
+      "servings_from",
+      "servings_to"
+     ]
+    }
+   },
+   {
+    "name": "starter_feed_amounts",
+    "description": "Compute flour and water amounts to feed a sourdough starter at a feeding ratio.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "starter_grams": {
+       "type": "float",
+       "description": "Grams of starter kept."
+      },
+      "ratio": {
+       "type": "string",
+       "description": "Feeding ratio starter:flour:water, e.g. '1:2:2'."
+      },
+      "flour": {
+       "type": "string",
+       "description": "Flour used for the feed.",
+       "enum": [
+        "white",
+        "whole wheat",
+        "rye"
+       ],
+       "default": "white"
+      }
+     },
+     "required": [
+      "starter_grams",
+      "ratio"
+     ]
+    }
+   }
+  ],
+  "query": "Baking marathon this weekend. My focaccia recipe uses 750 g of flour for 6 servings and I need 15 servings, so scale that. Also my 60 g whole wheat starter needs feeding at 1:3:3 with whole wheat flour; how much flour and water is that?",
+  "gold": [
+   {
+    "scale_ingredient": {
+     "amount": [
+      750.0
+     ],
+     "unit": [
+      "g"
+     ],
+     "servings_from": [
+      6
+     ],
+     "servings_to": [
+      15
+     ]
+    }
+   },
+   {
+    "starter_feed_amounts": {
+     "starter_grams": [
+      60.0
+     ],
+     "ratio": [
+      "1:3:3"
+     ],
+     "flour": [
+      "whole wheat"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm7",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "panel_output_estimate",
+    "description": "Estimate daily energy (kWh) produced by a set of solar panels.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "panel_watts": {
+       "type": "integer",
+       "description": "Rated power of one panel in watts."
+      },
+      "panel_count": {
+       "type": "integer",
+       "description": "Number of panels."
+      },
+      "sun_hours": {
+       "type": "float",
+       "description": "Peak sun hours per day."
+      },
+      "loss_pct": {
+       "type": "float",
+       "description": "System losses in percent.",
+       "default": 14.0
+      }
+     },
+     "required": [
+      "panel_watts",
+      "panel_count",
+      "sun_hours"
+     ]
+    }
+   },
+   {
+    "name": "commute_emissions",
+    "description": "Weekly CO2 emissions of a commute in kilograms.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "mode": {
+       "type": "string",
+       "description": "Transport mode.",
+       "enum": [
+        "car",
+        "bus",
+        "train",
+        "ebike"
+       ]
+      },
+      "km_per_day": {
+       "type": "float",
+       "description": "Round-trip distance per day in kilometers."
+      },
+      "days_per_week": {
+       "type": "integer",
+       "description": "Commuting days per week.",
+       "default": 5
+      }
+     },
+     "required": [
+      "mode",
+      "km_per_day"
+     ]
+    }
+   }
+  ],
+  "query": "I'm writing a short green-living report for my building. Estimate the daily output of twenty 430 W panels at 5.2 sun hours with 11 percent losses, and also the weekly CO2 of a resident who takes the bus 24 km a day, three days a week.",
+  "gold": [
+   {
+    "panel_output_estimate": {
+     "panel_watts": [
+      430
+     ],
+     "panel_count": [
+      20
+     ],
+     "sun_hours": [
+      5.2
+     ],
+     "loss_pct": [
+      11.0
+     ]
+    }
+   },
+   {
+    "commute_emissions": {
+     "mode": [
+      "bus"
+     ],
+     "km_per_day": [
+      24.0
+     ],
+     "days_per_week": [
+      3
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm8",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "weighted_grade",
+    "description": "Weighted average of scores; weights are relative and need not sum to 1.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "scores": {
+       "type": "array",
+       "description": "Scores in whole percent points.",
+       "items": {
+        "type": "integer"
+       }
+      },
+      "weights": {
+       "type": "array",
+       "description": "Weight of each score, same order.",
+       "items": {
+        "type": "float"
+       }
+      }
+     },
+     "required": [
+      "scores",
+      "weights"
+     ]
+    }
+   },
+   {
+    "name": "loan_payoff_months",
+    "description": "Months needed to pay off a balance with a fixed monthly payment.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "balance": {
+       "type": "float",
+       "description": "Current balance."
+      },
+      "apr_pct": {
+       "type": "float",
+       "description": "Annual percentage rate."
+      },
+      "monthly_payment": {
+       "type": "float",
+       "description": "Fixed monthly payment."
+      }
+     },
+     "required": [
+      "balance",
+      "apr_pct",
+      "monthly_payment"
+     ]
+    }
+   }
+  ],
+  "query": "Finance and school check-in for my daughter. Her semester scores were 92, 81 and 88 with weights 0.25, 0.25 and 0.5, so compute the weighted grade. And her first credit card has 640 on it at 22.9% APR; if she pays 60 a month, how many months until it's gone?",
+  "gold": [
+   {
+    "weighted_grade": {
+     "scores": [
+      [
+       92,
+       81,
+       88
+      ]
+     ],
+     "weights": [
+      [
+       0.25,
+       0.25,
+       0.5
+      ]
+     ]
+    }
+   },
+   {
+    "loan_payoff_months": {
+     "balance": [
+      640.0
+     ],
+     "apr_pct": [
+      22.9
+     ],
+     "monthly_payment": [
+      60.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm9",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "paint_cans_needed",
+    "description": "Number of paint cans needed to cover a wall area.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "wall_area_m2": {
+       "type": "float",
+       "description": "Total wall area in square meters."
+      },
+      "coats": {
+       "type": "integer",
+       "description": "Number of coats.",
+       "default": 2
+      },
+      "coverage_m2_per_liter": {
+       "type": "float",
+       "description": "Coverage of the paint in m2 per liter.",
+       "default": 10.0
+      },
+      "can_size_liters": {
+       "type": "float",
+       "description": "Size of one can in liters.",
+       "default": 2.5
+      }
+     },
+     "required": [
+      "wall_area_m2"
+     ]
+    }
+   },
+   {
+    "name": "tile_count_estimate",
+    "description": "Number of square floor tiles needed for a rectangular floor, including waste.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "floor_length_m": {
+       "type": "float",
+       "description": "Floor length in meters."
+      },
+      "floor_width_m": {
+       "type": "float",
+       "description": "Floor width in meters."
+      },
+      "tile_cm": {
+       "type": "integer",
+       "description": "Side of one square tile in centimeters."
+      },
+      "waste_pct": {
+       "type": "float",
+       "description": "Extra tiles for cuts and breakage, percent.",
+       "default": 10.0
+      }
+     },
+     "required": [
+      "floor_length_m",
+      "floor_width_m",
+      "tile_cm"
+     ]
+    }
+   }
+  ],
+  "query": "Bathroom remodel numbers, please. The walls come to 18.4 m2 and I'll do three coats with paint that covers 12 m2 per liter in 1 liter cans; how many cans? Then the floor: 2.1 m by 1.7 m with 20 cm tiles and 15 percent waste, because the room has odd corners. And separately, the laundry floor is 1.8 m by 1.5 m with the same 20 cm tiles and default waste.",
+  "gold": [
+   {
+    "paint_cans_needed": {
+     "wall_area_m2": [
+      18.4
+     ],
+     "coats": [
+      3
+     ],
+     "coverage_m2_per_liter": [
+      12.0
+     ],
+     "can_size_liters": [
+      1.0
+     ]
+    }
+   },
+   {
+    "tile_count_estimate": {
+     "floor_length_m": [
+      2.1
+     ],
+     "floor_width_m": [
+      1.7
+     ],
+     "tile_cm": [
+      20
+     ],
+     "waste_pct": [
+      15.0
+     ]
+    }
+   },
+   {
+    "tile_count_estimate": {
+     "floor_length_m": [
+      1.8
+     ],
+     "floor_width_m": [
+      1.5
+     ],
+     "tile_cm": [
+      20
+     ],
+     "waste_pct": [
+      "",
+      10.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm10",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "kiln_firing_schedule",
+    "description": "Build a firing schedule (ramp rates and holds) for a ceramics kiln.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cone": {
+       "type": "integer",
+       "description": "Target pyrometric cone number, e.g. 6 or 10."
+      },
+      "clay_body": {
+       "type": "string",
+       "description": "Clay body being fired.",
+       "enum": [
+        "stoneware",
+        "porcelain",
+        "earthenware"
+       ]
+      },
+      "glaze_count": {
+       "type": "integer",
+       "description": "Number of glaze layers on the pieces.",
+       "default": 1
+      }
+     },
+     "required": [
+      "cone",
+      "clay_body"
+     ]
+    }
+   },
+   {
+    "name": "dew_point_from_reading",
+    "description": "Dew point from air temperature and relative humidity (Magnus formula).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "temp_c": {
+       "type": "float",
+       "description": "Air temperature in Celsius."
+      },
+      "relative_humidity_pct": {
+       "type": "float",
+       "description": "Relative humidity in percent."
+      }
+     },
+     "required": [
+      "temp_c",
+      "relative_humidity_pct"
+     ]
+    }
+   }
+  ],
+  "query": "My studio kiln room gets damp. Today the room is 19 degrees Celsius at 74 percent humidity, and yesterday it was 21 degrees at 66 percent; give me the dew point for both days. Then make a firing schedule for a stoneware load going to cone 6 with two glaze layers, and one for porcelain test tiles to cone 10 with a single glaze layer.",
+  "gold": [
+   {
+    "dew_point_from_reading": {
+     "temp_c": [
+      19.0
+     ],
+     "relative_humidity_pct": [
+      74.0
+     ]
+    }
+   },
+   {
+    "dew_point_from_reading": {
+     "temp_c": [
+      21.0
+     ],
+     "relative_humidity_pct": [
+      66.0
+     ]
+    }
+   },
+   {
+    "kiln_firing_schedule": {
+     "cone": [
+      6
+     ],
+     "clay_body": [
+      "stoneware"
+     ],
+     "glaze_count": [
+      2
+     ]
+    }
+   },
+   {
+    "kiln_firing_schedule": {
+     "cone": [
+      10
+     ],
+     "clay_body": [
+      "porcelain"
+     ],
+     "glaze_count": [
+      1,
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm11",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "transpose_chords",
+    "description": "Transpose a chord progression by a number of semitones.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "chords": {
+       "type": "array",
+       "description": "Chord symbols in order, e.g. ['Am', 'F', 'C', 'G'].",
+       "items": {
+        "type": "string"
+       }
+      },
+      "semitones": {
+       "type": "integer",
+       "description": "Semitones to shift; negative shifts down."
+      },
+      "prefer_flats": {
+       "type": "boolean",
+       "description": "Spell accidentals with flats instead of sharps.",
+       "default": false
+      }
+     },
+     "required": [
+      "chords",
+      "semitones"
+     ]
+    }
+   },
+   {
+    "name": "elo_expected_score",
+    "description": "Expected score of player A against player B under the Elo rating system.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rating_a": {
+       "type": "integer",
+       "description": "Elo rating of player A."
+      },
+      "rating_b": {
+       "type": "integer",
+       "description": "Elo rating of player B."
+      }
+     },
+     "required": [
+      "rating_a",
+      "rating_b"
+     ]
+    }
+   }
+  ],
+  "query": "Two quick things for my evening. Our band needs the progression D, Bm, G, A moved up 5 semitones. Then, for the chess club newsletter, compute the expected scores for these pairings: 1610 against 1588, 1990 against 2340, 1205 against 1460, and 1777 against 1777.",
+  "gold": [
+   {
+    "transpose_chords": {
+     "chords": [
+      [
+       "D",
+       "Bm",
+       "G",
+       "A"
+      ]
+     ],
+     "semitones": [
+      5
+     ],
+     "prefer_flats": [
+      "",
+      false
+     ]
+    }
+   },
+   {
+    "elo_expected_score": {
+     "rating_a": [
+      1610
+     ],
+     "rating_b": [
+      1588
+     ]
+    }
+   },
+   {
+    "elo_expected_score": {
+     "rating_a": [
+      1990
+     ],
+     "rating_b": [
+      2340
+     ]
+    }
+   },
+   {
+    "elo_expected_score": {
+     "rating_a": [
+      1205
+     ],
+     "rating_b": [
+      1460
+     ]
+    }
+   },
+   {
+    "elo_expected_score": {
+     "rating_a": [
+      1777
+     ],
+     "rating_b": [
+      1777
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm12",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "brew_ratio_calc",
+    "description": "Water needed for a coffee dose with a standard brew ratio for the method.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "coffee_grams": {
+       "type": "float",
+       "description": "Ground coffee in grams."
+      },
+      "method": {
+       "type": "string",
+       "description": "Brewing method.",
+       "enum": [
+        "pour over",
+        "french press",
+        "espresso",
+        "cold brew"
+       ]
+      }
+     },
+     "required": [
+      "coffee_grams",
+      "method"
+     ]
+    }
+   },
+   {
+    "name": "caffeine_half_life_left",
+    "description": "Caffeine still in the body after some hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "mg": {
+       "type": "float",
+       "description": "Caffeine taken, in milligrams."
+      },
+      "hours_elapsed": {
+       "type": "float",
+       "description": "Hours since it was taken."
+      },
+      "half_life_h": {
+       "type": "float",
+       "description": "Caffeine half-life in hours.",
+       "default": 5.0
+      }
+     },
+     "required": [
+      "mg",
+      "hours_elapsed"
+     ]
+    }
+   },
+   {
+    "name": "sleep_cycle_wake_times",
+    "description": "Suggested wake-up times after whole 90-minute sleep cycles.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bedtime": {
+       "type": "string",
+       "description": "Time you fall asleep, HH:MM 24h."
+      },
+      "cycles": {
+       "type": "integer",
+       "description": "Number of sleep cycles.",
+       "default": 5
+      }
+     },
+     "required": [
+      "bedtime"
+     ]
+    }
+   }
+  ],
+  "query": "I'm trying to fix my sleep. If I fall asleep at 00:30, what wake times give me 4 full cycles? I also want to know how much of the 210 mg of caffeine I had 6 hours ago is left.",
+  "gold": [
+   {
+    "sleep_cycle_wake_times": {
+     "bedtime": [
+      "00:30"
+     ],
+     "cycles": [
+      4
+     ]
+    }
+   },
+   {
+    "caffeine_half_life_left": {
+     "mg": [
+      210.0
+     ],
+     "hours_elapsed": [
+      6.0
+     ],
+     "half_life_h": [
+      "",
+      5.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm13",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "frost_date_lookup",
+    "description": "Average last spring frost and first autumn frost dates for a postal code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "postal_code": {
+       "type": "string",
+       "description": "Postal or ZIP code."
+      },
+      "country": {
+       "type": "string",
+       "description": "Two-letter country code.",
+       "default": "US"
+      }
+     },
+     "required": [
+      "postal_code"
+     ]
+    }
+   },
+   {
+    "name": "seed_spacing_plan",
+    "description": "Plan how many plants of a crop fit in a rectangular garden bed.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "crop": {
+       "type": "string",
+       "description": "Crop name, e.g. 'carrot'."
+      },
+      "bed_length_cm": {
+       "type": "integer",
+       "description": "Bed length in centimeters."
+      },
+      "bed_width_cm": {
+       "type": "integer",
+       "description": "Bed width in centimeters."
+      }
+     },
+     "required": [
+      "crop",
+      "bed_length_cm",
+      "bed_width_cm"
+     ]
+    }
+   },
+   {
+    "name": "rainwater_harvest_volume",
+    "description": "Liters of rainwater a roof collects from one rainfall.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "roof_area_m2": {
+       "type": "float",
+       "description": "Roof catchment area in square meters."
+      },
+      "rainfall_mm": {
+       "type": "float",
+       "description": "Rainfall in millimeters."
+      },
+      "runoff_coefficient": {
+       "type": "float",
+       "description": "Share of rain that runs off the roof (0-1).",
+       "default": 0.85
+      }
+     },
+     "required": [
+      "roof_area_m2",
+      "rainfall_mm"
+     ]
+    }
+   }
+  ],
+  "query": "Setting up a new allotment at postal code 97330 in the US. First, look up the frost dates there. Then plan a 300 cm by 120 cm bed of onions, and a second bed of 180 cm by 60 cm with spinach. The shed next to it has a 7 square meter roof; how much water would 18 mm of rain give us?",
+  "gold": [
+   {
+    "frost_date_lookup": {
+     "postal_code": [
+      "97330"
+     ],
+     "country": [
+      "US",
+      ""
+     ]
+    }
+   },
+   {
+    "seed_spacing_plan": {
+     "crop": [
+      "onions",
+      "onion"
+     ],
+     "bed_length_cm": [
+      300
+     ],
+     "bed_width_cm": [
+      120
+     ]
+    }
+   },
+   {
+    "seed_spacing_plan": {
+     "crop": [
+      "spinach"
+     ],
+     "bed_length_cm": [
+      180
+     ],
+     "bed_width_cm": [
+      60
+     ]
+    }
+   },
+   {
+    "rainwater_harvest_volume": {
+     "roof_area_m2": [
+      7.0
+     ],
+     "rainfall_mm": [
+      18.0
+     ],
+     "runoff_coefficient": [
+      "",
+      0.85
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm14",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "parcel_rate_quote",
+    "description": "Quote the shipping price of a parcel.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "weight_kg": {
+       "type": "float",
+       "description": "Parcel weight in kilograms."
+      },
+      "length_cm": {
+       "type": "integer",
+       "description": "Length in centimeters."
+      },
+      "width_cm": {
+       "type": "integer",
+       "description": "Width in centimeters."
+      },
+      "height_cm": {
+       "type": "integer",
+       "description": "Height in centimeters."
+      },
+      "destination_country": {
+       "type": "string",
+       "description": "Destination country name."
+      },
+      "service": {
+       "type": "string",
+       "description": "Shipping service level.",
+       "enum": [
+        "economy",
+        "express"
+       ],
+       "default": "economy"
+      }
+     },
+     "required": [
+      "weight_kg",
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "destination_country"
+     ]
+    }
+   },
+   {
+    "name": "scale_ingredient",
+    "description": "Scale one recipe ingredient from one number of servings to another.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "amount": {
+       "type": "float",
+       "description": "Amount in the original recipe."
+      },
+      "unit": {
+       "type": "string",
+       "description": "Unit of the amount, e.g. 'g', 'cup', 'tbsp'."
+      },
+      "servings_from": {
+       "type": "integer",
+       "description": "Servings the recipe is written for."
+      },
+      "servings_to": {
+       "type": "integer",
+       "description": "Servings wanted."
+      }
+     },
+     "required": [
+      "amount",
+      "unit",
+      "servings_from",
+      "servings_to"
+     ]
+    }
+   },
+   {
+    "name": "moon_phase_on",
+    "description": "Moon phase and illuminated fraction on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "hemisphere": {
+       "type": "string",
+       "description": "Observer hemisphere.",
+       "enum": [
+        "north",
+        "south"
+       ],
+       "default": "north"
+      }
+     },
+     "required": [
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "Holiday prep. I'm mailing a 3.4 kg box of 45 by 35 by 25 cm to Ireland by express. My cookie recipe makes 24 servings and uses 340 g of butter; I need 60 servings, so scale the butter. And what will the moon look like on 2026-12-24 in the northern hemisphere?",
+  "gold": [
+   {
+    "parcel_rate_quote": {
+     "weight_kg": [
+      3.4
+     ],
+     "length_cm": [
+      45
+     ],
+     "width_cm": [
+      35
+     ],
+     "height_cm": [
+      25
+     ],
+     "destination_country": [
+      "Ireland"
+     ],
+     "service": [
+      "express"
+     ]
+    }
+   },
+   {
+    "scale_ingredient": {
+     "amount": [
+      340.0
+     ],
+     "unit": [
+      "g"
+     ],
+     "servings_from": [
+      24
+     ],
+     "servings_to": [
+      60
+     ]
+    }
+   },
+   {
+    "moon_phase_on": {
+     "date": [
+      "2026-12-24"
+     ],
+     "hemisphere": [
+      "north",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm15",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "knit_gauge_stitches",
+    "description": "Stitches to cast on for a target width at a measured gauge.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "target_width_cm": {
+       "type": "float",
+       "description": "Finished width in centimeters."
+      },
+      "stitches_per_10cm": {
+       "type": "float",
+       "description": "Measured gauge: stitches per 10 cm."
+      }
+     },
+     "required": [
+      "target_width_cm",
+      "stitches_per_10cm"
+     ]
+    }
+   },
+   {
+    "name": "weighted_grade",
+    "description": "Weighted average of scores; weights are relative and need not sum to 1.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "scores": {
+       "type": "array",
+       "description": "Scores in whole percent points.",
+       "items": {
+        "type": "integer"
+       }
+      },
+      "weights": {
+       "type": "array",
+       "description": "Weight of each score, same order.",
+       "items": {
+        "type": "float"
+       }
+      }
+     },
+     "required": [
+      "scores",
+      "weights"
+     ]
+    }
+   },
+   {
+    "name": "sleep_cycle_wake_times",
+    "description": "Suggested wake-up times after whole 90-minute sleep cycles.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bedtime": {
+       "type": "string",
+       "description": "Time you fall asleep, HH:MM 24h."
+      },
+      "cycles": {
+       "type": "integer",
+       "description": "Number of sleep cycles.",
+       "default": 5
+      }
+     },
+     "required": [
+      "bedtime"
+     ]
+    }
+   }
+  ],
+  "query": "Busy student week. I'm knitting a 56 cm wide scarf at 18 stitches per 10 cm, so how many stitches should I cast on? My lab grade has scores 70 and 95 with weights 0.25 and 0.75; what's the weighted result? And if I'm asleep by 22:45, what are my wake times for 6 cycles?",
+  "gold": [
+   {
+    "knit_gauge_stitches": {
+     "target_width_cm": [
+      56.0
+     ],
+     "stitches_per_10cm": [
+      18.0
+     ]
+    }
+   },
+   {
+    "weighted_grade": {
+     "scores": [
+      [
+       70,
+       95
+      ]
+     ],
+     "weights": [
+      [
+       0.25,
+       0.75
+      ]
+     ]
+    }
+   },
+   {
+    "sleep_cycle_wake_times": {
+     "bedtime": [
+      "22:45"
+     ],
+     "cycles": [
+      6
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm16",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "cadence_to_speed",
+    "description": "Convert pedalling cadence and gearing into road speed in km/h.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "chainring_teeth": {
+       "type": "integer",
+       "description": "Teeth on the front chainring."
+      },
+      "cog_teeth": {
+       "type": "integer",
+       "description": "Teeth on the rear cog."
+      },
+      "cadence_rpm": {
+       "type": "integer",
+       "description": "Pedal revolutions per minute."
+      },
+      "wheel_circumference_mm": {
+       "type": "integer",
+       "description": "Wheel circumference in millimeters.",
+       "default": 2105
+      }
+     },
+     "required": [
+      "chainring_teeth",
+      "cog_teeth",
+      "cadence_rpm"
+     ]
+    }
+   },
+   {
+    "name": "commute_emissions",
+    "description": "Weekly CO2 emissions of a commute in kilograms.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "mode": {
+       "type": "string",
+       "description": "Transport mode.",
+       "enum": [
+        "car",
+        "bus",
+        "train",
+        "ebike"
+       ]
+      },
+      "km_per_day": {
+       "type": "float",
+       "description": "Round-trip distance per day in kilometers."
+      },
+      "days_per_week": {
+       "type": "integer",
+       "description": "Commuting days per week.",
+       "default": 5
+      }
+     },
+     "required": [
+      "mode",
+      "km_per_day"
+     ]
+    }
+   },
+   {
+    "name": "panel_output_estimate",
+    "description": "Estimate daily energy (kWh) produced by a set of solar panels.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "panel_watts": {
+       "type": "integer",
+       "description": "Rated power of one panel in watts."
+      },
+      "panel_count": {
+       "type": "integer",
+       "description": "Number of panels."
+      },
+      "sun_hours": {
+       "type": "float",
+       "description": "Peak sun hours per day."
+      },
+      "loss_pct": {
+       "type": "float",
+       "description": "System losses in percent.",
+       "default": 14.0
+      }
+     },
+     "required": [
+      "panel_watts",
+      "panel_count",
+      "sun_hours"
+     ]
+    }
+   }
+  ],
+  "query": "Our office is comparing commute options. An e-bike commuter rides 16 km a day, five days a week; what are the weekly emissions? On her other bike she runs a 44-tooth chainring and a 15-tooth cog at 80 rpm with 2096 mm wheels; how fast is that? And what would eight 400 W panels on the bike shed make with 4.1 sun hours?",
+  "gold": [
+   {
+    "commute_emissions": {
+     "mode": [
+      "ebike"
+     ],
+     "km_per_day": [
+      16.0
+     ],
+     "days_per_week": [
+      5,
+      ""
+     ]
+    }
+   },
+   {
+    "cadence_to_speed": {
+     "chainring_teeth": [
+      44
+     ],
+     "cog_teeth": [
+      15
+     ],
+     "cadence_rpm": [
+      80
+     ],
+     "wheel_circumference_mm": [
+      2096
+     ]
+    }
+   },
+   {
+    "panel_output_estimate": {
+     "panel_watts": [
+      400
+     ],
+     "panel_count": [
+      8
+     ],
+     "sun_hours": [
+      4.1
+     ],
+     "loss_pct": [
+      "",
+      14.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm17",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "pet_dose_by_weight",
+    "description": "Look up the standard dose of a veterinary drug for an animal of a given weight.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "drug": {
+       "type": "string",
+       "description": "Drug name."
+      },
+      "weight_kg": {
+       "type": "float",
+       "description": "Body weight in kilograms."
+      },
+      "species": {
+       "type": "string",
+       "description": "Animal species.",
+       "enum": [
+        "dog",
+        "cat",
+        "rabbit"
+       ]
+      }
+     },
+     "required": [
+      "drug",
+      "weight_kg",
+      "species"
+     ]
+    }
+   },
+   {
+    "name": "tank_stocking_capacity",
+    "description": "Estimate how many fish of a given adult length an aquarium can hold.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "volume_liters": {
+       "type": "float",
+       "description": "Water volume of the tank in liters."
+      },
+      "fish_length_cm": {
+       "type": "float",
+       "description": "Adult body length of one fish in centimeters."
+      },
+      "planted": {
+       "type": "boolean",
+       "description": "Whether the tank is heavily planted.",
+       "default": false
+      }
+     },
+     "required": [
+      "volume_liters",
+      "fish_length_cm"
+     ]
+    }
+   },
+   {
+    "name": "dew_point_from_reading",
+    "description": "Dew point from air temperature and relative humidity (Magnus formula).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "temp_c": {
+       "type": "float",
+       "description": "Air temperature in Celsius."
+      },
+      "relative_humidity_pct": {
+       "type": "float",
+       "description": "Relative humidity in percent."
+      }
+     },
+     "required": [
+      "temp_c",
+      "relative_humidity_pct"
+     ]
+    }
+   }
+  ],
+  "query": "Pet-sitting for my neighbor. Her rabbit Clover weighs 2.1 kg and needs meloxicam; what's the dose? The fish room is 26 degrees at 80 percent humidity, so what's the dew point? And can her 160 liter tank take fish that grow to 8 cm (it is not planted)?",
+  "gold": [
+   {
+    "pet_dose_by_weight": {
+     "drug": [
+      "meloxicam"
+     ],
+     "weight_kg": [
+      2.1
+     ],
+     "species": [
+      "rabbit"
+     ]
+    }
+   },
+   {
+    "dew_point_from_reading": {
+     "temp_c": [
+      26.0
+     ],
+     "relative_humidity_pct": [
+      80.0
+     ]
+    }
+   },
+   {
+    "tank_stocking_capacity": {
+     "volume_liters": [
+      160.0
+     ],
+     "fish_length_cm": [
+      8.0
+     ],
+     "planted": [
+      false,
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm18",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "trail_time_estimate",
+    "description": "Estimate hiking time for a trail from distance and total ascent.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "distance_km": {
+       "type": "float",
+       "description": "Trail distance in kilometers."
+      },
+      "ascent_m": {
+       "type": "integer",
+       "description": "Total ascent in meters."
+      },
+      "pace": {
+       "type": "string",
+       "description": "Walking pace.",
+       "enum": [
+        "relaxed",
+        "steady",
+        "fast"
+       ],
+       "default": "steady"
+      }
+     },
+     "required": [
+      "distance_km",
+      "ascent_m"
+     ]
+    }
+   },
+   {
+    "name": "moon_phase_on",
+    "description": "Moon phase and illuminated fraction on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "hemisphere": {
+       "type": "string",
+       "description": "Observer hemisphere.",
+       "enum": [
+        "north",
+        "south"
+       ],
+       "default": "north"
+      }
+     },
+     "required": [
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "tide_window",
+    "description": "Find the times on a date when the tide at a harbor stays above a minimum height.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "harbor": {
+       "type": "string",
+       "description": "Harbor or tide-station name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "min_height_m": {
+       "type": "float",
+       "description": "Minimum water height in meters.",
+       "default": 1.0
+      }
+     },
+     "required": [
+      "harbor",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "Coastal trek planning for 2027-03-20. Estimate the time for the 17.5 km cliff path with 950 m of ascent at a steady pace. Check the moon phase that date for the northern hemisphere, and the tide window above 0.8 m at Harrow Point harbor so we can cross the causeway.",
+  "gold": [
+   {
+    "trail_time_estimate": {
+     "distance_km": [
+      17.5
+     ],
+     "ascent_m": [
+      950
+     ],
+     "pace": [
+      "steady",
+      ""
+     ]
+    }
+   },
+   {
+    "moon_phase_on": {
+     "date": [
+      "2027-03-20"
+     ],
+     "hemisphere": [
+      "north",
+      ""
+     ]
+    }
+   },
+   {
+    "tide_window": {
+     "harbor": [
+      "Harrow Point"
+     ],
+     "date": [
+      "2027-03-20"
+     ],
+     "min_height_m": [
+      0.8
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm19",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "brew_ratio_calc",
+    "description": "Water needed for a coffee dose with a standard brew ratio for the method.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "coffee_grams": {
+       "type": "float",
+       "description": "Ground coffee in grams."
+      },
+      "method": {
+       "type": "string",
+       "description": "Brewing method.",
+       "enum": [
+        "pour over",
+        "french press",
+        "espresso",
+        "cold brew"
+       ]
+      }
+     },
+     "required": [
+      "coffee_grams",
+      "method"
+     ]
+    }
+   },
+   {
+    "name": "scale_ingredient",
+    "description": "Scale one recipe ingredient from one number of servings to another.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "amount": {
+       "type": "float",
+       "description": "Amount in the original recipe."
+      },
+      "unit": {
+       "type": "string",
+       "description": "Unit of the amount, e.g. 'g', 'cup', 'tbsp'."
+      },
+      "servings_from": {
+       "type": "integer",
+       "description": "Servings the recipe is written for."
+      },
+      "servings_to": {
+       "type": "integer",
+       "description": "Servings wanted."
+      }
+     },
+     "required": [
+      "amount",
+      "unit",
+      "servings_from",
+      "servings_to"
+     ]
+    }
+   },
+   {
+    "name": "starter_feed_amounts",
+    "description": "Compute flour and water amounts to feed a sourdough starter at a feeding ratio.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "starter_grams": {
+       "type": "float",
+       "description": "Grams of starter kept."
+      },
+      "ratio": {
+       "type": "string",
+       "description": "Feeding ratio starter:flour:water, e.g. '1:2:2'."
+      },
+      "flour": {
+       "type": "string",
+       "description": "Flour used for the feed.",
+       "enum": [
+        "white",
+        "whole wheat",
+        "rye"
+       ],
+       "default": "white"
+      }
+     },
+     "required": [
+      "starter_grams",
+      "ratio"
+     ]
+    }
+   }
+  ],
+  "query": "Brunch for a crowd. I'll brew 120 g of coffee in french presses; how much water? My pancake recipe serves 4 with 2 cups of milk and I need 14 servings, so scale the milk. And feed my 30 g starter 1:4:4 with white flour so it's ready.",
+  "gold": [
+   {
+    "brew_ratio_calc": {
+     "coffee_grams": [
+      120.0
+     ],
+     "method": [
+      "french press"
+     ]
+    }
+   },
+   {
+    "scale_ingredient": {
+     "amount": [
+      2.0
+     ],
+     "unit": [
+      "cups",
+      "cup"
+     ],
+     "servings_from": [
+      4
+     ],
+     "servings_to": [
+      14
+     ]
+    }
+   },
+   {
+    "starter_feed_amounts": {
+     "starter_grams": [
+      30.0
+     ],
+     "ratio": [
+      "1:4:4"
+     ],
+     "flour": [
+      "white",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm20",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "paint_cans_needed",
+    "description": "Number of paint cans needed to cover a wall area.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "wall_area_m2": {
+       "type": "float",
+       "description": "Total wall area in square meters."
+      },
+      "coats": {
+       "type": "integer",
+       "description": "Number of coats.",
+       "default": 2
+      },
+      "coverage_m2_per_liter": {
+       "type": "float",
+       "description": "Coverage of the paint in m2 per liter.",
+       "default": 10.0
+      },
+      "can_size_liters": {
+       "type": "float",
+       "description": "Size of one can in liters.",
+       "default": 2.5
+      }
+     },
+     "required": [
+      "wall_area_m2"
+     ]
+    }
+   },
+   {
+    "name": "rainwater_harvest_volume",
+    "description": "Liters of rainwater a roof collects from one rainfall.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "roof_area_m2": {
+       "type": "float",
+       "description": "Roof catchment area in square meters."
+      },
+      "rainfall_mm": {
+       "type": "float",
+       "description": "Rainfall in millimeters."
+      },
+      "runoff_coefficient": {
+       "type": "float",
+       "description": "Share of rain that runs off the roof (0-1).",
+       "default": 0.85
+      }
+     },
+     "required": [
+      "roof_area_m2",
+      "rainfall_mm"
+     ]
+    }
+   },
+   {
+    "name": "panel_output_estimate",
+    "description": "Estimate daily energy (kWh) produced by a set of solar panels.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "panel_watts": {
+       "type": "integer",
+       "description": "Rated power of one panel in watts."
+      },
+      "panel_count": {
+       "type": "integer",
+       "description": "Number of panels."
+      },
+      "sun_hours": {
+       "type": "float",
+       "description": "Peak sun hours per day."
+      },
+      "loss_pct": {
+       "type": "float",
+       "description": "System losses in percent.",
+       "default": 14.0
+      }
+     },
+     "required": [
+      "panel_watts",
+      "panel_count",
+      "sun_hours"
+     ]
+    }
+   }
+  ],
+  "query": "Our school wants to green the gym roof. It has 410 square meters of roof; how much rainwater from a 12 mm shower with a 0.9 runoff coefficient? Forty 380 W panels with 4.4 sun hours: what's the daily output? And the inside walls total 620 m2 for two coats; how many 10 liter cans with the default coverage?",
+  "gold": [
+   {
+    "rainwater_harvest_volume": {
+     "roof_area_m2": [
+      410.0
+     ],
+     "rainfall_mm": [
+      12.0
+     ],
+     "runoff_coefficient": [
+      0.9
+     ]
+    }
+   },
+   {
+    "panel_output_estimate": {
+     "panel_watts": [
+      380
+     ],
+     "panel_count": [
+      40
+     ],
+     "sun_hours": [
+      4.4
+     ],
+     "loss_pct": [
+      "",
+      14.0
+     ]
+    }
+   },
+   {
+    "paint_cans_needed": {
+     "wall_area_m2": [
+      620.0
+     ],
+     "coats": [
+      2,
+      ""
+     ],
+     "coverage_m2_per_liter": [
+      "",
+      10.0
+     ],
+     "can_size_liters": [
+      10.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm21",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "elo_expected_score",
+    "description": "Expected score of player A against player B under the Elo rating system.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rating_a": {
+       "type": "integer",
+       "description": "Elo rating of player A."
+      },
+      "rating_b": {
+       "type": "integer",
+       "description": "Elo rating of player B."
+      }
+     },
+     "required": [
+      "rating_a",
+      "rating_b"
+     ]
+    }
+   },
+   {
+    "name": "weighted_grade",
+    "description": "Weighted average of scores; weights are relative and need not sum to 1.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "scores": {
+       "type": "array",
+       "description": "Scores in whole percent points.",
+       "items": {
+        "type": "integer"
+       }
+      },
+      "weights": {
+       "type": "array",
+       "description": "Weight of each score, same order.",
+       "items": {
+        "type": "float"
+       }
+      }
+     },
+     "required": [
+      "scores",
+      "weights"
+     ]
+    }
+   },
+   {
+    "name": "loan_payoff_months",
+    "description": "Months needed to pay off a balance with a fixed monthly payment.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "balance": {
+       "type": "float",
+       "description": "Current balance."
+      },
+      "apr_pct": {
+       "type": "float",
+       "description": "Annual percentage rate."
+      },
+      "monthly_payment": {
+       "type": "float",
+       "description": "Fixed monthly payment."
+      }
+     },
+     "required": [
+      "balance",
+      "apr_pct",
+      "monthly_payment"
+     ]
+    }
+   }
+  ],
+  "query": "Year-end numbers for the chess club treasurer. Expected score of our 2045 champion against the visiting 2130 player. The coaching course had test scores 66, 74 and 90 weighted 0.2, 0.4 and 0.4; what is the weighted grade? And our club loan has 3600 left at 7.5% APR paid at 150 a month; how many months remain?",
+  "gold": [
+   {
+    "elo_expected_score": {
+     "rating_a": [
+      2045
+     ],
+     "rating_b": [
+      2130
+     ]
+    }
+   },
+   {
+    "weighted_grade": {
+     "scores": [
+      [
+       66,
+       74,
+       90
+      ]
+     ],
+     "weights": [
+      [
+       0.2,
+       0.4,
+       0.4
+      ]
+     ]
+    }
+   },
+   {
+    "loan_payoff_months": {
+     "balance": [
+      3600.0
+     ],
+     "apr_pct": [
+      7.5
+     ],
+     "monthly_payment": [
+      150.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm22",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "kiln_firing_schedule",
+    "description": "Build a firing schedule (ramp rates and holds) for a ceramics kiln.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cone": {
+       "type": "integer",
+       "description": "Target pyrometric cone number, e.g. 6 or 10."
+      },
+      "clay_body": {
+       "type": "string",
+       "description": "Clay body being fired.",
+       "enum": [
+        "stoneware",
+        "porcelain",
+        "earthenware"
+       ]
+      },
+      "glaze_count": {
+       "type": "integer",
+       "description": "Number of glaze layers on the pieces.",
+       "default": 1
+      }
+     },
+     "required": [
+      "cone",
+      "clay_body"
+     ]
+    }
+   },
+   {
+    "name": "parcel_rate_quote",
+    "description": "Quote the shipping price of a parcel.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "weight_kg": {
+       "type": "float",
+       "description": "Parcel weight in kilograms."
+      },
+      "length_cm": {
+       "type": "integer",
+       "description": "Length in centimeters."
+      },
+      "width_cm": {
+       "type": "integer",
+       "description": "Width in centimeters."
+      },
+      "height_cm": {
+       "type": "integer",
+       "description": "Height in centimeters."
+      },
+      "destination_country": {
+       "type": "string",
+       "description": "Destination country name."
+      },
+      "service": {
+       "type": "string",
+       "description": "Shipping service level.",
+       "enum": [
+        "economy",
+        "express"
+       ],
+       "default": "economy"
+      }
+     },
+     "required": [
+      "weight_kg",
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "destination_country"
+     ]
+    }
+   },
+   {
+    "name": "tile_count_estimate",
+    "description": "Number of square floor tiles needed for a rectangular floor, including waste.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "floor_length_m": {
+       "type": "float",
+       "description": "Floor length in meters."
+      },
+      "floor_width_m": {
+       "type": "float",
+       "description": "Floor width in meters."
+      },
+      "tile_cm": {
+       "type": "integer",
+       "description": "Side of one square tile in centimeters."
+      },
+      "waste_pct": {
+       "type": "float",
+       "description": "Extra tiles for cuts and breakage, percent.",
+       "default": 10.0
+      }
+     },
+     "required": [
+      "floor_length_m",
+      "floor_width_m",
+      "tile_cm"
+     ]
+    }
+   }
+  ],
+  "query": "Pottery business errands. Make a schedule for an earthenware batch to cone 2 with one glaze layer. Quote express shipping for a 6.8 kg crate of 60 by 40 by 40 cm to Canada. And how many 15 cm tiles for a 1.2 m by 0.9 m display plinth with 5% waste?",
+  "gold": [
+   {
+    "kiln_firing_schedule": {
+     "cone": [
+      2
+     ],
+     "clay_body": [
+      "earthenware"
+     ],
+     "glaze_count": [
+      1,
+      ""
+     ]
+    }
+   },
+   {
+    "parcel_rate_quote": {
+     "weight_kg": [
+      6.8
+     ],
+     "length_cm": [
+      60
+     ],
+     "width_cm": [
+      40
+     ],
+     "height_cm": [
+      40
+     ],
+     "destination_country": [
+      "Canada"
+     ],
+     "service": [
+      "express"
+     ]
+    }
+   },
+   {
+    "tile_count_estimate": {
+     "floor_length_m": [
+      1.2
+     ],
+     "floor_width_m": [
+      0.9
+     ],
+     "tile_cm": [
+      15
+     ],
+     "waste_pct": [
+      5.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm23",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "cadence_to_speed",
+    "description": "Convert pedalling cadence and gearing into road speed in km/h.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "chainring_teeth": {
+       "type": "integer",
+       "description": "Teeth on the front chainring."
+      },
+      "cog_teeth": {
+       "type": "integer",
+       "description": "Teeth on the rear cog."
+      },
+      "cadence_rpm": {
+       "type": "integer",
+       "description": "Pedal revolutions per minute."
+      },
+      "wheel_circumference_mm": {
+       "type": "integer",
+       "description": "Wheel circumference in millimeters.",
+       "default": 2105
+      }
+     },
+     "required": [
+      "chainring_teeth",
+      "cog_teeth",
+      "cadence_rpm"
+     ]
+    }
+   },
+   {
+    "name": "trail_time_estimate",
+    "description": "Estimate hiking time for a trail from distance and total ascent.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "distance_km": {
+       "type": "float",
+       "description": "Trail distance in kilometers."
+      },
+      "ascent_m": {
+       "type": "integer",
+       "description": "Total ascent in meters."
+      },
+      "pace": {
+       "type": "string",
+       "description": "Walking pace.",
+       "enum": [
+        "relaxed",
+        "steady",
+        "fast"
+       ],
+       "default": "steady"
+      }
+     },
+     "required": [
+      "distance_km",
+      "ascent_m"
+     ]
+    }
+   },
+   {
+    "name": "commute_emissions",
+    "description": "Weekly CO2 emissions of a commute in kilograms.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "mode": {
+       "type": "string",
+       "description": "Transport mode.",
+       "enum": [
+        "car",
+        "bus",
+        "train",
+        "ebike"
+       ]
+      },
+      "km_per_day": {
+       "type": "float",
+       "description": "Round-trip distance per day in kilometers."
+      },
+      "days_per_week": {
+       "type": "integer",
+       "description": "Commuting days per week.",
+       "default": 5
+      }
+     },
+     "required": [
+      "mode",
+      "km_per_day"
+     ]
+    }
+   },
+   {
+    "name": "sleep_cycle_wake_times",
+    "description": "Suggested wake-up times after whole 90-minute sleep cycles.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bedtime": {
+       "type": "string",
+       "description": "Time you fall asleep, HH:MM 24h."
+      },
+      "cycles": {
+       "type": "integer",
+       "description": "Number of sleep cycles.",
+       "default": 5
+      }
+     },
+     "required": [
+      "bedtime"
+     ]
+    }
+   }
+  ],
+  "query": "Planning a mixed adventure weekend. Saturday I'll cycle with a 34-tooth chainring and a 21-tooth cog at 75 rpm on the default wheel; what speed is that? Sunday morning is a 7.8 km hike with 410 m of ascent at a relaxed pace. I also want the weekly emissions of my usual car commute of 52 km a day, 5 days a week. And if I'm asleep at 21:50 on Friday, when should I wake for 5 cycles?",
+  "gold": [
+   {
+    "cadence_to_speed": {
+     "chainring_teeth": [
+      34
+     ],
+     "cog_teeth": [
+      21
+     ],
+     "cadence_rpm": [
+      75
+     ],
+     "wheel_circumference_mm": [
+      "",
+      2105
+     ]
+    }
+   },
+   {
+    "trail_time_estimate": {
+     "distance_km": [
+      7.8
+     ],
+     "ascent_m": [
+      410
+     ],
+     "pace": [
+      "relaxed"
+     ]
+    }
+   },
+   {
+    "commute_emissions": {
+     "mode": [
+      "car"
+     ],
+     "km_per_day": [
+      52.0
+     ],
+     "days_per_week": [
+      5,
+      ""
+     ]
+    }
+   },
+   {
+    "sleep_cycle_wake_times": {
+     "bedtime": [
+      "21:50"
+     ],
+     "cycles": [
+      5,
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm24",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "tank_stocking_capacity",
+    "description": "Estimate how many fish of a given adult length an aquarium can hold.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "volume_liters": {
+       "type": "float",
+       "description": "Water volume of the tank in liters."
+      },
+      "fish_length_cm": {
+       "type": "float",
+       "description": "Adult body length of one fish in centimeters."
+      },
+      "planted": {
+       "type": "boolean",
+       "description": "Whether the tank is heavily planted.",
+       "default": false
+      }
+     },
+     "required": [
+      "volume_liters",
+      "fish_length_cm"
+     ]
+    }
+   },
+   {
+    "name": "pet_dose_by_weight",
+    "description": "Look up the standard dose of a veterinary drug for an animal of a given weight.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "drug": {
+       "type": "string",
+       "description": "Drug name."
+      },
+      "weight_kg": {
+       "type": "float",
+       "description": "Body weight in kilograms."
+      },
+      "species": {
+       "type": "string",
+       "description": "Animal species.",
+       "enum": [
+        "dog",
+        "cat",
+        "rabbit"
+       ]
+      }
+     },
+     "required": [
+      "drug",
+      "weight_kg",
+      "species"
+     ]
+    }
+   },
+   {
+    "name": "dew_point_from_reading",
+    "description": "Dew point from air temperature and relative humidity (Magnus formula).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "temp_c": {
+       "type": "float",
+       "description": "Air temperature in Celsius."
+      },
+      "relative_humidity_pct": {
+       "type": "float",
+       "description": "Relative humidity in percent."
+      }
+     },
+     "required": [
+      "temp_c",
+      "relative_humidity_pct"
+     ]
+    }
+   },
+   {
+    "name": "rainwater_harvest_volume",
+    "description": "Liters of rainwater a roof collects from one rainfall.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "roof_area_m2": {
+       "type": "float",
+       "description": "Roof catchment area in square meters."
+      },
+      "rainfall_mm": {
+       "type": "float",
+       "description": "Rainfall in millimeters."
+      },
+      "runoff_coefficient": {
+       "type": "float",
+       "description": "Share of rain that runs off the roof (0-1).",
+       "default": 0.85
+      }
+     },
+     "required": [
+      "roof_area_m2",
+      "rainfall_mm"
+     ]
+    }
+   }
+  ],
+  "query": "Animal shelter maintenance list. The lobby aquarium holds 300 liters, is planted, and the fish grow to 9 cm; how many can it hold? A 31 kg dog needs carprofen; what's the dose? The kennel is 24 degrees at 85 percent humidity; what's the dew point? And the kennel roof of 55 square meters got 9 mm of rain; how much could we collect?",
+  "gold": [
+   {
+    "tank_stocking_capacity": {
+     "volume_liters": [
+      300.0
+     ],
+     "fish_length_cm": [
+      9.0
+     ],
+     "planted": [
+      true
+     ]
+    }
+   },
+   {
+    "pet_dose_by_weight": {
+     "drug": [
+      "carprofen"
+     ],
+     "weight_kg": [
+      31.0
+     ],
+     "species": [
+      "dog"
+     ]
+    }
+   },
+   {
+    "dew_point_from_reading": {
+     "temp_c": [
+      24.0
+     ],
+     "relative_humidity_pct": [
+      85.0
+     ]
+    }
+   },
+   {
+    "rainwater_harvest_volume": {
+     "roof_area_m2": [
+      55.0
+     ],
+     "rainfall_mm": [
+      9.0
+     ],
+     "runoff_coefficient": [
+      "",
+      0.85
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "pm25",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "knit_gauge_stitches",
+    "description": "Stitches to cast on for a target width at a measured gauge.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "target_width_cm": {
+       "type": "float",
+       "description": "Finished width in centimeters."
+      },
+      "stitches_per_10cm": {
+       "type": "float",
+       "description": "Measured gauge: stitches per 10 cm."
+      }
+     },
+     "required": [
+      "target_width_cm",
+      "stitches_per_10cm"
+     ]
+    }
+   },
+   {
+    "name": "transpose_chords",
+    "description": "Transpose a chord progression by a number of semitones.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "chords": {
+       "type": "array",
+       "description": "Chord symbols in order, e.g. ['Am', 'F', 'C', 'G'].",
+       "items": {
+        "type": "string"
+       }
+      },
+      "semitones": {
+       "type": "integer",
+       "description": "Semitones to shift; negative shifts down."
+      },
+      "prefer_flats": {
+       "type": "boolean",
+       "description": "Spell accidentals with flats instead of sharps.",
+       "default": false
+      }
+     },
+     "required": [
+      "chords",
+      "semitones"
+     ]
+    }
+   },
+   {
+    "name": "scale_ingredient",
+    "description": "Scale one recipe ingredient from one number of servings to another.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "amount": {
+       "type": "float",
+       "description": "Amount in the original recipe."
+      },
+      "unit": {
+       "type": "string",
+       "description": "Unit of the amount, e.g. 'g', 'cup', 'tbsp'."
+      },
+      "servings_from": {
+       "type": "integer",
+       "description": "Servings the recipe is written for."
+      },
+      "servings_to": {
+       "type": "integer",
+       "description": "Servings wanted."
+      }
+     },
+     "required": [
+      "amount",
+      "unit",
+      "servings_from",
+      "servings_to"
+     ]
+    }
+   },
+   {
+    "name": "moon_phase_on",
+    "description": "Moon phase and illuminated fraction on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "Date in YYYY-MM-DD format."
+      },
+      "hemisphere": {
+       "type": "string",
+       "description": "Observer hemisphere.",
+       "enum": [
+        "north",
+        "south"
+       ],
+       "default": "north"
+      }
+     },
+     "required": [
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "Getting ready for our folk-music retreat. I need the cast-on for a 40 cm hat band at 26 stitches per 10 cm. Transpose G, C, D, Em up 2 semitones. My soup serves 8 with 1.5 kg of squash and we'll be 20 people, so scale the squash. And what's the moon phase on 2026-09-26 in the north, for the campfire night?",
+  "gold": [
+   {
+    "knit_gauge_stitches": {
+     "target_width_cm": [
+      40.0
+     ],
+     "stitches_per_10cm": [
+      26.0
+     ]
+    }
+   },
+   {
+    "transpose_chords": {
+     "chords": [
+      [
+       "G",
+       "C",
+       "D",
+       "Em"
+      ]
+     ],
+     "semitones": [
+      2
+     ],
+     "prefer_flats": [
+      "",
+      false
+     ]
+    }
+   },
+   {
+    "scale_ingredient": {
+     "amount": [
+      1.5
+     ],
+     "unit": [
+      "kg"
+     ],
+     "servings_from": [
+      8
+     ],
+     "servings_to": [
+      20
+     ]
+    }
+   },
+   {
+    "moon_phase_on": {
+     "date": [
+      "2026-09-26"
+     ],
+     "hemisphere": [
+      "north",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "ls1",
+  "category": "live_simple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   }
+  ],
+  "query": "hey my laptop vpn keeps failing auth, can you reset the token for me? username is okafor.d",
+  "gold": [
+   {
+    "it.reset_vpn_token": {
+     "username": [
+      "okafor.d"
+     ],
+     "device": [
+      "laptop"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "ls2",
+  "category": "live_simple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   }
+  ],
+  "query": "how many vacation hours do i have left? my employee id is E-30982",
+  "gold": [
+   {
+    "hr.pto_balance": {
+     "employee_id": [
+      "E-30982"
+     ],
+     "as_of_date": [
+      "",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "ls3",
+  "category": "live_simple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "bank.freeze_card",
+    "description": "Temporarily freezes a debit or credit card so new purchases are declined.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_last4": {
+       "type": "string",
+       "description": "Last four digits of the card."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the card is frozen.",
+       "enum": [
+        "lost",
+        "stolen",
+        "travel",
+        "other"
+       ]
+      }
+     },
+     "required": [
+      "card_last4",
+      "reason"
+     ]
+    }
+   }
+  ],
+  "query": "I think I left my card at the climbing gym, it ends in 4471. Please freeze it, it's lost.",
+  "gold": [
+   {
+    "bank.freeze_card": {
+     "card_last4": [
+      "4471"
+     ],
+     "reason": [
+      "lost"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "ls4",
+  "category": "live_simple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "pharmacy.refill_request",
+    "description": "Requests a refill of a prescription for pickup at a pharmacy store.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rx_number": {
+       "type": "string",
+       "description": "Prescription number printed on the label."
+      },
+      "pickup_store": {
+       "type": "string",
+       "description": "Store name or number for pickup."
+      }
+     },
+     "required": [
+      "rx_number",
+      "pickup_store"
+     ]
+    }
+   }
+  ],
+  "query": "need a refill on rx 7730-1182 please, i'll pick it up at the Maple Ave store",
+  "gold": [
+   {
+    "pharmacy.refill_request": {
+     "rx_number": [
+      "7730-1182"
+     ],
+     "pickup_store": [
+      "Maple Ave",
+      "Maple Avenue",
+      "Maple Ave store"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "ls5",
+  "category": "live_simple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "fit.log_session",
+    "description": "Logs a workout session in the fitness tracker.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "activity": {
+       "type": "string",
+       "description": "Activity, e.g. 'rowing'."
+      },
+      "minutes": {
+       "type": "integer",
+       "description": "Duration in minutes."
+      },
+      "intensity": {
+       "type": "string",
+       "description": "Perceived intensity.",
+       "enum": [
+        "light",
+        "moderate",
+        "hard"
+       ],
+       "default": "moderate"
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "activity",
+      "minutes"
+     ]
+    }
+   }
+  ],
+  "query": "log 45 min of rowing for today, it was hard",
+  "gold": [
+   {
+    "fit.log_session": {
+     "activity": [
+      "rowing"
+     ],
+     "minutes": [
+      45
+     ],
+     "intensity": [
+      "hard"
+     ],
+     "date": [
+      "",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "ls6",
+  "category": "live_simple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "it.check_license_seats",
+    "description": "Shows how many license seats of a software product are assigned and free.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "product": {
+       "type": "string",
+       "description": "Product name as in the license catalog."
+      }
+     },
+     "required": [
+      "product"
+     ]
+    }
+   }
+  ],
+  "query": "do we still have free seats for Figment Studio? the design intern starts monday",
+  "gold": [
+   {
+    "it.check_license_seats": {
+     "product": [
+      "Figment Studio"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "ls7",
+  "category": "live_simple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "pharmacy.store_hours",
+    "description": "Opening hours of a pharmacy store today and this week.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "store": {
+       "type": "string",
+       "description": "Store name or number."
+      }
+     },
+     "required": [
+      "store"
+     ]
+    }
+   }
+  ],
+  "query": "is the pharmacy on Linden Street open late this week?",
+  "gold": [
+   {
+    "pharmacy.store_hours": {
+     "store": [
+      "Linden Street",
+      "Linden St"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm1",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   },
+   {
+    "name": "hr.submit_leave",
+    "description": "Files a leave request for an employee in the HR portal. The manager gets a notification for approval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "First day of leave, YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "Last day of leave, YYYY-MM-DD."
+      },
+      "leave_type": {
+       "type": "string",
+       "description": "Kind of leave.",
+       "enum": [
+        "vacation",
+        "sick",
+        "unpaid"
+       ]
+      }
+     },
+     "required": [
+      "employee_id",
+      "start_date",
+      "end_date",
+      "leave_type"
+     ]
+    }
+   }
+  ],
+  "query": "can you put in vacation for me from 2026-12-21 to 2026-12-31? id E-11873",
+  "gold": [
+   {
+    "hr.submit_leave": {
+     "employee_id": [
+      "E-11873"
+     ],
+     "start_date": [
+      "2026-12-21"
+     ],
+     "end_date": [
+      "2026-12-31"
+     ],
+     "leave_type": [
+      "vacation"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm2",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   },
+   {
+    "name": "it.open_ticket",
+    "description": "Opens an IT helpdesk ticket and returns its number.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "One-line description of the problem."
+      },
+      "category": {
+       "type": "string",
+       "description": "Ticket category.",
+       "enum": [
+        "hardware",
+        "software",
+        "access",
+        "network"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "description": "Ticket priority.",
+       "enum": [
+        "low",
+        "normal",
+        "high"
+       ],
+       "default": "normal"
+      }
+     },
+     "required": [
+      "summary",
+      "category"
+     ]
+    }
+   }
+  ],
+  "query": "my second monitor flickers non stop since this morning. open a hardware ticket, high priority, summary 'second monitor flickering'",
+  "gold": [
+   {
+    "it.open_ticket": {
+     "summary": [
+      "second monitor flickering"
+     ],
+     "category": [
+      "hardware"
+     ],
+     "priority": [
+      "high"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm3",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   },
+   {
+    "name": "dining.allergen_check",
+    "description": "Checks a partner restaurant's ingredient sheet for an allergen in one dish.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "dish": {
+       "type": "string",
+       "description": "Dish name as on the menu."
+      },
+      "allergen": {
+       "type": "string",
+       "description": "Allergen to check, e.g. 'sesame'."
+      }
+     },
+     "required": [
+      "venue",
+      "dish",
+      "allergen"
+     ]
+    }
+   }
+  ],
+  "query": "does the miso eggplant at Kumo Garden have sesame in it? my friend is allergic",
+  "gold": [
+   {
+    "dining.allergen_check": {
+     "venue": [
+      "Kumo Garden"
+     ],
+     "dish": [
+      "miso eggplant"
+     ],
+     "allergen": [
+      "sesame"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm4",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "fit.log_session",
+    "description": "Logs a workout session in the fitness tracker.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "activity": {
+       "type": "string",
+       "description": "Activity, e.g. 'rowing'."
+      },
+      "minutes": {
+       "type": "integer",
+       "description": "Duration in minutes."
+      },
+      "intensity": {
+       "type": "string",
+       "description": "Perceived intensity.",
+       "enum": [
+        "light",
+        "moderate",
+        "hard"
+       ],
+       "default": "moderate"
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "activity",
+      "minutes"
+     ]
+    }
+   },
+   {
+    "name": "fit.weekly_summary",
+    "description": "Returns total minutes, sessions and calories for the week starting on a Monday.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "week_start": {
+       "type": "string",
+       "description": "Monday of the week, YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "week_start"
+     ]
+    }
+   }
+  ],
+  "query": "how did my week starting monday 2026-11-16 look? total minutes and stuff",
+  "gold": [
+   {
+    "fit.weekly_summary": {
+     "week_start": [
+      "2026-11-16"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm5",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "bank.transfer_funds",
+    "description": "Moves money between two of the customer's own accounts immediately.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_account": {
+       "type": "string",
+       "description": "Source account nickname or number."
+      },
+      "to_account": {
+       "type": "string",
+       "description": "Destination account nickname or number."
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in the account currency."
+      },
+      "memo": {
+       "type": "string",
+       "description": "Optional note on the transfer.",
+       "default": ""
+      }
+     },
+     "required": [
+      "from_account",
+      "to_account",
+      "amount"
+     ]
+    }
+   },
+   {
+    "name": "bank.freeze_card",
+    "description": "Temporarily freezes a debit or credit card so new purchases are declined.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_last4": {
+       "type": "string",
+       "description": "Last four digits of the card."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the card is frozen.",
+       "enum": [
+        "lost",
+        "stolen",
+        "travel",
+        "other"
+       ]
+      }
+     },
+     "required": [
+      "card_last4",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "bank.list_transactions",
+    "description": "Lists transactions on an account between two dates, optionally above a minimum amount.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account": {
+       "type": "string",
+       "description": "Account nickname or number."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "Start date YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "End date YYYY-MM-DD."
+      },
+      "min_amount": {
+       "type": "float",
+       "description": "Only transactions at least this large.",
+       "default": 0.0
+      }
+     },
+     "required": [
+      "account",
+      "start_date",
+      "end_date"
+     ]
+    }
+   }
+  ],
+  "query": "move 350 from checking to the vacation savings account, memo 'lisbon trip'",
+  "gold": [
+   {
+    "bank.transfer_funds": {
+     "from_account": [
+      "checking"
+     ],
+     "to_account": [
+      "vacation savings",
+      "vacation savings account",
+      "vacation"
+     ],
+     "amount": [
+      350.0
+     ],
+     "memo": [
+      "lisbon trip"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm6",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "bank.transfer_funds",
+    "description": "Moves money between two of the customer's own accounts immediately.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_account": {
+       "type": "string",
+       "description": "Source account nickname or number."
+      },
+      "to_account": {
+       "type": "string",
+       "description": "Destination account nickname or number."
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in the account currency."
+      },
+      "memo": {
+       "type": "string",
+       "description": "Optional note on the transfer.",
+       "default": ""
+      }
+     },
+     "required": [
+      "from_account",
+      "to_account",
+      "amount"
+     ]
+    }
+   },
+   {
+    "name": "bank.freeze_card",
+    "description": "Temporarily freezes a debit or credit card so new purchases are declined.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_last4": {
+       "type": "string",
+       "description": "Last four digits of the card."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the card is frozen.",
+       "enum": [
+        "lost",
+        "stolen",
+        "travel",
+        "other"
+       ]
+      }
+     },
+     "required": [
+      "card_last4",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "bank.list_transactions",
+    "description": "Lists transactions on an account between two dates, optionally above a minimum amount.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account": {
+       "type": "string",
+       "description": "Account nickname or number."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "Start date YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "End date YYYY-MM-DD."
+      },
+      "min_amount": {
+       "type": "float",
+       "description": "Only transactions at least this large.",
+       "default": 0.0
+      }
+     },
+     "required": [
+      "account",
+      "start_date",
+      "end_date"
+     ]
+    }
+   }
+  ],
+  "query": "show me everything over 100 bucks on my joint account from 2026-10-01 to 2026-10-31",
+  "gold": [
+   {
+    "bank.list_transactions": {
+     "account": [
+      "joint",
+      "joint account"
+     ],
+     "start_date": [
+      "2026-10-01"
+     ],
+     "end_date": [
+      "2026-10-31"
+     ],
+     "min_amount": [
+      100.0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm7",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "cinema.showtimes",
+    "description": "Lists showtimes of a film at one cinema on a date, with showtime ids.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cinema": {
+       "type": "string",
+       "description": "Cinema name."
+      },
+      "film": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "cinema",
+      "film",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "cinema.buy_seats",
+    "description": "Buys specific seats for a showtime.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "showtime_id": {
+       "type": "string",
+       "description": "Showtime id from cinema.showtimes."
+      },
+      "seats": {
+       "type": "array",
+       "description": "Seat labels such as 'F7'.",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "showtime_id",
+      "seats"
+     ]
+    }
+   },
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   }
+  ],
+  "query": "what times is Paper Lanterns playing at the Rialto on 2026-12-05?",
+  "gold": [
+   {
+    "cinema.showtimes": {
+     "cinema": [
+      "Rialto"
+     ],
+     "film": [
+      "Paper Lanterns"
+     ],
+     "date": [
+      "2026-12-05"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm8",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "cinema.showtimes",
+    "description": "Lists showtimes of a film at one cinema on a date, with showtime ids.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cinema": {
+       "type": "string",
+       "description": "Cinema name."
+      },
+      "film": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "cinema",
+      "film",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "cinema.buy_seats",
+    "description": "Buys specific seats for a showtime.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "showtime_id": {
+       "type": "string",
+       "description": "Showtime id from cinema.showtimes."
+      },
+      "seats": {
+       "type": "array",
+       "description": "Seat labels such as 'F7'.",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "showtime_id",
+      "seats"
+     ]
+    }
+   }
+  ],
+  "query": "grab seats H11 and H12 for showtime ST-88213 please",
+  "gold": [
+   {
+    "cinema.buy_seats": {
+     "showtime_id": [
+      "ST-88213"
+     ],
+     "seats": [
+      [
+       "H11",
+       "H12"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm9",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "park.reserve_spot",
+    "description": "Reserves a parking spot in a city garage for a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "garage": {
+       "type": "string",
+       "description": "Garage name."
+      },
+      "plate": {
+       "type": "string",
+       "description": "Vehicle license plate."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Number of hours."
+      }
+     },
+     "required": [
+      "garage",
+      "plate",
+      "start_time",
+      "hours"
+     ]
+    }
+   },
+   {
+    "name": "travel.train_search",
+    "description": "Searches intercity train connections on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_city": {
+       "type": "string",
+       "description": "Departure city."
+      },
+      "to_city": {
+       "type": "string",
+       "description": "Arrival city."
+      },
+      "date": {
+       "type": "string",
+       "description": "Travel date YYYY-MM-DD."
+      },
+      "depart_after": {
+       "type": "string",
+       "description": "Earliest departure HH:MM.",
+       "default": "00:00"
+      },
+      "fare_class": {
+       "type": "string",
+       "description": "Fare class.",
+       "enum": [
+        "standard",
+        "first"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "from_city",
+      "to_city",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "travel.hotel_hold",
+    "description": "Places a 24-hour hold on a hotel room in a city (cheapest available).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date YYYY-MM-DD."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests.",
+       "default": 1
+      }
+     },
+     "required": [
+      "city",
+      "check_in",
+      "nights"
+     ]
+    }
+   }
+  ],
+  "query": "reserve a spot at Dockside Garage for plate 7KJR204 starting 2026-12-02 08:30 for 9 hours",
+  "gold": [
+   {
+    "park.reserve_spot": {
+     "garage": [
+      "Dockside Garage"
+     ],
+     "plate": [
+      "7KJR204"
+     ],
+     "start_time": [
+      "2026-12-02 08:30"
+     ],
+     "hours": [
+      9
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm10",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "events.rsvp",
+    "description": "Registers an attendee for a community event using the event code from the invitation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "event_code": {
+       "type": "string",
+       "description": "Event code, e.g. 'GLN-442'."
+      },
+      "attendee_name": {
+       "type": "string",
+       "description": "Name of the attendee."
+      },
+      "plus_ones": {
+       "type": "integer",
+       "description": "Additional guests.",
+       "default": 0
+      },
+      "dietary_note": {
+       "type": "string",
+       "description": "Dietary requirement, if any.",
+       "default": ""
+      }
+     },
+     "required": [
+      "event_code",
+      "attendee_name"
+     ]
+    }
+   },
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   },
+   {
+    "name": "cinema.showtimes",
+    "description": "Lists showtimes of a film at one cinema on a date, with showtime ids.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cinema": {
+       "type": "string",
+       "description": "Cinema name."
+      },
+      "film": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "cinema",
+      "film",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "sign me up for the river cleanup, code RVC-207, name Priya Raman, bringing 2 friends, I'm vegan",
+  "gold": [
+   {
+    "events.rsvp": {
+     "event_code": [
+      "RVC-207"
+     ],
+     "attendee_name": [
+      "Priya Raman"
+     ],
+     "plus_ones": [
+      2
+     ],
+     "dietary_note": [
+      "vegan"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm11",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "print.submit_job",
+    "description": "Sends a file from the user's cloud drive to an office printer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "file_name": {
+       "type": "string",
+       "description": "File name in the cloud drive."
+      },
+      "printer": {
+       "type": "string",
+       "description": "Printer name, e.g. '3F-East'."
+      },
+      "options": {
+       "type": "dict",
+       "description": "Print options with keys 'copies' (integer) and 'duplex' (boolean).",
+       "properties": {
+        "copies": {
+         "type": "integer",
+         "description": "Number of copies."
+        },
+        "duplex": {
+         "type": "boolean",
+         "description": "Print on both sides."
+        }
+       }
+      }
+     },
+     "required": [
+      "file_name",
+      "printer",
+      "options"
+     ]
+    }
+   },
+   {
+    "name": "it.open_ticket",
+    "description": "Opens an IT helpdesk ticket and returns its number.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "One-line description of the problem."
+      },
+      "category": {
+       "type": "string",
+       "description": "Ticket category.",
+       "enum": [
+        "hardware",
+        "software",
+        "access",
+        "network"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "description": "Ticket priority.",
+       "enum": [
+        "low",
+        "normal",
+        "high"
+       ],
+       "default": "normal"
+      }
+     },
+     "required": [
+      "summary",
+      "category"
+     ]
+    }
+   },
+   {
+    "name": "it.check_license_seats",
+    "description": "Shows how many license seats of a software product are assigned and free.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "product": {
+       "type": "string",
+       "description": "Product name as in the license catalog."
+      }
+     },
+     "required": [
+      "product"
+     ]
+    }
+   }
+  ],
+  "query": "print 3 copies double sided of Q4_budget_v2.pdf on 3F-East",
+  "gold": [
+   {
+    "print.submit_job": {
+     "file_name": [
+      "Q4_budget_v2.pdf"
+     ],
+     "printer": [
+      "3F-East"
+     ],
+     "options": [
+      {
+       "copies": [
+        3
+       ],
+       "duplex": [
+        true
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm12",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "travel.train_search",
+    "description": "Searches intercity train connections on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_city": {
+       "type": "string",
+       "description": "Departure city."
+      },
+      "to_city": {
+       "type": "string",
+       "description": "Arrival city."
+      },
+      "date": {
+       "type": "string",
+       "description": "Travel date YYYY-MM-DD."
+      },
+      "depart_after": {
+       "type": "string",
+       "description": "Earliest departure HH:MM.",
+       "default": "00:00"
+      },
+      "fare_class": {
+       "type": "string",
+       "description": "Fare class.",
+       "enum": [
+        "standard",
+        "first"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "from_city",
+      "to_city",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "travel.hotel_hold",
+    "description": "Places a 24-hour hold on a hotel room in a city (cheapest available).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date YYYY-MM-DD."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests.",
+       "default": 1
+      }
+     },
+     "required": [
+      "city",
+      "check_in",
+      "nights"
+     ]
+    }
+   },
+   {
+    "name": "park.reserve_spot",
+    "description": "Reserves a parking spot in a city garage for a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "garage": {
+       "type": "string",
+       "description": "Garage name."
+      },
+      "plate": {
+       "type": "string",
+       "description": "Vehicle license plate."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Number of hours."
+      }
+     },
+     "required": [
+      "garage",
+      "plate",
+      "start_time",
+      "hours"
+     ]
+    }
+   }
+  ],
+  "query": "trains from Leeds to Edinburgh on 2026-12-18 leaving after 10:00, first class",
+  "gold": [
+   {
+    "travel.train_search": {
+     "from_city": [
+      "Leeds"
+     ],
+     "to_city": [
+      "Edinburgh"
+     ],
+     "date": [
+      "2026-12-18"
+     ],
+     "depart_after": [
+      "10:00"
+     ],
+     "fare_class": [
+      "first"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm13",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "travel.train_search",
+    "description": "Searches intercity train connections on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_city": {
+       "type": "string",
+       "description": "Departure city."
+      },
+      "to_city": {
+       "type": "string",
+       "description": "Arrival city."
+      },
+      "date": {
+       "type": "string",
+       "description": "Travel date YYYY-MM-DD."
+      },
+      "depart_after": {
+       "type": "string",
+       "description": "Earliest departure HH:MM.",
+       "default": "00:00"
+      },
+      "fare_class": {
+       "type": "string",
+       "description": "Fare class.",
+       "enum": [
+        "standard",
+        "first"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "from_city",
+      "to_city",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "travel.hotel_hold",
+    "description": "Places a 24-hour hold on a hotel room in a city (cheapest available).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date YYYY-MM-DD."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests.",
+       "default": 1
+      }
+     },
+     "required": [
+      "city",
+      "check_in",
+      "nights"
+     ]
+    }
+   },
+   {
+    "name": "park.reserve_spot",
+    "description": "Reserves a parking spot in a city garage for a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "garage": {
+       "type": "string",
+       "description": "Garage name."
+      },
+      "plate": {
+       "type": "string",
+       "description": "Vehicle license plate."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Number of hours."
+      }
+     },
+     "required": [
+      "garage",
+      "plate",
+      "start_time",
+      "hours"
+     ]
+    }
+   },
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   }
+  ],
+  "query": "hold a hotel room in Porto checking in 2027-02-11 for 3 nights, there are 2 of us",
+  "gold": [
+   {
+    "travel.hotel_hold": {
+     "city": [
+      "Porto"
+     ],
+     "check_in": [
+      "2027-02-11"
+     ],
+     "nights": [
+      3
+     ],
+     "guests": [
+      2
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm14",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "pharmacy.refill_request",
+    "description": "Requests a refill of a prescription for pickup at a pharmacy store.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rx_number": {
+       "type": "string",
+       "description": "Prescription number printed on the label."
+      },
+      "pickup_store": {
+       "type": "string",
+       "description": "Store name or number for pickup."
+      }
+     },
+     "required": [
+      "rx_number",
+      "pickup_store"
+     ]
+    }
+   },
+   {
+    "name": "pharmacy.store_hours",
+    "description": "Opening hours of a pharmacy store today and this week.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "store": {
+       "type": "string",
+       "description": "Store name or number."
+      }
+     },
+     "required": [
+      "store"
+     ]
+    }
+   },
+   {
+    "name": "vet.book_visit",
+    "description": "Books an appointment at a veterinary clinic.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pet_name": {
+       "type": "string",
+       "description": "Pet's name."
+      },
+      "clinic": {
+       "type": "string",
+       "description": "Clinic name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Reason for the visit."
+      }
+     },
+     "required": [
+      "pet_name",
+      "clinic",
+      "date",
+      "reason"
+     ]
+    }
+   }
+  ],
+  "query": "book my dog Juniper at Brookside Animal Clinic on 2026-12-03, reason: limping on back leg",
+  "gold": [
+   {
+    "vet.book_visit": {
+     "pet_name": [
+      "Juniper"
+     ],
+     "clinic": [
+      "Brookside Animal Clinic"
+     ],
+     "date": [
+      "2026-12-03"
+     ],
+     "reason": [
+      "limping on back leg"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm15",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "hr.find_colleague",
+    "description": "Searches the company directory for a colleague by name; returns title, desk location and contact.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Full or partial name."
+      },
+      "department": {
+       "type": "string",
+       "description": "Optional department filter.",
+       "default": ""
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   },
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   },
+   {
+    "name": "hr.submit_leave",
+    "description": "Files a leave request for an employee in the HR portal. The manager gets a notification for approval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "First day of leave, YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "Last day of leave, YYYY-MM-DD."
+      },
+      "leave_type": {
+       "type": "string",
+       "description": "Kind of leave.",
+       "enum": [
+        "vacation",
+        "sick",
+        "unpaid"
+       ]
+      }
+     },
+     "required": [
+      "employee_id",
+      "start_date",
+      "end_date",
+      "leave_type"
+     ]
+    }
+   },
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   },
+   {
+    "name": "it.open_ticket",
+    "description": "Opens an IT helpdesk ticket and returns its number.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "One-line description of the problem."
+      },
+      "category": {
+       "type": "string",
+       "description": "Ticket category.",
+       "enum": [
+        "hardware",
+        "software",
+        "access",
+        "network"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "description": "Ticket priority.",
+       "enum": [
+        "low",
+        "normal",
+        "high"
+       ],
+       "default": "normal"
+      }
+     },
+     "required": [
+      "summary",
+      "category"
+     ]
+    }
+   }
+  ],
+  "query": "who's Tomasz in the finance department? I need his desk location",
+  "gold": [
+   {
+    "hr.find_colleague": {
+     "name": [
+      "Tomasz"
+     ],
+     "department": [
+      "finance"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm16",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   },
+   {
+    "name": "dining.allergen_check",
+    "description": "Checks a partner restaurant's ingredient sheet for an allergen in one dish.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "dish": {
+       "type": "string",
+       "description": "Dish name as on the menu."
+      },
+      "allergen": {
+       "type": "string",
+       "description": "Allergen to check, e.g. 'sesame'."
+      }
+     },
+     "required": [
+      "venue",
+      "dish",
+      "allergen"
+     ]
+    }
+   },
+   {
+    "name": "events.rsvp",
+    "description": "Registers an attendee for a community event using the event code from the invitation.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "event_code": {
+       "type": "string",
+       "description": "Event code, e.g. 'GLN-442'."
+      },
+      "attendee_name": {
+       "type": "string",
+       "description": "Name of the attendee."
+      },
+      "plus_ones": {
+       "type": "integer",
+       "description": "Additional guests.",
+       "default": 0
+      },
+      "dietary_note": {
+       "type": "string",
+       "description": "Dietary requirement, if any.",
+       "default": ""
+      }
+     },
+     "required": [
+      "event_code",
+      "attendee_name"
+     ]
+    }
+   },
+   {
+    "name": "park.reserve_spot",
+    "description": "Reserves a parking spot in a city garage for a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "garage": {
+       "type": "string",
+       "description": "Garage name."
+      },
+      "plate": {
+       "type": "string",
+       "description": "Vehicle license plate."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Number of hours."
+      }
+     },
+     "required": [
+      "garage",
+      "plate",
+      "start_time",
+      "hours"
+     ]
+    }
+   },
+   {
+    "name": "cinema.showtimes",
+    "description": "Lists showtimes of a film at one cinema on a date, with showtime ids.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cinema": {
+       "type": "string",
+       "description": "Cinema name."
+      },
+      "film": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "cinema",
+      "film",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "table for 6 at Saffron Lane, 2026-12-12 at 19:30, patio if possible",
+  "gold": [
+   {
+    "dining.book_table": {
+     "venue": [
+      "Saffron Lane"
+     ],
+     "party_size": [
+      6
+     ],
+     "date": [
+      "2026-12-12"
+     ],
+     "time": [
+      "19:30"
+     ],
+     "seating": [
+      "patio"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm17",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "fit.log_session",
+    "description": "Logs a workout session in the fitness tracker.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "activity": {
+       "type": "string",
+       "description": "Activity, e.g. 'rowing'."
+      },
+      "minutes": {
+       "type": "integer",
+       "description": "Duration in minutes."
+      },
+      "intensity": {
+       "type": "string",
+       "description": "Perceived intensity.",
+       "enum": [
+        "light",
+        "moderate",
+        "hard"
+       ],
+       "default": "moderate"
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "activity",
+      "minutes"
+     ]
+    }
+   },
+   {
+    "name": "fit.weekly_summary",
+    "description": "Returns total minutes, sessions and calories for the week starting on a Monday.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "week_start": {
+       "type": "string",
+       "description": "Monday of the week, YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "week_start"
+     ]
+    }
+   },
+   {
+    "name": "pharmacy.refill_request",
+    "description": "Requests a refill of a prescription for pickup at a pharmacy store.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rx_number": {
+       "type": "string",
+       "description": "Prescription number printed on the label."
+      },
+      "pickup_store": {
+       "type": "string",
+       "description": "Store name or number for pickup."
+      }
+     },
+     "required": [
+      "rx_number",
+      "pickup_store"
+     ]
+    }
+   },
+   {
+    "name": "pharmacy.store_hours",
+    "description": "Opening hours of a pharmacy store today and this week.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "store": {
+       "type": "string",
+       "description": "Store name or number."
+      }
+     },
+     "required": [
+      "store"
+     ]
+    }
+   },
+   {
+    "name": "vet.book_visit",
+    "description": "Books an appointment at a veterinary clinic.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pet_name": {
+       "type": "string",
+       "description": "Pet's name."
+      },
+      "clinic": {
+       "type": "string",
+       "description": "Clinic name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Reason for the visit."
+      }
+     },
+     "required": [
+      "pet_name",
+      "clinic",
+      "date",
+      "reason"
+     ]
+    }
+   }
+  ],
+  "query": "add yesterday's swim, 2026-11-21, 30 minutes, pretty light",
+  "gold": [
+   {
+    "fit.log_session": {
+     "activity": [
+      "swim",
+      "swimming"
+     ],
+     "minutes": [
+      30
+     ],
+     "intensity": [
+      "light"
+     ],
+     "date": [
+      "2026-11-21"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm18",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "bank.transfer_funds",
+    "description": "Moves money between two of the customer's own accounts immediately.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_account": {
+       "type": "string",
+       "description": "Source account nickname or number."
+      },
+      "to_account": {
+       "type": "string",
+       "description": "Destination account nickname or number."
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in the account currency."
+      },
+      "memo": {
+       "type": "string",
+       "description": "Optional note on the transfer.",
+       "default": ""
+      }
+     },
+     "required": [
+      "from_account",
+      "to_account",
+      "amount"
+     ]
+    }
+   },
+   {
+    "name": "bank.freeze_card",
+    "description": "Temporarily freezes a debit or credit card so new purchases are declined.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_last4": {
+       "type": "string",
+       "description": "Last four digits of the card."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the card is frozen.",
+       "enum": [
+        "lost",
+        "stolen",
+        "travel",
+        "other"
+       ]
+      }
+     },
+     "required": [
+      "card_last4",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "bank.list_transactions",
+    "description": "Lists transactions on an account between two dates, optionally above a minimum amount.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account": {
+       "type": "string",
+       "description": "Account nickname or number."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "Start date YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "End date YYYY-MM-DD."
+      },
+      "min_amount": {
+       "type": "float",
+       "description": "Only transactions at least this large.",
+       "default": 0.0
+      }
+     },
+     "required": [
+      "account",
+      "start_date",
+      "end_date"
+     ]
+    }
+   },
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   },
+   {
+    "name": "hr.submit_leave",
+    "description": "Files a leave request for an employee in the HR portal. The manager gets a notification for approval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "First day of leave, YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "Last day of leave, YYYY-MM-DD."
+      },
+      "leave_type": {
+       "type": "string",
+       "description": "Kind of leave.",
+       "enum": [
+        "vacation",
+        "sick",
+        "unpaid"
+       ]
+      }
+     },
+     "required": [
+      "employee_id",
+      "start_date",
+      "end_date",
+      "leave_type"
+     ]
+    }
+   },
+   {
+    "name": "hr.find_colleague",
+    "description": "Searches the company directory for a colleague by name; returns title, desk location and contact.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Full or partial name."
+      },
+      "department": {
+       "type": "string",
+       "description": "Optional department filter.",
+       "default": ""
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   },
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   }
+  ],
+  "query": "card ending 0938 freeze it pls, traveling abroad and don't want it used",
+  "gold": [
+   {
+    "bank.freeze_card": {
+     "card_last4": [
+      "0938"
+     ],
+     "reason": [
+      "travel"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lm19",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   },
+   {
+    "name": "it.open_ticket",
+    "description": "Opens an IT helpdesk ticket and returns its number.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "One-line description of the problem."
+      },
+      "category": {
+       "type": "string",
+       "description": "Ticket category.",
+       "enum": [
+        "hardware",
+        "software",
+        "access",
+        "network"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "description": "Ticket priority.",
+       "enum": [
+        "low",
+        "normal",
+        "high"
+       ],
+       "default": "normal"
+      }
+     },
+     "required": [
+      "summary",
+      "category"
+     ]
+    }
+   },
+   {
+    "name": "it.check_license_seats",
+    "description": "Shows how many license seats of a software product are assigned and free.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "product": {
+       "type": "string",
+       "description": "Product name as in the license catalog."
+      }
+     },
+     "required": [
+      "product"
+     ]
+    }
+   },
+   {
+    "name": "print.submit_job",
+    "description": "Sends a file from the user's cloud drive to an office printer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "file_name": {
+       "type": "string",
+       "description": "File name in the cloud drive."
+      },
+      "printer": {
+       "type": "string",
+       "description": "Printer name, e.g. '3F-East'."
+      },
+      "options": {
+       "type": "dict",
+       "description": "Print options with keys 'copies' (integer) and 'duplex' (boolean).",
+       "properties": {
+        "copies": {
+         "type": "integer",
+         "description": "Number of copies."
+        },
+        "duplex": {
+         "type": "boolean",
+         "description": "Print on both sides."
+        }
+       }
+      }
+     },
+     "required": [
+      "file_name",
+      "printer",
+      "options"
+     ]
+    }
+   },
+   {
+    "name": "hr.find_colleague",
+    "description": "Searches the company directory for a colleague by name; returns title, desk location and contact.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Full or partial name."
+      },
+      "department": {
+       "type": "string",
+       "description": "Optional department filter.",
+       "default": ""
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   },
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   },
+   {
+    "name": "hr.submit_leave",
+    "description": "Files a leave request for an employee in the HR portal. The manager gets a notification for approval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "First day of leave, YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "Last day of leave, YYYY-MM-DD."
+      },
+      "leave_type": {
+       "type": "string",
+       "description": "Kind of leave.",
+       "enum": [
+        "vacation",
+        "sick",
+        "unpaid"
+       ]
+      }
+     },
+     "required": [
+      "employee_id",
+      "start_date",
+      "end_date",
+      "leave_type"
+     ]
+    }
+   },
+   {
+    "name": "bank.list_transactions",
+    "description": "Lists transactions on an account between two dates, optionally above a minimum amount.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account": {
+       "type": "string",
+       "description": "Account nickname or number."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "Start date YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "End date YYYY-MM-DD."
+      },
+      "min_amount": {
+       "type": "float",
+       "description": "Only transactions at least this large.",
+       "default": 0.0
+      }
+     },
+     "required": [
+      "account",
+      "start_date",
+      "end_date"
+     ]
+    }
+   }
+  ],
+  "query": "reset the vpn token on my phone, user is lindqvist.m",
+  "gold": [
+   {
+    "it.reset_vpn_token": {
+     "username": [
+      "lindqvist.m"
+     ],
+     "device": [
+      "phone"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lp1",
+  "category": "live_parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "it.check_license_seats",
+    "description": "Shows how many license seats of a software product are assigned and free.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "product": {
+       "type": "string",
+       "description": "Product name as in the license catalog."
+      }
+     },
+     "required": [
+      "product"
+     ]
+    }
+   }
+  ],
+  "query": "check seats for both Figment Studio and Ledgerly Pro please",
+  "gold": [
+   {
+    "it.check_license_seats": {
+     "product": [
+      "Figment Studio"
+     ]
+    }
+   },
+   {
+    "it.check_license_seats": {
+     "product": [
+      "Ledgerly Pro"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lpm1",
+  "category": "live_parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "travel.train_search",
+    "description": "Searches intercity train connections on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_city": {
+       "type": "string",
+       "description": "Departure city."
+      },
+      "to_city": {
+       "type": "string",
+       "description": "Arrival city."
+      },
+      "date": {
+       "type": "string",
+       "description": "Travel date YYYY-MM-DD."
+      },
+      "depart_after": {
+       "type": "string",
+       "description": "Earliest departure HH:MM.",
+       "default": "00:00"
+      },
+      "fare_class": {
+       "type": "string",
+       "description": "Fare class.",
+       "enum": [
+        "standard",
+        "first"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "from_city",
+      "to_city",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "travel.hotel_hold",
+    "description": "Places a 24-hour hold on a hotel room in a city (cheapest available).",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date YYYY-MM-DD."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests.",
+       "default": 1
+      }
+     },
+     "required": [
+      "city",
+      "check_in",
+      "nights"
+     ]
+    }
+   },
+   {
+    "name": "park.reserve_spot",
+    "description": "Reserves a parking spot in a city garage for a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "garage": {
+       "type": "string",
+       "description": "Garage name."
+      },
+      "plate": {
+       "type": "string",
+       "description": "Vehicle license plate."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Number of hours."
+      }
+     },
+     "required": [
+      "garage",
+      "plate",
+      "start_time",
+      "hours"
+     ]
+    }
+   },
+   {
+    "name": "dining.book_table",
+    "description": "Books a table at a partner restaurant and returns a confirmation code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "venue": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM, 24h."
+      },
+      "seating": {
+       "type": "string",
+       "description": "Seating area.",
+       "enum": [
+        "indoor",
+        "patio",
+        "bar"
+       ],
+       "default": "indoor"
+      }
+     },
+     "required": [
+      "venue",
+      "party_size",
+      "date",
+      "time"
+     ]
+    }
+   },
+   {
+    "name": "cinema.showtimes",
+    "description": "Lists showtimes of a film at one cinema on a date, with showtime ids.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cinema": {
+       "type": "string",
+       "description": "Cinema name."
+      },
+      "film": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "cinema",
+      "film",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "going to Bristol on 2026-12-09, find trains from London after 07:00 and hold a hotel there for 2 nights",
+  "gold": [
+   {
+    "travel.train_search": {
+     "from_city": [
+      "London"
+     ],
+     "to_city": [
+      "Bristol"
+     ],
+     "date": [
+      "2026-12-09"
+     ],
+     "depart_after": [
+      "07:00"
+     ],
+     "fare_class": [
+      "",
+      "standard"
+     ]
+    }
+   },
+   {
+    "travel.hotel_hold": {
+     "city": [
+      "Bristol"
+     ],
+     "check_in": [
+      "2026-12-09"
+     ],
+     "nights": [
+      2
+     ],
+     "guests": [
+      "",
+      1
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lpm2",
+  "category": "live_parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "bank.transfer_funds",
+    "description": "Moves money between two of the customer's own accounts immediately.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_account": {
+       "type": "string",
+       "description": "Source account nickname or number."
+      },
+      "to_account": {
+       "type": "string",
+       "description": "Destination account nickname or number."
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in the account currency."
+      },
+      "memo": {
+       "type": "string",
+       "description": "Optional note on the transfer.",
+       "default": ""
+      }
+     },
+     "required": [
+      "from_account",
+      "to_account",
+      "amount"
+     ]
+    }
+   },
+   {
+    "name": "bank.freeze_card",
+    "description": "Temporarily freezes a debit or credit card so new purchases are declined.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_last4": {
+       "type": "string",
+       "description": "Last four digits of the card."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the card is frozen.",
+       "enum": [
+        "lost",
+        "stolen",
+        "travel",
+        "other"
+       ]
+      }
+     },
+     "required": [
+      "card_last4",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "bank.list_transactions",
+    "description": "Lists transactions on an account between two dates, optionally above a minimum amount.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account": {
+       "type": "string",
+       "description": "Account nickname or number."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "Start date YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "End date YYYY-MM-DD."
+      },
+      "min_amount": {
+       "type": "float",
+       "description": "Only transactions at least this large.",
+       "default": 0.0
+      }
+     },
+     "required": [
+      "account",
+      "start_date",
+      "end_date"
+     ]
+    }
+   },
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   },
+   {
+    "name": "hr.submit_leave",
+    "description": "Files a leave request for an employee in the HR portal. The manager gets a notification for approval.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id."
+      },
+      "start_date": {
+       "type": "string",
+       "description": "First day of leave, YYYY-MM-DD."
+      },
+      "end_date": {
+       "type": "string",
+       "description": "Last day of leave, YYYY-MM-DD."
+      },
+      "leave_type": {
+       "type": "string",
+       "description": "Kind of leave.",
+       "enum": [
+        "vacation",
+        "sick",
+        "unpaid"
+       ]
+      }
+     },
+     "required": [
+      "employee_id",
+      "start_date",
+      "end_date",
+      "leave_type"
+     ]
+    }
+   }
+  ],
+  "query": "freeze card 5512 it was stolen, and move 200 from savings to checking",
+  "gold": [
+   {
+    "bank.freeze_card": {
+     "card_last4": [
+      "5512"
+     ],
+     "reason": [
+      "stolen"
+     ]
+    }
+   },
+   {
+    "bank.transfer_funds": {
+     "from_account": [
+      "savings"
+     ],
+     "to_account": [
+      "checking"
+     ],
+     "amount": [
+      200.0
+     ],
+     "memo": [
+      "",
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "lpm3",
+  "category": "live_parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "it.reset_vpn_token",
+    "description": "Revokes and re-issues the VPN token for a user's enrolled device. The user must re-enroll within 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "username": {
+       "type": "string",
+       "description": "Corporate username."
+      },
+      "device": {
+       "type": "string",
+       "description": "Device whose token is reset.",
+       "enum": [
+        "laptop",
+        "phone"
+       ]
+      }
+     },
+     "required": [
+      "username",
+      "device"
+     ]
+    }
+   },
+   {
+    "name": "it.open_ticket",
+    "description": "Opens an IT helpdesk ticket and returns its number.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "One-line description of the problem."
+      },
+      "category": {
+       "type": "string",
+       "description": "Ticket category.",
+       "enum": [
+        "hardware",
+        "software",
+        "access",
+        "network"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "description": "Ticket priority.",
+       "enum": [
+        "low",
+        "normal",
+        "high"
+       ],
+       "default": "normal"
+      }
+     },
+     "required": [
+      "summary",
+      "category"
+     ]
+    }
+   },
+   {
+    "name": "it.check_license_seats",
+    "description": "Shows how many license seats of a software product are assigned and free.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "product": {
+       "type": "string",
+       "description": "Product name as in the license catalog."
+      }
+     },
+     "required": [
+      "product"
+     ]
+    }
+   },
+   {
+    "name": "print.submit_job",
+    "description": "Sends a file from the user's cloud drive to an office printer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "file_name": {
+       "type": "string",
+       "description": "File name in the cloud drive."
+      },
+      "printer": {
+       "type": "string",
+       "description": "Printer name, e.g. '3F-East'."
+      },
+      "options": {
+       "type": "dict",
+       "description": "Print options with keys 'copies' (integer) and 'duplex' (boolean).",
+       "properties": {
+        "copies": {
+         "type": "integer",
+         "description": "Number of copies."
+        },
+        "duplex": {
+         "type": "boolean",
+         "description": "Print on both sides."
+        }
+       }
+      }
+     },
+     "required": [
+      "file_name",
+      "printer",
+      "options"
+     ]
+    }
+   },
+   {
+    "name": "hr.find_colleague",
+    "description": "Searches the company directory for a colleague by name; returns title, desk location and contact.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Full or partial name."
+      },
+      "department": {
+       "type": "string",
+       "description": "Optional department filter.",
+       "default": ""
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   }
+  ],
+  "query": "can't log into the expense tool at all. open an access ticket with summary 'cannot log into expense tool', and check how many Ledgerly Pro seats are free",
+  "gold": [
+   {
+    "it.open_ticket": {
+     "summary": [
+      "cannot log into expense tool"
+     ],
+     "category": [
+      "access"
+     ],
+     "priority": [
+      "",
+      "normal"
+     ]
+    }
+   },
+   {
+    "it.check_license_seats": {
+     "product": [
+      "Ledgerly Pro"
+     ]
+    }
+   }
+  ]
+ }
+]

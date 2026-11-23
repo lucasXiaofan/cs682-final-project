@@ -1,0 +1,14 @@
+{
+ "title": "CS682 train 800 v3",
+ "id": "langzhelu/cs682-train-800-v3",
+ "subtitle": "800 new teacher tool-calling trajectories for Gemma 4 E2B, think + no-think",
+ "description": "# CS682 training set: 800 new trajectories (v3) for Gemma 4 E2B tool calling\n\n800 teacher-written trajectories (797 DeepSeek, 3 Kimi fallback), the add-on to\n[`langzhelu/cs682-train-pilot-200-v2`](https://www.kaggle.com/datasets/langzhelu/cs682-train-pilot-200-v2).\n**No task, function, environment state or persona is shared with the 200-row set**, so both together are 1,000 rows\nwith the composition of the frozen test set's base-model failures (same ratio as the 200: A 41.6% \u00b7 B 25.5% \u00b7 C 12.7% \u00b7 D 20.2%).\n\n| file | what the model learns | train with |\n|---|---|---|\n| `sft_call.jsonl` | answers only | thinking **off** (`VARIANT=\"call\"`) |\n| `sft_think.jsonl` | teacher reasoning in Gemma's thought channel on every model turn | thinking **on** (`VARIANT=\"think\"`) |\n\n| type | rows | what it teaches | Gemma tokens p50 / max (call \u00b7 think) |\n|---|---|---|---|\n| A | 332 | call is the answer (simple 22, multiple 8, parallel 82, parallel_multiple 98, live 122) | 778 / 2,951 \u00b7 843 / 3,059 |\n| B | 204 | no call: irrelevance 105, live_irrelevance 98 (+1 live_relevance) | 516 / 3,858 \u00b7 645 / 3,881 |\n| C | 102 | multi-turn, executed on 4 simulated apps with new starting states | 4,136 / 7,262 \u00b7 4,367 / 7,894 |\n| D | 162 | memory: 22 new personas, write / read / update / \"I don't know\" episodes | 4,542 / 5,955 \u00b7 4,884 / 7,010 |\n\nEvery row fits `MAX_LEN=8192` (longest 7,894 tokens). Format = BFCL prompt mode, same as the evaluation. Tasks are hand-written\n(Claude Code), checked against all of BFCL V4 (function names, parameter sets, 8-gram and TF-IDF overlap, memory answers: 0 hits) and\nagainst the 200-row set (0 shared 8-grams). Every trajectory passed BFCL's own checker plus stricter rules; teacher cost $0.74.\n\n## Train\nPublic notebook **cs682-train-qlora**: attach this dataset (alone: `DATA=\"train800v3\"`, or together with the 200-row set:\n`DATA=\"train1000\"`), pick `VARIANT`, Save & Run All. Evaluate with **cs682-eval-bfcl-w70**.\n",
+ "licenses": [
+  {
+   "name": "Apache 2.0"
+  }
+ ],
+ "keywords": [
+  "nlp"
+ ]
+}

@@ -1,0 +1,261 @@
+<title>Pilot-200 v2 Training Set</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~1080px) of report sections; a two-pane task explorer near the end. Four type hues recur everywhere. */
+:root{
+  --bg:#f6f7f5; --panel:#ffffff; --ink:#17201d; --muted:#5d6a65; --line:#dde3df; --soft:#eef2ef;
+  --accent:#0f6b5c; --accent-ink:#ffffff;
+  --tA:#2f6fd0; --tB:#b4542a; --tC:#7a4cc2; --tD:#1f8a5b;
+  --ds:#2f6fd0; --kimi:#c2367a; --ok:#1f8a5b; --bad:#b3372f;
+  --f-head:"Space Grotesk",ui-sans-serif,system-ui,sans-serif; --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101614; --panel:#17201d; --ink:#e4ebe7; --muted:#9aa8a2; --line:#2a3531; --soft:#1d2824;
+  --accent:#4cc3a8; --accent-ink:#0c1412;
+  --tA:#7aa8f0; --tB:#e88a5f; --tC:#b28ef0; --tD:#5cc795; --ds:#7aa8f0; --kimi:#f07ab0; --ok:#5cc795; --bad:#f0807a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101614; --panel:#17201d; --ink:#e4ebe7; --muted:#9aa8a2; --line:#2a3531; --soft:#1d2824;
+  --accent:#4cc3a8; --accent-ink:#0c1412;
+  --tA:#7aa8f0; --tB:#e88a5f; --tC:#b28ef0; --tD:#5cc795; --ds:#7aa8f0; --kimi:#f07ab0; --ok:#5cc795; --bad:#f0807a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.1rem;letter-spacing:-.01em} h2{font-size:1.35rem} h3{font-size:1rem}
+p{margin:0;max-width:68ch} .muted{color:var(--muted)} .small{font-size:.82rem;color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+section{display:grid;gap:14px}
+.eyebrow{font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:2px}
+.stat b{font:600 1.6rem var(--f-head);font-variant-numeric:tabular-nums} .stat span{font-size:.82rem;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lane{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:8px;align-content:start}
+.lane h3{display:flex;gap:8px;align-items:center}
+.lane ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.9rem}
+.who{font:500 .7rem var(--f-mono);padding:2px 7px;border-radius:99px;background:var(--soft);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.lane.claude{border-top:3px solid var(--accent)} .lane.teach{border-top:3px solid var(--kimi)} .lane.code{border-top:3px solid var(--tA)}
+@media (max-width:760px){.flow{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:500 .72rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{color:var(--muted)}
+.cats{font-size:.8rem;line-height:1.9} .cc{display:inline-block;margin-right:10px;white-space:nowrap}
+.tk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font:600 .72rem var(--f-mono);color:#fff;vertical-align:1px}
+.tA{background:var(--tA)} .tB{background:var(--tB)} .tC{background:var(--tC)} .tD{background:var(--tD)}
+:root[data-theme="dark"] .tk{color:#0c1412}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tk{color:#0c1412}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.pb{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:.84rem}
+.track{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:99px} .fill.deepseek{background:var(--ds)} .fill.kimi{background:var(--kimi)}
+.pv{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.idx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ai{border-radius:6px;padding:8px;display:grid;gap:2px;text-align:center;background:var(--soft)}
+.ai b{font:600 1.2rem var(--f-head)} .ai span{font-size:.7rem;color:var(--muted)}
+.ai.d{border-bottom:3px solid var(--ds)} .ai.k{border-bottom:3px solid var(--kimi)}
+@media (max-width:560px){.idx{grid-template-columns:repeat(3,minmax(0,1fr))} .pb{grid-template-columns:96px minmax(0,1fr) 80px}}
+/* explorer */
+.ex{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:820px){.ex{grid-template-columns:1fr}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:500 .8rem var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:4px 11px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:focus-visible,.item:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select,input[type=search]{font:inherit;font-size:.85rem;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.list{max-height:620px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 10px;cursor:pointer;font:inherit;font-size:.84rem}
+.item[aria-selected="true"]{background:var(--soft)}
+.item .q{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tea{font:500 .68rem var(--f-mono);padding:1px 6px;border-radius:99px;color:#fff}
+.tea.deepseek{background:var(--ds)} .tea.kimi{background:var(--kimi)}
+:root[data-theme="dark"] .tea{color:#0c1412}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tea{color:#0c1412}}
+.detail{min-width:0}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;font-size:.86rem}
+.kv dt{color:var(--muted);font:500 .74rem var(--f-mono);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.tries{display:flex;flex-wrap:wrap;gap:6px}
+.try{font:500 .72rem var(--f-mono);padding:2px 8px;border-radius:5px;border:1px solid var(--line)}
+.try.ok{border-color:var(--ok);color:var(--ok)} .try.no{border-color:var(--bad);color:var(--bad)}
+.msgs{display:grid;gap:6px;max-height:520px;overflow:auto;padding-right:4px}
+.m{border-radius:6px;padding:7px 10px;font:.8rem/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--line);background:var(--soft)}
+.m span{display:block;font:500 .66rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.m.user{border-left-color:var(--tA)} .m.tool{border-left-color:var(--muted);opacity:.9} .m.assistant{border-left-color:var(--accent);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent)}
+.m.thought{border-left-color:var(--kimi);font-style:italic}
+.toggle{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted)}
+ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;max-width:72ch}
+pre.cmd{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font:.8rem/1.6 var(--f-mono);margin:0}
+@media (prefers-reduced-motion:no-preference){.item{transition:background .12s}}
+</style>
+
+<div class="wrap">
+<header style="display:grid;gap:12px">
+  <div class="eyebrow">CS682 · Gemma 4 E2B · BFCL V4 · 2026-11-22</div>
+  <h1>Pilot-200 v2 training set</h1>
+  <p class="lede">The 200 pilot tasks were rebuilt by hand. Claude Code wrote every task and its gold answer as code. The teacher models only produce trajectories inside BFCL's own prompt-mode harness: DeepSeek V4.1 Flash first, and Kimi K3.1 Pro on the tasks DeepSeek could not pass. Code grades every trajectory with BFCL's checkers plus stricter rules. This replaces the first pilot, where DeepSeek also wrote the tasks it then solved.</p>
+  <div class="stats">
+    <div class="stat"><b>{{N_ACC}}/200</b><span>tasks with a passing trajectory</span></div>
+    <div class="stat"><b>{{N_DS}}</b><span>solved by DeepSeek</span></div>
+    <div class="stat"><b>{{N_KIMI}}</b><span>needed Kimi (hard cases)</span></div>
+    <div class="stat"><b>{{N_HARD}}</b><span>unsolved after 6 attempts</span></div>
+    <div class="stat"><b>{{COST}}</b><span>teacher cost, {{CALLS}} calls (DeepSeek {{COST_DS}}, Kimi {{COST_KIMI}})</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>Who does what</h2>
+  <div class="flow">
+    <div class="lane claude"><h3>Tasks and gold <span class="who">Claude Code</span></h3>
+      <ul><li>84 call tasks: function schemas, request, gold in BFCL's answer format</li><li>51 no-call tasks: near-miss tools and short requests</li>
+      <li>25 multi-turn tasks on 4 new envs: hidden state, turns, gold call path</li><li>8 memory personas: 4 sessions each, facts, questions</li>
+      <li>Source in <code>src/traingen/tasks_v2/</code>, exported to <code>data/train/tasks_v2/*.json</code></li></ul></div>
+    <div class="lane teach"><h3>Trajectories <span class="who">teacher models</span></h3>
+      <ul><li>Run inside BFCL's <code>inference_*_prompting</code> loop, so every row has the exact prompt and tool-result format E2B sees at test</li>
+      <li>DeepSeek V4.1 Flash: up to 3 tries (temperature 0.6, 0.9, 1.0)</li><li>Kimi K3.1 Pro: up to 3 more tries, only when DeepSeek failed all 3</li>
+      <li>A teacher never sees the gold and never edits a task</li></ul></div>
+    <div class="lane code"><h3>Grading <span class="who">code</span></h3>
+      <ul><li>Before any API call, <code>validate_tasks</code> checks all {{VAL_N}} tasks: schema, gold types and enums, gold self-check with BFCL's checker, multi-turn gold runs on the env, memory facts findable, leak check</li>
+      <li>Each trajectory: BFCL <code>ast_checker</code>, <code>multi_turn_checker</code> or <code>agentic_checker</code>, plus one call list per step, short refusals, search before answering</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Composition</h2>
+  <p class="muted">Rows per category follow each category's share of the 702 base-wrong cases in the frozen test set. The teacher columns show who produced the accepted trajectory.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th class="num">Wrong cases</th><th class="num">Share</th><th class="num">Pilot</th><th class="num">DeepSeek</th><th class="num">Kimi</th><th>Per category / memory slot (got / planned)</th></tr></thead>
+    <tbody>{{COMP_ROWS}}</tbody></table></div>
+</section>
+
+<section>
+  <h2>Teacher runs</h2>
+  <div class="two">
+    <div class="card"><h3>Pass rate per rollout</h3>{{BARS}}
+      <p class="small">{{ROLLOUTS}} rollouts in total, including reruns after I fixed tasks (below). Kimi only ran on tasks where DeepSeek failed all three tries, so its rate is measured on the hardest tasks.</p></div>
+    <div class="card"><h3>Which try produced the accepted row</h3><div class="idx">{{IDX}}</div>
+      <p class="small">Unsolved after all six tries: {{HARD}}</p></div>
+  </div>
+  <div class="card"><h3>Task fixes after the first run</h3>
+    <ul class="plain"><li><b><code>weighted_grade</code> scores (pa18, pm8, pm15):</b> users give whole-number scores, but I had typed the array as float, and BFCL rejects ints inside a float array. Changed to an integer array and reran every task with this tool, including pm21 and ir10, which had already passed.</li>
+    <li><b>Memory v2, session 2:</b> "Can you confirm that's on file?" made both teachers look the warranty up instead of saving it. Reworded as "Please note that down for me."</li>
+    <li><b>Lowercase booleans (pa12, pm4):</b> both teachers wrote <code>planted=false</code>, which is invalid Python and a real BFCL failure. The gold was right, so these were rerun unchanged: pm4 passed on DeepSeek, pa12 on Kimi.</li>
+    <li><b>Memory questions:</b> 10 generic questions were reworded for the leak check, and the 35 memory rows whose snapshot changed were rerun.</li></ul></div>
+  <div class="tbl"><table><thead><tr><th>Task that needed Kimi</th><th>Why DeepSeek's tries failed (checker messages)</th></tr></thead><tbody>{{KIMI_ROWS}}</tbody></table></div>
+</section>
+
+<section>
+  <h2>Browse the 200 tasks</h2>
+  <p class="muted">Each task shows the request, the tools offered, the gold answer written with it, every teacher try, and the accepted trajectory as it goes into training.</p>
+  <div class="filters" role="group" aria-label="Filter tasks">
+    <button class="chip" type="button" data-t="" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-t="A" aria-pressed="false">A · call</button>
+    <button class="chip" type="button" data-t="B" aria-pressed="false">B · no call</button>
+    <button class="chip" type="button" data-t="C" aria-pressed="false">C · multi-turn</button>
+    <button class="chip" type="button" data-t="D" aria-pressed="false">D · memory</button>
+    <select id="fteacher" aria-label="Teacher"><option value="">Any teacher</option><option value="deepseek">DeepSeek</option><option value="kimi">Kimi</option></select>
+    <input type="search" id="fq" placeholder="Search requests" aria-label="Search requests">
+    <span class="small" id="fcount"></span>
+  </div>
+  <div class="ex">
+    <div class="list" id="list" role="listbox" aria-label="Tasks"></div>
+    <div class="card detail" id="detail"></div>
+  </div>
+</section>
+
+<section>
+  <h2>No overlap, still relevant</h2>
+  <div class="two">
+    <div class="card"><h3>Overlap with all of BFCL V4</h3>
+      <p>Rules fired on the accepted rows: <b>{{OV_RULES}}</b>. The check compares function names, parameter sets, 8-word sequences, TF-IDF similarity (limit 0.6) and memory answers against every BFCL V4 item, test and non-test.</p>
+      <p>Highest TF-IDF similarity to any BFCL question: <b>{{TFIDF_MAX}}</b> (median {{TFIDF_P50}}). While writing, the check made me reword 2 live chit-chat requests ("Tell me a joke", "capital of France") and 10 generic memory questions such as "What is my first name?", which match BFCL questions word for word.</p></div>
+    <div class="card"><h3>Relevance to the test set</h3>
+      <p>Structural nearest test item has the same task type for {{NN_TYPE}} single-turn rows and the same category for {{NN_CAT}}.</p>
+      <p>Multi-turn: turns per task {{MT_TURNS}}, gold calls per turn {{MT_CALLS}} (train / test). Memory: {{MEM_PERSONAS}} personas over BFCL's 5 scenarios; {{MEM_READ}} read rows call a memory tool before answering.</p></div>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Category</th><th class="num">Rows</th><th class="num">Functions</th><th class="num">Calls</th><th class="num">Params / func</th><th class="num">Words</th></tr></thead>
+    <tbody>{{REL_ROWS}}</tbody></table></div>
+  <p class="small">Median per row, train <small>/ test</small>.</p>
+</section>
+
+<section>
+  <h2>Training</h2>
+  <div class="two">
+    <div class="card"><h3>Gemma 4 tokens per row</h3>
+      <div class="tbl"><table><thead><tr><th>Type</th><th class="num">call p50</th><th class="num">call max</th><th class="num">think p50</th><th class="num">think max</th></tr></thead><tbody>{{TOK_ROWS}}</tbody></table></div>
+      <p class="small">Longest row: {{MAX_ALL}} tokens. Thoughts in the think rows: median {{THOUGHT}}; thoughts over 1,200 characters are shortened before rendering.</p></div>
+    <div class="card"><h3>Where to run it</h3>
+      <ul class="plain"><li><b>Kaggle T4 (16 GB):</b> the pilot, both variants. Set <code>MAX_LEN</code> above the longest row so nothing is dropped, and run <code>PILOT_STEPS=20</code> first to read peak VRAM.</li>
+      <li><b>RunPod RTX 4090 / L40S:</b> the 1,000-row run, long multi-turn and think rows in bf16, and the GGUF export for the Mac harness.</li>
+      <li><b>Mac:</b> building and checking data, and GGUF evaluation in Unsloth Studio.</li></ul></div>
+  </div>
+<pre class="cmd">uv run python -m src.traingen.validate_tasks          # offline gate, must say ok
+uv run python -m src.traingen.run_v2 run --workers 24  # DeepSeek, then Kimi on failures (resumable)
+uv run python -m src.traingen.run_v2 render            # sft_call.jsonl + sft_think.jsonl
+python src/train/sft_qlora.py --data data/train/pilot_200_v2/sft_call.jsonl --out lora_call --max-len 8192</pre>
+</section>
+
+<section>
+  <h2>Compared with the first pilot</h2>
+  <div class="tbl"><table><thead><tr><th></th><th>First pilot (superseded)</th><th>v2 (this page)</th></tr></thead><tbody>
+    <tr><td>Who wrote tasks and gold</td><td>DeepSeek, from a code-chosen shape and domain</td><td>Claude Code, by hand, reviewed by the offline gate</td></tr>
+    <tr><td>Who produced trajectories</td><td>DeepSeek</td><td>DeepSeek; Kimi K3.1 Pro on DeepSeek failures</td></tr>
+    <tr><td>Failed tasks</td><td>Retired and replaced by a new teacher-written task</td><td>Kept; escalated to Kimi, then to a human</td></tr>
+    <tr><td>Abstain request length</td><td>26 words median (test: 9)</td><td>8 words (irrelevance) and 7 (live), test: 9 and 8</td></tr>
+    <tr><td>Files</td><td><code>data/train/pilot_200/</code></td><td><code>data/train/pilot_200_v2/</code>, tasks in <code>data/train/tasks_v2/</code></td></tr>
+  </tbody></table></div>
+</section>
+</div>
+
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var st = {t:'', teacher:'', q:'', sel:null, thought:true};
+  var list = document.getElementById('list'), det = document.getElementById('detail'), cnt = document.getElementById('fcount');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function rows(){return D.filter(function(v){return (!st.t||v.type===st.t)&&(!st.teacher||v.teacher===st.teacher)&&(!st.q||(v.ask+' '+v.id).toLowerCase().indexOf(st.q)>=0);});}
+  function draw(){
+    var R = rows(); cnt.textContent = R.length + ' of ' + D.length;
+    if (!R.some(function(v){return v.id===st.sel;})) st.sel = R.length ? R[0].id : null;
+    list.innerHTML = R.map(function(v){
+      return '<button class="item" role="option" type="button" data-id="'+esc(v.id)+'" aria-selected="'+(v.id===st.sel)+'"><span class="tk t'+v.type+'">'+v.type+'</span><span class="q">'+esc(v.ask)+'</span><span class="tea '+v.teacher+'">'+v.teacher+'</span></button>';
+    }).join('');
+    show();
+  }
+  function show(){
+    var v = D.find(function(x){return x.id===st.sel;});
+    if (!v){det.innerHTML='<p class="muted">No task matches these filters.</p>';return;}
+    var tries = v.tries.map(function(x,i){return '<span class="try '+(x.ok?'ok':'no')+'" title="'+esc(x.why)+'">'+(i+1)+' · '+x.m+' · '+(x.ok?'pass':'fail')+'</span>';}).join('');
+    var why = v.tries.filter(function(x){return !x.ok;}).map(function(x){return '<li>'+esc(x.m)+': '+esc(x.why)+'</li>';}).join('');
+    var msgs = v.conv.map(function(m){
+      var out='';
+      if (st.thought && m.r==='assistant' && m.t) out += '<div class="m thought"><span>thought (think row)</span>'+esc(m.t)+'</div>';
+      var lab = m.r==='tool'?'tool results':(m.r==='assistant'?'assistant (trained on)':m.r);
+      return out + '<div class="m '+m.r+'"><span>'+lab+'</span>'+esc(m.c)+'</div>';
+    }).join('');
+    det.innerHTML = '<h3><span class="tk t'+v.type+'">'+v.type+'</span> <code>'+esc(v.id)+'</code></h3>'+
+      '<dl class="kv"><dt>Category</dt><dd><code>'+esc(v.slot)+'</code></dd><dt>Request</dt><dd>'+esc(v.ask)+'</dd>'+
+      '<dt>'+(v.type==='C'?'Envs':(v.type==='D'?'Persona':'Tools'))+'</dt><dd><code>'+esc(v.funcs.join(', '))+'</code></dd>'+
+      '<dt>Gold</dt><dd><code>'+esc(v.gold)+'</code></dd><dt>Tries</dt><dd><div class="tries">'+tries+'</div>'+(why?'<ul class="small">'+why+'</ul>':'')+'</dd></dl>'+
+      '<label class="toggle"><input type="checkbox" id="tth" '+(st.thought?'checked':'')+'> Show teacher thoughts</label>'+
+      '<div class="msgs">'+msgs+'</div>';
+    document.getElementById('tth').onchange = function(e){st.thought=e.target.checked;show();};
+  }
+  document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true'); st.t=b.dataset.t; draw();};});
+  document.getElementById('fteacher').onchange=function(e){st.teacher=e.target.value;draw();};
+  document.getElementById('fq').oninput=function(e){st.q=e.target.value.toLowerCase();draw();};
+  list.onclick=function(e){var b=e.target.closest('.item'); if(!b) return; st.sel=b.dataset.id; draw();};
+  draw();
+})();
+</script>

@@ -1,0 +1,26 @@
+{
+ "errors": {},
+ "leaks": {},
+ "counts": {
+  "simple_python": "6/6",
+  "multiple": "2/2",
+  "parallel": "21/21",
+  "parallel_multiple": "25/25",
+  "live_simple": "7/7",
+  "live_multiple": "19/19",
+  "live_parallel": "1/1",
+  "live_parallel_multiple": "3/3",
+  "irrelevance": "26/26",
+  "live_irrelevance": "25/25",
+  "multi_turn_base": "25/25",
+  "memory_kv": {
+   "W": "16/16",
+   "R_archival": "12/12",
+   "R_core": "3/3",
+   "R_none": "4/4",
+   "U": "5/5"
+  }
+ },
+ "ok": true,
+ "bad_counts": {}
+}

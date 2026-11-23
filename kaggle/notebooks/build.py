@@ -1,0 +1,358 @@
+"""Build the two public Kaggle notebooks from the code in kaggle/src/ and src/train/ (so the notebooks never drift):
+
+  python kaggle/notebooks/build.py
+    -> kaggle/notebooks/cs682_eval_bfcl_w70.ipynb   evaluate base model or any LoRA adapter on the frozen 1,003-item test set
+    -> kaggle/notebooks/cs682_train_qlora.ipynb     QLoRA-train Gemma 4 E2B on a training set, publish the adapter as a Kaggle Model
+"""
+import json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+NB = ROOT / "kaggle" / "notebooks"
+read = lambda p: (ROOT / p).read_text()
+
+# Runs with Internet OFF: packages come from the dataset langzhelu/cs682-offline-packages, the base model from the Kaggle
+# Model langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit. Without them attached (and Internet on) it falls back to PyPI / Hugging Face.
+PACKAGES_DS = "langzhelu/cs682-offline-packages"
+BASE_MODEL_KAGGLE = "langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit/transformers/default/1"
+SETUP = r"""
+import glob, json, os, subprocess, sys
+HF_BASE = "unsloth/gemma-4-E2B-it-unsloth-bnb-4bit"
+pk = sorted(glob.glob("/kaggle/input/**/python311.tgz", recursive=True))
+PKG = os.path.dirname(pk[0]) if pk else None          # offline packages dataset attached?
+def pip(*args):
+    src = ["--no-index", "--find-links", f"{PKG}/unsloth"] if PKG else []
+    r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", *src, *args], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
+pip("unsloth")                                        # same pins as the baseline notebook
+pip("--no-deps", "transformers==5.10.1", "tokenizers>=0.22.0,<=0.23.0")
+pip("huggingface_hub>=1.5.0,<2.0")
+pip("--no-deps", "--upgrade", "timm")
+print("packages:", PKG or "PyPI (internet)")
+
+def find_base():
+    for c in sorted(glob.glob("/kaggle/input/**/config.json", recursive=True)):
+        d = os.path.dirname(c)
+        if not os.path.exists(f"{d}/adapter_config.json") and glob.glob(f"{d}/*.safetensors") and "gemma" in open(c).read().lower():
+            return d
+    return HF_BASE
+if MODEL_ID == "auto": MODEL_ID = find_base()
+assert os.path.isdir(MODEL_ID) or not PKG, "offline run but no base model attached: Add Input -> Models -> langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit"
+if os.path.isdir(MODEL_ID): os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+print("base model:", MODEL_ID)
+"""
+
+
+def md(s): return {"cell_type": "markdown", "metadata": {}, "source": s.strip("\n")}
+def code(s): return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.strip("\n")}
+def writefile(path, src): return code(f"%%writefile {path}\n{src}")
+
+
+def save(name, cells):
+    nb = {"cells": cells, "nbformat": 4, "nbformat_minor": 5,
+          "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+                       "language_info": {"name": "python"}}}
+    (NB / name).write_text(json.dumps(nb, indent=1) + "\n"); print("wrote", NB / name)
+
+
+# ----------------------------------------------------------------------------------------------------------- eval
+EVAL = [
+md("""
+# CS682 eval: Gemma 4 E2B (+ optional LoRA) on the frozen BFCL V4 test set (1,003 items)
+**Test set:** Kaggle dataset [`langzhelu/cs682-bfcl-v4-test-w70-1003`](https://www.kaggle.com/datasets/langzhelu/cs682-bfcl-v4-test-w70-1003),
+file `eval_ids_v4_1003_w70.json`: 1,003 BFCL V4 ids in 13 categories (single-turn, `multi_turn_base` 100, `memory_kv` 155),
+**70% items the 4-bit base model gets wrong, 30% it gets right**, so the base model scores about **30%**.
+**Harness:** the official `bfcl-eval` 2026.3.23 (generation + checkers), **prompt mode** (tool docs in the system prompt,
+the model writes `[func(a=1), ...]`), greedy. One model server per T4.
+
+**How to use** (Kaggle UI): *Copy & Edit* → **Add Input**: the test dataset above, plus (optional) your trained model from
+`<you>/cs682-gemma4-e2b-distill` → Settings: **GPU T4 x2**, Internet can stay **off** → set the parameters below → **Save Version → Save & Run All**.
+The copy already has the offline inputs attached: dataset `langzhelu/cs682-offline-packages` (packages) and model
+`langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit` (base model). Keep them.
+- no model attached → evaluates the **base** model
+- `THINKING`: `False` for a `call` adapter, `True` for a `think` adapter (you can also evaluate a model both ways)
+- runtime: about 3 h with thinking off, longer with it on; `TIME_BUDGET_H` stops generation in time, unfinished items count as wrong
+
+**Output** (`/kaggle/working/`): `summary.json` (overall accuracy, accuracy on base-wrong / base-right items, per category),
+`per_case.jsonl`, `bfcl/` (BFCL result + score files), `logs/`.
+"""),
+code("""
+# ---- parameters ----
+MODEL_ID = "auto"       # "auto": the attached base model (langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit), else unsloth/... from Hugging Face
+ADAPTER = "auto"        # "auto": the LoRA adapter attached under /kaggle/input (none attached -> base model); None: force base; or a path
+THINKING = False        # True: Gemma thinking on, the thought channel is stripped before BFCL scores the answer
+RUN_NAME = ""           # free label stored in summary.json (default: adapter folder name or "base")
+SMOKE = 0               # >0: only this many items per category (memory: one small scenario), for a quick pipeline check
+MAX_NEW_TOKENS = 2048 if THINKING else 1024
+MAX_SEQ_LEN = 32768
+TIME_BUDGET_H = 10.5    # generation stops after this; unfinished items count as wrong
+BFCL_VERSION = "2026.3.23"
+"""),
+md("## 1. Install: Unsloth in the kernel's Python, `bfcl-eval` in its own Python 3.11 venv (it pins numpy 1.26)"),
+code(SETUP),
+code("""
+sh = lambda c: subprocess.run(c, shell=True, capture_output=True, text=True)
+if PKG:   # offline: bundled CPython 3.11 + the exact wheel set
+    os.makedirs("/kaggle/tmp", exist_ok=True); assert sh(f"tar -xzf {PKG}/python311.tgz -C /kaggle/tmp").returncode == 0
+    py311 = glob.glob("/kaggle/tmp/cpython-3.11*/bin/python3.11")[0]
+    r = sh(f"uv venv /kaggle/tmp/bfcl --python {py311} -q && uv pip install -q --offline --no-index --no-deps --find-links {PKG}/bfcl "
+           f"--python /kaggle/tmp/bfcl/bin/python -r {PKG}/bfcl/requirements.txt")
+else:
+    r = sh(f"pip install -q uv && uv venv /kaggle/tmp/bfcl --python 3.11 -q && "
+           f"uv pip install -q --python /kaggle/tmp/bfcl/bin/python bfcl-eval=={BFCL_VERSION} soundfile")
+print(r.stdout[-2000:], r.stderr[-2000:]); assert r.returncode == 0
+print(sh("/kaggle/tmp/bfcl/bin/python -c 'import bfcl_eval; print(\\"bfcl-eval ok\\")'").stdout)
+print(sh("nvidia-smi -L").stdout)
+"""),
+md("## 2. Test ids and the model to evaluate"),
+code("""
+import glob, json, os, pathlib
+W = "/kaggle/working"
+TEST = json.load(open(sorted(glob.glob("/kaggle/input/**/eval_ids_v4_1003_w70.json", recursive=True))[0]))
+LABEL = {x["bfcl_id"]: x["label"] for v in TEST["ids"].values() for x in v}
+PLAN = {c: [x["bfcl_id"] for x in v] for c, v in TEST["ids"].items()}
+if SMOKE:
+    PLAN = {c: ([i for i in v if "notetaker" in i] if c == "memory_kv" else v)[:SMOKE] for c, v in PLAN.items()}
+print(TEST["name"], {c: len(v) for c, v in PLAN.items()}, "total", sum(map(len, PLAN.values())))
+
+if ADAPTER == "auto":
+    found = sorted(glob.glob("/kaggle/input/**/adapter_config.json", recursive=True))
+    assert len(found) <= 1, f"several adapters attached, set ADAPTER to one of: {found}"
+    ADAPTER = os.path.dirname(found[0]) if found else None
+ADAPTER_LOAD = None
+if ADAPTER:   # copy and point the adapter at the base model in use (the attached Kaggle copy when offline)
+    import shutil
+    ADAPTER_LOAD = "/kaggle/tmp/adapter"; shutil.rmtree(ADAPTER_LOAD, ignore_errors=True); shutil.copytree(ADAPTER, ADAPTER_LOAD)
+    cfg = json.load(open(f"{ADAPTER_LOAD}/adapter_config.json")); print("adapter:", ADAPTER, "| trained on", cfg.get("base_model_name_or_path"))
+    cfg["base_model_name_or_path"] = MODEL_ID; json.dump(cfg, open(f"{ADAPTER_LOAD}/adapter_config.json", "w"), indent=1)
+else: print("no adapter: evaluating the base model", MODEL_ID)
+RUN_NAME = RUN_NAME or (pathlib.Path(ADAPTER).parent.name if ADAPTER and pathlib.Path(ADAPTER).name.isdigit() else
+                        pathlib.Path(ADAPTER).name if ADAPTER else "base") + ("-think" if THINKING else "-nothink")
+print("run:", RUN_NAME)
+"""),
+md("## 3. One OpenAI-compatible server per GPU"),
+writefile("/kaggle/working/server.py", read("kaggle/src/server.py")),
+code("""
+import time, urllib.request
+os.makedirs(f"{W}/logs", exist_ok=True)
+N_GPU = max(1, len(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.strip().splitlines()))
+servers = []
+for g in range(N_GPU):
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g))
+    servers.append(subprocess.Popen(["python", f"{W}/server.py", str(8000 + g), MODEL_ID, ADAPTER_LOAD or "none", str(MAX_SEQ_LEN), str(int(THINKING))],
+                                    env=env, stdout=open(f"{W}/logs/server{g}.log", "w"), stderr=subprocess.STDOUT))
+for g in range(N_GPU):
+    for _ in range(180):
+        try: urllib.request.urlopen(f"http://127.0.0.1:{8000+g}/v1/models", timeout=5); break
+        except Exception:
+            assert servers[g].poll() is None, open(f"{W}/logs/server{g}.log").read()[-3000:]
+            time.sleep(10)
+    print("server", g, "up")
+req = urllib.request.Request("http://127.0.0.1:8000/v1/chat/completions", headers={"Content-Type": "application/json"},
+    data=json.dumps({"max_tokens": MAX_NEW_TOKENS, "messages": [
+        {"role": "system", "content": "You can call get_weather(city: str). Reply ONLY with a python list of calls, e.g. [f(a=1)]."},
+        {"role": "user", "content": "Weather in Paris?"}]}).encode())
+print("smoke:", json.loads(urllib.request.urlopen(req, timeout=900).read())["choices"][0]["message"]["content"])
+"""),
+md("## 4. BFCL generation (categories spread over the GPUs), then official scoring"),
+writefile("/kaggle/working/bfcl_run.py", read("kaggle/src/bfcl_run.py")),
+code("""
+import threading
+PY = "/kaggle/tmp/bfcl/bin/python"; deadline = time.time() + TIME_BUDGET_H * 3600
+SEC = {"multi_turn_base": 45, "memory_kv": 55}            # rough seconds per item on a T4 (memory includes its replay sessions)
+cost = {c: SEC.get(c, 4) * len(v) for c, v in PLAN.items() if v}
+queues, load = {g: [] for g in range(N_GPU)}, [0] * N_GPU
+for c in sorted(cost, key=cost.get, reverse=True):         # longest first onto the least-loaded GPU
+    g = load.index(min(load)); queues[g].append(c); load[g] += cost[c]
+print({g: q for g, q in queues.items()}, "estimated hours per GPU:", [round(x / 3600, 1) for x in load])
+timing = {}
+def run(cat, port, step, timeout):
+    root = f"{W}/bfcl/{cat}"; os.makedirs(root, exist_ok=True)
+    json.dump(PLAN[cat], open(f"{root}/want.json", "w"))
+    env = dict(os.environ, BFCL_PROJECT_ROOT=root, MAX_NEW_TOKENS=str(MAX_NEW_TOKENS), PYTHONPATH=W)
+    with open(f"{W}/logs/{step}_{cat}.log", "w") as log:
+        try: return subprocess.run([PY, f"{W}/bfcl_run.py", step, cat, f"{root}/want.json", str(port)], env=env, cwd=W,
+                                   stdout=log, stderr=subprocess.STDOUT, timeout=max(60, timeout)).returncode
+        except subprocess.TimeoutExpired: return "timeout"
+def worker(g):
+    for cat in queues[g]:
+        t0 = time.time(); rc = run(cat, 8000 + g, "generate", deadline - time.time())
+        timing[cat] = {"gpu": g, "generate_s": round(time.time() - t0), "rc": rc}; print(cat, timing[cat], flush=True)
+ts = [threading.Thread(target=worker, args=(g,)) for g in range(N_GPU)]
+[t.start() for t in ts]; [t.join() for t in ts]
+for p in servers: p.terminate()
+for cat in cost:
+    t0 = time.time(); timing[cat]["evaluate_rc"] = run(cat, 0, "evaluate", 3600); timing[cat]["evaluate_s"] = round(time.time() - t0)
+"""),
+md("## 5. Summary: accuracy over all planned items (missing = wrong), and on base-wrong vs base-right items"),
+code("""
+jl = lambda p: [json.loads(l) for l in open(p) if l.strip()]
+cases = []
+for cat, want in PLAN.items():
+    root = pathlib.Path(f"{W}/bfcl/{cat}")
+    done = {r["id"] for p in root.glob("result/**/*_result.json") for r in jl(p)}
+    sf = next(root.glob(f"score/**/*{cat}_score.json"), None)
+    failed = {r["id"] for r in jl(sf)[1:]} if sf else set()
+    for i in want:
+        gen = i in done and sf is not None
+        cases.append({"id": i, "category": cat, "base_label": LABEL[i], "generated": gen, "correct": gen and i not in failed})
+acc = lambda xs: round(sum(c["correct"] for c in xs) / max(1, len(xs)), 4)
+summ = {"run": RUN_NAME, "model": MODEL_ID, "adapter": ADAPTER, "thinking": THINKING, "test_set": TEST["name"], "smoke": SMOKE,
+        "items": len(cases), "generated": sum(c["generated"] for c in cases), "accuracy": acc(cases),
+        "accuracy_on_base_wrong": acc([c for c in cases if c["base_label"] == "wrong"]),
+        "accuracy_on_base_right": acc([c for c in cases if c["base_label"] == "right"]),
+        "per_category": {cat: {"n": len(xs), "generated": sum(c["generated"] for c in xs), "accuracy": acc(xs)}
+                         for cat in PLAN for xs in [[c for c in cases if c["category"] == cat]]},
+        "mode": "BFCL prompt mode, greedy", "max_new_tokens": MAX_NEW_TOKENS, "bfcl_eval": BFCL_VERSION, "timing": timing}
+json.dump(summ, open(f"{W}/summary.json", "w"), indent=1)
+with open(f"{W}/per_case.jsonl", "w") as f:
+    for c in cases: f.write(json.dumps(c) + "\\n")
+print(f"{RUN_NAME}: accuracy {summ['accuracy']:.1%} on {summ['items']} items ({summ['generated']} generated) | "
+      f"base-wrong items {summ['accuracy_on_base_wrong']:.1%} | base-right items {summ['accuracy_on_base_right']:.1%}")
+for cat, s in summ["per_category"].items(): print(f"  {cat:24s} n={s['n']:4d}  acc={s['accuracy']:.1%}")
+"""),
+]
+
+# ---------------------------------------------------------------------------------------------------------- train
+TRAIN = [
+md("""
+# CS682 train: QLoRA Gemma 4 E2B on BFCL-style trajectories → public Kaggle Model
+**Base:** `unsloth/gemma-4-E2B-it-unsloth-bnb-4bit` (4-bit), LoRA on attention + MLP, loss on model turns only.
+**Data:** one or more training datasets with `sft_call.jsonl` / `sft_think.jsonl` (all attached files are combined):
+[`langzhelu/cs682-train-pilot-200-v2`](https://www.kaggle.com/datasets/langzhelu/cs682-train-pilot-200-v2) (200 rows) and
+[`langzhelu/cs682-train-800-v3`](https://www.kaggle.com/datasets/langzhelu/cs682-train-800-v3) (800 new rows, no overlap); attach both = 1,000 rows (`DATA="train1000"`).
+- `VARIANT="call"`: answers only, trains the model with thinking **off**
+- `VARIANT="think"`: teacher reasoning in Gemma's thought channel, trains with thinking **on**
+
+Fits one T4 in 4-bit: the longest row is 7.9k tokens, `MAX_LEN=8192` keeps every row (longer rows are dropped, never cut).
+
+**How to use** (Kaggle UI): *Copy & Edit* (the copy keeps the attached inputs: both training datasets, the offline packages
+`langzhelu/cs682-offline-packages`, the base model `langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit`) → Settings: **GPU T4 x2**,
+Internet can stay **off** → set the parameters → **Save Version → Save & Run All**.
+
+**Output:** the adapter in `/kaggle/working/adapter/`. **Publish it** as a public Kaggle Model variation
+`<you>/cs682-gemma4-e2b-distill/transformers/<VARIATION>` with the small CPU notebook *cs682-publish-adapter*
+(Add Input → this notebook's output; it needs Internet, which CPU sessions get right away). If you run this notebook with
+Internet **on** and a `KAGGLE_API_TOKEN` secret, it publishes by itself. Evaluate with *cs682-eval-bfcl-w70*.
+
+**Naming:** `VARIATION = <data>-<variant>-<method>-r<rank>-ep<epochs>[-<tag>]`, e.g. `pilot200v2-think-qlora-r16-ep2`.
+Use `TAG` for anything else you change (`lr2e-4`, `abd`, `seed2`, ...), so every run gets a unique, self-describing name.
+"""),
+code("""
+# ---- parameters ----
+DATA = "pilot200v2"     # data tag in the model name = the attached set(s): pilot200v2 | train800v3 | train1000 (both attached)
+VARIANT = "call"        # "call" (thinking off) or "think" (thought channel on every model turn)
+TYPES = "ABCD"          # task types to keep: A call, B abstain, C multi-turn, D memory
+MAX_LEN = 8192
+EPOCHS, LR, RANK = 2, 1e-4, 16
+TAG = ""                # optional suffix for anything else you changed, e.g. "lr2e-4"
+PILOT_STEPS = 0         # >0: VRAM check on the longest rows only (no adapter saved, nothing published)
+PUBLISH = True          # upload the adapter as a public Kaggle Model (only with Internet on + KAGGLE_API_TOKEN secret)
+MODEL_ID = "auto"       # "auto": the attached base model, else unsloth/gemma-4-E2B-it-unsloth-bnb-4bit from Hugging Face
+MODEL_OWNER = None      # None = your own Kaggle account
+MODEL_SLUG = "cs682-gemma4-e2b-distill"
+
+VARIATION = f"{DATA}-{VARIANT}-qlora-r{RANK}-ep{EPOCHS:g}" + (f"-{TYPES.lower()}" if TYPES != "ABCD" else "") + (f"-{TAG}" if TAG else "")
+print("variation:", VARIATION)
+"""),
+code(SETUP),
+writefile("/kaggle/working/sft_qlora.py", read("src/train/sft_qlora.py")),
+code("""
+import glob, subprocess
+import json
+found = sorted(glob.glob(f"/kaggle/input/**/sft_{VARIANT}.jsonl", recursive=True))
+assert found, "attach a training dataset (Add Input)"
+rows = [json.loads(l) for f in found for l in open(f) if l.strip()]
+ids = [r["id"] for r in rows]; assert len(ids) == len(set(ids)), "duplicate row ids across the attached datasets"
+DATA_FILE = "/kaggle/working/train_rows.jsonl"
+with open(DATA_FILE, "w") as f:
+    for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\\n")
+print("training files:", found, "->", len(rows), "rows")
+print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout)
+"""),
+code("""
+!python /kaggle/working/sft_qlora.py --data {DATA_FILE} --out /kaggle/working/adapter --max-len {MAX_LEN} --types {TYPES} \\
+    --epochs {EPOCHS} --lr {LR} --rank {RANK} --pilot-steps {PILOT_STEPS} --model {MODEL_ID}
+"""),
+code("""
+import json, os
+info = json.load(open("/kaggle/working/adapter/train_info.json")); info["variation"] = VARIATION; info["data_file"] = DATA_FILE
+json.dump(info, open("/kaggle/working/adapter/train_info.json", "w"), indent=1); print(json.dumps(info, indent=1))
+ac = "/kaggle/working/adapter/adapter_config.json"   # record the public base name, not the local /kaggle/input path
+if os.path.exists(ac): c = json.load(open(ac)); c["base_model_name_or_path"] = HF_BASE; json.dump(c, open(ac, "w"), indent=1)
+"""),
+md("## Publish the adapter as a Kaggle Model variation"),
+writefile("/kaggle/working/publish_model.py", read("kaggle/src/publish_model.py")),
+code("""
+import urllib.request
+def online():
+    try: urllib.request.urlopen("https://www.kaggle.com", timeout=5); return True
+    except Exception: return False
+if not PILOT_STEPS and PUBLISH and not online():
+    PUBLISH = False
+    print("Internet is off: not publishing here. Publish with the CPU notebook cs682-publish-adapter (Add Input -> this "
+          f"notebook's output), variation {VARIATION}")
+if PILOT_STEPS or not PUBLISH:
+    print("not publishing (pilot run or PUBLISH=False); the adapter is in /kaggle/working/adapter")
+else:
+    from kaggle_secrets import UserSecretsClient
+    s = UserSecretsClient()
+    for k in ["KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY"]:
+        try: os.environ[k] = s.get_secret(k)
+        except Exception: pass
+if not PILOT_STEPS and PUBLISH and not (os.environ.get("KAGGLE_API_TOKEN") or os.environ.get("KAGGLE_KEY")):
+    print("NOT PUBLISHED: no KAGGLE_API_TOKEN secret (Add-ons -> Secrets). The adapter is in /kaggle/working/adapter;\\n"
+          "publish it later from a laptop: python kaggle/src/publish_model.py <downloaded adapter dir> " + VARIATION)
+elif not PILOT_STEPS and PUBLISH:
+    subprocess.run(["pip", "install", "-q", "-U", "kaggle"], check=True)
+    owner = ["--owner", MODEL_OWNER] if MODEL_OWNER else []
+    r = subprocess.run(["python", "/kaggle/working/publish_model.py", "/kaggle/working/adapter", VARIATION, "--model", MODEL_SLUG,
+                        "--notes", f"{DATA} {info['rows']} rows, loss {info['train_loss']:.4f}", *owner], capture_output=True, text=True)
+    print(r.stdout[-3000:], r.stderr[-3000:])
+"""),
+]
+
+# -------------------------------------------------------------------------------------------------------- publish
+PUBLISH_NB = [
+md("""
+# CS682 publish: training-notebook output → public Kaggle Model variation
+The training notebook runs with Internet off, so it cannot upload. This small **CPU** notebook (Internet on; CPU sessions
+start right away) publishes its adapter as `<you>/cs682-gemma4-e2b-distill/transformers/<VARIATION>`, the name recorded in
+`train_info.json` by the training run.
+
+**How to use:** *Copy & Edit* → **Add Input → Your Work / Notebooks**: your *cs682-train-qlora* run (its output) → Settings:
+Accelerator **None**, **Internet on** → **Add-ons → Secrets**: `KAGGLE_API_TOKEN` (Kaggle → Settings → API → Create New
+Token), attach it to this notebook → **Save & Run All**.
+"""),
+code("""
+MODEL_SLUG = "cs682-gemma4-e2b-distill"
+MODEL_OWNER = None      # None = your own account
+VARIATION = "auto"      # "auto": the name in train_info.json
+"""),
+writefile("/kaggle/working/publish_model.py", read("kaggle/src/publish_model.py")),
+code("""
+import glob, json, os, shutil, subprocess
+found = sorted(glob.glob("/kaggle/input/**/adapter/adapter_config.json", recursive=True))
+assert len(found) == 1, f"attach exactly one training-notebook output with an adapter/ folder, found: {found}"
+src = os.path.dirname(found[0]); dst = "/kaggle/working/adapter"
+shutil.rmtree(dst, ignore_errors=True); shutil.copytree(src, dst)   # /kaggle/input is read-only
+info = json.load(open(f"{dst}/train_info.json"))
+VARIATION = info["variation"] if VARIATION == "auto" else VARIATION
+print("adapter:", src, "| variation:", VARIATION, "| rows", info.get("rows"), "loss", info.get("train_loss"))
+from kaggle_secrets import UserSecretsClient
+s = UserSecretsClient()
+for k in ["KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY"]:
+    try: os.environ[k] = s.get_secret(k)
+    except Exception: pass
+assert os.environ.get("KAGGLE_API_TOKEN") or os.environ.get("KAGGLE_KEY"), "add the KAGGLE_API_TOKEN secret (Add-ons -> Secrets)"
+subprocess.run(["pip", "install", "-q", "-U", "kaggle"], check=True)
+owner = ["--owner", MODEL_OWNER] if MODEL_OWNER else []
+r = subprocess.run(["python", "/kaggle/working/publish_model.py", dst, VARIATION, "--model", MODEL_SLUG,
+                    "--notes", f"{info.get('rows')} rows, loss {info.get('train_loss')}", *owner], capture_output=True, text=True)
+print(r.stdout[-3000:], r.stderr[-3000:])
+"""),
+]
+
+if __name__ == "__main__":
+    save("cs682_eval_bfcl_w70.ipynb", EVAL)
+    save("cs682_train_qlora.ipynb", TRAIN)
+    save("cs682_publish_adapter.ipynb", PUBLISH_NB)

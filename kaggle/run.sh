@@ -13,6 +13,7 @@
 #   --internet              enable internet in the kernel (default off)
 #   --out DIR               where to download results (default: results/kaggle/SLUG)
 #   --no-wait               push and return; check later with `status` / `output`
+#   --public                make the notebook public (default private)
 #
 # Credentials: KAGGLE_API_TOKEN from the environment, or from ./.env (never committed).
 set -euo pipefail
@@ -38,7 +39,7 @@ status) kstatus "${1:?usage: status user/slug}" ;;
 output) kaggle kernels output "${1:?usage: output REF OUT_DIR}" -p "${2:?usage: output REF OUT_DIR}" ;;
 run)
   nb="${1:?usage: run NOTEBOOK SLUG [options]}"; slug="${2:?usage: run NOTEBOOK SLUG [options]}"; shift 2
-  gpu=NvidiaTeslaT4; internet=false; wait=1; out="results/kaggle/$slug"; datasets=(); models=()
+  gpu=NvidiaTeslaT4; internet=false; public=false; wait=1; out="results/kaggle/$slug"; datasets=(); models=()
   while [[ $# -gt 0 ]]; do case "$1" in
     --dataset) datasets+=("$2"); shift 2;;
     --model) models+=("$2"); shift 2;;
@@ -46,6 +47,7 @@ run)
     --internet) internet=true; shift;;
     --out) out="$2"; shift 2;;
     --no-wait) wait=0; shift;;
+    --public) public=true; shift;;
     *) echo "unknown option $1"; exit 1;;
   esac; done
   [[ -f "$nb" ]] || { echo "notebook not found: $nb"; exit 1; }
@@ -53,12 +55,12 @@ run)
   tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
   cp "$nb" "$tmp/"
   # generate kernel-metadata.json (the file `kaggle kernels push` requires)
-  python3 - "$tmp/kernel-metadata.json" "$ref" "$(basename "$nb")" "$gpu" "$internet" \
+  python3 - "$tmp/kernel-metadata.json" "$ref" "$(basename "$nb")" "$gpu" "$internet" "$public" \
     "$(IFS=,; echo "${datasets[*]:-}")" "$(IFS=,; echo "${models[*]:-}")" <<'PY'
 import json, sys
-path, ref, nb, gpu, net, ds, ms = sys.argv[1:]
+path, ref, nb, gpu, net, pub, ds, ms = sys.argv[1:]
 json.dump({"id": ref, "title": ref.split("/")[1], "code_file": nb, "language": "python",
-           "kernel_type": "notebook", "is_private": True, "enable_gpu": gpu != "none",
+           "kernel_type": "notebook", "is_private": pub != "true", "enable_gpu": gpu != "none",
            "enable_internet": net == "true",
            "dataset_sources": [d for d in ds.split(",") if d],
            "model_sources": [m for m in ms.split(",") if m]}, open(path, "w"), indent=1)

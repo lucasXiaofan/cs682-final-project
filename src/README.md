@@ -26,6 +26,19 @@ src/
   bench/acceptance.py          # audit a labelling run from raw BFCL files; 70/30 selection + checks (stdlib only)
   report/acceptance_page.py    # docs/base_model_acceptance.html|json: the one acceptance entry
   report/failure_taxonomy.py   # 761 wrong cases -> failure types + strategy map -> failure_taxonomy.json + docs/failure_taxonomy_and_strategies.html
+  traingen/                    # training-data factory: python -m src.traingen {plan,build,render,report} (v1, teacher-written tasks)
+  traingen/tasks_v2/           # v2: the 200 hand-written pilot tasks (A/B schemas+gold, C env tasks, D personas)
+  traingen/validate_tasks.py   # v2 offline gate: schema, gold self-check, env gold paths, memory findability, leak check
+  traingen/run_v2.py           # v2 run: DeepSeek trajectories, Kimi K3.1 Pro on failures, BFCL grading; render
+    bfcl_bridge.py             #   teacher (OpenRouter DeepSeek) inside BFCL's prompt-mode handler; BFCL checkers + stricter rules
+    gen_single.py              #   type A/B twin tasks (shape from the category, new domain, seed-pool param card)
+    gen_multiturn.py envs/     #   type C on 4 NEW envs (Notebook/Agenda/PantryShop/HomeHub), gold path validated by execution
+    gen_memory.py memory_env.py#   type D: new personas, W/R/U episodes on BFCL's MemoryAPI_kv (inline snapshots)
+    leakcheck.py report.py     #   overlap vs ALL BFCL V4 (name/params/8-gram/TF-IDF/answer) + relevance + Gemma token stats
+    render.py                  #   Gemma 4 rows: call (thinking off) + think (thought per step), official template in configs/
+  train/sft_qlora.py           # Unsloth QLoRA SFT, standalone (Kaggle T4 or RunPod); kaggle/notebooks/gemma4_e2b_sft_pilot.ipynb
+  report/pilot_page.py         # docs/2026-11-22_pilot_training_set.html from data/train/pilot_<n>/report.json (v1)
+  report/pilot_v2_page.py      # docs/2026-11-22_pilot_v2_training_set.html from data/train/pilot_200_v2/ + tasks_v2
 tutorial/                      # teaching notebooks (+ build_nb.py that regenerates the tutorial one)
 kaggle/                        # Kaggle GPU runs: run.sh (push/wait/download), notebooks/ (experiment notebooks), README.md
 results/                       # gitignored; ONE FOLDER PER EXPERIMENT: <timestamp>_<model>_<tag>/

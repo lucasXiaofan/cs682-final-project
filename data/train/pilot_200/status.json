@@ -1,0 +1,25 @@
+{
+ "n": 200,
+ "accepted": 200,
+ "per_slot": {
+  "simple_python": "6/6",
+  "multiple": "2/2",
+  "parallel": "21/21",
+  "parallel_multiple": "25/25",
+  "live_simple": "7/7",
+  "live_multiple": "19/19",
+  "live_parallel": "1/1",
+  "live_parallel_multiple": "3/3",
+  "irrelevance": "26/26",
+  "live_irrelevance": "25/25",
+  "live_relevance": "0/0",
+  "multi_turn_base": "25/25",
+  "memory_kv:W": "16/16",
+  "memory_kv:R_archival": "12/12",
+  "memory_kv:R_core": "3/3",
+  "memory_kv:R_none": "4/4",
+  "memory_kv:U": "5/5"
+ },
+ "cost_usd_this_run": 0.0381,
+ "calls_this_run": 120
+}

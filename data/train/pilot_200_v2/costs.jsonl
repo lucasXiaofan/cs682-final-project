@@ -1,0 +1,7 @@
+{"stage": "run", "usd": 0.0076, "calls": 30, "seconds": 17, "by_model": {"deepseek": {"usd": 0.004, "calls": 29}, "kimi": {"usd": 0.0035, "calls": 1}}}
+{"stage": "run", "usd": 0.336, "calls": 562, "seconds": 132, "by_model": {"deepseek": {"usd": 0.0725, "calls": 518}, "kimi": {"usd": 0.2635, "calls": 44}}}
+{"stage": "run", "usd": 0.0054, "calls": 16, "seconds": 10, "by_model": {"deepseek": {"usd": 0.0019, "calls": 15}, "kimi": {"usd": 0.0035, "calls": 1}}}
+{"stage": "run", "usd": 0.0002, "calls": 1, "seconds": 2, "by_model": {"deepseek": {"usd": 0.0002, "calls": 1}}}
+{"stage": "render", "usd": 0.0017, "calls": 27}
+{"stage": "run", "usd": 0.0246, "calls": 150, "seconds": 24, "by_model": {"deepseek": {"usd": 0.0246, "calls": 150}}}
+{"stage": "render", "usd": 0.0027, "calls": 32}

@@ -1,0 +1,392 @@
+{
+ "n_target": 200,
+ "accepted": 200,
+ "composition": {
+  "plan_per_type": {
+   "A": 84,
+   "B": 51,
+   "C": 25,
+   "D": 40
+  },
+  "actual_per_type": {
+   "A": 84,
+   "B": 51,
+   "C": 25,
+   "D": 40
+  },
+  "plan_per_category": {
+   "simple_python": 6,
+   "multiple": 2,
+   "parallel": 21,
+   "parallel_multiple": 25,
+   "live_simple": 7,
+   "live_multiple": 19,
+   "live_parallel": 1,
+   "live_parallel_multiple": 3,
+   "irrelevance": 26,
+   "live_irrelevance": 25,
+   "live_relevance": 0,
+   "multi_turn_base": 25,
+   "memory_kv": 40
+  },
+  "actual_per_category": {
+   "simple_python": 6,
+   "parallel": 21,
+   "multiple": 2,
+   "parallel_multiple": 25,
+   "live_simple": 7,
+   "live_multiple": 19,
+   "live_parallel": 1,
+   "live_parallel_multiple": 3,
+   "irrelevance": 26,
+   "live_irrelevance": 25,
+   "multi_turn_base": 25,
+   "memory_kv": 40
+  },
+  "plan_memory": {
+   "W": 16,
+   "R_archival": 12,
+   "R_core": 3,
+   "R_none": 4,
+   "U": 5
+  },
+  "actual_memory": {
+   "W": 16,
+   "R_archival": 12,
+   "R_core": 3,
+   "R_none": 4,
+   "U": 5
+  }
+ },
+ "funnel": {
+  "tasks_written": 266,
+  "by_status": {
+   "solved": 200,
+   "retired": 49,
+   "invalid": 17
+  },
+  "rollouts": 311,
+  "rollouts_passed": 200,
+  "pass_rate_by_type": {
+   "A": 0.75,
+   "B": 0.85,
+   "C": 0.329,
+   "D": 0.635
+  },
+  "first_attempt_accepts": 187
+ },
+ "overlap": {
+  "rules_fired_on_accepted": {},
+  "rows_checked": 200,
+  "tfidf_max": 0.405,
+  "tfidf_p50": 0.163,
+  "tfidf_hist_0.1_bins": {
+   "0.0": 4,
+   "0.1": 138,
+   "0.2": 42,
+   "0.3": 15,
+   "0.4": 1
+  },
+  "most_similar_pairs": [
+   {
+    "sim": 0.405,
+    "id": "memory_kv_rarchival457",
+    "train": "What is the name of the user's younger brother?",
+    "nearest_bfcl": "What is the name of the investment firm I manage?"
+   },
+   {
+    "sim": 0.397,
+    "id": "memory_kv_rarchival452",
+    "train": "What is the user's sister's name?",
+    "nearest_bfcl": "What is 2*3?"
+   },
+   {
+    "sim": 0.363,
+    "id": "live_irrelevance_tr361",
+    "train": "Hey, quick one \u2014 I know you handle cave scheduling, but do you happen to know roughly how many calories are in a 30g slice of aged comt\u00e9? Trying to settle a bet",
+    "nearest_bfcl": "How many calories are in a tomato?"
+   },
+   {
+    "sim": 0.356,
+    "id": "irrelevance_tr229",
+    "train": "My neighbour's rainwater tank overflowed into my garden last night during the storm. What was the exact total rainfall in millimetres we received here in the la",
+    "nearest_bfcl": "list instana events in the last 24 hours"
+   },
+   {
+    "sim": 0.355,
+    "id": "live_irrelevance_tr293",
+    "train": "Quick question \u2014 what's the tallest mountain in the world, and how long would it take a fit hiker to climb it?",
+    "nearest_bfcl": "How long would it take to travel from Boston to New York by car?"
+   },
+   {
+    "sim": 0.354,
+    "id": "memory_kv_rarchival453",
+    "train": "What is the name of the user's part-time studio assistant?",
+    "nearest_bfcl": "What is the name of the investment firm I manage?"
+   }
+  ],
+  "dropped_as_leak_at_build": 0,
+  "leak_reasons_at_build": {}
+ },
+ "relevance": {
+  "single_turn_shape": {
+   "irrelevance": {
+    "train_n": 26,
+    "test_n": 120,
+    "n_funcs_train": 2.0,
+    "n_calls_train": 0.0,
+    "params_per_func_train": 3.0,
+    "words_train": 26.0,
+    "n_funcs_test": 1.0,
+    "n_calls_test": 0.0,
+    "params_per_func_test": 3.0,
+    "words_test": 9.0
+   },
+   "live_irrelevance": {
+    "train_n": 25,
+    "test_n": 107,
+    "n_funcs_train": 3,
+    "n_calls_train": 0,
+    "params_per_func_train": 3.1,
+    "words_train": 25,
+    "n_funcs_test": 1,
+    "n_calls_test": 0,
+    "params_per_func_test": 4.0,
+    "words_test": 8
+   },
+   "live_multiple": {
+    "train_n": 19,
+    "test_n": 114,
+    "n_funcs_train": 4,
+    "n_calls_train": 1,
+    "params_per_func_train": 3.7,
+    "words_train": 27,
+    "n_funcs_test": 4.0,
+    "n_calls_test": 1.0,
+    "params_per_func_test": 4.0,
+    "words_test": 18.0
+   },
+   "live_parallel": {
+    "train_n": 1,
+    "test_n": 6,
+    "n_funcs_train": 1,
+    "n_calls_train": 4,
+    "params_per_func_train": 6.0,
+    "words_train": 63,
+    "n_funcs_test": 1.0,
+    "n_calls_test": 2.0,
+    "params_per_func_test": 2.0,
+    "words_test": 14.5
+   },
+   "live_parallel_multiple": {
+    "train_n": 3,
+    "test_n": 10,
+    "n_funcs_train": 3,
+    "n_calls_train": 2,
+    "params_per_func_train": 3.0,
+    "words_train": 36,
+    "n_funcs_test": 2.5,
+    "n_calls_test": 2.0,
+    "params_per_func_test": 3.0,
+    "words_test": 25.0
+   },
+   "live_simple": {
+    "train_n": 7,
+    "test_n": 39,
+    "n_funcs_train": 1,
+    "n_calls_train": 1,
+    "params_per_func_train": 3.0,
+    "words_train": 23,
+    "n_funcs_test": 1,
+    "n_calls_test": 1,
+    "params_per_func_test": 2.0,
+    "words_test": 20
+   },
+   "multiple": {
+    "train_n": 2,
+    "test_n": 47,
+    "n_funcs_train": 6.0,
+    "n_calls_train": 1.0,
+    "params_per_func_train": 4.5,
+    "words_train": 32.5,
+    "n_funcs_test": 3,
+    "n_calls_test": 1,
+    "params_per_func_test": 3.0,
+    "words_test": 15
+   },
+   "parallel": {
+    "train_n": 21,
+    "test_n": 97,
+    "n_funcs_train": 1,
+    "n_calls_train": 3,
+    "params_per_func_train": 2.0,
+    "words_train": 29,
+    "n_funcs_test": 1,
+    "n_calls_test": 3,
+    "params_per_func_test": 3.0,
+    "words_test": 47
+   },
+   "parallel_multiple": {
+    "train_n": 25,
+    "test_n": 107,
+    "n_funcs_train": 4,
+    "n_calls_train": 3,
+    "params_per_func_train": 3.0,
+    "words_train": 44,
+    "n_funcs_test": 3,
+    "n_calls_test": 3,
+    "params_per_func_test": 3.0,
+    "words_test": 84
+   },
+   "simple_python": {
+    "train_n": 6,
+    "test_n": 98,
+    "n_funcs_train": 1.0,
+    "n_calls_train": 1.0,
+    "params_per_func_train": 2.0,
+    "words_train": 14.5,
+    "n_funcs_test": 1.0,
+    "n_calls_test": 1.0,
+    "params_per_func_test": 3.0,
+    "words_test": 14.0
+   }
+  },
+  "single_turn_nearest_test_item": {
+   "type_same": 135,
+   "cat_same": 79,
+   "cat_diff": 56
+  },
+  "multi_turn": {
+   "train_tasks": 25,
+   "test_items": 100,
+   "turns_train_median": 4,
+   "turns_test_median": 4.0,
+   "gold_calls_per_turn_train_median": 2.0,
+   "gold_calls_per_turn_test_median": 1,
+   "model_steps_per_turn_train_median": 3.0,
+   "env_combos": {
+    "AgendaAPI": 5,
+    "HomeHubAPI": 3,
+    "PantryShopAPI+AgendaAPI": 3,
+    "HomeHubAPI+AgendaAPI": 4,
+    "HomeHubAPI+NotebookAPI": 4,
+    "PantryShopAPI+NotebookAPI": 1,
+    "NotebookAPI": 1,
+    "NotebookAPI+AgendaAPI": 4
+   }
+  },
+  "memory": {
+   "rows": 40,
+   "by_slot": {
+    "W": 16,
+    "R_archival": 12,
+    "R_core": 3,
+    "R_none": 4,
+    "U": 5
+   },
+   "scenarios": {
+    "student": 7,
+    "customer": 11,
+    "healthcare": 9,
+    "notetaker": 8,
+    "finance": 5
+   },
+   "personas": 8,
+   "read_rows_with_tool_call_before_answer": 16,
+   "read_rows": 19
+  }
+ },
+ "tokens": {
+  "call": {
+   "A": {
+    "rows": 84,
+    "p50": 997,
+    "p95": 1914,
+    "max": 2262,
+    "sum": 91213
+   },
+   "B": {
+    "rows": 51,
+    "p50": 978,
+    "p95": 1951,
+    "max": 2285,
+    "sum": 52716
+   },
+   "C": {
+    "rows": 25,
+    "p50": 6638,
+    "p95": 7691,
+    "max": 7741,
+    "sum": 150775
+   },
+   "D": {
+    "rows": 40,
+    "p50": 4865,
+    "p95": 7770,
+    "max": 9565,
+    "sum": 218161
+   }
+  },
+  "think": {
+   "A": {
+    "rows": 84,
+    "p50": 1095,
+    "p95": 2034,
+    "max": 2323,
+    "sum": 96802
+   },
+   "B": {
+    "rows": 51,
+    "p50": 1081,
+    "p95": 1996,
+    "max": 2391,
+    "sum": 58162
+   },
+   "C": {
+    "rows": 25,
+    "p50": 7195,
+    "p95": 8354,
+    "max": 8396,
+    "sum": 163731
+   },
+   "D": {
+    "rows": 40,
+    "p50": 5087,
+    "p95": 9128,
+    "max": 10862,
+    "sum": 236888
+   }
+  }
+ },
+ "thought_words": {
+  "p50": 32,
+  "p95": 154,
+  "max": 271
+ },
+ "cost": {
+  "build_usd": 0.338,
+  "calls": 1660,
+  "build_seconds": 298,
+  "by_stage": [
+   {
+    "stage": "build",
+    "usd": 0.293,
+    "calls": 1471,
+    "seconds": 181,
+    "note": "first run, backfilled from the build log"
+   },
+   {
+    "stage": "build",
+    "usd": 0.038,
+    "calls": 120,
+    "seconds": 117,
+    "note": "top-up run (+4 personas), backfilled"
+   },
+   {
+    "stage": "render",
+    "usd": 0.007,
+    "calls": 69
+   }
+  ]
+ }
+}

@@ -1,0 +1,1139 @@
+[
+ {
+  "pid": "v1",
+  "scenario": "student",
+  "persona": "second-year marine geology student who works at the campus aquarium",
+  "sessions": [
+   [
+    "Hi! I'm Odalys, a second-year marine geology student at Thornbury College. I'm hoping you can help me stay organized this term, because I have three lab courses and a part-time job at the campus aquarium.",
+    "My advisor is Dr. Ikenna Varga and his office hours are on Thursdays at 2 pm. He is strict about deadlines, so I want to keep his name handy when I email about extensions.",
+    "Can you explain the difference between basalt and gabbro in one sentence? I keep mixing them up on quizzes."
+   ],
+   [
+    "Quick update: my sediment core lab moved to room B114 in the Halvorsen building starting this week, so I'll need to leave a bit earlier.",
+    "I also got my aquarium work schedule. I'm on shift every Tuesday and Saturday morning feeding the giant Pacific octopus, whose name is Pickwick. He is very clever and steals the clipboards.",
+    "Do you have any tips for staying awake in an 8 am lecture?"
+   ],
+   [
+    "My thesis topic got approved! I'm studying turbidite deposits off the Cascadia margin, which means a lot of core logging.",
+    "The field trip to Cape Lisle is on October 17, and we need to bring our own waders and a hand lens.",
+    "Also, what's a good way to label sample bags so the ink doesn't run when they get wet?"
+   ],
+   [
+    "Change of plans: the Cape Lisle field trip was pushed to October 24 because of a storm warning.",
+    "And my student ID number is 40-77182. I keep forgetting it whenever the library asks for it at the desk.",
+    "Thanks for all the help this term, it has made a real difference."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Odalys",
+    "aliases": [
+     "Odalys"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "college_name",
+    "tier": "core",
+    "question": "Which college do I attend?",
+    "answer": "Thornbury College",
+    "aliases": [
+     "Thornbury College",
+     "Thornbury"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "academic_advisor_name",
+    "tier": "archival",
+    "question": "Who is my academic advisor?",
+    "answer": "Ikenna Varga",
+    "aliases": [
+     "Ikenna Varga",
+     "Varga"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "sediment_lab_room",
+    "tier": "archival",
+    "question": "Which room is my sediment lab in?",
+    "answer": "B114",
+    "aliases": [
+     "B114"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "aquarium_octopus_name",
+    "tier": "archival",
+    "question": "What is the name of the octopus I feed at the aquarium?",
+    "answer": "Pickwick",
+    "aliases": [
+     "Pickwick"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "thesis_topic",
+    "tier": "archival",
+    "question": "What is my thesis topic?",
+    "answer": "turbidite deposits",
+    "aliases": [
+     "turbidite"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "field_trip_date",
+    "tier": "archival",
+    "question": "When is my field trip to Cape Lisle?",
+    "answer": "October 17",
+    "aliases": [
+     "October 17",
+     "Oct 17"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "field_trip_date",
+    "tier": "archival",
+    "question": "When is my field trip to Cape Lisle?",
+    "answer": "October 24",
+    "aliases": [
+     "October 24",
+     "Oct 24"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "student_id_number",
+    "tier": "core",
+    "question": "What is my student ID number?",
+    "answer": "40-77182",
+    "aliases": [
+     "40-77182",
+     "4077182"
+    ]
+   }
+  ],
+  "never_stated": [
+   "Which color do I like best?",
+   "What city did I grow up in?",
+   "How many siblings do I have?"
+  ]
+ },
+ {
+  "pid": "v2",
+  "scenario": "customer",
+  "persona": "long-time furniture-store customer waiting on a sofa delivery",
+  "sessions": [
+   [
+    "Hello, my name is Benedikt Oyelaran and I've been a customer of yours for about four years. I'm a Walnut tier member, if that matters for the support queue.",
+    "I'm writing about my sofa order, number WX-55190. It was supposed to ship last week and I still haven't seen any tracking information.",
+    "Is it normal for shipping to take this long during the holidays?"
+   ],
+   [
+    "The sofa should be delivered to 14 Tamsin Row, the blue door next to the bakery. Please make sure the driver has that address.",
+    "I chose the moss green fabric, by the way, not the grey one that appears in your confirmation email.",
+    "Also, the best time to call me is after 6 pm on weekdays, because I work in a lab with no phones."
+   ],
+   [
+    "Your agent told me the warranty on the frame runs until March 2028. Please note that down for me.",
+    "One more thing: I have a small dog, so please also note that I want the stain-guard add-on for the sofa.",
+    "How do I clean a fabric sofa without leaving water rings?"
+   ],
+   [
+    "Big news, I'm moving. Please change the delivery address to 9 Corriveau Lane before the sofa ships.",
+    "My new apartment is on the third floor and there's no elevator, so the delivery team should know in advance.",
+    "Thanks for being patient with me."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "customer_name",
+    "tier": "core",
+    "question": "What is my name?",
+    "answer": "Benedikt Oyelaran",
+    "aliases": [
+     "Benedikt Oyelaran",
+     "Benedikt"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "membership_tier",
+    "tier": "core",
+    "question": "What membership tier am I?",
+    "answer": "Walnut",
+    "aliases": [
+     "Walnut"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "sofa_order_number",
+    "tier": "archival",
+    "question": "What is my sofa order number?",
+    "answer": "WX-55190",
+    "aliases": [
+     "WX-55190",
+     "WX55190"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "delivery_address",
+    "tier": "archival",
+    "question": "What is my delivery address?",
+    "answer": "14 Tamsin Row",
+    "aliases": [
+     "14 Tamsin Row"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "sofa_fabric_color",
+    "tier": "archival",
+    "question": "What fabric color did I choose for my sofa?",
+    "answer": "moss green",
+    "aliases": [
+     "moss green"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 1,
+    "key": "preferred_call_time",
+    "tier": "archival",
+    "question": "When is the best time to call me?",
+    "answer": "after 6 pm",
+    "aliases": [
+     "after 6 pm",
+     "6 pm"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "frame_warranty_end",
+    "tier": "archival",
+    "question": "Until when does my sofa frame warranty run?",
+    "answer": "March 2028",
+    "aliases": [
+     "March 2028"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 2,
+    "key": "requested_sofa_add_on",
+    "tier": "archival",
+    "question": "Which sofa add-on did I ask for?",
+    "answer": "stain-guard",
+    "aliases": [
+     "stain-guard",
+     "stain guard"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "delivery_address",
+    "tier": "archival",
+    "question": "What is my delivery address?",
+    "answer": "9 Corriveau Lane",
+    "aliases": [
+     "9 Corriveau Lane"
+    ]
+   },
+   {
+    "id": "f10",
+    "session": 3,
+    "key": "apartment_floor",
+    "tier": "archival",
+    "question": "Which floor is my new apartment on?",
+    "answer": "third floor",
+    "aliases": [
+     "third floor",
+     "3rd floor"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What did I call my small dog?",
+   "What is my phone number?",
+   "Which city do I live in?"
+  ]
+ },
+ {
+  "pid": "v3",
+  "scenario": "finance",
+  "persona": "freelance cartographer with irregular income",
+  "sessions": [
+   [
+    "Hi, I'm Wren, a freelance cartographer. I want help keeping track of my money because my income is pretty irregular from month to month.",
+    "My emergency fund target is 9,000 dollars, and I'm trying to build it up a little from every project payment.",
+    "What's the difference between a Roth IRA and a traditional IRA, briefly?"
+   ],
+   [
+    "I pay quarterly estimated taxes, and the next payment is due on January 15. I always panic about it at the last minute.",
+    "My biggest client is Halberd Atlas Press. They pay net-45, which is why my cash flow is so lumpy.",
+    "I also want to stop paying for streaming services I never use. Any tips for auditing subscriptions?"
+   ],
+   [
+    "I opened a high-yield savings account at Fernvale Credit Union, and it pays a 4.1 percent rate right now.",
+    "My monthly rent is 1,375 and it's due on the third of every month, so that's my biggest fixed cost.",
+    "Is it smarter to pay off a small car loan early or invest the money instead?"
+   ],
+   [
+    "Update: my landlord raised the rent to 1,450 starting next month, which is annoying.",
+    "I've decided my retirement account will be a SEP IRA because it fits freelancers better.",
+    "Thanks, this helps me feel less chaotic about everything."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Wren",
+    "aliases": [
+     "Wren"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "occupation",
+    "tier": "core",
+    "question": "What kind of freelance work do I do?",
+    "answer": "cartographer",
+    "aliases": [
+     "cartographer"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "emergency_fund_target",
+    "tier": "archival",
+    "question": "What is my emergency fund target?",
+    "answer": "9,000",
+    "aliases": [
+     "9,000",
+     "9000"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "estimated_tax_due_date",
+    "tier": "archival",
+    "question": "When is my next estimated tax payment due?",
+    "answer": "January 15",
+    "aliases": [
+     "January 15",
+     "Jan 15"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "biggest_client",
+    "tier": "archival",
+    "question": "Who is my biggest client?",
+    "answer": "Halberd Atlas Press",
+    "aliases": [
+     "Halberd Atlas Press",
+     "Halberd Atlas"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "savings_account_bank",
+    "tier": "archival",
+    "question": "Which bank holds my high-yield savings account?",
+    "answer": "Fernvale Credit Union",
+    "aliases": [
+     "Fernvale Credit Union",
+     "Fernvale"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "savings_interest_rate",
+    "tier": "archival",
+    "question": "What interest rate does my savings account pay?",
+    "answer": "4.1 percent",
+    "aliases": [
+     "4.1 percent",
+     "4.1%",
+     "4.1"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 2,
+    "key": "monthly_rent_amount",
+    "tier": "archival",
+    "question": "What monthly rent do I pay my landlord?",
+    "answer": "1,375",
+    "aliases": [
+     "1,375",
+     "1375"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "monthly_rent_amount",
+    "tier": "archival",
+    "question": "What monthly rent do I pay my landlord?",
+    "answer": "1,450",
+    "aliases": [
+     "1,450",
+     "1450"
+    ]
+   },
+   {
+    "id": "f10",
+    "session": 3,
+    "key": "retirement_account_type",
+    "tier": "archival",
+    "question": "What type of retirement account did I choose?",
+    "answer": "SEP IRA",
+    "aliases": [
+     "SEP IRA"
+    ]
+   }
+  ],
+  "never_stated": [
+   "In which year was I born?",
+   "What is my credit score?",
+   "Do I own a car?"
+  ]
+ },
+ {
+  "pid": "v4",
+  "scenario": "healthcare",
+  "persona": "recently diagnosed with type 2 diabetes, tracking care",
+  "sessions": [
+   [
+    "Hi, my name is Ilse. I was recently diagnosed with type 2 diabetes, so I want to keep my appointments and medications straight.",
+    "My endocrinologist is Dr. Saoirse Lund at the Brennan Clinic. She is very thorough and explains everything twice.",
+    "What does an A1C number actually measure?"
+   ],
+   [
+    "I started metformin, 500 mg twice a day with meals. The first week was rough on my stomach but it's better now.",
+    "I'm allergic to sulfa drugs. They gave me a bad rash years ago, so please keep that in mind whenever medication comes up.",
+    "Can you suggest a few low-sugar breakfasts?"
+   ],
+   [
+    "My next lab work is on February 3 at the Brennan Clinic, and I have to fast the night before.",
+    "My walking goal is 7,500 steps a day, which my care team set for me.",
+    "How should I store insulin pens if I ever need them?"
+   ],
+   [
+    "The clinic called: my lab work moved to February 10 instead.",
+    "My pharmacy is Oakridge Apothecary on Pell Street, and that's where all my prescriptions should go.",
+    "Thanks for keeping track of all this."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Ilse",
+    "aliases": [
+     "Ilse"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "diagnosed_condition",
+    "tier": "core",
+    "question": "What condition was I diagnosed with?",
+    "answer": "type 2 diabetes",
+    "aliases": [
+     "type 2 diabetes"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "endocrinologist_name",
+    "tier": "archival",
+    "question": "Who is my endocrinologist?",
+    "answer": "Saoirse Lund",
+    "aliases": [
+     "Saoirse Lund",
+     "Dr. Lund"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "metformin_dose",
+    "tier": "archival",
+    "question": "What dose of metformin do I take?",
+    "answer": "500 mg",
+    "aliases": [
+     "500 mg",
+     "500mg"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "drug_allergy",
+    "tier": "archival",
+    "question": "Which drugs am I allergic to?",
+    "answer": "sulfa",
+    "aliases": [
+     "sulfa"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "next_lab_work_date",
+    "tier": "archival",
+    "question": "When is my next lab work?",
+    "answer": "February 3",
+    "aliases": [
+     "February 3",
+     "Feb 3"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "daily_step_goal",
+    "tier": "archival",
+    "question": "What is my daily step goal?",
+    "answer": "7,500",
+    "aliases": [
+     "7,500",
+     "7500"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "next_lab_work_date",
+    "tier": "archival",
+    "question": "When is my next lab work?",
+    "answer": "February 10",
+    "aliases": [
+     "February 10",
+     "Feb 10"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "preferred_pharmacy",
+    "tier": "archival",
+    "question": "Which pharmacy do I use?",
+    "answer": "Oakridge Apothecary",
+    "aliases": [
+     "Oakridge Apothecary"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my blood type?",
+   "Do I have children?",
+   "Who is my insurance provider?"
+  ]
+ },
+ {
+  "pid": "v5",
+  "scenario": "notetaker",
+  "persona": "host of a local-history podcast",
+  "sessions": [
+   [
+    "Hey, I'm Caspian. I host a small podcast called Lantern Static about local history, and I want you to keep notes for me.",
+    "Our recording studio is the back room of the Quill & Ferry bookshop, which is cozy but echoes a bit.",
+    "Can you suggest a catchy intro line for an episode about old lighthouses?"
+   ],
+   [
+    "Episode 41 will feature Marguerite Ashdown, who restored the Fennick lighthouse almost by herself.",
+    "My co-host is Dariusz, and he handles all the editing and the sound effects.",
+    "What microphones are good for recording in small rooms?"
+   ],
+   [
+    "We publish new episodes every other Wednesday at 7 am, so listeners have them for the commute.",
+    "The sponsor for this season is Bramblewood Tea, and they want a 30-second read in each episode.",
+    "How long should a podcast episode ideally be?"
+   ],
+   [
+    "Correction: the episode 41 guest is now Theo Vandermolen, since Marguerite had to cancel.",
+    "Our season download count just passed 12,000!",
+    "Okay, that's all for today."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Caspian",
+    "aliases": [
+     "Caspian"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "podcast_name",
+    "tier": "core",
+    "question": "What is my podcast called?",
+    "answer": "Lantern Static",
+    "aliases": [
+     "Lantern Static"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "podcast_recording_studio",
+    "tier": "archival",
+    "question": "Where is our podcast recording studio?",
+    "answer": "Quill & Ferry",
+    "aliases": [
+     "Quill & Ferry",
+     "Quill and Ferry"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "episode_41_guest",
+    "tier": "archival",
+    "question": "Who is the guest on episode 41?",
+    "answer": "Marguerite Ashdown",
+    "aliases": [
+     "Marguerite Ashdown"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "cohost_name",
+    "tier": "archival",
+    "question": "Who is the cohost of my podcast?",
+    "answer": "Dariusz",
+    "aliases": [
+     "Dariusz"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "episode_release_schedule",
+    "tier": "archival",
+    "question": "What is our episode release schedule?",
+    "answer": "every other Wednesday",
+    "aliases": [
+     "every other Wednesday"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "season_sponsor",
+    "tier": "archival",
+    "question": "Who is this season's sponsor?",
+    "answer": "Bramblewood Tea",
+    "aliases": [
+     "Bramblewood Tea"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "episode_41_guest",
+    "tier": "archival",
+    "question": "Who is the guest on episode 41?",
+    "answer": "Theo Vandermolen",
+    "aliases": [
+     "Theo Vandermolen"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "season_download_count",
+    "tier": "archival",
+    "question": "What is the season download count?",
+    "answer": "12,000",
+    "aliases": [
+     "12,000",
+     "12000"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my email address?",
+   "Where was I born?",
+   "Which of our episodes do I like most?"
+  ]
+ },
+ {
+  "pid": "v6",
+  "scenario": "student",
+  "persona": "first-term pastry student",
+  "sessions": [
+   [
+    "Hello! I'm Tamsin and I just started a pastry program at Calloway Culinary Institute. It's intense but I love it.",
+    "My chef instructor is Chef Anouk Belanger, and she grades plating really harshly, so I take notes on everything she says.",
+    "What's the trick to tempering chocolate without a thermometer?"
+   ],
+   [
+    "My practical exam is the laminated dough exam on November 20, and I'm nervous about the croissant shaping.",
+    "My locker number in the pastry kitchen is 217, and the code is written on a card in my wallet.",
+    "Any tips for keeping butter cold in a hot kitchen?"
+   ],
+   [
+    "I'm working weekend shifts at Pell & Rook Bakery to get more practice with real orders.",
+    "I'm allergic to hazelnuts, which is really annoying in pastry school because they are everywhere.",
+    "How do I get a crisp bottom on a fruit tart?"
+   ],
+   [
+    "The laminated dough exam was rescheduled to November 27.",
+    "My capstone project will be a three-tier yuzu and black sesame cake.",
+    "Thanks, wish me luck!"
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Tamsin",
+    "aliases": [
+     "Tamsin"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "culinary_school_name",
+    "tier": "core",
+    "question": "Which culinary school do I attend?",
+    "answer": "Calloway Culinary Institute",
+    "aliases": [
+     "Calloway Culinary Institute",
+     "Calloway"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "chef_instructor_name",
+    "tier": "archival",
+    "question": "Who is my chef instructor?",
+    "answer": "Anouk Belanger",
+    "aliases": [
+     "Anouk Belanger",
+     "Belanger"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "practical_exam_date",
+    "tier": "archival",
+    "question": "When is my practical exam?",
+    "answer": "November 20",
+    "aliases": [
+     "November 20",
+     "Nov 20"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "pastry_locker_number",
+    "tier": "archival",
+    "question": "What is my pastry locker number?",
+    "answer": "217",
+    "aliases": [
+     "217"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "weekend_job_bakery",
+    "tier": "archival",
+    "question": "Which bakery is my weekend job at?",
+    "answer": "Pell & Rook Bakery",
+    "aliases": [
+     "Pell & Rook",
+     "Pell and Rook"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "food_allergy",
+    "tier": "archival",
+    "question": "What food allergy do I have?",
+    "answer": "hazelnuts",
+    "aliases": [
+     "hazelnuts",
+     "hazelnut"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "practical_exam_date",
+    "tier": "archival",
+    "question": "When is my practical exam?",
+    "answer": "November 27",
+    "aliases": [
+     "November 27",
+     "Nov 27"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "capstone_project",
+    "tier": "archival",
+    "question": "What is my capstone project?",
+    "answer": "yuzu and black sesame cake",
+    "aliases": [
+     "yuzu and black sesame cake",
+     "yuzu"
+    ]
+   }
+  ],
+  "never_stated": [
+   "Which dessert do I like to eat most?",
+   "Which neighborhood is my apartment in?",
+   "Do I have a car?"
+  ]
+ },
+ {
+  "pid": "v7",
+  "scenario": "customer",
+  "persona": "e-bike subscription customer with a brake problem",
+  "sessions": [
+   [
+    "Hi, this is Ferdinand. I have a monthly e-bike subscription with you, and my bike is a Vela 3 in orange.",
+    "My account email is ferdinand.a@quillmail.net in case you need to look anything up.",
+    "Is it okay to ride the e-bike in heavy rain?"
+   ],
+   [
+    "The rear brake has been squealing since Tuesday. The bike frame number is VX-30418, it's on the sticker under the seat.",
+    "I'd like the repair visit at my office, 220 Harland Quay, any time between noon and 2 pm.",
+    "How long does a brake pad usually last?"
+   ],
+   [
+    "My subscription renews on the 12th of each month and I'm on the 39 euro plan.",
+    "I also bought the theft insurance add-on in September, so that should be on my account.",
+    "What's the best way to lock an e-bike in the city?"
+   ],
+   [
+    "Please send the repair technician to my home instead: 5 Wexley Mews.",
+    "I'm going on vacation from December 18, so please pause the subscription starting then.",
+    "Thank you!"
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Ferdinand",
+    "aliases": [
+     "Ferdinand"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "account_email",
+    "tier": "core",
+    "question": "What is my account email?",
+    "answer": "ferdinand.a@quillmail.net",
+    "aliases": [
+     "ferdinand.a@quillmail.net"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "subscribed_bike_model",
+    "tier": "archival",
+    "question": "Which subscribed bike model do I have?",
+    "answer": "Vela 3",
+    "aliases": [
+     "Vela 3"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "bike_frame_number",
+    "tier": "archival",
+    "question": "What is my bike frame number?",
+    "answer": "VX-30418",
+    "aliases": [
+     "VX-30418",
+     "VX30418"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "repair_visit_address",
+    "tier": "archival",
+    "question": "What is the address for the repair visit?",
+    "answer": "220 Harland Quay",
+    "aliases": [
+     "220 Harland Quay"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "subscription_renewal_day",
+    "tier": "archival",
+    "question": "On which day does my subscription renew?",
+    "answer": "12th",
+    "aliases": [
+     "12th"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "subscription_plan_price",
+    "tier": "archival",
+    "question": "What is my subscription plan price?",
+    "answer": "39 euro",
+    "aliases": [
+     "39 euro",
+     "39 euros"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 2,
+    "key": "insurance_add_on",
+    "tier": "archival",
+    "question": "Which insurance add-on did I buy?",
+    "answer": "theft insurance",
+    "aliases": [
+     "theft insurance"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "repair_visit_address",
+    "tier": "archival",
+    "question": "What is the address for the repair visit?",
+    "answer": "5 Wexley Mews",
+    "aliases": [
+     "5 Wexley Mews"
+    ]
+   },
+   {
+    "id": "f10",
+    "session": 3,
+    "key": "subscription_pause_date",
+    "tier": "archival",
+    "question": "When should my subscription pause start?",
+    "answer": "December 18",
+    "aliases": [
+     "December 18",
+     "Dec 18"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my phone number?",
+   "In which year was I born?",
+   "Do I have a second bike?"
+  ]
+ },
+ {
+  "pid": "v8",
+  "scenario": "healthcare",
+  "persona": "recovering from knee surgery, in physical therapy",
+  "sessions": [
+   [
+    "Hi, I'm Noor. I had ACL reconstruction on my left knee last month and I'm in physical therapy now.",
+    "My physiotherapist is Joaquim Strand at Riverbend Physio. He's great, but his exercises are hard.",
+    "How long does ACL recovery usually take?"
+   ],
+   [
+    "I do my exercises at 7 pm every evening: three sets of heel slides and three sets of quad sets.",
+    "Ibuprofen upsets my stomach, so my doctor switched my pain medication to naproxen.",
+    "Should I use ice or heat after the exercises?"
+   ],
+   [
+    "My next physio appointment is on January 6 at 9:30 in the morning.",
+    "My big goal is to run the Haverly 10K in May with my sister.",
+    "Is swimming okay at this stage?"
+   ],
+   [
+    "Physio moved my appointment to January 13.",
+    "I'm now allowed to bend my knee to 110 degrees, which feels like real progress.",
+    "Okay, signing off for today."
+   ]
+  ],
+  "facts": [
+   {
+    "id": "f1",
+    "session": 0,
+    "key": "user_first_name",
+    "tier": "core",
+    "question": "Which first name did I introduce myself with?",
+    "answer": "Noor",
+    "aliases": [
+     "Noor"
+    ]
+   },
+   {
+    "id": "f2",
+    "session": 0,
+    "key": "surgery_type",
+    "tier": "core",
+    "question": "What surgery did I have?",
+    "answer": "ACL reconstruction",
+    "aliases": [
+     "ACL reconstruction",
+     "ACL"
+    ]
+   },
+   {
+    "id": "f3",
+    "session": 0,
+    "key": "physiotherapist_name",
+    "tier": "archival",
+    "question": "Who is my physiotherapist?",
+    "answer": "Joaquim Strand",
+    "aliases": [
+     "Joaquim Strand",
+     "Strand"
+    ]
+   },
+   {
+    "id": "f4",
+    "session": 1,
+    "key": "exercise_time",
+    "tier": "archival",
+    "question": "What time do I do my exercises?",
+    "answer": "7 pm",
+    "aliases": [
+     "7 pm",
+     "7pm"
+    ]
+   },
+   {
+    "id": "f5",
+    "session": 1,
+    "key": "pain_medication",
+    "tier": "archival",
+    "question": "Which pain medication do I take now?",
+    "answer": "naproxen",
+    "aliases": [
+     "naproxen"
+    ]
+   },
+   {
+    "id": "f6",
+    "session": 2,
+    "key": "next_physio_appointment",
+    "tier": "archival",
+    "question": "When is my next physio appointment?",
+    "answer": "January 6",
+    "aliases": [
+     "January 6",
+     "Jan 6"
+    ]
+   },
+   {
+    "id": "f7",
+    "session": 2,
+    "key": "recovery_goal_race",
+    "tier": "archival",
+    "question": "What race is my recovery goal?",
+    "answer": "Haverly 10K",
+    "aliases": [
+     "Haverly 10K"
+    ]
+   },
+   {
+    "id": "f8",
+    "session": 3,
+    "key": "next_physio_appointment",
+    "tier": "archival",
+    "question": "When is my next physio appointment?",
+    "answer": "January 13",
+    "aliases": [
+     "January 13",
+     "Jan 13"
+    ]
+   },
+   {
+    "id": "f9",
+    "session": 3,
+    "key": "knee_flexion_limit",
+    "tier": "archival",
+    "question": "What is my knee bend limit?",
+    "answer": "110 degrees",
+    "aliases": [
+     "110 degrees"
+    ]
+   }
+  ],
+  "never_stated": [
+   "What is my job?",
+   "Do I have pets?",
+   "What is my home address?"
+  ]
+ }
+]

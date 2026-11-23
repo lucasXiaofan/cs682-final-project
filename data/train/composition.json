@@ -1,0 +1,134 @@
+{
+ "pilot_200": {
+  "n": 200,
+  "rule": "rows per category proportional to the category's base-wrong count in the frozen 1,003-item test set (largest remainder)",
+  "wrong_per_category": {
+   "simple_python": 20,
+   "multiple": 7,
+   "parallel": 72,
+   "parallel_multiple": 86,
+   "live_simple": 24,
+   "live_multiple": 68,
+   "live_parallel": 5,
+   "live_parallel_multiple": 10,
+   "irrelevance": 92,
+   "live_irrelevance": 86,
+   "live_relevance": 1,
+   "multi_turn_base": 89,
+   "memory_kv": 142
+  },
+  "wrong_total": 702,
+  "per_category": {
+   "simple_python": 6,
+   "multiple": 2,
+   "parallel": 21,
+   "parallel_multiple": 25,
+   "live_simple": 7,
+   "live_multiple": 19,
+   "live_parallel": 1,
+   "live_parallel_multiple": 3,
+   "irrelevance": 26,
+   "live_irrelevance": 25,
+   "live_relevance": 0,
+   "multi_turn_base": 25,
+   "memory_kv": 40
+  },
+  "per_type": {
+   "A": 84,
+   "B": 51,
+   "C": 25,
+   "D": 40
+  },
+  "wrong_per_type": {
+   "A": 292,
+   "B": 179,
+   "C": 89,
+   "D": 142
+  },
+  "share_wrong": {
+   "A": 0.416,
+   "B": 0.255,
+   "C": 0.1268,
+   "D": 0.2023
+  },
+  "share_rows": {
+   "A": 0.42,
+   "B": 0.255,
+   "C": 0.125,
+   "D": 0.2
+  },
+  "memory_split": {
+   "W": 16,
+   "R_archival": 12,
+   "R_core": 3,
+   "R_none": 4,
+   "U": 5
+  }
+ },
+ "full_1000": {
+  "n": 1000,
+  "rule": "rows per category proportional to the category's base-wrong count in the frozen 1,003-item test set (largest remainder)",
+  "wrong_per_category": {
+   "simple_python": 20,
+   "multiple": 7,
+   "parallel": 72,
+   "parallel_multiple": 86,
+   "live_simple": 24,
+   "live_multiple": 68,
+   "live_parallel": 5,
+   "live_parallel_multiple": 10,
+   "irrelevance": 92,
+   "live_irrelevance": 86,
+   "live_relevance": 1,
+   "multi_turn_base": 89,
+   "memory_kv": 142
+  },
+  "wrong_total": 702,
+  "per_category": {
+   "simple_python": 28,
+   "multiple": 10,
+   "parallel": 103,
+   "parallel_multiple": 123,
+   "live_simple": 34,
+   "live_multiple": 97,
+   "live_parallel": 7,
+   "live_parallel_multiple": 14,
+   "irrelevance": 131,
+   "live_irrelevance": 123,
+   "live_relevance": 1,
+   "multi_turn_base": 127,
+   "memory_kv": 202
+  },
+  "per_type": {
+   "A": 416,
+   "B": 255,
+   "C": 127,
+   "D": 202
+  },
+  "wrong_per_type": {
+   "A": 292,
+   "B": 179,
+   "C": 89,
+   "D": 142
+  },
+  "share_wrong": {
+   "A": 0.416,
+   "B": 0.255,
+   "C": 0.1268,
+   "D": 0.2023
+  },
+  "share_rows": {
+   "A": 0.416,
+   "B": 0.255,
+   "C": 0.127,
+   "D": 0.202
+  },
+  "memory_split": {
+   "W": 81,
+   "R_archival": 61,
+   "R_core": 13,
+   "R_none": 20,
+   "U": 27
+  }
+ }
+}

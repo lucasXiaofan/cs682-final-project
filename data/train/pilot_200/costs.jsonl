@@ -1,0 +1,3 @@
+{"stage": "build", "usd": 0.293, "calls": 1471, "seconds": 181, "note": "first run, backfilled from the build log"}
+{"stage": "build", "usd": 0.038, "calls": 120, "seconds": 117, "note": "top-up run (+4 personas), backfilled"}
+{"stage": "render", "usd": 0.007, "calls": 69}

@@ -1,0 +1,16 @@
+{
+ "tasks": 800,
+ "accepted": 800,
+ "by_teacher": {
+  "deepseek": 797,
+  "kimi": 3
+ },
+ "by_type": {
+  "A": 332,
+  "B": 204,
+  "C": 102,
+  "D": 162
+ },
+ "hard_unsolved": {},
+ "not_yet_run": []
+}
