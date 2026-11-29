@@ -78,7 +78,10 @@ def check_B(t):
     errs = []
     if not t["functions"]: errs.append("no functions")
     if len(t["query"].split()) > 20: errs.append("request longer than 20 words")
-    if not t.get("why_no_tool"): errs.append("why_no_tool missing")
+    if t.get("kind") == "ask":   # v4: the tool fits but a required value is missing -> the answer asks for it
+        req = {k for f in t["functions"] for k in f["parameters"].get("required", [])}
+        if t.get("missing") not in req: errs.append(f"ask task: missing={t.get('missing')!r} is not a required parameter")
+    elif not t.get("why_no_tool"): errs.append("why_no_tool missing")
     return errs
 
 
@@ -160,12 +163,17 @@ def main():
     return report["ok"]
 
 
-def _texts(T):
+def _texts(T, new_only=False):
+    """new_only: skip tasks reused on purpose (v4 `_origin` = reused:...)."""
+    keep = lambda t: not (new_only and str(t.get("_origin", "")).startswith("reused"))
     out = {}
     for typ in "AB":
-        for t in T.get(typ, []): out[t["task_id"]] = t["query"]
-    for t in T.get("C", []): out[t["task_id"]] = " ".join(t["turns"])
-    for p in T.get("D", []): out[p["pid"]] = " ".join(m for s in p["sessions"] for m in s)
+        for t in T.get(typ, []):
+            if keep(t): out[t["task_id"]] = t["query"]
+    for t in T.get("C", []):
+        if keep(t): out[t["task_id"]] = " ".join(t["turns"])
+    for p in T.get("D", []):
+        if keep(p): out[p["pid"]] = " ".join(m for s in p["sessions"] for m in s)
     return out
 
 
@@ -173,8 +181,12 @@ def overlap_with_v2(T):
     """Task ids whose text shares an 8-word n-gram with any v2 task (or that reuse a v2 id)."""
     from . import tasks_v2
     from .common import ngrams
-    old = _texts(tasks_v2.load()); grams = set().union(*(ngrams(x, 8) for x in old.values()))
-    return {i: "id reused" if i in old else "8-gram shared with a v2 task" for i, x in _texts(T).items()
+    from .sets import NAME
+    old = _texts(tasks_v2.load())
+    if NAME == "v4":   # v4 reuses v2/v3 tasks on purpose; its NEW tasks must not overlap either set
+        from . import tasks_v3; old.update(_texts(tasks_v3.load()))
+    grams = set().union(*(ngrams(x, 8) for x in old.values()))
+    return {i: "id reused" if i in old else "8-gram shared with a v2/v3 task" for i, x in _texts(T, new_only=NAME == "v4").items()
             if i in old or ngrams(x, 8) & grams}
 
 

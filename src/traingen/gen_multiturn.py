@@ -107,4 +107,8 @@ def solve_and_verify(task, attempt, temperature, model=None):
     e = entry_of(task, attempt)
     responses, conv, _ = rollout_multi(e, reasoning=True, temperature=temperature, model=model)
     v = verify_multi_turn(responses, entry_of(task, attempt), task["gold"])
+    if v["valid"]:
+        from .bfcl_bridge import batched_dependency
+        why = batched_dependency(conv)
+        if why: v = {"valid": False, "why": why}
     return v, responses, conv

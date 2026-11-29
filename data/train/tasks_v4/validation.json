@@ -1,0 +1,28 @@
+{
+ "errors": {},
+ "leaks": {},
+ "counts": {
+  "simple_python": "15/15",
+  "multiple": "7/7",
+  "parallel": "10/10",
+  "parallel_multiple": "13/13",
+  "irrelevance": "11/11",
+  "live_simple": "12/12",
+  "live_multiple": "49/49",
+  "live_parallel": "1/1",
+  "live_parallel_multiple": "2/2",
+  "live_irrelevance": "31/31",
+  "live_relevance": "1/1",
+  "multi_turn_base": "20/20",
+  "memory_kv": {
+   "W": "11/11",
+   "R_archival": "8/8",
+   "R_core": "2/2",
+   "R_none": "3/3",
+   "U": "4/4"
+  }
+ },
+ "ok": true,
+ "bad_counts": {},
+ "overlap_with_v2": {}
+}

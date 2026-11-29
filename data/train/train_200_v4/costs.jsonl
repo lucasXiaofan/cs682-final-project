@@ -1,0 +1,4 @@
+{"stage": "run", "usd": 0.0003, "calls": 2, "seconds": 216, "by_model": {"deepseek": {"usd": 0.0003, "calls": 2}}}
+{"stage": "run", "usd": 0.0226, "calls": 110, "seconds": 4812, "by_model": {"deepseek": {"usd": 0.0226, "calls": 110}}}
+{"stage": "run", "usd": 0.1352, "calls": 104, "seconds": 2413, "by_model": {"deepseek": {"usd": 0.0121, "calls": 74}, "kimi": {"usd": 0.1231, "calls": 30}}}
+{"stage": "run", "usd": 0.0, "calls": 0, "seconds": 420, "by_model": {}}

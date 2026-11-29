@@ -7,7 +7,7 @@ sees the gold. A task is accepted only if the solver's reply passes BFCL's check
 """
 import functools, json, random
 
-from .common import DOMAINS, ROOT, chat, extract_json
+from .common import DOMAINS, ROOT, chat, extract_json, STUDENT_MODEL
 
 SPEC = {
     "simple_python": "ONE function is offered; the user request needs exactly ONE call of it. Short, clear request (8-25 words), textbook/utility style.",
@@ -43,6 +43,11 @@ def distributions():
 def seed_cards():
     """Parameter-shape cards from the live seed pool: per function, types/enum/required flags only (no names, no text)."""
     pool = json.load(open(ROOT / "data/kaggle_test_candidates/out/train_seed_pool.json"))
+    held = set()     # seed items moved into the bnb test / dev set (2026-11-28) may not be used as seeds
+    for f in ("eval_ids_v4_bnb_w70.json", "eval_ids_v4_bnb_dev.json"):
+        if (ROOT / "data/eval_sets" / f).exists():
+            held |= {x["bfcl_id"] for v in json.load(open(ROOT / "data/eval_sets" / f))["ids"].values() for x in v}
+    pool = {c: ([it for it in v if it["id"] not in held] if isinstance(v, list) else v) for c, v in pool.items()}
     cards = {}
     for cat, items in pool.items():
         if not isinstance(items, list): continue
@@ -132,7 +137,12 @@ def solve_and_verify(task, attempt, temperature, model=None):
     from .bfcl_bridge import rollout_single, verify_ast, verify_abstain
     e = entry_of(task, attempt)
     reply, conv = rollout_single(e, reasoning=True, temperature=temperature, model=model)
-    if task["type"] == "B" and task["category"] != "live_relevance":
+    if task.get("kind") == "ask":
+        from .bfcl_bridge import verify_ask
+        v = verify_ask(reply, task["ask_terms"])
+    elif task["type"] == "B" and task["category"] != "live_relevance" and not reply.strip() and model == STUDENT_MODEL:
+        v = {"valid": True, "why": ""}   # v4: the base abstains with an empty reply (BFCL: correct); keep its own thought
+    elif task["type"] == "B" and task["category"] != "live_relevance":
         v = verify_abstain(reply)
         first = reply.strip().split("\n\n")[0].strip()
         if not v["valid"] and v["why"].startswith("length") and first != reply.strip() and verify_abstain(first)["valid"]:

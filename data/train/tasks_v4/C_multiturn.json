@@ -1,0 +1,1920 @@
+[
+ {
+  "task_id": "mt6",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "AgendaAPI"
+  ],
+  "initial_config": {
+   "AgendaAPI": {
+    "owner": "Dana",
+    "events": {
+     "ev1": {
+      "title": "Dentist",
+      "date": "2026-12-04",
+      "start": "09:00",
+      "end": "09:45",
+      "location": "Elm Dental",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev2": {
+      "title": "Design review",
+      "date": "2026-12-04",
+      "start": "13:00",
+      "end": "14:00",
+      "location": "Room 4B",
+      "attendees": [
+       "mika@ex.co"
+      ],
+      "reminder_min": 15
+     },
+     "ev3": {
+      "title": "Yoga",
+      "date": "2026-12-05",
+      "start": "08:00",
+      "end": "09:00",
+      "location": "Studio Nine",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev4": {
+      "title": "Book club",
+      "date": "2026-12-07",
+      "start": "19:00",
+      "end": "21:00",
+      "location": "Cafe Lumen",
+      "attendees": [
+       "Ines",
+       "Rob"
+      ],
+      "reminder_min": null
+     }
+    }
+   }
+  },
+  "turns": [
+   "I need a 90 minute block on 2026-12-04 between 09:00 and 18:00. When is the first free gap?",
+   "Book that gap as 'Grant writing' at the library.",
+   "Cancel my yoga on 2026-12-05."
+  ],
+  "gold": [
+   [
+    "first_free_gap(date='2026-12-04', duration_min=90)"
+   ],
+   [
+    "schedule_event(title='Grant writing', date='2026-12-04', start='09:45', end='11:15', location='library')"
+   ],
+   [
+    "drop_event(event_id='ev3')"
+   ]
+  ],
+  "_origin": "reused:tasks_v2"
+ },
+ {
+  "task_id": "mt18",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "PantryShopAPI",
+   "NotebookAPI"
+  ],
+  "initial_config": {
+   "PantryShopAPI": {
+    "catalog": {
+     "D101": {
+      "name": "Oat milk 1L",
+      "aisle": "dairy",
+      "price": 2.49,
+      "stock": 12
+     },
+     "D102": {
+      "name": "Greek yogurt 500g",
+      "aisle": "dairy",
+      "price": 3.1,
+      "stock": 8
+     },
+     "D103": {
+      "name": "Salted butter 250g",
+      "aisle": "dairy",
+      "price": 2.95,
+      "stock": 5
+     },
+     "B201": {
+      "name": "Sourdough loaf",
+      "aisle": "bakery",
+      "price": 4.5,
+      "stock": 6
+     },
+     "B202": {
+      "name": "Rye crackers",
+      "aisle": "bakery",
+      "price": 2.2,
+      "stock": 10
+     },
+     "P301": {
+      "name": "Basmati rice 2kg",
+      "aisle": "pantry",
+      "price": 5.8,
+      "stock": 9
+     },
+     "P302": {
+      "name": "Red lentils 1kg",
+      "aisle": "pantry",
+      "price": 3.4,
+      "stock": 7
+     },
+     "F401": {
+      "name": "Bananas (bunch)",
+      "aisle": "produce",
+      "price": 1.9,
+      "stock": 20
+     },
+     "F402": {
+      "name": "Baby spinach 200g",
+      "aisle": "produce",
+      "price": 2.6,
+      "stock": 4
+     }
+    },
+    "accounts": {
+     "lena_k": "4821"
+    },
+    "coupons": {
+     "FRESH10": 10,
+     "WEEKEND5": 5
+    },
+    "shopper": null,
+    "cart": {},
+    "orders": {
+     "o1000": {
+      "items": {
+       "F401": 2
+      },
+      "total": 3.8,
+      "slot": "Thursday evening",
+      "status": "delivered"
+     },
+     "o1001": {
+      "items": {
+       "P301": 1
+      },
+      "total": 5.8,
+      "slot": "Monday morning",
+      "status": "placed"
+     }
+    }
+   },
+   "NotebookAPI": {
+    "notebooks": {
+     "home": {
+      "house": {
+       "Plumber quote": {
+        "body": "Rivera Plumbing quoted 420 for the boiler valve.",
+        "tags": [
+         "quotes"
+        ]
+       },
+       "Paint colors": {
+        "body": "Hall: Oat Linen. Bedroom: Fjord Blue."
+       },
+       "Gutter cleaning": {
+        "body": "Every April and October."
+       }
+      },
+      "garden": {
+       "Seed order": {
+        "body": "Kale, chard, Thai basil."
+       },
+       "Compost log": {
+        "body": "Turned the pile on 2026-10-30."
+       }
+      }
+     },
+     "work": {
+      "meetings": {
+       "Standup notes": {
+        "body": "Ship the export fix before Friday."
+       },
+       "Q1 planning": {
+        "body": "Draft the roadmap by January 9 and share with the leads."
+       }
+      },
+      "ideas": {
+       "Podcast pitch": {
+        "body": "An episode on tide pools and the people who count them every spring."
+       }
+      }
+     }
+    },
+    "open_book": null
+   }
+  },
+  "turns": [
+   "Open my work notebook and make a folder called 'office snacks'.",
+   "Log in to the store as lena_k / 4821 and put 1 salted butter and 6 bunches of bananas in the cart.",
+   "Pick Friday afternoon delivery and place the order.",
+   "Write a note 'Snack order' in office snacks with the text 'Ordered butter and bananas for Friday'."
+  ],
+  "gold": [
+   [
+    "open_notebook(name='work')",
+    "add_folder(folder='office snacks')"
+   ],
+   [
+    "shopper_sign_in(username='lena_k', pin='4821')",
+    "basket_add(sku='D103', quantity=1)",
+    "basket_add(sku='F401', quantity=6)"
+   ],
+   [
+    "choose_delivery(day='Friday', window='afternoon')",
+    "submit_order()"
+   ],
+   [
+    "compose_note(folder='office snacks', title='Snack order', body='Ordered butter and bananas for Friday')"
+   ]
+  ],
+  "_origin": "reused:tasks_v2"
+ },
+ {
+  "task_id": "mt25",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "HomeHubAPI",
+   "NotebookAPI"
+  ],
+  "initial_config": {
+   "HomeHubAPI": {
+    "devices": {
+     "lt_kitchen_1": {
+      "kind": "light",
+      "room": "kitchen",
+      "name": "Kitchen ceiling",
+      "on": true,
+      "level": 80
+     },
+     "lt_kitchen_2": {
+      "kind": "light",
+      "room": "kitchen",
+      "name": "Counter strip",
+      "on": false,
+      "level": 40
+     },
+     "pl_kitchen_1": {
+      "kind": "plug",
+      "room": "kitchen",
+      "name": "Kettle plug",
+      "on": false
+     },
+     "th_living_1": {
+      "kind": "thermostat",
+      "room": "living room",
+      "name": "Living thermostat",
+      "on": true,
+      "target_c": 20.5
+     },
+     "lt_living_1": {
+      "kind": "light",
+      "room": "living room",
+      "name": "Floor lamp",
+      "on": true,
+      "level": 60
+     },
+     "lk_front_1": {
+      "kind": "lock",
+      "room": "hallway",
+      "name": "Front door",
+      "locked": false
+     },
+     "lt_bed_1": {
+      "kind": "light",
+      "room": "bedroom",
+      "name": "Bedside lamp",
+      "on": false,
+      "level": 30
+     },
+     "pl_office_1": {
+      "kind": "plug",
+      "room": "office",
+      "name": "Desk heater",
+      "on": true
+     }
+    },
+    "routines": {},
+    "away_mode": false
+   },
+   "NotebookAPI": {
+    "notebooks": {
+     "home": {
+      "house": {
+       "Plumber quote": {
+        "body": "Rivera Plumbing quoted 420 for the boiler valve.",
+        "tags": [
+         "quotes"
+        ]
+       },
+       "Paint colors": {
+        "body": "Hall: Oat Linen. Bedroom: Fjord Blue."
+       },
+       "Gutter cleaning": {
+        "body": "Every April and October."
+       }
+      },
+      "garden": {
+       "Seed order": {
+        "body": "Kale, chard, Thai basil."
+       },
+       "Compost log": {
+        "body": "Turned the pile on 2026-10-30."
+       }
+      }
+     },
+     "work": {
+      "meetings": {
+       "Standup notes": {
+        "body": "Ship the export fix before Friday."
+       },
+       "Q1 planning": {
+        "body": "Draft the roadmap by January 9 and share with the leads."
+       }
+      },
+      "ideas": {
+       "Podcast pitch": {
+        "body": "An episode on tide pools and the people who count them every spring."
+       }
+      }
+     }
+    },
+    "open_book": null
+   }
+  },
+  "turns": [
+   "Turn on away mode.",
+   "Open my home notebook and add a folder called 'trips'.",
+   "In trips, write a note 'Weekend away' with the text 'Away mode on, heater off'.",
+   "Turn off the desk heater in the office."
+  ],
+  "gold": [
+   [
+    "away(enabled=True)"
+   ],
+   [
+    "open_notebook(name='home')",
+    "add_folder(folder='trips')"
+   ],
+   [
+    "compose_note(folder='trips', title='Weekend away', body='Away mode on, heater off')"
+   ],
+   [
+    "switch_device(device_id='pl_office_1', on=False)"
+   ]
+  ],
+  "_origin": "reused:tasks_v2"
+ },
+ {
+  "task_id": "v3mt6",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "NotebookAPI"
+  ],
+  "initial_config": {
+   "NotebookAPI": {
+    "notebooks": {
+     "studio": {
+      "clients": {
+       "Harbor Cafe logo": {
+        "body": "Wants teal and cream. Deadline Dec 12."
+       },
+       "Bakery menu": {
+        "body": "Two pages, A4, prices in euros.",
+        "tags": [
+         "print"
+        ]
+       }
+      },
+      "invoices": {
+       "November": {
+        "body": "Harbor Cafe 600. Bakery 350."
+       }
+      },
+      "ideas": {
+       "Zine": {
+        "body": "A small zine about harbor birds."
+       }
+      }
+     },
+     "family": {
+      "recipes": {
+       "Lentil soup": {
+        "body": "Red lentils, carrot, cumin, lemon."
+       },
+       "Pancakes": {
+        "body": "Flour, milk, eggs, a pinch of salt."
+       }
+      },
+      "trips": {
+       "Lake weekend": {
+        "body": "Cabin booked for March 6. Bring canoe paddles."
+       }
+      },
+      "school": {
+       "Field trip forms": {
+        "body": "Sign and return by Friday."
+       }
+      }
+     }
+    },
+    "open_book": null
+   }
+  },
+  "turns": [
+   "In the family notebook, pin the pancakes recipe.",
+   "Tag it 'weekend'.",
+   "Show me what folders the family notebook has."
+  ],
+  "gold": [
+   [
+    "open_notebook(name='family')",
+    "toggle_pin(folder='recipes', title='Pancakes')"
+   ],
+   [
+    "label_note(folder='recipes', title='Pancakes', tag='weekend')"
+   ],
+   [
+    "show_folders()"
+   ]
+  ],
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v3mt7",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "NotebookAPI"
+  ],
+  "initial_config": {
+   "NotebookAPI": {
+    "notebooks": {
+     "studio": {
+      "clients": {
+       "Harbor Cafe logo": {
+        "body": "Wants teal and cream. Deadline Dec 12."
+       },
+       "Bakery menu": {
+        "body": "Two pages, A4, prices in euros.",
+        "tags": [
+         "print"
+        ]
+       }
+      },
+      "invoices": {
+       "November": {
+        "body": "Harbor Cafe 600. Bakery 350."
+       }
+      },
+      "ideas": {
+       "Zine": {
+        "body": "A small zine about harbor birds."
+       }
+      }
+     },
+     "family": {
+      "recipes": {
+       "Lentil soup": {
+        "body": "Red lentils, carrot, cumin, lemon."
+       },
+       "Pancakes": {
+        "body": "Flour, milk, eggs, a pinch of salt."
+       }
+      },
+      "trips": {
+       "Lake weekend": {
+        "body": "Cabin booked for March 6. Bring canoe paddles."
+       }
+      },
+      "school": {
+       "Field trip forms": {
+        "body": "Sign and return by Friday."
+       }
+      }
+     }
+    },
+    "open_book": null
+   }
+  },
+  "turns": [
+   "Which notebooks do I have?",
+   "Open studio and create a folder 'archive'.",
+   "Move the Bakery menu note from clients into archive.",
+   "Unpin... actually just tag it 'done'."
+  ],
+  "gold": [
+   [
+    "show_notebooks()"
+   ],
+   [
+    "open_notebook(name='studio')",
+    "add_folder(folder='archive')"
+   ],
+   [
+    "relocate_note(title='Bakery menu', from_folder='clients', to_folder='archive')"
+   ],
+   [
+    "label_note(folder='archive', title='Bakery menu', tag='done')"
+   ]
+  ],
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v3mt10",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "NotebookAPI"
+  ],
+  "initial_config": {
+   "NotebookAPI": {
+    "notebooks": {
+     "studio": {
+      "clients": {
+       "Harbor Cafe logo": {
+        "body": "Wants teal and cream. Deadline Dec 12."
+       },
+       "Bakery menu": {
+        "body": "Two pages, A4, prices in euros.",
+        "tags": [
+         "print"
+        ]
+       }
+      },
+      "invoices": {
+       "November": {
+        "body": "Harbor Cafe 600. Bakery 350."
+       }
+      },
+      "ideas": {
+       "Zine": {
+        "body": "A small zine about harbor birds."
+       }
+      }
+     },
+     "family": {
+      "recipes": {
+       "Lentil soup": {
+        "body": "Red lentils, carrot, cumin, lemon."
+       },
+       "Pancakes": {
+        "body": "Flour, milk, eggs, a pinch of salt."
+       }
+      },
+      "trips": {
+       "Lake weekend": {
+        "body": "Cabin booked for March 6. Bring canoe paddles."
+       }
+      },
+      "school": {
+       "Field trip forms": {
+        "body": "Sign and return by Friday."
+       }
+      }
+     }
+    },
+    "open_book": null
+   }
+  },
+  "turns": [
+   "Open the family notebook and search for 'lemon'.",
+   "Add 'Use two lemons, not one' to the note that came up.",
+   "How many words is that note now?"
+  ],
+  "gold": [
+   [
+    "open_notebook(name='family')",
+    "keyword_lookup(keyword='lemon')"
+   ],
+   [
+    "extend_note(folder='recipes', title='Lentil soup', text='Use two lemons, not one')"
+   ],
+   [
+    "word_total(folder='recipes', title='Lentil soup')"
+   ]
+  ],
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v3mt26",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "AgendaAPI"
+  ],
+  "initial_config": {
+   "AgendaAPI": {
+    "owner": "Rui",
+    "events": {
+     "ev1": {
+      "title": "Physio",
+      "date": "2027-01-11",
+      "start": "08:30",
+      "end": "09:15",
+      "location": "Northside Clinic",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev2": {
+      "title": "Team sync",
+      "date": "2027-01-11",
+      "start": "10:00",
+      "end": "10:30",
+      "location": "Room 2A",
+      "attendees": [
+       "ana@corp.io",
+       "li@corp.io"
+      ],
+      "reminder_min": 10
+     },
+     "ev3": {
+      "title": "Lunch with Bea",
+      "date": "2027-01-11",
+      "start": "12:30",
+      "end": "13:30",
+      "location": "Olive Tree",
+      "attendees": [
+       "Bea"
+      ],
+      "reminder_min": null
+     },
+     "ev4": {
+      "title": "Choir rehearsal",
+      "date": "2027-01-12",
+      "start": "19:00",
+      "end": "21:00",
+      "location": "St. Mark's Hall",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev5": {
+      "title": "Car service",
+      "date": "2027-01-14",
+      "start": "08:00",
+      "end": "10:00",
+      "location": "Kwik Garage",
+      "attendees": [],
+      "reminder_min": null
+     }
+    }
+   }
+  },
+  "turns": [
+   "When's the first 2 hour gap on 2027-01-11?",
+   "Put 'Deep work' there.",
+   "Then set a 5 minute reminder on it."
+  ],
+  "gold": [
+   [
+    "first_free_gap(date='2027-01-11', duration_min=120)"
+   ],
+   [
+    "schedule_event(title='Deep work', date='2027-01-11', start='10:30', end='12:30')"
+   ],
+   [
+    "set_alert(event_id='ev6', minutes_before=5)"
+   ]
+  ],
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v3mt41",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "PantryShopAPI"
+  ],
+  "initial_config": {
+   "PantryShopAPI": {
+    "catalog": {
+     "K11": {
+      "name": "Free-range eggs 12",
+      "aisle": "dairy",
+      "price": 4.2,
+      "stock": 10
+     },
+     "K12": {
+      "name": "Cheddar 400g",
+      "aisle": "dairy",
+      "price": 5.5,
+      "stock": 6
+     },
+     "K13": {
+      "name": "Whole milk 2L",
+      "aisle": "dairy",
+      "price": 2.3,
+      "stock": 15
+     },
+     "N21": {
+      "name": "Rolled oats 1kg",
+      "aisle": "pantry",
+      "price": 3.1,
+      "stock": 8
+     },
+     "N22": {
+      "name": "Chickpeas can",
+      "aisle": "pantry",
+      "price": 0.95,
+      "stock": 24
+     },
+     "N23": {
+      "name": "Olive oil 750ml",
+      "aisle": "pantry",
+      "price": 8.9,
+      "stock": 5
+     },
+     "V31": {
+      "name": "Carrots 1kg",
+      "aisle": "produce",
+      "price": 1.4,
+      "stock": 18
+     },
+     "V32": {
+      "name": "Avocados (2)",
+      "aisle": "produce",
+      "price": 3.0,
+      "stock": 7
+     },
+     "V33": {
+      "name": "Lemons (4)",
+      "aisle": "produce",
+      "price": 2.1,
+      "stock": 9
+     },
+     "Z41": {
+      "name": "Frozen peas 1kg",
+      "aisle": "frozen",
+      "price": 2.6,
+      "stock": 11
+     },
+     "Z42": {
+      "name": "Vanilla ice cream 1L",
+      "aisle": "frozen",
+      "price": 4.8,
+      "stock": 4
+     }
+    },
+    "accounts": {
+     "omar_t": "1907"
+    },
+    "coupons": {
+     "SAVE15": 15,
+     "HELLO5": 5
+    },
+    "shopper": null,
+    "cart": {},
+    "orders": {
+     "o2000": {
+      "items": {
+       "V31": 2
+      },
+      "total": 2.8,
+      "slot": "Tuesday morning",
+      "status": "delivered"
+     },
+     "o2001": {
+      "items": {
+       "N23": 1,
+       "K12": 1
+      },
+      "total": 14.4,
+      "slot": "Saturday evening",
+      "status": "placed"
+     }
+    }
+   }
+  },
+  "turns": [
+   "Log in, omar_t 1907. Add 2 avocado packs and 1 pack of lemons.",
+   "Remove the lemons.",
+   "Apply HELLO5, pick Friday evening, and order."
+  ],
+  "gold": [
+   [
+    "shopper_sign_in(username='omar_t', pin='1907')",
+    "basket_add(sku='V32', quantity=2)",
+    "basket_add(sku='V33', quantity=1)"
+   ],
+   [
+    "basket_set_quantity(sku='V33', quantity=0)"
+   ],
+   [
+    "use_promo(code='HELLO5')",
+    "choose_delivery(day='Friday', window='evening')",
+    "submit_order()"
+   ]
+  ],
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v3mt65",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "HomeHubAPI"
+  ],
+  "initial_config": {
+   "HomeHubAPI": {
+    "devices": {
+     "lt_hall_1": {
+      "kind": "light",
+      "room": "hallway",
+      "name": "Hall pendant",
+      "on": false,
+      "level": 50
+     },
+     "lt_den_1": {
+      "kind": "light",
+      "room": "den",
+      "name": "Reading lamp",
+      "on": true,
+      "level": 70
+     },
+     "lt_den_2": {
+      "kind": "light",
+      "room": "den",
+      "name": "Shelf strip",
+      "on": false,
+      "level": 20
+     },
+     "th_den_1": {
+      "kind": "thermostat",
+      "room": "den",
+      "name": "Den thermostat",
+      "on": true,
+      "target_c": 19.0
+     },
+     "th_bed_1": {
+      "kind": "thermostat",
+      "room": "bedroom",
+      "name": "Bedroom thermostat",
+      "on": false,
+      "target_c": 17.0
+     },
+     "pl_den_1": {
+      "kind": "plug",
+      "room": "den",
+      "name": "TV plug",
+      "on": true
+     },
+     "pl_garage_1": {
+      "kind": "plug",
+      "room": "garage",
+      "name": "Charger plug",
+      "on": false
+     },
+     "lk_back_1": {
+      "kind": "lock",
+      "room": "kitchen",
+      "name": "Back door",
+      "locked": true
+     },
+     "lk_garage_1": {
+      "kind": "lock",
+      "room": "garage",
+      "name": "Garage door",
+      "locked": false
+     },
+     "lt_porch_1": {
+      "kind": "light",
+      "room": "porch",
+      "name": "Porch light",
+      "on": false,
+      "level": 100
+     }
+    },
+    "routines": {
+     "night-porch": {
+      "time": "21:00",
+      "device_id": "lt_porch_1",
+      "action": "on"
+     }
+    },
+    "away_mode": true
+   }
+  },
+  "turns": [
+   "Turn off away mode, we're back.",
+   "Set the den to 21.",
+   "Turn the reading lamp on to 90."
+  ],
+  "gold": [
+   [
+    "away(enabled=False)"
+   ],
+   [
+    "heat_to(device_id='th_den_1', celsius=21.0)"
+   ],
+   [
+    "dim(device_id='lt_den_1', level=90)"
+   ]
+  ],
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v3mt76",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "NotebookAPI",
+   "AgendaAPI"
+  ],
+  "initial_config": {
+   "NotebookAPI": {
+    "notebooks": {
+     "studio": {
+      "clients": {
+       "Harbor Cafe logo": {
+        "body": "Wants teal and cream. Deadline Dec 12."
+       },
+       "Bakery menu": {
+        "body": "Two pages, A4, prices in euros.",
+        "tags": [
+         "print"
+        ]
+       }
+      },
+      "invoices": {
+       "November": {
+        "body": "Harbor Cafe 600. Bakery 350."
+       }
+      },
+      "ideas": {
+       "Zine": {
+        "body": "A small zine about harbor birds."
+       }
+      }
+     },
+     "family": {
+      "recipes": {
+       "Lentil soup": {
+        "body": "Red lentils, carrot, cumin, lemon."
+       },
+       "Pancakes": {
+        "body": "Flour, milk, eggs, a pinch of salt."
+       }
+      },
+      "trips": {
+       "Lake weekend": {
+        "body": "Cabin booked for March 6. Bring canoe paddles."
+       }
+      },
+      "school": {
+       "Field trip forms": {
+        "body": "Sign and return by Friday."
+       }
+      }
+     }
+    },
+    "open_book": null
+   },
+   "AgendaAPI": {
+    "owner": "Rui",
+    "events": {
+     "ev1": {
+      "title": "Physio",
+      "date": "2027-01-11",
+      "start": "08:30",
+      "end": "09:15",
+      "location": "Northside Clinic",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev2": {
+      "title": "Team sync",
+      "date": "2027-01-11",
+      "start": "10:00",
+      "end": "10:30",
+      "location": "Room 2A",
+      "attendees": [
+       "ana@corp.io",
+       "li@corp.io"
+      ],
+      "reminder_min": 10
+     },
+     "ev3": {
+      "title": "Lunch with Bea",
+      "date": "2027-01-11",
+      "start": "12:30",
+      "end": "13:30",
+      "location": "Olive Tree",
+      "attendees": [
+       "Bea"
+      ],
+      "reminder_min": null
+     },
+     "ev4": {
+      "title": "Choir rehearsal",
+      "date": "2027-01-12",
+      "start": "19:00",
+      "end": "21:00",
+      "location": "St. Mark's Hall",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev5": {
+      "title": "Car service",
+      "date": "2027-01-14",
+      "start": "08:00",
+      "end": "10:00",
+      "location": "Kwik Garage",
+      "attendees": [],
+      "reminder_min": null
+     }
+    }
+   }
+  },
+  "turns": [
+   "Move the physio to 2027-01-11 07:30-08:15.",
+   "Open family and create a school note 'Drop-off' with 'Dara does drop-off on the 11th'.",
+   "Pin it."
+  ],
+  "gold": [
+   [
+    "shift_event(event_id='ev1', date='2027-01-11', start='07:30', end='08:15')"
+   ],
+   [
+    "open_notebook(name='family')",
+    "compose_note(folder='school', title='Drop-off', body='Dara does drop-off on the 11th')"
+   ],
+   [
+    "toggle_pin(folder='school', title='Drop-off')"
+   ]
+  ],
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v3mt98",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "HomeHubAPI",
+   "NotebookAPI"
+  ],
+  "initial_config": {
+   "HomeHubAPI": {
+    "devices": {
+     "lt_hall_1": {
+      "kind": "light",
+      "room": "hallway",
+      "name": "Hall pendant",
+      "on": false,
+      "level": 50
+     },
+     "lt_den_1": {
+      "kind": "light",
+      "room": "den",
+      "name": "Reading lamp",
+      "on": true,
+      "level": 70
+     },
+     "lt_den_2": {
+      "kind": "light",
+      "room": "den",
+      "name": "Shelf strip",
+      "on": false,
+      "level": 20
+     },
+     "th_den_1": {
+      "kind": "thermostat",
+      "room": "den",
+      "name": "Den thermostat",
+      "on": true,
+      "target_c": 19.0
+     },
+     "th_bed_1": {
+      "kind": "thermostat",
+      "room": "bedroom",
+      "name": "Bedroom thermostat",
+      "on": false,
+      "target_c": 17.0
+     },
+     "pl_den_1": {
+      "kind": "plug",
+      "room": "den",
+      "name": "TV plug",
+      "on": true
+     },
+     "pl_garage_1": {
+      "kind": "plug",
+      "room": "garage",
+      "name": "Charger plug",
+      "on": false
+     },
+     "lk_back_1": {
+      "kind": "lock",
+      "room": "kitchen",
+      "name": "Back door",
+      "locked": true
+     },
+     "lk_garage_1": {
+      "kind": "lock",
+      "room": "garage",
+      "name": "Garage door",
+      "locked": false
+     },
+     "lt_porch_1": {
+      "kind": "light",
+      "room": "porch",
+      "name": "Porch light",
+      "on": false,
+      "level": 100
+     }
+    },
+    "routines": {
+     "night-porch": {
+      "time": "21:00",
+      "device_id": "lt_porch_1",
+      "action": "on"
+     }
+    },
+    "away_mode": false
+   },
+   "NotebookAPI": {
+    "notebooks": {
+     "studio": {
+      "clients": {
+       "Harbor Cafe logo": {
+        "body": "Wants teal and cream. Deadline Dec 12."
+       },
+       "Bakery menu": {
+        "body": "Two pages, A4, prices in euros.",
+        "tags": [
+         "print"
+        ]
+       }
+      },
+      "invoices": {
+       "November": {
+        "body": "Harbor Cafe 600. Bakery 350."
+       }
+      },
+      "ideas": {
+       "Zine": {
+        "body": "A small zine about harbor birds."
+       }
+      }
+     },
+     "family": {
+      "recipes": {
+       "Lentil soup": {
+        "body": "Red lentils, carrot, cumin, lemon."
+       },
+       "Pancakes": {
+        "body": "Flour, milk, eggs, a pinch of salt."
+       }
+      },
+      "trips": {
+       "Lake weekend": {
+        "body": "Cabin booked for March 6. Bring canoe paddles."
+       }
+      },
+      "school": {
+       "Field trip forms": {
+        "body": "Sign and return by Friday."
+       }
+      }
+     }
+    },
+    "open_book": null
+   }
+  },
+  "turns": [
+   "List my routines.",
+   "Open family and create a school note 'Morning routine' with 'Porch light off at 7'.",
+   "Add a routine 'porch-off' that turns the porch light off at 07:00."
+  ],
+  "gold": [
+   [
+    "routine_list()"
+   ],
+   [
+    "open_notebook(name='family')",
+    "compose_note(folder='school', title='Morning routine', body='Porch light off at 7')"
+   ],
+   [
+    "add_routine(name='porch-off', time='07:00', device_id='lt_porch_1', action='off')"
+   ]
+  ],
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v3mt100",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "HomeHubAPI",
+   "NotebookAPI"
+  ],
+  "initial_config": {
+   "HomeHubAPI": {
+    "devices": {
+     "lt_hall_1": {
+      "kind": "light",
+      "room": "hallway",
+      "name": "Hall pendant",
+      "on": false,
+      "level": 50
+     },
+     "lt_den_1": {
+      "kind": "light",
+      "room": "den",
+      "name": "Reading lamp",
+      "on": true,
+      "level": 70
+     },
+     "lt_den_2": {
+      "kind": "light",
+      "room": "den",
+      "name": "Shelf strip",
+      "on": false,
+      "level": 20
+     },
+     "th_den_1": {
+      "kind": "thermostat",
+      "room": "den",
+      "name": "Den thermostat",
+      "on": true,
+      "target_c": 19.0
+     },
+     "th_bed_1": {
+      "kind": "thermostat",
+      "room": "bedroom",
+      "name": "Bedroom thermostat",
+      "on": false,
+      "target_c": 17.0
+     },
+     "pl_den_1": {
+      "kind": "plug",
+      "room": "den",
+      "name": "TV plug",
+      "on": true
+     },
+     "pl_garage_1": {
+      "kind": "plug",
+      "room": "garage",
+      "name": "Charger plug",
+      "on": false
+     },
+     "lk_back_1": {
+      "kind": "lock",
+      "room": "kitchen",
+      "name": "Back door",
+      "locked": true
+     },
+     "lk_garage_1": {
+      "kind": "lock",
+      "room": "garage",
+      "name": "Garage door",
+      "locked": false
+     },
+     "lt_porch_1": {
+      "kind": "light",
+      "room": "porch",
+      "name": "Porch light",
+      "on": false,
+      "level": 100
+     }
+    },
+    "routines": {
+     "night-porch": {
+      "time": "21:00",
+      "device_id": "lt_porch_1",
+      "action": "on"
+     }
+    },
+    "away_mode": false
+   },
+   "NotebookAPI": {
+    "notebooks": {
+     "studio": {
+      "clients": {
+       "Harbor Cafe logo": {
+        "body": "Wants teal and cream. Deadline Dec 12."
+       },
+       "Bakery menu": {
+        "body": "Two pages, A4, prices in euros.",
+        "tags": [
+         "print"
+        ]
+       }
+      },
+      "invoices": {
+       "November": {
+        "body": "Harbor Cafe 600. Bakery 350."
+       }
+      },
+      "ideas": {
+       "Zine": {
+        "body": "A small zine about harbor birds."
+       }
+      }
+     },
+     "family": {
+      "recipes": {
+       "Lentil soup": {
+        "body": "Red lentils, carrot, cumin, lemon."
+       },
+       "Pancakes": {
+        "body": "Flour, milk, eggs, a pinch of salt."
+       }
+      },
+      "trips": {
+       "Lake weekend": {
+        "body": "Cabin booked for March 6. Bring canoe paddles."
+       }
+      },
+      "school": {
+       "Field trip forms": {
+        "body": "Sign and return by Friday."
+       }
+      }
+     }
+    },
+    "open_book": null
+   }
+  },
+  "turns": [
+   "What devices are in the hallway?",
+   "Turn on the hall pendant at 30 percent.",
+   "Open family and add 'Hall light dimmed for the baby' to the Field trip forms note... no, create a school note 'Baby' with that text."
+  ],
+  "gold": [
+   [
+    "room_devices(room='hallway')"
+   ],
+   [
+    "dim(device_id='lt_hall_1', level=30)"
+   ],
+   [
+    "open_notebook(name='family')",
+    "compose_note(folder='school', title='Baby', body='Hall light dimmed for the baby')"
+   ]
+  ],
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v4mt1",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "AgendaAPI"
+  ],
+  "initial_config": {
+   "AgendaAPI": {
+    "owner": "Noor",
+    "events": {
+     "ev1": {
+      "title": "Pottery class",
+      "date": "2027-02-08",
+      "start": "18:00",
+      "end": "20:00",
+      "location": "Clay Loft",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev2": {
+      "title": "Gym",
+      "date": "2027-02-09",
+      "start": "07:00",
+      "end": "08:00",
+      "location": "Iron Yard",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev3": {
+      "title": "Quarterly planning",
+      "date": "2027-02-09",
+      "start": "10:00",
+      "end": "11:30",
+      "location": "Room 4C",
+      "attendees": [
+       "sam@kite.io"
+      ],
+      "reminder_min": null
+     },
+     "ev4": {
+      "title": "Dentist checkup",
+      "date": "2027-02-10",
+      "start": "16:30",
+      "end": "17:15",
+      "location": "Bright Smile Dental",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev5": {
+      "title": "Book club",
+      "date": "2027-02-11",
+      "start": "19:30",
+      "end": "21:00",
+      "location": "Larch Library",
+      "attendees": [],
+      "reminder_min": null
+     }
+    }
+   }
+  },
+  "turns": [
+   "Find my dentist appointment and put a 30 minute reminder on it.",
+   "Invite maya@ridge.org to that appointment too.",
+   "Move it to 2027-02-12, 15:00 to 15:45."
+  ],
+  "gold": [
+   [
+    "find_events(keyword='dentist')",
+    "set_alert(event_id='ev4', minutes_before=30)"
+   ],
+   [
+    "invite_guest(event_id='ev4', guest='maya@ridge.org')"
+   ],
+   [
+    "shift_event(event_id='ev4', date='2027-02-12', start='15:00', end='15:45')"
+   ]
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4mt2",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "AgendaAPI"
+  ],
+  "initial_config": {
+   "AgendaAPI": {
+    "owner": "Teo",
+    "events": {
+     "ev1": {
+      "title": "Morning standup",
+      "date": "2027-03-03",
+      "start": "09:00",
+      "end": "09:15",
+      "location": "Zoom",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev2": {
+      "title": "Vendor call",
+      "date": "2027-03-03",
+      "start": "13:00",
+      "end": "14:00",
+      "location": "Phone",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev3": {
+      "title": "Design crit",
+      "date": "2027-03-03",
+      "start": "14:30",
+      "end": "15:00",
+      "location": "Studio B",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev4": {
+      "title": "Climbing",
+      "date": "2027-03-04",
+      "start": "18:30",
+      "end": "20:00",
+      "location": "Boulder Barn",
+      "attendees": [],
+      "reminder_min": null
+     }
+    }
+   }
+  },
+  "turns": [
+   "Look for the first free hour on 2027-03-03 from 13:00 onwards and book 'Budget review' in it.",
+   "Add a 10 minute reminder to the budget review.",
+   "Cancel the climbing session."
+  ],
+  "gold": [
+   [
+    "first_free_gap(date='2027-03-03', duration_min=60, earliest='13:00')",
+    "schedule_event(title='Budget review', date='2027-03-03', start='15:00', end='16:00')"
+   ],
+   [
+    "set_alert(event_id='ev5', minutes_before=10)"
+   ],
+   [
+    "find_events(keyword='climbing')",
+    "drop_event(event_id='ev4')"
+   ]
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4mt3",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "AgendaAPI"
+  ],
+  "initial_config": {
+   "AgendaAPI": {
+    "owner": "Ines",
+    "events": {
+     "ev1": {
+      "title": "Parent teacher meeting",
+      "date": "2027-04-14",
+      "start": "08:15",
+      "end": "08:45",
+      "location": "Hillcrest School",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev2": {
+      "title": "Tax advisor",
+      "date": "2027-04-14",
+      "start": "14:00",
+      "end": "15:00",
+      "location": "Main St office",
+      "attendees": [],
+      "reminder_min": 15
+     },
+     "ev3": {
+      "title": "Haircut",
+      "date": "2027-04-15",
+      "start": "12:00",
+      "end": "12:45",
+      "location": "Snip Studio",
+      "attendees": [],
+      "reminder_min": null
+     },
+     "ev4": {
+      "title": "Choir",
+      "date": "2027-04-16",
+      "start": "19:00",
+      "end": "21:00",
+      "location": "Old Chapel",
+      "attendees": [],
+      "reminder_min": null
+     }
+    }
+   }
+  },
+  "turns": [
+   "Whatever I have at 14:00 on 2027-04-14, push it to 16:00-17:00 the same day.",
+   "Put a 60 minute reminder on my haircut.",
+   "Invite my sister lena@mail.pt to choir."
+  ],
+  "gold": [
+   [
+    "day_agenda(date='2027-04-14')",
+    "shift_event(event_id='ev2', date='2027-04-14', start='16:00', end='17:00')"
+   ],
+   [
+    "find_events(keyword='haircut')",
+    "set_alert(event_id='ev3', minutes_before=60)"
+   ],
+   [
+    "find_events(keyword='choir')",
+    "invite_guest(event_id='ev4', guest='lena@mail.pt')"
+   ]
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4mt4",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "HomeHubAPI"
+  ],
+  "initial_config": {
+   "HomeHubAPI": {
+    "devices": {
+     "lt_den_1": {
+      "kind": "light",
+      "room": "den",
+      "name": "Floor lamp",
+      "on": true,
+      "level": 80
+     },
+     "lt_den_2": {
+      "kind": "light",
+      "room": "den",
+      "name": "Desk light",
+      "on": true,
+      "level": 55
+     },
+     "pl_den_1": {
+      "kind": "plug",
+      "room": "den",
+      "name": "Speaker plug",
+      "on": true
+     },
+     "lt_kit_1": {
+      "kind": "light",
+      "room": "kitchen",
+      "name": "Ceiling light",
+      "on": true,
+      "level": 100
+     },
+     "th_bed_1": {
+      "kind": "thermostat",
+      "room": "bedroom",
+      "name": "Bedroom heater",
+      "on": false,
+      "target_c": 18.0
+     },
+     "lk_front_1": {
+      "kind": "lock",
+      "room": "entry",
+      "name": "Front door",
+      "locked": true
+     }
+    },
+    "routines": {},
+    "away_mode": false
+   }
+  },
+  "turns": [
+   "Switch off all the lights in the den.",
+   "Heat the bedroom to 20.5 degrees.",
+   "Make a routine called 'bed-warm' at 21:30 that turns that heater on."
+  ],
+  "gold": [
+   [
+    "room_devices(room='den')",
+    "switch_device(device_id='lt_den_1', on=False)",
+    "switch_device(device_id='lt_den_2', on=False)"
+   ],
+   [
+    "room_devices(room='bedroom')",
+    "heat_to(device_id='th_bed_1', celsius=20.5)"
+   ],
+   [
+    "add_routine(name='bed-warm', time='21:30', device_id='th_bed_1', action='on')"
+   ]
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4mt5",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "HomeHubAPI"
+  ],
+  "initial_config": {
+   "HomeHubAPI": {
+    "devices": {
+     "th_off_1": {
+      "kind": "thermostat",
+      "room": "office",
+      "name": "Office radiator",
+      "on": true,
+      "target_c": 19.0
+     },
+     "lt_off_1": {
+      "kind": "light",
+      "room": "office",
+      "name": "Office spot",
+      "on": false,
+      "level": 60
+     },
+     "lk_shed_1": {
+      "kind": "lock",
+      "room": "shed",
+      "name": "Shed padlock",
+      "locked": false
+     },
+     "lt_gard_1": {
+      "kind": "light",
+      "room": "garden",
+      "name": "Path lights",
+      "on": false,
+      "level": 60
+     },
+     "pl_gard_1": {
+      "kind": "plug",
+      "room": "garden",
+      "name": "Fountain pump",
+      "on": true
+     }
+    },
+    "routines": {
+     "pump-off": {
+      "time": "22:00",
+      "device_id": "pl_gard_1",
+      "action": "off"
+     }
+    },
+    "away_mode": false
+   }
+  },
+  "turns": [
+   "Lock whatever is in the shed.",
+   "The office is cold, set its radiator to 22.",
+   "Delete the routine that turns the fountain pump off."
+  ],
+  "gold": [
+   [
+    "room_devices(room='shed')",
+    "bolt(device_id='lk_shed_1', locked=True)"
+   ],
+   [
+    "room_devices(room='office')",
+    "heat_to(device_id='th_off_1', celsius=22.0)"
+   ],
+   [
+    "routine_list()",
+    "delete_routine(name='pump-off')"
+   ]
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4mt6",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "HomeHubAPI"
+  ],
+  "initial_config": {
+   "HomeHubAPI": {
+    "devices": {
+     "lt_nur_1": {
+      "kind": "light",
+      "room": "nursery",
+      "name": "Night light",
+      "on": false,
+      "level": 10
+     },
+     "th_nur_1": {
+      "kind": "thermostat",
+      "room": "nursery",
+      "name": "Nursery heater",
+      "on": false,
+      "target_c": 20.0
+     },
+     "pl_nur_1": {
+      "kind": "plug",
+      "room": "nursery",
+      "name": "Humidifier",
+      "on": false
+     },
+     "lt_liv_1": {
+      "kind": "light",
+      "room": "living room",
+      "name": "Arc lamp",
+      "on": true,
+      "level": 90
+     },
+     "lk_pat_1": {
+      "kind": "lock",
+      "room": "living room",
+      "name": "Patio door",
+      "locked": false
+     }
+    },
+    "routines": {},
+    "away_mode": false
+   }
+  },
+  "turns": [
+   "Turn on the night light in the nursery at level 5.",
+   "Also switch on the humidifier in there.",
+   "Lock the patio door in the living room."
+  ],
+  "gold": [
+   [
+    "room_devices(room='nursery')",
+    "dim(device_id='lt_nur_1', level=5)"
+   ],
+   [
+    "switch_device(device_id='pl_nur_1', on=True)"
+   ],
+   [
+    "room_devices(room='living room')",
+    "bolt(device_id='lk_pat_1', locked=True)"
+   ]
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4mt7",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "NotebookAPI"
+  ],
+  "initial_config": {
+   "NotebookAPI": {
+    "notebooks": {
+     "house": {
+      "repairs": {
+       "Boiler service": {
+        "body": "Technician Okafor visits in March; ask about the pressure drop."
+       },
+       "Window seals": {
+        "body": "Back bedroom draft, quote pending."
+       }
+      },
+      "money": {
+       "Utilities": {
+        "body": "Gas and water split with the downstairs flat."
+       }
+      }
+     },
+     "studio": {
+      "clients": {
+       "Harbor Bakery logo": {
+        "body": "Second draft due Friday; they want teal."
+       }
+      }
+     }
+    },
+    "open_book": null
+   }
+  },
+  "turns": [
+   "Open the house notebook and find the note that mentions the boiler; add 'Deposit paid on 2027-01-20' to it.",
+   "Tag that note with 'urgent'.",
+   "Which note talks about the draft? Pin it."
+  ],
+  "gold": [
+   [
+    "open_notebook(name='house')",
+    "keyword_lookup(keyword='boiler')",
+    "extend_note(folder='repairs', title='Boiler service', text='Deposit paid on 2027-01-20')"
+   ],
+   [
+    "label_note(folder='repairs', title='Boiler service', tag='urgent')"
+   ],
+   [
+    "keyword_lookup(keyword='draft')",
+    "toggle_pin(folder='repairs', title='Window seals')"
+   ]
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4mt8",
+  "type": "C",
+  "category": "multi_turn_base",
+  "classes": [
+   "NotebookAPI"
+  ],
+  "initial_config": {
+   "NotebookAPI": {
+    "notebooks": {
+     "travel": {
+      "lisbon": {
+       "Day trips": {
+        "body": "Sintra by train, Cascais beach, maybe Evora."
+       },
+       "Food list": {
+        "body": "Pasteis, bifana, grilled sardines."
+       }
+      },
+      "packing": {
+       "Carry-on": {
+        "body": "Adapter, rain shell, sandals."
+       }
+      }
+     },
+     "work": {
+      "admin": {
+       "Expense codes": {
+        "body": "Travel is code 4410."
+       }
+      }
+     }
+    },
+    "open_book": null
+   }
+  },
+  "turns": [
+   "In my travel notebook, find the note about sardines and rename it to 'Eat in Lisbon'.",
+   "Move the note that mentions Sintra into the packing folder.",
+   "Add 'Travel card' to the carry-on list."
+  ],
+  "gold": [
+   [
+    "open_notebook(name='travel')",
+    "keyword_lookup(keyword='sardines')",
+    "retitle_note(folder='lisbon', title='Food list', new_title='Eat in Lisbon')"
+   ],
+   [
+    "keyword_lookup(keyword='Sintra')",
+    "relocate_note(title='Day trips', from_folder='lisbon', to_folder='packing')"
+   ],
+   [
+    "extend_note(folder='packing', title='Carry-on', text='Travel card')"
+   ]
+  ],
+  "_origin": "new:v4"
+ }
+]

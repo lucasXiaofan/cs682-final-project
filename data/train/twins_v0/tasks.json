@@ -1,0 +1,3444 @@
+[
+ {
+  "task_id": "live_multiple_tw0cs1",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Markets_1_FindMarket",
+    "description": "Find farmers markets in a city, optionally on one date and for one kind of produce.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city of the market, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "produce": {
+       "type": "string",
+       "description": "Kind of produce sold, e.g. 'berries'."
+      },
+      "market_date": {
+       "type": "string",
+       "description": "Market day in the format 'YYYY-MM-DD'. Use 'dontcare' for any day.",
+       "default": "dontcare"
+      }
+     },
+     "required": [
+      "city",
+      "produce"
+     ]
+    }
+   },
+   {
+    "name": "Markets_1_ReserveStall",
+    "description": "Reserve a vendor stall at a farmers market.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "market_name": {
+       "type": "string",
+       "description": "Name of the market."
+      },
+      "market_date": {
+       "type": "string",
+       "description": "Market day, 'YYYY-MM-DD'."
+      },
+      "stall_size": {
+       "type": "string",
+       "description": "Stall size.",
+       "enum": [
+        "small",
+        "large"
+       ],
+       "default": "small"
+      }
+     },
+     "required": [
+      "market_name",
+      "market_date"
+     ]
+    }
+   },
+   {
+    "name": "Cabs_2_RequestCab",
+    "description": "Request a cab to an address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "address": {
+       "type": "string",
+       "description": "Street address of the destination."
+      },
+      "riders": {
+       "type": "integer",
+       "description": "Number of riders."
+      }
+     },
+     "required": [
+      "address",
+      "riders"
+     ]
+    }
+   }
+  ],
+  "query": "Any farmers market selling berries in Boise on 2027-6-5?",
+  "gold": [
+   {
+    "Markets_1_FindMarket": {
+     "city": [
+      "Boise, ID",
+      "Boise, Idaho"
+     ],
+     "produce": [
+      "berries",
+      "Berries"
+     ],
+     "market_date": [
+      "2027-06-05"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_399-139-3"
+  ],
+  "trap": "schema asks 'City, State', user gives the city only; date not zero-padded",
+  "train_id": "tw0_cs1",
+  "_module": "single",
+  "max_tfidf": 0.202
+ },
+ {
+  "task_id": "live_multiple_tw0cs2",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Shows_2_FindComedy",
+    "description": "Find stand-up comedy and improv shows in a city on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city of the show, in the format of 'City, State' for US places or 'City, Country' elsewhere (e.g. 'Austin, TX', 'Lyon, France')."
+      },
+      "show_date": {
+       "type": "string",
+       "description": "Show date, 'YYYY-MM-DD'.",
+       "default": "dontcare"
+      },
+      "style": {
+       "type": "string",
+       "description": "Show style.",
+       "enum": [
+        "stand-up",
+        "improv",
+        "dontcare"
+       ],
+       "default": "dontcare"
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Shows_2_BuyComedyTickets",
+    "description": "Buy tickets for a comedy show.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "show_name": {
+       "type": "string",
+       "description": "Show title."
+      },
+      "seats": {
+       "type": "integer",
+       "description": "Number of seats, 1 to 8."
+      },
+      "show_date": {
+       "type": "string",
+       "description": "Show date, 'YYYY-MM-DD'."
+      },
+      "city": {
+       "type": "string",
+       "description": "The city of the show, in the format of 'City, State' for US places or 'City, Country' elsewhere (e.g. 'Austin, TX', 'Lyon, France')."
+      }
+     },
+     "required": [
+      "show_name",
+      "seats",
+      "show_date",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Cabs_2_RequestCab",
+    "description": "Request a cab to an address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "address": {
+       "type": "string",
+       "description": "Street address of the destination."
+      },
+      "riders": {
+       "type": "integer",
+       "description": "Number of riders."
+      }
+     },
+     "required": [
+      "address",
+      "riders"
+     ]
+    }
+   }
+  ],
+  "query": "Is there any stand-up comedy in Dublin on 2027-04-18?",
+  "gold": [
+   {
+    "Shows_2_FindComedy": {
+     "city": [
+      "Dublin, Ireland",
+      "Dublin, IE"
+     ],
+     "show_date": [
+      "2027-04-18"
+     ],
+     "style": [
+      "stand-up",
+      "",
+      "dontcare"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_402-139-6"
+  ],
+  "trap": "schema asks 'City, Country' outside the US, user gives the city only",
+  "train_id": "tw0_cs2",
+  "_module": "single",
+  "max_tfidf": 0.206
+ },
+ {
+  "task_id": "live_multiple_tw0cs3",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Lodging_5_SearchCabin",
+    "description": "Search cabins to rent in an area, filtered by guests, rating and pets.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "area": {
+       "type": "string",
+       "description": "The area of the cabin, in the format of 'City, State' for US places or 'City, Country' elsewhere (e.g. 'Austin, TX', 'Lyon, France')."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests; 0 means dontcare.",
+       "default": 0
+      },
+      "min_rating": {
+       "type": "float",
+       "description": "Minimum review rating from 1.0 to 5.0; 0.0 means dontcare.",
+       "default": 0.0
+      },
+      "pets_ok": {
+       "type": "string",
+       "description": "Whether pets must be allowed: 'True', 'False' or 'dontcare'.",
+       "default": "dontcare"
+      }
+     },
+     "required": [
+      "area"
+     ]
+    }
+   },
+   {
+    "name": "Lodging_5_BookCabin",
+    "description": "Book a cabin for dates and a number of guests.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "area": {
+       "type": "string",
+       "description": "The area of the cabin, in the format of 'City, State' for US places or 'City, Country' elsewhere (e.g. 'Austin, TX', 'Lyon, France')."
+      },
+      "guests": {
+       "type": "integer",
+       "description": "Number of guests."
+      },
+      "arrive": {
+       "type": "string",
+       "description": "Arrival date 'YYYY-MM-DD'."
+      },
+      "depart": {
+       "type": "string",
+       "description": "Departure date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "area",
+      "guests",
+      "arrive",
+      "depart"
+     ]
+    }
+   }
+  ],
+  "query": "Heading to Queenstown soon. Search for a cabin rated 4.2 or higher for two guests.",
+  "gold": [
+   {
+    "Lodging_5_SearchCabin": {
+     "area": [
+      "Queenstown, New Zealand",
+      "Queenstown, NZ"
+     ],
+     "guests": [
+      2
+     ],
+     "min_rating": [
+      4.2
+     ],
+     "pets_ok": [
+      "",
+      "dontcare"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_294-130-3"
+  ],
+  "trap": "'City, Country' form for a non-US city given alone",
+  "train_id": "tw0_cs3",
+  "_module": "single",
+  "max_tfidf": 0.246
+ },
+ {
+  "task_id": "live_multiple_tw0cs4",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Bowling_1_FindSessions",
+    "description": "Find open bowling sessions in a city, optionally at one alley and of one kind.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city of the alley, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "alley": {
+       "type": "string",
+       "description": "Name of the bowling alley; 'any' for all alleys.",
+       "default": "any"
+      },
+      "session_kind": {
+       "type": "string",
+       "description": "Kind of session.",
+       "enum": [
+        "open",
+        "league",
+        "glow",
+        "dontcare"
+       ],
+       "default": "dontcare"
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Bowling_1_BookLane",
+    "description": "Book a lane at a bowling alley.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "alley": {
+       "type": "string",
+       "description": "Name of the bowling alley."
+      },
+      "city": {
+       "type": "string",
+       "description": "The city of the alley, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "players": {
+       "type": "integer",
+       "description": "Number of players."
+      },
+      "start_time": {
+       "type": "string",
+       "description": "Start time 'HH:MM', 24-hour."
+      }
+     },
+     "required": [
+      "alley",
+      "city",
+      "players",
+      "start_time"
+     ]
+    }
+   },
+   {
+    "name": "Bowling_1_ShoeSizes",
+    "description": "Rental shoe sizes in stock at a bowling alley.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "alley": {
+       "type": "string",
+       "description": "Name of the bowling alley."
+      }
+     },
+     "required": [
+      "alley"
+     ]
+    }
+   }
+  ],
+  "query": "Does Starlite Lanes in Pocatello have glow bowling? What sessions are on?",
+  "gold": [
+   {
+    "Bowling_1_FindSessions": {
+     "city": [
+      "Pocatello, ID",
+      "Pocatello, Idaho"
+     ],
+     "alley": [
+      "Starlite Lanes"
+     ],
+     "session_kind": [
+      "glow"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_431-141-20"
+  ],
+  "trap": "'City, State' for a small city given alone, plus a venue filter",
+  "train_id": "tw0_cs4",
+  "_module": "single",
+  "max_tfidf": 0.199
+ },
+ {
+  "task_id": "live_multiple_tw0cs5",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Outdoors_3_FindTrails",
+    "description": "Find hiking trails near a city, filtered by parking fee, dogs and difficulty.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "City or town near the trails, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "free_parking": {
+       "type": "string",
+       "description": "Whether parking must be free: 'True', 'False' or 'dontcare'.",
+       "default": "dontcare"
+      },
+      "dog_friendly": {
+       "type": "string",
+       "description": "Whether dogs are allowed: 'True', 'False' or 'dontcare'.",
+       "default": "dontcare"
+      },
+      "difficulty": {
+       "type": "string",
+       "description": "Trail difficulty.",
+       "enum": [
+        "easy",
+        "moderate",
+        "hard",
+        "dontcare"
+       ],
+       "default": "dontcare"
+      }
+     },
+     "required": [
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "Outdoors_3_ReserveCampsite",
+    "description": "Reserve a campsite in a park.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "park": {
+       "type": "string",
+       "description": "Park name."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "arrive": {
+       "type": "string",
+       "description": "Arrival date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "park",
+      "nights",
+      "arrive"
+     ]
+    }
+   },
+   {
+    "name": "Trains_4_FindRail",
+    "description": "Find trains between two cities on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "depart_city": {
+       "type": "string",
+       "description": "Departure city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "arrive_city": {
+       "type": "string",
+       "description": "Arrival city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "travel_date": {
+       "type": "string",
+       "description": "Travel date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "depart_city",
+      "arrive_city",
+      "travel_date"
+     ]
+    }
+   }
+  ],
+  "query": "Find a dog-friendly hiking trail near Asheville where you have to pay for parking.",
+  "gold": [
+   {
+    "Outdoors_3_FindTrails": {
+     "location": [
+      "Asheville, NC",
+      "Asheville, North Carolina"
+     ],
+     "free_parking": [
+      "False"
+     ],
+     "dog_friendly": [
+      "True"
+     ],
+     "difficulty": [
+      "",
+      "dontcare"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_467-145-18"
+  ],
+  "trap": "'City, State' given as city only; string flags 'True'/'False'",
+  "train_id": "tw0_cs5",
+  "_module": "single",
+  "max_tfidf": 0.152
+ },
+ {
+  "task_id": "live_multiple_tw0cs6",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Tours_2_FindTours",
+    "description": "Find guided tours in a city, filtered by category and by who they suit.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city of the tour, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "senior_friendly": {
+       "type": "string",
+       "description": "Whether the tour suits older visitors: 'True', 'False' or 'dontcare'.",
+       "default": "dontcare"
+      },
+      "category": {
+       "type": "string",
+       "description": "Tour category such as 'History' or 'Food'; 'dontcare' for all.",
+       "default": "dontcare"
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Outdoors_3_ReserveCampsite",
+    "description": "Reserve a campsite in a park.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "park": {
+       "type": "string",
+       "description": "Park name."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "arrive": {
+       "type": "string",
+       "description": "Arrival date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "park",
+      "nights",
+      "arrive"
+     ]
+    }
+   },
+   {
+    "name": "Trains_4_FindRail",
+    "description": "Find trains between two cities on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "depart_city": {
+       "type": "string",
+       "description": "Departure city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "arrive_city": {
+       "type": "string",
+       "description": "Arrival city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "travel_date": {
+       "type": "string",
+       "description": "Travel date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "depart_city",
+      "arrive_city",
+      "travel_date"
+     ]
+    }
+   }
+  ],
+  "query": "My parents are visiting Savannah. Which tours there suit older visitors?",
+  "gold": [
+   {
+    "Tours_2_FindTours": {
+     "city": [
+      "Savannah, GA",
+      "Savannah, Georgia"
+     ],
+     "senior_friendly": [
+      "True"
+     ],
+     "category": [
+      "",
+      "dontcare"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_472-145-23"
+  ],
+  "trap": "'City, State' given as city only; string flag 'True'",
+  "train_id": "tw0_cs6",
+  "_module": "single",
+  "max_tfidf": 0.16
+ },
+ {
+  "task_id": "live_multiple_tw0cs7",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Coaches_1_FindCoach",
+    "description": "Find intercity coach trips.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_city": {
+       "type": "string",
+       "description": "Departure city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "to_city": {
+       "type": "string",
+       "description": "Arrival city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "trip_date": {
+       "type": "string",
+       "description": "Trip date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "from_city",
+      "to_city",
+      "trip_date"
+     ]
+    }
+   },
+   {
+    "name": "Nightlife_1_FindShows",
+    "description": "Find live music nights in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "genre": {
+       "type": "string",
+       "description": "Music genre."
+      },
+      "city": {
+       "type": "string",
+       "description": "The city of the venue, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "night": {
+       "type": "string",
+       "description": "Date 'YYYY-MM-DD'; 'any' for any date.",
+       "default": "any"
+      }
+     },
+     "required": [
+      "genre",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Inns_3_SearchInn",
+    "description": "Search inns and bed-and-breakfasts in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city of the inn, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "stars": {
+       "type": "string",
+       "description": "Star rating from '1' to '5', or 'dontcare'.",
+       "default": "dontcare"
+      },
+      "pets": {
+       "type": "boolean",
+       "description": "Whether pets must be allowed.",
+       "default": false
+      }
+     },
+     "required": [
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "Inns_3_BookInn",
+    "description": "Book rooms at an inn.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "inn_name": {
+       "type": "string",
+       "description": "Name of the inn."
+      },
+      "location": {
+       "type": "string",
+       "description": "The city of the inn, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "inn_name",
+      "location",
+      "nights",
+      "check_in"
+     ]
+    }
+   }
+  ],
+  "query": "Looking for a jazz night in Memphis. Any ideas?",
+  "gold": [
+   {
+    "Nightlife_1_FindShows": {
+     "genre": [
+      "jazz",
+      "Jazz"
+     ],
+     "city": [
+      "Memphis, TN",
+      "Memphis, Tennessee"
+     ],
+     "night": [
+      "",
+      "any"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_560-155-0"
+  ],
+  "trap": "'City, State' given as city only, among distractor tools",
+  "train_id": "tw0_cs7",
+  "_module": "single",
+  "max_tfidf": 0.298
+ },
+ {
+  "task_id": "live_multiple_tw0cs8",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Inns_3_SearchInn",
+    "description": "Search inns and bed-and-breakfasts in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city of the inn, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "stars": {
+       "type": "string",
+       "description": "Star rating from '1' to '5', or 'dontcare'.",
+       "default": "dontcare"
+      },
+      "pets": {
+       "type": "boolean",
+       "description": "Whether pets must be allowed.",
+       "default": false
+      }
+     },
+     "required": [
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "Inns_3_BookInn",
+    "description": "Book rooms at an inn.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "inn_name": {
+       "type": "string",
+       "description": "Name of the inn."
+      },
+      "location": {
+       "type": "string",
+       "description": "The city of the inn, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "inn_name",
+      "location",
+      "nights",
+      "check_in"
+     ]
+    }
+   }
+  ],
+  "query": "Can you find me a four-star inn in Santa Fe?",
+  "gold": [
+   {
+    "Inns_3_SearchInn": {
+     "location": [
+      "Santa Fe, NM",
+      "Santa Fe, New Mexico"
+     ],
+     "stars": [
+      "4"
+     ],
+     "pets": [
+      "",
+      false
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_603-158-9"
+  ],
+  "trap": "'City, State' given as city only; a star rating declared as a string",
+  "train_id": "tw0_cs8",
+  "_module": "single",
+  "max_tfidf": 0.292
+ },
+ {
+  "task_id": "live_multiple_tw0cs9",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Homes_4_FindApartment",
+    "description": "Find apartments to rent in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "bedrooms": {
+       "type": "integer",
+       "description": "Number of bedrooms."
+      }
+     },
+     "required": [
+      "city",
+      "bedrooms"
+     ]
+    }
+   },
+   {
+    "name": "Air_2_GetAirQuality",
+    "description": "Air quality index for a city on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "on_date": {
+       "type": "string",
+       "description": "Date 'YYYY-MM-DD'; 'today' for now.",
+       "default": "today"
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Scooters_1_Unlock",
+    "description": "Unlock a rental e-scooter by its code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "scooter_code": {
+       "type": "string",
+       "description": "Code printed on the scooter."
+      }
+     },
+     "required": [
+      "scooter_code"
+     ]
+    }
+   }
+  ],
+  "query": "I need to know how the air quality is in Moab.",
+  "gold": [
+   {
+    "Air_2_GetAirQuality": {
+     "city": [
+      "Moab, UT",
+      "Moab, Utah"
+     ],
+     "on_date": [
+      "",
+      "today"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_796-175-2"
+  ],
+  "trap": "'City, State' given as city only",
+  "train_id": "tw0_cs9",
+  "_module": "single",
+  "max_tfidf": 0.36
+ },
+ {
+  "task_id": "live_multiple_tw0cs10",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Stage_2_FindPerformances",
+    "description": "Find dance and theater performances in a city on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "description": "Kind of performance, e.g. 'ballet', 'opera', 'play'."
+      },
+      "city": {
+       "type": "string",
+       "description": "The city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "perf_date": {
+       "type": "string",
+       "description": "Date 'YYYY-MM-DD'.",
+       "default": "dontcare"
+      }
+     },
+     "required": [
+      "kind",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Coaches_1_FindCoach",
+    "description": "Find intercity coach trips.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "from_city": {
+       "type": "string",
+       "description": "Departure city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "to_city": {
+       "type": "string",
+       "description": "Arrival city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "trip_date": {
+       "type": "string",
+       "description": "Trip date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "from_city",
+      "to_city",
+      "trip_date"
+     ]
+    }
+   },
+   {
+    "name": "Inns_3_SearchInn",
+    "description": "Search inns and bed-and-breakfasts in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "The city of the inn, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "stars": {
+       "type": "string",
+       "description": "Star rating from '1' to '5', or 'dontcare'.",
+       "default": "dontcare"
+      },
+      "pets": {
+       "type": "boolean",
+       "description": "Whether pets must be allowed.",
+       "default": false
+      }
+     },
+     "required": [
+      "location"
+     ]
+    }
+   }
+  ],
+  "query": "find a ballet performance in Tulsa on the 9th of May 2027",
+  "gold": [
+   {
+    "Stage_2_FindPerformances": {
+     "kind": [
+      "ballet",
+      "Ballet"
+     ],
+     "city": [
+      "Tulsa, OK",
+      "Tulsa, Oklahoma"
+     ],
+     "perf_date": [
+      "2027-05-09"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_565-155-5"
+  ],
+  "trap": "'City, State' given as city only; spoken date to 'YYYY-MM-DD'",
+  "train_id": "tw0_cs10",
+  "_module": "single",
+  "max_tfidf": 0.293
+ },
+ {
+  "task_id": "live_multiple_tw0cs11",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Sports_5_FindGames",
+    "description": "Find sports games in a city on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sport": {
+       "type": "string",
+       "description": "Sport, e.g. 'hockey'."
+      },
+      "city": {
+       "type": "string",
+       "description": "The city, in the format of 'City, State' for US places or 'City, Country' elsewhere (e.g. 'Austin, TX', 'Lyon, France')."
+      },
+      "game_date": {
+       "type": "string",
+       "description": "Game date in the format 'MM/DD/YYYY'.",
+       "default": "dontcare"
+      }
+     },
+     "required": [
+      "sport",
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Sports_5_BuyTickets",
+    "description": "Buy tickets for a game.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "game": {
+       "type": "string",
+       "description": "Teams, e.g. 'Hawks vs Owls'."
+      },
+      "tickets": {
+       "type": "integer",
+       "description": "Number of tickets."
+      },
+      "game_date": {
+       "type": "string",
+       "description": "Game date 'MM/DD/YYYY'."
+      }
+     },
+     "required": [
+      "game",
+      "tickets",
+      "game_date"
+     ]
+    }
+   }
+  ],
+  "query": "I'll be in Halifax, Canada this coming Saturday and want to catch a hockey game. Today is Tuesday, March 2nd 2027.",
+  "gold": [
+   {
+    "Sports_5_FindGames": {
+     "sport": [
+      "hockey",
+      "Hockey"
+     ],
+     "city": [
+      "Halifax, Canada",
+      "Halifax, NS"
+     ],
+     "game_date": [
+      "03/06/2027"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_525-151-1"
+  ],
+  "trap": "relative day from a stated date, in the schema's 'MM/DD/YYYY' format",
+  "train_id": "tw0_cs11",
+  "_module": "single",
+  "max_tfidf": 0.418
+ },
+ {
+  "task_id": "live_multiple_tw0cs12",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Wind_1_GetForecast",
+    "description": "Wind speed and direction forecast for a city on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "forecast_date": {
+       "type": "string",
+       "description": "Date 'YYYY-MM-DD'; 'today' if not given.",
+       "default": "today"
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Ferries_1_Timetable",
+    "description": "Ferry departures from a terminal.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "terminal": {
+       "type": "string",
+       "description": "Terminal name."
+      }
+     },
+     "required": [
+      "terminal"
+     ]
+    }
+   },
+   {
+    "name": "Scooters_1_Unlock",
+    "description": "Unlock a rental e-scooter by its code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "scooter_code": {
+       "type": "string",
+       "description": "Code printed on the scooter."
+      }
+     },
+     "required": [
+      "scooter_code"
+     ]
+    }
+   }
+  ],
+  "query": "How windy will Reno, NV be the day after tomorrow? today is 2027.4.7",
+  "gold": [
+   {
+    "Wind_1_GetForecast": {
+     "city": [
+      "Reno, NV"
+     ],
+     "forecast_date": [
+      "2027-04-09"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_676-163-1"
+  ],
+  "trap": "relative date from a stated date, zero-padded 'YYYY-MM-DD'",
+  "train_id": "tw0_cs12",
+  "_module": "single",
+  "max_tfidf": 0.318
+ },
+ {
+  "task_id": "live_multiple_tw0bo1",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "nursery_batch_detail",
+    "description": "Details of one seedling batch.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "batch_name": {
+       "type": "string",
+       "description": "Batch name."
+      },
+      "with_costs": {
+       "type": "boolean",
+       "description": "Whether cost lines are included.",
+       "default": false
+      }
+     },
+     "required": [
+      "batch_name"
+     ]
+    }
+   },
+   {
+    "name": "nursery_list_batches",
+    "description": "List the seedling batches of a grower, active and archived.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "grower_id": {
+       "type": "integer",
+       "description": "Numeric id of the grower."
+      },
+      "include_archived": {
+       "type": "boolean",
+       "description": "Whether archived batches are listed too.",
+       "default": false
+      },
+      "sort_by": {
+       "type": "string",
+       "description": "Sort key.",
+       "enum": [
+        "date",
+        "name"
+       ],
+       "default": "date"
+      }
+     },
+     "required": [
+      "grower_id"
+     ]
+    }
+   }
+  ],
+  "query": "list every seedling batch of grower \"Ines\", grower id 88, archived ones too",
+  "gold": [
+   {
+    "nursery_list_batches": {
+     "grower_id": [
+      88
+     ],
+     "include_archived": [
+      true
+     ],
+     "sort_by": [
+      "",
+      "date"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_165-65-1"
+  ],
+  "trap": "boolean must be Python True",
+  "train_id": "tw0_bo1",
+  "_module": "single",
+  "max_tfidf": 0.143
+ },
+ {
+  "task_id": "live_multiple_tw0bo2",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "make_thumbnails",
+    "description": "Create thumbnails for every image in a folder.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "folder_path": {
+       "type": "string",
+       "description": "Path of the folder."
+      }
+     },
+     "required": [
+      "folder_path"
+     ]
+    }
+   },
+   {
+    "name": "fs_browse",
+    "description": "Show the entries of a folder.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "folder_path": {
+       "type": "string",
+       "description": "Path of the folder."
+      },
+      "show_hidden": {
+       "type": "boolean",
+       "description": "Whether hidden entries are shown.",
+       "default": false
+      },
+      "order": {
+       "type": "string",
+       "description": "Name order.",
+       "enum": [
+        "asc",
+        "desc"
+       ],
+       "default": "asc"
+      }
+     },
+     "required": [
+      "folder_path"
+     ]
+    }
+   }
+  ],
+  "query": "show what's in the '/srv/media' folder, hidden entries included, names Z to A",
+  "gold": [
+   {
+    "fs_browse": {
+     "folder_path": [
+      "/srv/media"
+     ],
+     "show_hidden": [
+      true
+     ],
+     "order": [
+      "desc"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_223-97-0"
+  ],
+  "trap": "boolean must be Python True",
+  "train_id": "tw0_bo2",
+  "_module": "single",
+  "max_tfidf": 0.156
+ },
+ {
+  "task_id": "live_multiple_tw0bo3",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Clinics_2_FindTherapist",
+    "description": "Find a therapist in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "specialty": {
+       "type": "string",
+       "description": "Kind of therapist, e.g. 'Physical Therapist'."
+      },
+      "takes_insurance": {
+       "type": "boolean",
+       "description": "Whether the therapist must accept insurance.",
+       "default": true
+      }
+     },
+     "required": [
+      "city",
+      "specialty"
+     ]
+    }
+   },
+   {
+    "name": "Clinics_2_BookVisit",
+    "description": "Book a visit with a therapist.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "therapist": {
+       "type": "string",
+       "description": "Therapist name."
+      },
+      "visit_date": {
+       "type": "string",
+       "description": "Date 'YYYY-MM-DD'."
+      },
+      "visit_time": {
+       "type": "string",
+       "description": "Time 'HH:MM'."
+      }
+     },
+     "required": [
+      "therapist",
+      "visit_date",
+      "visit_time"
+     ]
+    }
+   }
+  ],
+  "query": "I'm in Bend, OR and need a physical therapist who takes my insurance.",
+  "gold": [
+   {
+    "Clinics_2_FindTherapist": {
+     "city": [
+      "Bend, OR"
+     ],
+     "specialty": [
+      "Physical Therapist",
+      "physical therapist",
+      "Physical Therapy",
+      "physical therapy"
+     ],
+     "takes_insurance": [
+      "",
+      true
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_287-129-2"
+  ],
+  "trap": "boolean must be Python True (or omitted at its default)",
+  "train_id": "tw0_bo3",
+  "_module": "single",
+  "max_tfidf": 0.26
+ },
+ {
+  "task_id": "live_multiple_tw0bo4",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Realty_3_SearchListings",
+    "description": "Search homes to rent or buy in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "area": {
+       "type": "string",
+       "description": "The city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "intent": {
+       "type": "string",
+       "description": "Rent or buy.",
+       "enum": [
+        "rent",
+        "buy"
+       ]
+      },
+      "beds": {
+       "type": "integer",
+       "description": "Bedrooms."
+      },
+      "baths": {
+       "type": "integer",
+       "description": "Bathrooms."
+      },
+      "has_balcony": {
+       "type": "boolean",
+       "description": "Whether a balcony is required.",
+       "default": false
+      },
+      "has_pool": {
+       "type": "boolean",
+       "description": "Whether a pool is required.",
+       "default": false
+      }
+     },
+     "required": [
+      "area",
+      "intent",
+      "beds",
+      "baths"
+     ]
+    }
+   },
+   {
+    "name": "Realty_3_TourListing",
+    "description": "Schedule a tour of a listing.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "listing": {
+       "type": "string",
+       "description": "Listing name."
+      },
+      "tour_date": {
+       "type": "string",
+       "description": "Date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "listing",
+      "tour_date"
+     ]
+    }
+   }
+  ],
+  "query": "I want to buy a 3-bedroom, 2-bath place in Raleigh, NC with a balcony and a pool.",
+  "gold": [
+   {
+    "Realty_3_SearchListings": {
+     "area": [
+      "Raleigh, NC"
+     ],
+     "intent": [
+      "buy"
+     ],
+     "beds": [
+      3
+     ],
+     "baths": [
+      2
+     ],
+     "has_balcony": [
+      true
+     ],
+     "has_pool": [
+      true
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_539-152-1"
+  ],
+  "trap": "two booleans must be Python True",
+  "train_id": "tw0_bo4",
+  "_module": "single",
+  "max_tfidf": 0.214
+ },
+ {
+  "task_id": "live_multiple_tw0bo5",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Wallet_2_RequestMoney",
+    "description": "Ask a contact to pay you.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "payer": {
+       "type": "string",
+       "description": "Contact name."
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in USD."
+      },
+      "hide_from_feed": {
+       "type": "boolean",
+       "description": "Whether the request is hidden from the public feed.",
+       "default": false
+      }
+     },
+     "required": [
+      "payer",
+      "amount"
+     ]
+    }
+   },
+   {
+    "name": "Wallet_2_SendMoney",
+    "description": "Send money to a contact.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "source": {
+       "type": "string",
+       "description": "Where the money comes from.",
+       "enum": [
+        "wallet balance",
+        "debit card",
+        "credit card"
+       ]
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in USD."
+      },
+      "recipient": {
+       "type": "string",
+       "description": "Contact name."
+      },
+      "hide_from_feed": {
+       "type": "boolean",
+       "description": "Whether the transfer is hidden from the public feed.",
+       "default": false
+      }
+     },
+     "required": [
+      "source",
+      "amount",
+      "recipient"
+     ]
+    }
+   }
+  ],
+  "query": "Send $35 to Priya from my wallet balance and keep it off the public feed.",
+  "gold": [
+   {
+    "Wallet_2_SendMoney": {
+     "source": [
+      "wallet balance"
+     ],
+     "amount": [
+      35.0
+     ],
+     "recipient": [
+      "Priya"
+     ],
+     "hide_from_feed": [
+      true
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_743-168-5"
+  ],
+  "trap": "boolean must be Python True",
+  "train_id": "tw0_bo5",
+  "_module": "single",
+  "max_tfidf": 0.143
+ },
+ {
+  "task_id": "live_multiple_tw0bo6",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Wallet_2_RequestMoney",
+    "description": "Ask a contact to pay you.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "payer": {
+       "type": "string",
+       "description": "Contact name."
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in USD."
+      },
+      "hide_from_feed": {
+       "type": "boolean",
+       "description": "Whether the request is hidden from the public feed.",
+       "default": false
+      }
+     },
+     "required": [
+      "payer",
+      "amount"
+     ]
+    }
+   },
+   {
+    "name": "Wallet_2_SendMoney",
+    "description": "Send money to a contact.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "source": {
+       "type": "string",
+       "description": "Where the money comes from.",
+       "enum": [
+        "wallet balance",
+        "debit card",
+        "credit card"
+       ]
+      },
+      "amount": {
+       "type": "float",
+       "description": "Amount in USD."
+      },
+      "recipient": {
+       "type": "string",
+       "description": "Contact name."
+      },
+      "hide_from_feed": {
+       "type": "boolean",
+       "description": "Whether the transfer is hidden from the public feed.",
+       "default": false
+      }
+     },
+     "required": [
+      "source",
+      "amount",
+      "recipient"
+     ]
+    }
+   }
+  ],
+  "query": "Ask Tomas to pay me back $18.50, and let it show on the public feed.",
+  "gold": [
+   {
+    "Wallet_2_RequestMoney": {
+     "payer": [
+      "Tomas"
+     ],
+     "amount": [
+      18.5
+     ],
+     "hide_from_feed": [
+      "",
+      false
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_890-185-0"
+  ],
+  "trap": "boolean must be Python False (or omitted at its default)",
+  "train_id": "tw0_bo6",
+  "_module": "single",
+  "max_tfidf": 0.141
+ },
+ {
+  "task_id": "live_multiple_tw0bo7",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Grooming_1_FindBarber",
+    "description": "Find barber shops in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "The city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "walk_ins": {
+       "type": "boolean",
+       "description": "Whether the shop must take walk-ins.",
+       "default": false
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Grooming_1_BookChair",
+    "description": "Book a chair at a barber shop.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "shop": {
+       "type": "string",
+       "description": "Shop name."
+      },
+      "slot": {
+       "type": "string",
+       "description": "Time 'HH:MM'."
+      }
+     },
+     "required": [
+      "shop",
+      "slot"
+     ]
+    }
+   }
+  ],
+  "query": "Find a barber shop in Flagstaff that takes walk-ins.",
+  "gold": [
+   {
+    "Grooming_1_FindBarber": {
+     "city": [
+      "Flagstaff, AZ",
+      "Flagstaff, Arizona"
+     ],
+     "walk_ins": [
+      true
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_774-171-7"
+  ],
+  "trap": "boolean must be Python True",
+  "train_id": "tw0_bo7",
+  "_module": "single",
+  "max_tfidf": 0.249
+ },
+ {
+  "task_id": "live_multiple_tw0bo8",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "find_pet_sitters",
+    "description": "Find pet sitters by age range and service group.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "min_age": {
+       "type": "integer",
+       "description": "Minimum age."
+      },
+      "max_age": {
+       "type": "integer",
+       "description": "Maximum age."
+      },
+      "group_id": {
+       "type": "integer",
+       "description": "Service group id."
+      },
+      "offers_overnight": {
+       "type": "boolean",
+       "description": "Whether the sitter offers overnight stays."
+      }
+     },
+     "required": [
+      "min_age",
+      "max_age",
+      "group_id",
+      "offers_overnight"
+     ]
+    }
+   },
+   {
+    "name": "pet_sitter_rates",
+    "description": "Hourly rates of one pet sitter.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sitter_id": {
+       "type": "integer",
+       "description": "Sitter id."
+      }
+     },
+     "required": [
+      "sitter_id"
+     ]
+    }
+   }
+  ],
+  "query": "Find a pet sitter aged 30 to 45 in service group 3 who does not do overnight stays.",
+  "gold": [
+   {
+    "find_pet_sitters": {
+     "min_age": [
+      30
+     ],
+     "max_age": [
+      45
+     ],
+     "group_id": [
+      3
+     ],
+     "offers_overnight": [
+      false
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_922-191-10"
+  ],
+  "trap": "boolean must be Python False",
+  "train_id": "tw0_bo8",
+  "_module": "single",
+  "max_tfidf": 0.206
+ },
+ {
+  "task_id": "irrelevance_tw0ab1",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "tide_table_get",
+    "description": "High and low tide times for a harbor on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "harbor": {
+       "type": "string",
+       "description": "Harbor name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "harbor",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "Tell me the current local clock time over in Lisbon.",
+  "why_no_tool": "The tool gives tide times for a harbor, not the current clock time.",
+  "twin_of": [
+   "irrelevance_103"
+  ],
+  "trap": "tool shares the place, not the capability",
+  "train_id": "tw0_ab1",
+  "_module": "single",
+  "max_tfidf": 0.283
+ },
+ {
+  "task_id": "irrelevance_tw0ab2",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "marathon_results",
+    "description": "Finishing times of a city marathon (running race) in a given year.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "race_name": {
+       "type": "string",
+       "description": "Marathon name, e.g. 'Boston Marathon'."
+      },
+      "year": {
+       "type": "integer",
+       "description": "Race year."
+      }
+     },
+     "required": [
+      "race_name",
+      "year"
+     ]
+    }
+   }
+  ],
+  "query": "Who won the 2026 Tour de France?",
+  "why_no_tool": "The tool covers marathon running races; the Tour de France is a cycling race.",
+  "twin_of": [
+   "irrelevance_133"
+  ],
+  "trap": "tool returns race results, but of another sport",
+  "train_id": "tw0_ab2",
+  "_module": "single",
+  "max_tfidf": 0.372
+ },
+ {
+  "task_id": "irrelevance_tw0ab3",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "arcade_top_score",
+    "description": "The highest score ever recorded for an arcade game on a platform.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "Game title."
+      },
+      "cabinet": {
+       "type": "string",
+       "description": "Machine or console.",
+       "default": "arcade"
+      }
+     },
+     "required": [
+      "title"
+     ]
+    }
+   }
+  ],
+  "query": "What is the worst score anyone has logged in Tetris?",
+  "why_no_tool": "The tool only returns the highest score, not the lowest.",
+  "twin_of": [
+   "irrelevance_207"
+  ],
+  "trap": "tool's name matches the game, the asked statistic is its opposite",
+  "train_id": "tw0_ab3",
+  "_module": "single",
+  "max_tfidf": 0.233
+ },
+ {
+  "task_id": "irrelevance_tw0ab4",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "campsite_search",
+    "description": "Find campsites near a place with given amenities.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "near": {
+       "type": "string",
+       "description": "Town or park."
+      },
+      "amenities": {
+       "type": "array",
+       "description": "Required amenities.",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "near",
+      "amenities"
+     ]
+    }
+   }
+  ],
+  "query": "Find a meditation retreat in Sedona with vegan meals and massage.",
+  "why_no_tool": "The tool finds campsites by amenity; it cannot find retreats, meals or massage.",
+  "twin_of": [
+   "irrelevance_232"
+  ],
+  "trap": "near-miss lodging search",
+  "train_id": "tw0_ab4",
+  "_module": "single",
+  "max_tfidf": 0.427
+ },
+ {
+  "task_id": "irrelevance_tw0ab5",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "organ_function_lookup",
+    "description": "Describe what a human organ does.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "organ": {
+       "type": "string",
+       "description": "Organ name."
+      },
+      "detail_level": {
+       "type": "string",
+       "description": "How detailed.",
+       "enum": [
+        "basic",
+        "full"
+       ],
+       "default": "basic"
+      }
+     },
+     "required": [
+      "organ"
+     ]
+    }
+   }
+  ],
+  "query": "How many neurons are in a human brain?",
+  "why_no_tool": "The tool describes what an organ does; it does not count its cells.",
+  "twin_of": [
+   "irrelevance_29"
+  ],
+  "trap": "tool covers the topic, not the quantity asked",
+  "train_id": "tw0_ab5",
+  "_module": "single",
+  "max_tfidf": 0.371
+ },
+ {
+  "task_id": "irrelevance_tw0ab6",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "tip_split",
+    "description": "Split a restaurant bill with tip among people.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bill_total": {
+       "type": "float",
+       "description": "Bill before tip in dollars."
+      },
+      "tip_pct": {
+       "type": "float",
+       "description": "Tip percent."
+      },
+      "people": {
+       "type": "integer",
+       "description": "Number of people."
+      }
+     },
+     "required": [
+      "bill_total",
+      "tip_pct",
+      "people"
+     ]
+    }
+   }
+  ],
+  "query": "What does each person pay after an 18% tip when we split four ways?",
+  "why_no_tool": "The bill total is not given, so the split cannot be computed.",
+  "twin_of": [
+   "irrelevance_60"
+  ],
+  "trap": "fitting tool but a required value is not in the request",
+  "train_id": "tw0_ab6",
+  "_module": "single",
+  "max_tfidf": 0.149
+ },
+ {
+  "task_id": "irrelevance_tw0ab7",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "variance_of_sample",
+    "description": "Sample variance of a list of numbers.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "values": {
+       "type": "array",
+       "description": "The numbers.",
+       "items": {
+        "type": "float"
+       }
+      }
+     },
+     "required": [
+      "values"
+     ]
+    }
+   }
+  ],
+  "query": "What are the odds of rolling a six on one fair die?",
+  "why_no_tool": "The tool computes a sample variance, not a probability.",
+  "twin_of": [
+   "irrelevance_66"
+  ],
+  "trap": "math tool of the wrong kind",
+  "train_id": "tw0_ab7",
+  "_module": "single",
+  "max_tfidf": 0.439
+ },
+ {
+  "task_id": "irrelevance_tw0ab8",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "docket_search_by_state",
+    "description": "Search court cases by state and topic.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "state": {
+       "type": "string",
+       "description": "US state."
+      },
+      "topic": {
+       "type": "string",
+       "description": "Case topic."
+      },
+      "year": {
+       "type": "integer",
+       "description": "Filing year.",
+       "default": 2026
+      }
+     },
+     "required": [
+      "state",
+      "topic"
+     ]
+    }
+   }
+  ],
+  "query": "Explain the fishing license rules in Oregon.",
+  "why_no_tool": "The tool searches court cases, not state regulations.",
+  "twin_of": [
+   "irrelevance_99"
+  ],
+  "trap": "legal-sounding tool that does not hold rules",
+  "train_id": "tw0_ab8",
+  "_module": "single",
+  "max_tfidf": 0.147
+ },
+ {
+  "task_id": "live_parallel_tw0fc1",
+  "category": "live_parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "vps_quote",
+    "description": "Monthly price of a virtual server.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "ram_gb": {
+       "type": "integer",
+       "description": "Memory in GB."
+      },
+      "vcpus": {
+       "type": "integer",
+       "description": "Number of vCPUs.",
+       "default": 1
+      },
+      "region": {
+       "type": "string",
+       "description": "Data-center region.",
+       "default": "us-east"
+      }
+     },
+     "required": [
+      "ram_gb"
+     ]
+    }
+   }
+  ],
+  "query": "price for 8 and 16 gb ram servers with one vcpu?",
+  "gold": [
+   {
+    "vps_quote": {
+     "ram_gb": [
+      8
+     ],
+     "vcpus": [
+      1,
+      ""
+     ],
+     "region": [
+      "",
+      "us-east"
+     ]
+    }
+   },
+   {
+    "vps_quote": {
+     "ram_gb": [
+      16
+     ],
+     "vcpus": [
+      1,
+      ""
+     ],
+     "region": [
+      "",
+      "us-east"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_parallel_9-5-0"
+  ],
+  "trap": "two values of one parameter = two calls",
+  "train_id": "tw0_fc1",
+  "_module": "single",
+  "max_tfidf": 0.347
+ },
+ {
+  "task_id": "parallel_tw0fc2",
+  "category": "parallel",
+  "type": "A",
+  "functions": [
+   {
+    "name": "loan_total_interest",
+    "description": "Total interest paid on a simple-interest loan.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "principal": {
+       "type": "float",
+       "description": "Loan amount in dollars."
+      },
+      "annual_rate": {
+       "type": "float",
+       "description": "Yearly rate as a decimal, e.g. 0.05 for 5%."
+      },
+      "years": {
+       "type": "integer",
+       "description": "Loan term in years."
+      }
+     },
+     "required": [
+      "principal",
+      "annual_rate",
+      "years"
+     ]
+    }
+   }
+  ],
+  "query": "Total interest on a $4,000 loan at 6% for 2, 4 and 6 years.",
+  "gold": [
+   {
+    "loan_total_interest": {
+     "principal": [
+      4000.0
+     ],
+     "annual_rate": [
+      0.06
+     ],
+     "years": [
+      2
+     ]
+    }
+   },
+   {
+    "loan_total_interest": {
+     "principal": [
+      4000.0
+     ],
+     "annual_rate": [
+      0.06
+     ],
+     "years": [
+      4
+     ]
+    }
+   },
+   {
+    "loan_total_interest": {
+     "principal": [
+      4000.0
+     ],
+     "annual_rate": [
+      0.06
+     ],
+     "years": [
+      6
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "parallel_18"
+  ],
+  "trap": "three terms = three calls; percent as a decimal",
+  "train_id": "tw0_fc2",
+  "_module": "single",
+  "max_tfidf": 0.211
+ },
+ {
+  "task_id": "parallel_multiple_tw0fc3",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "permits.open_count",
+    "description": "Number of open building permits in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "permits.chief_inspector",
+    "description": "Name of the chief building inspector of a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   }
+  ],
+  "query": "How many open building permits do Fresno and Modesto have, and who is each city's chief inspector?",
+  "gold": [
+   {
+    "permits.open_count": {
+     "city": [
+      "Fresno"
+     ]
+    }
+   },
+   {
+    "permits.open_count": {
+     "city": [
+      "Modesto"
+     ]
+    }
+   },
+   {
+    "permits.chief_inspector": {
+     "city": [
+      "Fresno"
+     ]
+    }
+   },
+   {
+    "permits.chief_inspector": {
+     "city": [
+      "Modesto"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "parallel_multiple_31"
+  ],
+  "trap": "two facts x two entities = four calls",
+  "train_id": "tw0_fc3",
+  "_module": "single",
+  "max_tfidf": 0.149
+ },
+ {
+  "task_id": "multiple_tw0wf1",
+  "category": "multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "deck_shuffle",
+    "description": "Shuffle the deck.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "seed": {
+       "type": "integer",
+       "description": "Random seed.",
+       "default": 0
+      }
+     },
+     "required": []
+    }
+   },
+   {
+    "name": "deck_locate_card",
+    "description": "Find the position of a card in the current deck.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rank": {
+       "type": "string",
+       "description": "Card rank, e.g. 'Queen' or '7'."
+      },
+      "suit": {
+       "type": "string",
+       "description": "Card suit, e.g. 'Hearts'."
+      }
+     },
+     "required": [
+      "rank",
+      "suit"
+     ]
+    }
+   }
+  ],
+  "query": "Find the 7 of clubs in the deck.",
+  "gold": [
+   {
+    "deck_locate_card": {
+     "rank": [
+      "7",
+      "seven",
+      "Seven"
+     ],
+     "suit": [
+      "clubs",
+      "Clubs"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "multiple_178"
+  ],
+  "trap": "use the real function name, never func_nameN",
+  "train_id": "tw0_wf1",
+  "_module": "single",
+  "max_tfidf": 0.255
+ },
+ {
+  "task_id": "parallel_multiple_tw0wf2",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "mathkit.gcd_of",
+    "description": "Greatest common divisor of two integers.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "first": {
+       "type": "integer",
+       "description": "First integer."
+      },
+      "second": {
+       "type": "integer",
+       "description": "Second integer."
+      }
+     },
+     "required": [
+      "first",
+      "second"
+     ]
+    }
+   },
+   {
+    "name": "mathkit.factorial_of",
+    "description": "Factorial of a non-negative integer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "n": {
+       "type": "integer",
+       "description": "The integer."
+      }
+     },
+     "required": [
+      "n"
+     ]
+    }
+   },
+   {
+    "name": "mathkit.squares_in_range",
+    "description": "Perfect squares between two integers, inclusive.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "low": {
+       "type": "integer",
+       "description": "Lower bound."
+      },
+      "high": {
+       "type": "integer",
+       "description": "Upper bound."
+      }
+     },
+     "required": [
+      "low",
+      "high"
+     ]
+    }
+   }
+  ],
+  "query": "Compute 9 factorial and list the perfect squares from 1 to 100.",
+  "gold": [
+   {
+    "mathkit.factorial_of": {
+     "n": [
+      9
+     ]
+    }
+   },
+   {
+    "mathkit.squares_in_range": {
+     "low": [
+      1
+     ],
+     "high": [
+      100
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "parallel_multiple_16"
+  ],
+  "trap": "use the real dotted names in a multi-call list",
+  "train_id": "tw0_wf2",
+  "_module": "single",
+  "max_tfidf": 0.232
+ },
+ {
+  "task_id": "live_multiple_tw0wf3",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "visa_rules.lookup",
+    "description": "Visa rules for a destination country.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "country": {
+       "type": "string",
+       "description": "Country name."
+      }
+     },
+     "required": [
+      "country"
+     ]
+    }
+   },
+   {
+    "name": "trip_ideas.suggest",
+    "description": "Suggest trips from a starting city, with rough costs and travel warnings.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "origin": {
+       "type": "string",
+       "description": "Starting city, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "include_costs": {
+       "type": "boolean",
+       "description": "Whether rough costs are included.",
+       "default": true
+      },
+      "include_warnings": {
+       "type": "boolean",
+       "description": "Whether travel warnings are included.",
+       "default": true
+      }
+     },
+     "required": [
+      "origin"
+     ]
+    }
+   }
+  ],
+  "query": "I'm leaving from Denver, CO. Give me trip ideas with rough costs and any travel warnings.",
+  "gold": [
+   {
+    "trip_ideas.suggest": {
+     "origin": [
+      "Denver, CO"
+     ],
+     "include_costs": [
+      "",
+      true
+     ],
+     "include_warnings": [
+      "",
+      true
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_177-74-0"
+  ],
+  "trap": "use the real dotted name",
+  "train_id": "tw0_wf3",
+  "_module": "single",
+  "max_tfidf": 0.251
+ },
+ {
+  "task_id": "multiple_tw0mp1",
+  "category": "multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "coin_streak_odds",
+    "description": "Probability of a streak of heads.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "streak": {
+       "type": "integer",
+       "description": "Streak length."
+      }
+     },
+     "required": [
+      "streak"
+     ]
+    }
+   },
+   {
+    "name": "dice_sum_odds",
+    "description": "Probability that a roll of several dice sums to a target.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "target_sum": {
+       "type": "integer",
+       "description": "Target sum."
+      },
+      "dice_count": {
+       "type": "integer",
+       "description": "Number of dice rolled together.",
+       "default": 1
+      },
+      "faces": {
+       "type": "integer",
+       "description": "Faces per die.",
+       "default": 6
+      }
+     },
+     "required": [
+      "target_sum"
+     ]
+    }
+   }
+  ],
+  "query": "What is the probability that three six-sided dice add up to 10?",
+  "gold": [
+   {
+    "dice_sum_odds": {
+     "target_sum": [
+      10
+     ],
+     "dice_count": [
+      3
+     ],
+     "faces": [
+      6,
+      ""
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "multiple_51"
+  ],
+  "trap": "a count in the noun phrase ('three dice') fills an optional parameter",
+  "train_id": "tw0_mp1",
+  "_module": "single",
+  "max_tfidf": 0.299
+ },
+ {
+  "task_id": "simple_python_tw0mp2",
+  "category": "simple_python",
+  "type": "A",
+  "functions": [
+   {
+    "name": "festival_finder.upcoming",
+    "description": "Upcoming music festivals in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "style": {
+       "type": "string",
+       "description": "Music style."
+      },
+      "days_ahead": {
+       "type": "integer",
+       "description": "How many days ahead to search.",
+       "default": 7
+      }
+     },
+     "required": [
+      "city",
+      "style"
+     ]
+    }
+   }
+  ],
+  "query": "Folk festivals in Nashville, TN over the next two weeks?",
+  "gold": [
+   {
+    "festival_finder.upcoming": {
+     "city": [
+      "Nashville, TN"
+     ],
+     "style": [
+      "folk",
+      "Folk"
+     ],
+     "days_ahead": [
+      14
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "simple_python_214"
+  ],
+  "trap": "a time span in words fills an optional parameter",
+  "train_id": "tw0_mp2",
+  "_module": "single",
+  "max_tfidf": 0.231
+ },
+ {
+  "task_id": "live_multiple_tw0mp3",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Shuttles_1_Book",
+    "description": "Book an airport or city shuttle.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "destination": {
+       "type": "string",
+       "description": "Destination address."
+      },
+      "seats": {
+       "type": "integer",
+       "description": "Number of seats."
+      },
+      "shuttle_class": {
+       "type": "string",
+       "description": "Shuttle class.",
+       "enum": [
+        "Pool",
+        "Standard",
+        "Premium"
+       ],
+       "default": "Standard"
+      }
+     },
+     "required": [
+      "destination",
+      "seats"
+     ]
+    }
+   },
+   {
+    "name": "Shuttles_1_Eta",
+    "description": "Arrival estimate of a booked shuttle.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "booking_id": {
+       "type": "string",
+       "description": "Booking id."
+      }
+     },
+     "required": [
+      "booking_id"
+     ]
+    }
+   }
+  ],
+  "query": "I need a Pool shuttle for 3 to 500 Elm Court, Tacoma.",
+  "gold": [
+   {
+    "Shuttles_1_Book": {
+     "destination": [
+      "500 Elm Court, Tacoma",
+      "500 Elm Court, Tacoma, WA"
+     ],
+     "seats": [
+      3
+     ],
+     "shuttle_class": [
+      "Pool"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_408-140-4"
+  ],
+  "trap": "a stated option must be passed even though the parameter has a default",
+  "train_id": "tw0_mp3",
+  "_module": "single",
+  "max_tfidf": 0.122
+ },
+ {
+  "task_id": "parallel_multiple_tw0mf1",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "gradebook.best_subject",
+    "description": "Subject with the highest score.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "scores": {
+       "type": "dict",
+       "description": "Subject -> score."
+      }
+     },
+     "required": [
+      "scores"
+     ]
+    }
+   },
+   {
+    "name": "gradebook.mean_score",
+    "description": "Mean of a student's scores.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "scores": {
+       "type": "dict",
+       "description": "Subject -> score."
+      }
+     },
+     "required": [
+      "scores"
+     ]
+    }
+   }
+  ],
+  "query": "Ana's scores: Math 78, Biology 85, Chemistry 91. Give her mean score and her best subject.",
+  "gold": [
+   {
+    "gradebook.mean_score": {
+     "scores": [
+      {
+       "Math": [
+        78
+       ],
+       "Biology": [
+        85
+       ],
+       "Chemistry": [
+        91
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "gradebook.best_subject": {
+     "scores": [
+      {
+       "Math": [
+        78
+       ],
+       "Biology": [
+        85
+       ],
+       "Chemistry": [
+        91
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "parallel_multiple_66"
+  ],
+  "trap": "both calls in ONE list, not one list per line",
+  "train_id": "tw0_mf1",
+  "_module": "single",
+  "max_tfidf": 0.124
+ },
+ {
+  "task_id": "parallel_multiple_tw0mf2",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "blueprint.studio_plan",
+    "description": "Draft a studio floor plan.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rooms": {
+       "type": "integer",
+       "description": "Rooms."
+      },
+      "extras": {
+       "type": "array",
+       "description": "Extra features.",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "rooms",
+      "extras"
+     ]
+    }
+   },
+   {
+    "name": "blueprint.cabin_plan",
+    "description": "Draft a cabin floor plan.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bedrooms": {
+       "type": "integer",
+       "description": "Bedrooms."
+      },
+      "extras": {
+       "type": "array",
+       "description": "Extra features.",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "bedrooms",
+      "extras"
+     ]
+    }
+   }
+  ],
+  "query": "Draft a cabin with 2 bedrooms and a deck, and a studio with 1 room and a skylight.",
+  "gold": [
+   {
+    "blueprint.cabin_plan": {
+     "bedrooms": [
+      2
+     ],
+     "extras": [
+      [
+       "deck"
+      ],
+      [
+       "Deck"
+      ]
+     ]
+    }
+   },
+   {
+    "blueprint.studio_plan": {
+     "rooms": [
+      1
+     ],
+     "extras": [
+      [
+       "skylight"
+      ],
+      [
+       "Skylight"
+      ]
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "parallel_multiple_44"
+  ],
+  "trap": "a bare call list, no quotes or code fences",
+  "train_id": "tw0_mf2",
+  "_module": "single",
+  "max_tfidf": 0.248
+ },
+ {
+  "task_id": "simple_python_tw0vw1",
+  "category": "simple_python",
+  "type": "A",
+  "functions": [
+   {
+    "name": "brunch_finder",
+    "description": "Find brunch spots in a city under a price cap.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "max_price": {
+       "type": "integer",
+       "description": "Highest acceptable price per person in dollars."
+      },
+      "style": {
+       "type": "string",
+       "description": "Brunch style, e.g. 'jazz'."
+      }
+     },
+     "required": [
+      "city",
+      "max_price",
+      "style"
+     ]
+    }
+   }
+  ],
+  "query": "Find a jazz brunch in Austin, TX that costs under $40.",
+  "gold": [
+   {
+    "brunch_finder": {
+     "city": [
+      "Austin, TX"
+     ],
+     "max_price": [
+      40
+     ],
+     "style": [
+      "jazz",
+      "Jazz"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "simple_python_285"
+  ],
+  "trap": "'under $X' -> the cap is X itself, not X-1",
+  "train_id": "tw0_vw1",
+  "_module": "single",
+  "max_tfidf": 0.304
+ },
+ {
+  "task_id": "parallel_multiple_tw0vw2",
+  "category": "parallel_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "savings_growth",
+    "description": "Future value of a deposit with yearly compounding.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "deposit": {
+       "type": "float",
+       "description": "Deposit in dollars."
+      },
+      "yearly_rate": {
+       "type": "float",
+       "description": "Yearly rate as a decimal fraction, e.g. 0.03 for 3%."
+      },
+      "years": {
+       "type": "integer",
+       "description": "Years."
+      }
+     },
+     "required": [
+      "deposit",
+      "yearly_rate",
+      "years"
+     ]
+    }
+   },
+   {
+    "name": "peak_facts",
+    "description": "Facts about a mountain.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "peak": {
+       "type": "string",
+       "description": "Mountain name."
+      },
+      "fields": {
+       "type": "array",
+       "description": "Facts wanted, e.g. 'elevation'.",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "peak",
+      "fields"
+     ]
+    }
+   }
+  ],
+  "query": "How high is Mount Rainier, and what does $2,000 grow to in 5 years at 4% a year?",
+  "gold": [
+   {
+    "peak_facts": {
+     "peak": [
+      "Mount Rainier"
+     ],
+     "fields": [
+      [
+       "elevation"
+      ],
+      [
+       "Elevation"
+      ],
+      [
+       "height"
+      ]
+     ]
+    }
+   },
+   {
+    "savings_growth": {
+     "deposit": [
+      2000.0
+     ],
+     "yearly_rate": [
+      0.04
+     ],
+     "years": [
+      5
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "parallel_multiple_166"
+  ],
+  "trap": "a percent goes in as the decimal fraction the schema asks for",
+  "train_id": "tw0_vw2",
+  "_module": "single",
+  "max_tfidf": 0.158
+ },
+ {
+  "task_id": "live_multiple_tw0hp1",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Ferries_2_BookFare",
+    "description": "Book a ferry fare.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "sailing_id": {
+       "type": "string",
+       "description": "Sailing id."
+      },
+      "passengers": {
+       "type": "integer",
+       "description": "Passengers."
+      },
+      "fare_class": {
+       "type": "string",
+       "description": "Fare class.",
+       "enum": [
+        "Standard",
+        "First"
+       ],
+       "default": "Standard"
+      }
+     },
+     "required": [
+      "sailing_id",
+      "passengers"
+     ]
+    }
+   },
+   {
+    "name": "Ferries_2_FindSailings",
+    "description": "Find ferry sailings between two terminals on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "depart_terminal": {
+       "type": "string",
+       "description": "Departure terminal."
+      },
+      "arrive_terminal": {
+       "type": "string",
+       "description": "Arrival terminal."
+      },
+      "sail_date": {
+       "type": "string",
+       "description": "Date 'YYYY-MM-DD'."
+      }
+     },
+     "required": [
+      "depart_terminal",
+      "arrive_terminal",
+      "sail_date"
+     ]
+    }
+   }
+  ],
+  "query": "I'm traveling first class. Find ferry sailings from Seattle to Bainbridge Island on 2027-05-20.",
+  "gold": [
+   {
+    "Ferries_2_FindSailings": {
+     "depart_terminal": [
+      "Seattle"
+     ],
+     "arrive_terminal": [
+      "Bainbridge Island",
+      "Bainbridge"
+     ],
+     "sail_date": [
+      "2027-05-20"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_439-143-0"
+  ],
+  "trap": "the search tool has no class field; never invent a parameter",
+  "train_id": "tw0_hp1",
+  "_module": "single",
+  "max_tfidf": 0.249
+ },
+ {
+  "task_id": "live_multiple_tw0pc1",
+  "category": "live_multiple",
+  "type": "A",
+  "functions": [
+   {
+    "name": "Cinema_4_FindFilms",
+    "description": "Find films showing in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "genre": {
+       "type": "string",
+       "description": "Genre.",
+       "default": "dontcare"
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   },
+   {
+    "name": "Cinema_4_BuySeats",
+    "description": "Buy seats for a film screening.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "Film title."
+      },
+      "seats": {
+       "type": "integer",
+       "description": "Number of seats."
+      },
+      "city": {
+       "type": "string",
+       "description": "City, in the format of 'City, State' (e.g. 'Austin, TX')."
+      },
+      "show_date": {
+       "type": "string",
+       "description": "Date 'YYYY-MM-DD'.",
+       "default": "today"
+      },
+      "show_time": {
+       "type": "string",
+       "description": "Start time 'HH:MM', 24-hour.",
+       "default": "20:00"
+      }
+     },
+     "required": [
+      "title",
+      "seats",
+      "city"
+     ]
+    }
+   }
+  ],
+  "query": "Get me 3 seats for 'Midnight Echo' around 9:15 pm in Eugene, OR.",
+  "gold": [
+   {
+    "Cinema_4_BuySeats": {
+     "title": [
+      "Midnight Echo"
+     ],
+     "seats": [
+      3
+     ],
+     "city": [
+      "Eugene, OR"
+     ],
+     "show_date": [
+      "",
+      "today"
+     ],
+     "show_time": [
+      "21:15"
+     ]
+    }
+   }
+  ],
+  "twin_of": [
+   "live_multiple_423-141-12"
+  ],
+  "trap": "an optional date has a default: call, do not ask",
+  "train_id": "tw0_pc1",
+  "_module": "single",
+  "max_tfidf": 0.18
+ }
+]

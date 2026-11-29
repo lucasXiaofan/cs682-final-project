@@ -48,7 +48,7 @@ def pick_samples(call, think):
 
 def build(n):
     d = ROOT / "data/train" / f"pilot_{n}"
-    R = json.load(open(d / "report.json")); comp = json.load(open(ROOT / "data/train/composition.json"))
+    R = json.load(open(d / "report.json")); comp = json.load(open(ROOT / "data/archive/train/composition.json"))
     P, F = comp[f"pilot_{n}"], comp["full_1000"]
     call = {json.loads(l)["id"]: json.loads(l) for l in open(d / "sft_call.jsonl")}
     think = {json.loads(l)["id"]: json.loads(l) for l in open(d / "sft_think.jsonl")}

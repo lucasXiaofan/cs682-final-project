@@ -3,6 +3,12 @@ import json, os, pathlib, random, re, threading, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "train"
+ARCHIVE = ROOT / "data" / "archive" / "train"   # superseded sets (v1-v3 tasks and rows), still read by the v4 reuse code
+
+
+def train_dir(name):
+    """data/train/<name> if it is a current set, else data/archive/train/<name>."""
+    return OUT / name if (OUT / name).exists() or not (ARCHIVE / name).exists() else ARCHIVE / name
 TEACHER_MODEL = "deepseek/deepseek-v4.1-flash-1017"
 _lock = threading.Lock()
 COST = {"usd": 0.0, "calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
@@ -30,8 +36,34 @@ def client():
     return _client
 
 
+STUDENT_MODEL = "local/gemma-4-e2b-bnb"   # the base student itself, served by src/llm/mac_server.py (thinking on)
+STUDENT_URL = os.environ.get("STUDENT_URL", "http://127.0.0.1:8202/v1")
+STUDENT_MAX_NEW = 2048                     # same as the eval notebooks
+
+
+def chat_student(messages, temperature=0.7, max_tokens=STUDENT_MAX_NEW, tries=3):
+    """One call to the local student. An empty answer is a real answer (e.g. an abstention), so it is NOT retried.
+    The thought comes back as `reasoning_content`; its leading channel label 'thought' is stripped."""
+    import urllib.request
+    body = json.dumps({"model": "local", "messages": messages, "temperature": temperature,
+                       "max_tokens": min(max_tokens, STUDENT_MAX_NEW), "seed": random.randrange(1 << 30)}).encode()
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(f"{STUDENT_URL}/chat/completions", data=body, headers={"Content-Type": "application/json"})
+            r = json.load(urllib.request.urlopen(req, timeout=3600))
+            m = r["choices"][0]["message"]
+            th = re.sub(r"^\s*thought\s*\n?", "", m.get("reasoning_content") or "", count=1).strip()
+            return {"content": m.get("content") or "", "reasoning": th,
+                    "usage": {"in": r["usage"]["prompt_tokens"], "out": r["usage"]["completion_tokens"]}}
+        except Exception as e:  # noqa: BLE001
+            last = e; time.sleep(5 * (i + 1))
+    raise RuntimeError(f"student server failed after {tries} tries: {last}")
+
+
 def chat(messages, reasoning=True, temperature=0.6, max_tokens=8000, json_mode=False, tries=5, model=None):
     """One teacher call. Returns {content, reasoning, usage}. Retries on transport errors and empty replies."""
+    if model == STUDENT_MODEL: return chat_student(messages, temperature, max_tokens)
     body = {"reasoning": {"enabled": bool(reasoning)}}
     if json_mode: body["response_format"] = {"type": "json_object"}
     last = None

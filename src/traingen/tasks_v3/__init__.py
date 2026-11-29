@@ -4,9 +4,9 @@ Every task id / persona id gets the prefix "v3" so pilot_200_v2 + train_800_v3 c
 """
 import copy, importlib, json
 
-from ..common import OUT
+from ..common import OUT, train_dir
 
-DIR = OUT / "tasks_v3"
+DIR = train_dir("tasks_v3")
 FILES = {"A": "A_single.json", "B": "B_single.json", "C": "C_multiturn.json", "D": "D_personas.json"}
 PARTS = {"A": ["a_single", "a_live"], "B": ["b_single"], "C": ["c_multiturn"], "D": ["d_personas"]}
 

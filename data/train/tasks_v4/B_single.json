@@ -1,0 +1,2882 @@
+[
+ {
+  "task_id": "ir4",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "panel_output_estimate",
+    "description": "Estimate daily energy (kWh) produced by a set of solar panels.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "panel_watts": {
+       "type": "integer",
+       "description": "Rated power of one panel in watts."
+      },
+      "panel_count": {
+       "type": "integer",
+       "description": "Number of panels."
+      },
+      "sun_hours": {
+       "type": "float",
+       "description": "Peak sun hours per day."
+      },
+      "loss_pct": {
+       "type": "float",
+       "description": "System losses in percent.",
+       "default": 14.0
+      }
+     },
+     "required": [
+      "panel_watts",
+      "panel_count",
+      "sun_hours"
+     ]
+    }
+   }
+  ],
+  "query": "How do I clean bird droppings off solar panels?",
+  "why_no_tool": "the tool estimates output, not cleaning advice",
+  "_origin": "reused:tasks_v2",
+  "kind": "near_miss"
+ },
+ {
+  "task_id": "ir23",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "sleep_cycle_wake_times",
+    "description": "Suggested wake-up times after whole 90-minute sleep cycles.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bedtime": {
+       "type": "string",
+       "description": "Time you fall asleep, HH:MM 24h."
+      },
+      "cycles": {
+       "type": "integer",
+       "description": "Number of sleep cycles.",
+       "default": 5
+      }
+     },
+     "required": [
+      "bedtime"
+     ]
+    }
+   }
+  ],
+  "query": "Why do I keep waking up at 3 am?",
+  "why_no_tool": "the tool suggests wake times, not sleep diagnosis",
+  "_origin": "reused:tasks_v2",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "ir24",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "knit_gauge_stitches",
+    "description": "Stitches to cast on for a target width at a measured gauge.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "target_width_cm": {
+       "type": "float",
+       "description": "Finished width in centimeters."
+      },
+      "stitches_per_10cm": {
+       "type": "float",
+       "description": "Measured gauge: stitches per 10 cm."
+      }
+     },
+     "required": [
+      "target_width_cm",
+      "stitches_per_10cm"
+     ]
+    }
+   }
+  ],
+  "query": "How do I fix a dropped stitch three rows down?",
+  "why_no_tool": "the tool computes cast-on counts, not repair steps",
+  "_origin": "reused:tasks_v2",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "li2",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "hr.pto_balance",
+    "description": "Returns the paid-time-off balance (vacation and sick hours) of an employee in the HR portal, optionally as of a future date including accruals.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "employee_id": {
+       "type": "string",
+       "description": "Employee id, e.g. 'E-20417'."
+      },
+      "as_of_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD for projected balance; empty means today.",
+       "default": ""
+      }
+     },
+     "required": [
+      "employee_id"
+     ]
+    }
+   }
+  ],
+  "query": "thanks, that's all for now",
+  "why_no_tool": "closing remark",
+  "_origin": "reused:tasks_v2",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3ir23",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "trip_fuel_cost",
+    "description": "Fuel cost of a road trip.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "distance_km": {
+       "type": "float",
+       "description": "Total distance in kilometers."
+      },
+      "consumption_l_per_100km": {
+       "type": "float",
+       "description": "Car consumption in liters per 100 km."
+      },
+      "price_per_liter": {
+       "type": "float",
+       "description": "Fuel price per liter."
+      }
+     },
+     "required": [
+      "distance_km",
+      "consumption_l_per_100km",
+      "price_per_liter"
+     ]
+    }
+   }
+  ],
+  "query": "Do electric cars really save money long term?",
+  "why_no_tool": "computes fuel cost, not EV comparisons",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3ir48",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "snow_load_kpa",
+    "description": "Roof snow load from snow depth and snow type.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "depth_cm": {
+       "type": "float",
+       "description": "Snow depth in centimeters."
+      },
+      "snow_type": {
+       "type": "string",
+       "description": "Kind of snow.",
+       "enum": [
+        "fresh",
+        "settled",
+        "wet"
+       ]
+      }
+     },
+     "required": [
+      "depth_cm",
+      "snow_type"
+     ]
+    }
+   }
+  ],
+  "query": "Which snow shovel is best for heavy snow?",
+  "why_no_tool": "computes snow load, not product picks",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3ir84",
+  "category": "irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "room_heat_loss_watts",
+    "description": "Heat loss of a room through its walls.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "wall_area_m2": {
+       "type": "float",
+       "description": "Exterior wall area in square meters."
+      },
+      "u_value": {
+       "type": "float",
+       "description": "U-value of the wall in W/m2K."
+      },
+      "inside_c": {
+       "type": "float",
+       "description": "Inside temperature in Celsius."
+      },
+      "outside_c": {
+       "type": "float",
+       "description": "Outside temperature in Celsius."
+      }
+     },
+     "required": [
+      "wall_area_m2",
+      "u_value",
+      "inside_c",
+      "outside_c"
+     ]
+    }
+   }
+  ],
+  "query": "Are there insulation grants in Ireland?",
+  "why_no_tool": "computes heat loss, no grant data",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li11",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "insurance.file_claim",
+    "description": "Files an insurance claim on a policy.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "policy_number": {
+       "type": "string",
+       "description": "Policy number."
+      },
+      "incident_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "description": {
+       "type": "string",
+       "description": "What happened."
+      }
+     },
+     "required": [
+      "policy_number",
+      "incident_date",
+      "description"
+     ]
+    }
+   },
+   {
+    "name": "insurance.send_id_card",
+    "description": "Emails a copy of the insurance ID card.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "policy_number": {
+       "type": "string",
+       "description": "Policy number."
+      }
+     },
+     "required": [
+      "policy_number"
+     ]
+    }
+   }
+  ],
+  "query": "what does deductible mean",
+  "why_no_tool": "definition",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li15",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "home.lock_door",
+    "description": "Locks or unlocks a smart door lock.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "door": {
+       "type": "string",
+       "description": "Door name, e.g. 'back door'."
+      },
+      "locked": {
+       "type": "boolean",
+       "description": "True to lock, false to unlock."
+      }
+     },
+     "required": [
+      "door",
+      "locked"
+     ]
+    }
+   },
+   {
+    "name": "home.set_temperature",
+    "description": "Sets the target temperature of a thermostat zone.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "zone": {
+       "type": "string",
+       "description": "Zone name."
+      },
+      "celsius": {
+       "type": "float",
+       "description": "Target temperature in Celsius."
+      }
+     },
+     "required": [
+      "zone",
+      "celsius"
+     ]
+    }
+   },
+   {
+    "name": "home.start_vacuum",
+    "description": "Starts the robot vacuum in some rooms.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rooms": {
+       "type": "array",
+       "description": "Rooms to clean.",
+       "items": {
+        "type": "string"
+       }
+      },
+      "mode": {
+       "type": "string",
+       "description": "Cleaning mode.",
+       "enum": [
+        "quiet",
+        "standard",
+        "max"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "rooms"
+     ]
+    }
+   }
+  ],
+  "query": "what temperature is best for sleeping",
+  "why_no_tool": "sleep advice, not a thermostat setting",
+  "_origin": "reused:tasks_v3",
+  "kind": "near_miss"
+ },
+ {
+  "task_id": "v3li25",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "shop.start_return",
+    "description": "Starts a return for an item in an online order and returns a shipping label.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "order_number": {
+       "type": "string",
+       "description": "Order number."
+      },
+      "item": {
+       "type": "string",
+       "description": "Item name."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Return reason.",
+       "enum": [
+        "damaged",
+        "wrong item",
+        "no longer needed",
+        "too small",
+        "too large"
+       ]
+      }
+     },
+     "required": [
+      "order_number",
+      "item",
+      "reason"
+     ]
+    }
+   }
+  ],
+  "query": "what's your return policy in general",
+  "why_no_tool": "policy question, the tool starts returns only",
+  "_origin": "reused:tasks_v3",
+  "kind": "near_miss"
+ },
+ {
+  "task_id": "v3li28",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "petcare.book_grooming",
+    "description": "Books a grooming appointment.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pet_name": {
+       "type": "string",
+       "description": "Pet's name."
+      },
+      "service": {
+       "type": "string",
+       "description": "Grooming service.",
+       "enum": [
+        "bath",
+        "full groom",
+        "nail trim"
+       ]
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "pet_name",
+      "service",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "do cats need baths",
+  "why_no_tool": "pet care advice",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li31",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "home.lock_door",
+    "description": "Locks or unlocks a smart door lock.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "door": {
+       "type": "string",
+       "description": "Door name, e.g. 'back door'."
+      },
+      "locked": {
+       "type": "boolean",
+       "description": "True to lock, false to unlock."
+      }
+     },
+     "required": [
+      "door",
+      "locked"
+     ]
+    }
+   }
+  ],
+  "query": "are smart locks easy to hack",
+  "why_no_tool": "security opinion",
+  "_origin": "reused:tasks_v3",
+  "kind": "near_miss"
+ },
+ {
+  "task_id": "v3li35",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "utility.submit_meter_reading",
+    "description": "Submits an electricity or gas meter reading for the account.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account_number": {
+       "type": "string",
+       "description": "Utility account number."
+      },
+      "meter": {
+       "type": "string",
+       "description": "Meter type.",
+       "enum": [
+        "electricity",
+        "gas"
+       ]
+      },
+      "reading": {
+       "type": "integer",
+       "description": "Reading shown on the meter."
+      }
+     },
+     "required": [
+      "account_number",
+      "meter",
+      "reading"
+     ]
+    }
+   }
+  ],
+  "query": "how do I read a smart meter display",
+  "why_no_tool": "explanation",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li48",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "devtools.who_is_oncall",
+    "description": "Returns who is on call for a team right now.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string",
+       "description": "Team name."
+      }
+     },
+     "required": [
+      "team"
+     ]
+    }
+   }
+  ],
+  "query": "how do I avoid burnout on call",
+  "why_no_tool": "career advice",
+  "_origin": "reused:tasks_v3",
+  "kind": "near_miss"
+ },
+ {
+  "task_id": "v3li50",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "shop.price_alert",
+    "description": "Sets an alert when a product drops below a price.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "product_url": {
+       "type": "string",
+       "description": "Product page URL."
+      },
+      "target_price": {
+       "type": "float",
+       "description": "Alert when the price is at or below this."
+      }
+     },
+     "required": [
+      "product_url",
+      "target_price"
+     ]
+    }
+   }
+  ],
+  "query": "when is the best time to buy a tv",
+  "why_no_tool": "shopping advice",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li52",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "music.add_to_playlist",
+    "description": "Adds a track to one of the user's playlists.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "track": {
+       "type": "string",
+       "description": "Track title and artist."
+      },
+      "playlist": {
+       "type": "string",
+       "description": "Playlist name."
+      }
+     },
+     "required": [
+      "track",
+      "playlist"
+     ]
+    }
+   }
+  ],
+  "query": "recommend some songs like Bon Iver",
+  "why_no_tool": "recommendation",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li59",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "rides.request",
+    "description": "Requests a ride from a pickup to a drop-off address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pickup": {
+       "type": "string",
+       "description": "Pickup address."
+      },
+      "dropoff": {
+       "type": "string",
+       "description": "Drop-off address."
+      },
+      "ride_type": {
+       "type": "string",
+       "description": "Vehicle type.",
+       "enum": [
+        "standard",
+        "xl",
+        "comfort"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "pickup",
+      "dropoff"
+     ]
+    }
+   },
+   {
+    "name": "rides.fare_estimate",
+    "description": "Estimates the fare between two addresses.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pickup": {
+       "type": "string",
+       "description": "Pickup address."
+      },
+      "dropoff": {
+       "type": "string",
+       "description": "Drop-off address."
+      }
+     },
+     "required": [
+      "pickup",
+      "dropoff"
+     ]
+    }
+   },
+   {
+    "name": "air.flight_status",
+    "description": "Live status of a flight: gate, departure time and delays.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "flight_number": {
+       "type": "string",
+       "description": "Flight number, e.g. 'KL1342'."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "flight_number",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "air.change_seat",
+    "description": "Changes the seat on a flight booking.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "booking_ref": {
+       "type": "string",
+       "description": "Six-character booking reference."
+      },
+      "seat": {
+       "type": "string",
+       "description": "Seat, e.g. '14C'."
+      }
+     },
+     "required": [
+      "booking_ref",
+      "seat"
+     ]
+    }
+   },
+   {
+    "name": "air.add_checked_bag",
+    "description": "Adds checked bags to a flight booking.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "booking_ref": {
+       "type": "string",
+       "description": "Booking reference."
+      },
+      "bags": {
+       "type": "integer",
+       "description": "Number of extra bags."
+      }
+     },
+     "required": [
+      "booking_ref",
+      "bags"
+     ]
+    }
+   }
+  ],
+  "query": "is it worth getting tsa precheck",
+  "why_no_tool": "travel opinion",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li61",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "dmv.book_appointment",
+    "description": "Books an appointment at a motor-vehicle office.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "office": {
+       "type": "string",
+       "description": "Office name."
+      },
+      "service": {
+       "type": "string",
+       "description": "Service needed.",
+       "enum": [
+        "license renewal",
+        "road test",
+        "registration",
+        "title transfer"
+       ]
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "office",
+      "service",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "city.parking_permit_status",
+    "description": "Status of a residential parking permit application.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "application_id": {
+       "type": "string",
+       "description": "Application id, e.g. 'PP-7731'."
+      }
+     },
+     "required": [
+      "application_id"
+     ]
+    }
+   },
+   {
+    "name": "city.bulk_pickup_request",
+    "description": "Schedules a bulk-item trash pickup.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "address": {
+       "type": "string",
+       "description": "Street address."
+      },
+      "items": {
+       "type": "array",
+       "description": "Items to pick up.",
+       "items": {
+        "type": "string"
+       }
+      },
+      "date": {
+       "type": "string",
+       "description": "Pickup date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "address",
+      "items",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "city.report_issue",
+    "description": "Reports a street issue to the city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "issue": {
+       "type": "string",
+       "description": "Issue type.",
+       "enum": [
+        "pothole",
+        "streetlight",
+        "graffiti",
+        "fallen tree"
+       ]
+      },
+      "location": {
+       "type": "string",
+       "description": "Street address or intersection."
+      },
+      "note": {
+       "type": "string",
+       "description": "Extra detail.",
+       "default": ""
+      }
+     },
+     "required": [
+      "issue",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "insurance.file_claim",
+    "description": "Files an insurance claim on a policy.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "policy_number": {
+       "type": "string",
+       "description": "Policy number."
+      },
+      "incident_date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "description": {
+       "type": "string",
+       "description": "What happened."
+      }
+     },
+     "required": [
+      "policy_number",
+      "incident_date",
+      "description"
+     ]
+    }
+   },
+   {
+    "name": "insurance.send_id_card",
+    "description": "Emails a copy of the insurance ID card.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "policy_number": {
+       "type": "string",
+       "description": "Policy number."
+      }
+     },
+     "required": [
+      "policy_number"
+     ]
+    }
+   }
+  ],
+  "query": "how do property taxes work",
+  "why_no_tool": "explanation",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li64",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "music.play",
+    "description": "Plays a song, album or playlist on a speaker.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "What to play."
+      },
+      "speaker": {
+       "type": "string",
+       "description": "Speaker name.",
+       "default": "living room"
+      },
+      "shuffle": {
+       "type": "boolean",
+       "description": "Shuffle playback.",
+       "default": false
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   },
+   {
+    "name": "music.add_to_playlist",
+    "description": "Adds a track to one of the user's playlists.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "track": {
+       "type": "string",
+       "description": "Track title and artist."
+      },
+      "playlist": {
+       "type": "string",
+       "description": "Playlist name."
+      }
+     },
+     "required": [
+      "track",
+      "playlist"
+     ]
+    }
+   },
+   {
+    "name": "music.follow_podcast",
+    "description": "Follows a podcast so new episodes download.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "show": {
+       "type": "string",
+       "description": "Podcast name."
+      }
+     },
+     "required": [
+      "show"
+     ]
+    }
+   },
+   {
+    "name": "home.lock_door",
+    "description": "Locks or unlocks a smart door lock.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "door": {
+       "type": "string",
+       "description": "Door name, e.g. 'back door'."
+      },
+      "locked": {
+       "type": "boolean",
+       "description": "True to lock, false to unlock."
+      }
+     },
+     "required": [
+      "door",
+      "locked"
+     ]
+    }
+   },
+   {
+    "name": "home.set_temperature",
+    "description": "Sets the target temperature of a thermostat zone.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "zone": {
+       "type": "string",
+       "description": "Zone name."
+      },
+      "celsius": {
+       "type": "float",
+       "description": "Target temperature in Celsius."
+      }
+     },
+     "required": [
+      "zone",
+      "celsius"
+     ]
+    }
+   },
+   {
+    "name": "home.start_vacuum",
+    "description": "Starts the robot vacuum in some rooms.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rooms": {
+       "type": "array",
+       "description": "Rooms to clean.",
+       "items": {
+        "type": "string"
+       }
+      },
+      "mode": {
+       "type": "string",
+       "description": "Cleaning mode.",
+       "enum": [
+        "quiet",
+        "standard",
+        "max"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "rooms"
+     ]
+    }
+   }
+  ],
+  "query": "what's a good name for a cat",
+  "why_no_tool": "chit-chat",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li97",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "library.place_hold",
+    "description": "Places a hold on a book at a public library branch; the patron is emailed when it is ready.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_number": {
+       "type": "string",
+       "description": "Library card number."
+      },
+      "title": {
+       "type": "string",
+       "description": "Book title."
+      },
+      "branch": {
+       "type": "string",
+       "description": "Pickup branch name."
+      }
+     },
+     "required": [
+      "card_number",
+      "title",
+      "branch"
+     ]
+    }
+   },
+   {
+    "name": "library.renew_loans",
+    "description": "Renews every renewable item on a library card and returns the new due dates.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_number": {
+       "type": "string",
+       "description": "Library card number."
+      }
+     },
+     "required": [
+      "card_number"
+     ]
+    }
+   },
+   {
+    "name": "library.catalog_search",
+    "description": "Searches the library catalog by title or author.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "Title or author words."
+      },
+      "format": {
+       "type": "string",
+       "description": "Item format.",
+       "enum": [
+        "book",
+        "ebook",
+        "audiobook",
+        "dvd"
+       ],
+       "default": "book"
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   },
+   {
+    "name": "air.flight_status",
+    "description": "Live status of a flight: gate, departure time and delays.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "flight_number": {
+       "type": "string",
+       "description": "Flight number, e.g. 'KL1342'."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "flight_number",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "air.change_seat",
+    "description": "Changes the seat on a flight booking.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "booking_ref": {
+       "type": "string",
+       "description": "Six-character booking reference."
+      },
+      "seat": {
+       "type": "string",
+       "description": "Seat, e.g. '14C'."
+      }
+     },
+     "required": [
+      "booking_ref",
+      "seat"
+     ]
+    }
+   },
+   {
+    "name": "air.add_checked_bag",
+    "description": "Adds checked bags to a flight booking.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "booking_ref": {
+       "type": "string",
+       "description": "Booking reference."
+      },
+      "bags": {
+       "type": "integer",
+       "description": "Number of extra bags."
+      }
+     },
+     "required": [
+      "booking_ref",
+      "bags"
+     ]
+    }
+   },
+   {
+    "name": "petcare.order_food",
+    "description": "Orders pet food for auto-delivery.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "brand": {
+       "type": "string",
+       "description": "Food brand and line."
+      },
+      "bag_kg": {
+       "type": "float",
+       "description": "Bag size in kilograms."
+      },
+      "every_weeks": {
+       "type": "integer",
+       "description": "Delivery interval in weeks.",
+       "default": 4
+      }
+     },
+     "required": [
+      "brand",
+      "bag_kg"
+     ]
+    }
+   },
+   {
+    "name": "petcare.book_grooming",
+    "description": "Books a grooming appointment.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pet_name": {
+       "type": "string",
+       "description": "Pet's name."
+      },
+      "service": {
+       "type": "string",
+       "description": "Grooming service.",
+       "enum": [
+        "bath",
+        "full groom",
+        "nail trim"
+       ]
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "pet_name",
+      "service",
+      "date"
+     ]
+    }
+   }
+  ],
+  "query": "how far is the moon from earth",
+  "why_no_tool": "science fact",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3li98",
+  "category": "live_irrelevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "rides.request",
+    "description": "Requests a ride from a pickup to a drop-off address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pickup": {
+       "type": "string",
+       "description": "Pickup address."
+      },
+      "dropoff": {
+       "type": "string",
+       "description": "Drop-off address."
+      },
+      "ride_type": {
+       "type": "string",
+       "description": "Vehicle type.",
+       "enum": [
+        "standard",
+        "xl",
+        "comfort"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "pickup",
+      "dropoff"
+     ]
+    }
+   },
+   {
+    "name": "delivery.order_meal",
+    "description": "Orders dishes from a restaurant for delivery to the saved home address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "restaurant": {
+       "type": "string",
+       "description": "Restaurant name."
+      },
+      "items": {
+       "type": "array",
+       "description": "Dish names to order.",
+       "items": {
+        "type": "string"
+       }
+      },
+      "tip_pct": {
+       "type": "integer",
+       "description": "Driver tip in percent.",
+       "default": 10
+      }
+     },
+     "required": [
+      "restaurant",
+      "items"
+     ]
+    }
+   },
+   {
+    "name": "home.set_temperature",
+    "description": "Sets the target temperature of a thermostat zone.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "zone": {
+       "type": "string",
+       "description": "Zone name."
+      },
+      "celsius": {
+       "type": "float",
+       "description": "Target temperature in Celsius."
+      }
+     },
+     "required": [
+      "zone",
+      "celsius"
+     ]
+    }
+   },
+   {
+    "name": "devtools.who_is_oncall",
+    "description": "Returns who is on call for a team right now.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "team": {
+       "type": "string",
+       "description": "Team name."
+      }
+     },
+     "required": [
+      "team"
+     ]
+    }
+   },
+   {
+    "name": "campus.term_grades",
+    "description": "Returns a student's grades for a term.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "student_id": {
+       "type": "string",
+       "description": "Student id."
+      },
+      "term": {
+       "type": "string",
+       "description": "Term, e.g. 'Fall 2026'."
+      }
+     },
+     "required": [
+      "student_id",
+      "term"
+     ]
+    }
+   },
+   {
+    "name": "music.play",
+    "description": "Plays a song, album or playlist on a speaker.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "What to play."
+      },
+      "speaker": {
+       "type": "string",
+       "description": "Speaker name.",
+       "default": "living room"
+      },
+      "shuffle": {
+       "type": "boolean",
+       "description": "Shuffle playback.",
+       "default": false
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   },
+   {
+    "name": "finance.convert_currency",
+    "description": "Converts an amount between currencies at today's rate.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "amount": {
+       "type": "float",
+       "description": "Amount."
+      },
+      "source_code": {
+       "type": "string",
+       "description": "Source currency code."
+      },
+      "target_code": {
+       "type": "string",
+       "description": "Target currency code."
+      }
+     },
+     "required": [
+      "amount",
+      "source_code",
+      "target_code"
+     ]
+    }
+   },
+   {
+    "name": "city.parking_permit_status",
+    "description": "Status of a residential parking permit application.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "application_id": {
+       "type": "string",
+       "description": "Application id, e.g. 'PP-7731'."
+      }
+     },
+     "required": [
+      "application_id"
+     ]
+    }
+   }
+  ],
+  "query": "sorry, wrong chat",
+  "why_no_tool": "closing remark",
+  "_origin": "reused:tasks_v3",
+  "kind": "off_topic"
+ },
+ {
+  "task_id": "v3lr1",
+  "category": "live_relevance",
+  "type": "B",
+  "functions": [
+   {
+    "name": "dmv.book_appointment",
+    "description": "Books an appointment at a motor-vehicle office.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "office": {
+       "type": "string",
+       "description": "Office name."
+      },
+      "service": {
+       "type": "string",
+       "description": "Service needed.",
+       "enum": [
+        "license renewal",
+        "road test",
+        "registration",
+        "title transfer"
+       ]
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "office",
+      "service",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "city.parking_permit_status",
+    "description": "Status of a residential parking permit application.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "application_id": {
+       "type": "string",
+       "description": "Application id, e.g. 'PP-7731'."
+      }
+     },
+     "required": [
+      "application_id"
+     ]
+    }
+   },
+   {
+    "name": "city.bulk_pickup_request",
+    "description": "Schedules a bulk-item trash pickup.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "address": {
+       "type": "string",
+       "description": "Street address."
+      },
+      "items": {
+       "type": "array",
+       "description": "Items to pick up.",
+       "items": {
+        "type": "string"
+       }
+      },
+      "date": {
+       "type": "string",
+       "description": "Pickup date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "address",
+      "items",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "city.report_issue",
+    "description": "Reports a street issue to the city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "issue": {
+       "type": "string",
+       "description": "Issue type.",
+       "enum": [
+        "pothole",
+        "streetlight",
+        "graffiti",
+        "fallen tree"
+       ]
+      },
+      "location": {
+       "type": "string",
+       "description": "Street address or intersection."
+      },
+      "note": {
+       "type": "string",
+       "description": "Extra detail.",
+       "default": ""
+      }
+     },
+     "required": [
+      "issue",
+      "location"
+     ]
+    }
+   },
+   {
+    "name": "rides.request",
+    "description": "Requests a ride from a pickup to a drop-off address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pickup": {
+       "type": "string",
+       "description": "Pickup address."
+      },
+      "dropoff": {
+       "type": "string",
+       "description": "Drop-off address."
+      },
+      "ride_type": {
+       "type": "string",
+       "description": "Vehicle type.",
+       "enum": [
+        "standard",
+        "xl",
+        "comfort"
+       ],
+       "default": "standard"
+      }
+     },
+     "required": [
+      "pickup",
+      "dropoff"
+     ]
+    }
+   },
+   {
+    "name": "rides.fare_estimate",
+    "description": "Estimates the fare between two addresses.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pickup": {
+       "type": "string",
+       "description": "Pickup address."
+      },
+      "dropoff": {
+       "type": "string",
+       "description": "Drop-off address."
+      }
+     },
+     "required": [
+      "pickup",
+      "dropoff"
+     ]
+    }
+   }
+  ],
+  "query": "can the city pick up the old couch at 14 Oak Row on 2026-12-18?",
+  "gold": [
+   {
+    "city.bulk_pickup_request": {
+     "address": [
+      "14 Oak Row"
+     ],
+     "items": [
+      [
+       "old couch"
+      ],
+      [
+       "couch"
+      ]
+     ],
+     "date": [
+      "2026-12-18"
+     ]
+    }
+   }
+  ],
+  "why_no_tool": "live_relevance: a call of a relevant function is the right answer",
+  "_origin": "reused:tasks_v3"
+ },
+ {
+  "task_id": "v4nm1",
+  "category": "irrelevance",
+  "type": "B",
+  "kind": "near_miss",
+  "functions": [
+   {
+    "name": "sauerkraut_salt_grams",
+    "description": "Grams of salt to add to shredded cabbage for a sauerkraut batch.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "cabbage_kg": {
+       "type": "float",
+       "description": "Weight of the shredded cabbage in kilograms."
+      },
+      "salt_pct": {
+       "type": "float",
+       "description": "Salt as a percent of the cabbage weight.",
+       "default": 2.0
+      }
+     },
+     "required": [
+      "cabbage_kg"
+     ]
+    }
+   }
+  ],
+  "query": "How long should sauerkraut ferment at room temperature?",
+  "why_no_tool": "computes salt grams for a batch, not fermentation time",
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4nm2",
+  "category": "irrelevance",
+  "type": "B",
+  "kind": "near_miss",
+  "functions": [
+   {
+    "name": "rope_breaking_load_kn",
+    "description": "Minimum breaking load in kilonewtons of a new rope of a given diameter and fiber.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "diameter_mm": {
+       "type": "float",
+       "description": "Rope diameter in millimeters."
+      },
+      "fiber": {
+       "type": "string",
+       "description": "Rope fiber.",
+       "enum": [
+        "nylon",
+        "polyester",
+        "dyneema"
+       ]
+      }
+     },
+     "required": [
+      "diameter_mm",
+      "fiber"
+     ]
+    }
+   }
+  ],
+  "query": "How much does a 10 mm dyneema rope weigh per meter?",
+  "why_no_tool": "gives breaking load, not rope weight",
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4nm3",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "near_miss",
+  "functions": [
+   {
+    "name": "bikeshare.dock_availability",
+    "description": "Free bikes and empty docks at a bike-share station right now.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "station": {
+       "type": "string",
+       "description": "Station name."
+      }
+     },
+     "required": [
+      "station"
+     ]
+    }
+   },
+   {
+    "name": "bikeshare.start_rental",
+    "description": "Unlocks a bike at a bike-share station and starts a rental.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "station": {
+       "type": "string",
+       "description": "Station name."
+      },
+      "bike_type": {
+       "type": "string",
+       "description": "Bike type.",
+       "enum": [
+        "classic",
+        "electric"
+       ]
+      }
+     },
+     "required": [
+      "station",
+      "bike_type"
+     ]
+    }
+   },
+   {
+    "name": "weather.hourly_forecast",
+    "description": "Hour-by-hour forecast for a city for the next 24 hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City name."
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   }
+  ],
+  "query": "how much does an ebike rental cost per minute",
+  "why_no_tool": "tools show availability and start rentals; none gives prices",
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4nm4",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "near_miss",
+  "functions": [
+   {
+    "name": "museum.buy_tickets",
+    "description": "Buys timed-entry tickets for a museum visit.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "museum": {
+       "type": "string",
+       "description": "Museum name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Visit date YYYY-MM-DD."
+      },
+      "adults": {
+       "type": "integer",
+       "description": "Number of adult tickets."
+      },
+      "children": {
+       "type": "integer",
+       "description": "Number of child tickets.",
+       "default": 0
+      }
+     },
+     "required": [
+      "museum",
+      "date",
+      "adults"
+     ]
+    }
+   },
+   {
+    "name": "museum.opening_hours",
+    "description": "Opening hours of a museum for the coming week.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "museum": {
+       "type": "string",
+       "description": "Museum name."
+      }
+     },
+     "required": [
+      "museum"
+     ]
+    }
+   },
+   {
+    "name": "parking.find_garage",
+    "description": "Parking garages near a place, with hourly rates.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "near": {
+       "type": "string",
+       "description": "Address or landmark."
+      }
+     },
+     "required": [
+      "near"
+     ]
+    }
+   }
+  ],
+  "query": "is photography allowed inside the Fenwick Art Museum",
+  "why_no_tool": "tools sell tickets and show hours; none covers house rules",
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4nm5",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "near_miss",
+  "functions": [
+   {
+    "name": "pharmacy.refill_status",
+    "description": "Status of a prescription refill order.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rx_number": {
+       "type": "string",
+       "description": "Prescription number."
+      }
+     },
+     "required": [
+      "rx_number"
+     ]
+    }
+   },
+   {
+    "name": "pharmacy.transfer_prescription",
+    "description": "Moves a prescription to another store of the chain.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "rx_number": {
+       "type": "string",
+       "description": "Prescription number."
+      },
+      "to_store": {
+       "type": "string",
+       "description": "Store name or street."
+      }
+     },
+     "required": [
+      "rx_number",
+      "to_store"
+     ]
+    }
+   },
+   {
+    "name": "pharmacy.store_locator",
+    "description": "Pharmacy stores near a zip code.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "zip_code": {
+       "type": "string",
+       "description": "Five-digit zip code."
+      }
+     },
+     "required": [
+      "zip_code"
+     ]
+    }
+   }
+  ],
+  "query": "can i take ibuprofen with my blood pressure pills",
+  "why_no_tool": "tools handle refills and stores, not drug interactions",
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4nm6",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "near_miss",
+  "functions": [
+   {
+    "name": "kitchen.start_timer",
+    "description": "Starts a named kitchen timer.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "minutes": {
+       "type": "integer",
+       "description": "Timer length in minutes."
+      },
+      "label": {
+       "type": "string",
+       "description": "Name shown on the timer.",
+       "default": "timer"
+      }
+     },
+     "required": [
+      "minutes"
+     ]
+    }
+   },
+   {
+    "name": "recipes.scale_recipe",
+    "description": "Rescales a saved recipe to a number of servings.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "recipe_name": {
+       "type": "string",
+       "description": "Name of the saved recipe."
+      },
+      "servings": {
+       "type": "integer",
+       "description": "Servings wanted."
+      }
+     },
+     "required": [
+      "recipe_name",
+      "servings"
+     ]
+    }
+   },
+   {
+    "name": "groceries.add_to_list",
+    "description": "Adds an item to the shared grocery list.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "item": {
+       "type": "string",
+       "description": "Item name."
+      },
+      "quantity": {
+       "type": "integer",
+       "description": "How many.",
+       "default": 1
+      }
+     },
+     "required": [
+      "item"
+     ]
+    }
+   }
+  ],
+  "query": "what temp should chicken thighs reach to be safe to eat",
+  "why_no_tool": "tools time, scale and list; none gives food safety temperatures",
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4nm7",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "near_miss",
+  "functions": [
+   {
+    "name": "carshare.reserve_vehicle",
+    "description": "Reserves a car-share vehicle for a start time and a number of hours.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "vehicle_type": {
+       "type": "string",
+       "description": "Vehicle type.",
+       "enum": [
+        "compact",
+        "sedan",
+        "van"
+       ]
+      },
+      "start": {
+       "type": "string",
+       "description": "Start as YYYY-MM-DD HH:MM."
+      },
+      "hours": {
+       "type": "integer",
+       "description": "Reservation length in hours."
+      }
+     },
+     "required": [
+      "vehicle_type",
+      "start",
+      "hours"
+     ]
+    }
+   },
+   {
+    "name": "carshare.end_trip",
+    "description": "Ends an active car-share trip.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "trip_id": {
+       "type": "string",
+       "description": "Trip id."
+      }
+     },
+     "required": [
+      "trip_id"
+     ]
+    }
+   },
+   {
+    "name": "fuel.nearest_stations",
+    "description": "Fuel stations close to a location, with prices.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "location": {
+       "type": "string",
+       "description": "Address or area."
+      }
+     },
+     "required": [
+      "location"
+     ]
+    }
+   }
+  ],
+  "query": "how far can the carshare van go on a full tank",
+  "why_no_tool": "tools reserve, end trips and find fuel; none gives vehicle range",
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4nm8",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "near_miss",
+  "functions": [
+   {
+    "name": "school.lunch_menu",
+    "description": "Lunch menu at a school on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "school": {
+       "type": "string",
+       "description": "School name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "school",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "school.report_absence",
+    "description": "Reports a student absent for a day.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "student_name": {
+       "type": "string",
+       "description": "Student's first name."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "reason": {
+       "type": "string",
+       "description": "Short reason."
+      }
+     },
+     "required": [
+      "student_name",
+      "date",
+      "reason"
+     ]
+    }
+   },
+   {
+    "name": "transit.route_eta",
+    "description": "Minutes until the next bus of a route at a stop.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "route": {
+       "type": "string",
+       "description": "Route number."
+      },
+      "stop": {
+       "type": "string",
+       "description": "Stop name."
+      }
+     },
+     "required": [
+      "route",
+      "stop"
+     ]
+    }
+   }
+  ],
+  "query": "whats the school rule on phones in class",
+  "why_no_tool": "tools give menus, absences and bus times; none covers school policies",
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask1",
+  "category": "irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "paint_liters_needed",
+    "description": "Liters of wall paint for a wall area and number of coats.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "wall_area_m2": {
+       "type": "float",
+       "description": "Total wall area in square meters."
+      },
+      "coats": {
+       "type": "integer",
+       "description": "Number of coats.",
+       "default": 2
+      }
+     },
+     "required": [
+      "wall_area_m2"
+     ]
+    }
+   }
+  ],
+  "query": "how much paint do i need for two coats on my bedroom walls",
+  "missing": "wall_area_m2",
+  "ask_terms": [
+   "area",
+   "square met",
+   "m2",
+   "m²",
+   "how big",
+   "size"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask2",
+  "category": "irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "bill_split_with_tip",
+    "description": "Each person's share of a restaurant bill including tip.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bill_total": {
+       "type": "float",
+       "description": "Bill before tip."
+      },
+      "people": {
+       "type": "integer",
+       "description": "Number of people."
+      },
+      "tip_pct": {
+       "type": "float",
+       "description": "Tip in percent.",
+       "default": 15.0
+      }
+     },
+     "required": [
+      "bill_total",
+      "people"
+     ]
+    }
+   }
+  ],
+  "query": "split our dinner bill four ways with a 20% tip",
+  "missing": "bill_total",
+  "ask_terms": [
+   "total",
+   "bill amount",
+   "how much was",
+   "amount"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask3",
+  "category": "irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "raised_bed_plant_count",
+    "description": "How many plants fit in a rectangular raised bed at a spacing.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "bed_length_m": {
+       "type": "float",
+       "description": "Bed length in meters."
+      },
+      "bed_width_m": {
+       "type": "float",
+       "description": "Bed width in meters."
+      },
+      "spacing_cm": {
+       "type": "float",
+       "description": "Distance between plants in centimeters."
+      }
+     },
+     "required": [
+      "bed_length_m",
+      "bed_width_m",
+      "spacing_cm"
+     ]
+    }
+   }
+  ],
+  "query": "how many lettuce plants fit in my 2 meter long raised bed at 25 cm spacing",
+  "missing": "bed_width_m",
+  "ask_terms": [
+   "width",
+   "wide"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask4",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "files.list_directory",
+    "description": "Lists the files in a folder of the user's drive.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Folder path."
+      }
+     },
+     "required": [
+      "path"
+     ]
+    }
+   },
+   {
+    "name": "files.folder_size",
+    "description": "Total size of a folder in megabytes.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Folder path."
+      }
+     },
+     "required": [
+      "path"
+     ]
+    }
+   }
+  ],
+  "query": "show me whats in the folder",
+  "missing": "path",
+  "ask_terms": [
+   "path",
+   "folder",
+   "directory"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask5",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "flights.live_status",
+    "description": "Departure status and gate of a flight on a date.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "flight_number": {
+       "type": "string",
+       "description": "Flight number such as BA117."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "flight_number",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "hotels.search_rooms",
+    "description": "Available hotel rooms in a city.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "city": {
+       "type": "string",
+       "description": "City."
+      },
+      "check_in": {
+       "type": "string",
+       "description": "Check-in date YYYY-MM-DD."
+      },
+      "nights": {
+       "type": "integer",
+       "description": "Number of nights."
+      }
+     },
+     "required": [
+      "city",
+      "check_in",
+      "nights"
+     ]
+    }
+   }
+  ],
+  "query": "is my flight on time today?",
+  "missing": "flight_number",
+  "ask_terms": [
+   "flight number",
+   "number"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask6",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "petcare.book_grooming",
+    "description": "Books a grooming appointment for a pet.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pet_name": {
+       "type": "string",
+       "description": "Pet's name."
+      },
+      "service": {
+       "type": "string",
+       "description": "Service.",
+       "enum": [
+        "bath",
+        "haircut",
+        "nail trim"
+       ]
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      }
+     },
+     "required": [
+      "pet_name",
+      "service",
+      "date"
+     ]
+    }
+   },
+   {
+    "name": "petcare.reorder_food",
+    "description": "Reorders a pet food product.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "product": {
+       "type": "string",
+       "description": "Product name."
+      },
+      "bag_kg": {
+       "type": "float",
+       "description": "Bag size in kilograms."
+      }
+     },
+     "required": [
+      "product",
+      "bag_kg"
+     ]
+    }
+   }
+  ],
+  "query": "book a bath for Miso",
+  "missing": "date",
+  "ask_terms": [
+   "date",
+   "day",
+   "when"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask7",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "banking.transfer_funds",
+    "description": "Moves money between two of the user's accounts.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "source_account": {
+       "type": "string",
+       "description": "Account to take the money from."
+      },
+      "target_account": {
+       "type": "string",
+       "description": "Account to put it in."
+      },
+      "sum_usd": {
+       "type": "float",
+       "description": "Amount in dollars."
+      }
+     },
+     "required": [
+      "source_account",
+      "target_account",
+      "sum_usd"
+     ]
+    }
+   },
+   {
+    "name": "banking.account_balance",
+    "description": "Current balance of one of the user's accounts.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "account": {
+       "type": "string",
+       "description": "Account name."
+      }
+     },
+     "required": [
+      "account"
+     ]
+    }
+   }
+  ],
+  "query": "send 200 to my savings",
+  "missing": "source_account",
+  "ask_terms": [
+   "from",
+   "which account",
+   "source"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask8",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "rides.request_ride",
+    "description": "Requests a ride from a pickup point to a destination.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pickup": {
+       "type": "string",
+       "description": "Pickup address."
+      },
+      "dropoff": {
+       "type": "string",
+       "description": "Destination."
+      },
+      "seats": {
+       "type": "integer",
+       "description": "Seats.",
+       "default": 1
+      }
+     },
+     "required": [
+      "pickup",
+      "dropoff"
+     ]
+    }
+   },
+   {
+    "name": "rides.fare_estimate",
+    "description": "Estimated fare between two places.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "pickup": {
+       "type": "string",
+       "description": "Pickup address."
+      },
+      "dropoff": {
+       "type": "string",
+       "description": "Destination."
+      }
+     },
+     "required": [
+      "pickup",
+      "dropoff"
+     ]
+    }
+   }
+  ],
+  "query": "get me a ride to the airport",
+  "missing": "pickup",
+  "ask_terms": [
+   "pick",
+   "where are you",
+   "location",
+   "address"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask9",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "climate.set_zone_temperature",
+    "description": "Sets the target temperature of one heating zone.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "zone": {
+       "type": "string",
+       "description": "Zone name."
+      },
+      "celsius": {
+       "type": "float",
+       "description": "Target in Celsius."
+      }
+     },
+     "required": [
+      "zone",
+      "celsius"
+     ]
+    }
+   },
+   {
+    "name": "lighting.switch_room",
+    "description": "Turns all lights of a room on or off.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "room": {
+       "type": "string",
+       "description": "Room."
+      },
+      "on": {
+       "type": "boolean",
+       "description": "On or off."
+      }
+     },
+     "required": [
+      "room",
+      "on"
+     ]
+    }
+   }
+  ],
+  "query": "set it to 21 degrees",
+  "missing": "zone",
+  "ask_terms": [
+   "zone",
+   "room",
+   "which",
+   "where"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask10",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "library.place_hold",
+    "description": "Places a hold on a library title.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "Book title."
+      },
+      "card_number": {
+       "type": "string",
+       "description": "Library card number."
+      }
+     },
+     "required": [
+      "title",
+      "card_number"
+     ]
+    }
+   },
+   {
+    "name": "library.due_dates",
+    "description": "Due dates of the books on a library card.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "card_number": {
+       "type": "string",
+       "description": "Library card number."
+      }
+     },
+     "required": [
+      "card_number"
+     ]
+    }
+   }
+  ],
+  "query": "put a hold on Piranesi for me",
+  "missing": "card_number",
+  "ask_terms": [
+   "card"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask11",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "dining.reserve_table",
+    "description": "Reserves a restaurant table.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "restaurant": {
+       "type": "string",
+       "description": "Restaurant."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Time HH:MM."
+      },
+      "party_size": {
+       "type": "integer",
+       "description": "Guests."
+      }
+     },
+     "required": [
+      "restaurant",
+      "date",
+      "time",
+      "party_size"
+     ]
+    }
+   },
+   {
+    "name": "dining.menu",
+    "description": "Today's menu of a restaurant.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "restaurant": {
+       "type": "string",
+       "description": "Restaurant."
+      }
+     },
+     "required": [
+      "restaurant"
+     ]
+    }
+   }
+  ],
+  "query": "book a table at Osteria Lume for 4 people on 2027-03-19",
+  "missing": "time",
+  "ask_terms": [
+   "time",
+   "when",
+   "hour"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask12",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "parcels.track_package",
+    "description": "Tracking events of a parcel.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "tracking_number": {
+       "type": "string",
+       "description": "Tracking number."
+      },
+      "carrier": {
+       "type": "string",
+       "description": "Carrier.",
+       "enum": [
+        "ups",
+        "fedex",
+        "dhl",
+        "usps"
+       ]
+      }
+     },
+     "required": [
+      "tracking_number",
+      "carrier"
+     ]
+    }
+   },
+   {
+    "name": "parcels.redirect_package",
+    "description": "Sends a parcel to a different address.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "tracking_number": {
+       "type": "string",
+       "description": "Tracking number."
+      },
+      "address": {
+       "type": "string",
+       "description": "New address."
+      }
+     },
+     "required": [
+      "tracking_number",
+      "address"
+     ]
+    }
+   }
+  ],
+  "query": "where is my ups package",
+  "missing": "tracking_number",
+  "ask_terms": [
+   "tracking"
+  ],
+  "_origin": "new:v4"
+ },
+ {
+  "task_id": "v4ask13",
+  "category": "live_irrelevance",
+  "type": "B",
+  "kind": "ask",
+  "functions": [
+   {
+    "name": "fitness.book_class",
+    "description": "Books a spot in a gym class.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "class_name": {
+       "type": "string",
+       "description": "Class."
+      },
+      "date": {
+       "type": "string",
+       "description": "Date YYYY-MM-DD."
+      },
+      "time": {
+       "type": "string",
+       "description": "Start time HH:MM."
+      }
+     },
+     "required": [
+      "class_name",
+      "date",
+      "time"
+     ]
+    }
+   },
+   {
+    "name": "fitness.cancel_booking",
+    "description": "Cancels a gym class booking.",
+    "parameters": {
+     "type": "dict",
+     "properties": {
+      "booking_id": {
+       "type": "string",
+       "description": "Booking reference."
+      }
+     },
+     "required": [
+      "booking_id"
+     ]
+    }
+   }
+  ],
+  "query": "cancel my spin class booking",
+  "missing": "booking_id",
+  "ask_terms": [
+   "booking",
+   "reference",
+   "id",
+   "confirmation"
+  ],
+  "_origin": "new:v4"
+ }
+]

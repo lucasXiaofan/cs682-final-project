@@ -42,7 +42,8 @@ def compress_thought(text):
     return r["content"].strip()
 
 
-def rows_for(acc):
+def rows_for(acc, filler=True):
+    """filler=False (v4): a step without a thought gets no thought (no stock sentence) -- the pilot's filler taught skipping."""
     msgs = acc["conversation"]
     call = [{"role": m["role"], "content": m["content"]} for m in msgs]
     think = []
@@ -50,7 +51,7 @@ def rows_for(acc):
         mm = {"role": m["role"], "content": m["content"]}
         if m["role"] == "assistant":
             th = (m.get("reasoning_short") or m.get("reasoning") or "").strip()
-            mm["reasoning"] = th if th else "The request is clear; I answer directly."
+            if th or filler: mm["reasoning"] = th if th else "The request is clear; I answer directly."
         think.append(mm)
     base = {"id": acc["id"], "type": acc["type"], "category": acc["category"]}
     return ({**base, "variant": "call", "messages": call, "text": render(call, False)},

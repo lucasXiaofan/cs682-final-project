@@ -14,12 +14,20 @@ Output: data/train/pilot_200_v2/{accepted,attempts,costs}.jsonl, status.json, sf
 import argparse, collections, json, sys, threading, time, traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from .common import COST, COST_BY_MODEL, FALLBACK_MODEL, OUT, TEACHER_MODEL, append_jsonl, read_jsonl
+from .common import COST, COST_BY_MODEL, FALLBACK_MODEL, OUT, STUDENT_MODEL, TEACHER_MODEL, append_jsonl, read_jsonl
 
-from .sets import OUT_DIR as DIR, TASK_DIR, tasks as _tasks
+from .sets import NAME as SET, OUT_DIR as DIR, TASK_DIR, tasks as _tasks
 SCHEDULE = [(TEACHER_MODEL, 0.6), (TEACHER_MODEL, 0.9), (TEACHER_MODEL, 1.0),
-            (FALLBACK_MODEL, 0.6), (FALLBACK_MODEL, 0.9), (FALLBACK_MODEL, 1.0)]
-SHORT = {TEACHER_MODEL: "deepseek", FALLBACK_MODEL: "kimi"}
+            (FALLBACK_MODEL, 0.6)]   # Kimi: one try only (cost, 2026-11-28)
+SHORT = {TEACHER_MODEL: "deepseek", FALLBACK_MODEL: "kimi", STUDENT_MODEL: "student"}
+# v4: the student (local bnb base, thinking on) first: 3 samples at T 0.7 (memory: 1, the base solves ~10% of memory items),
+# stop at the first that passes; then the teachers as before. Needs src/llm/mac_server.py on STUDENT_URL.
+STUDENT_TRIES = {"A": 3, "B": 3, "C": 3, "D": 1}
+
+
+def schedule(j):
+    if SET != "v4": return SCHEDULE
+    return [(STUDENT_MODEL, 0.7)] * STUDENT_TRIES[j["type"]] + SCHEDULE
 _lock = threading.Lock()
 
 
@@ -48,7 +56,7 @@ def jobs():
 
 
 def run_one(j, force_kimi=False):
-    sched = [s for s in SCHEDULE if s[0] == FALLBACK_MODEL] if force_kimi else SCHEDULE
+    sched = [s for s in SCHEDULE if s[0] == FALLBACK_MODEL] if force_kimi else schedule(j)
     last = ""
     for k, (model, temp) in enumerate(sched):
         t0 = time.time()
@@ -63,7 +71,7 @@ def run_one(j, force_kimi=False):
             rec = {"id": j["id"], "slot": j["slot"], "type": j["type"], "category": j["category"], "attempt": k,
                    "teacher": SHORT[model], "teacher_model": model, "temp": temp, "task": j["task"], "conversation": conv}
             append_jsonl(DIR / "accepted.jsonl", rec)
-            return "deepseek" if model == TEACHER_MODEL else "kimi"
+            return SHORT[model]
         last = v["why"]
     return "hard_unsolved"
 
@@ -71,7 +79,9 @@ def run_one(j, force_kimi=False):
 def cmd_run(a):
     import json as _j
     val = _j.load(open(TASK_DIR / "validation.json"))
-    if not val.get("ok"): sys.exit("validate_tasks has not passed; run `python -m src.traingen.validate_tasks` first")
+    partial = SET == "v4" and not val.get("errors") and not val.get("leaks")   # v4: reused tasks may run before the new ones exist
+    if not val.get("ok") and not partial: sys.exit("validate_tasks has not passed; run `python -m src.traingen.validate_tasks` first")
+    if not val.get("ok"): print(f"[v4] counts not complete yet ({val.get('bad_counts')}); running the tasks that exist", file=sys.stderr)
     DIR.mkdir(parents=True, exist_ok=True)
     done = {r["id"] for r in read_jsonl(DIR / "accepted.jsonl")}
     J = [j for j in jobs() if j["id"] not in done]
@@ -98,7 +108,7 @@ def cmd_status(_):
     ids = {j["id"]: j for j in jobs()}
     got = {r["id"] for r in acc}
     tried = {x["task_id"] for x in att}
-    hard = sorted(i for i in tried - got if sum(1 for x in att if x["task_id"] == i) >= len(SCHEDULE))
+    hard = sorted(i for i in tried - got if i in ids and sum(1 for x in att if x["task_id"] == i) >= len(schedule(ids[i])))
     st = {"tasks": len(ids), "accepted": len(got), "by_teacher": dict(collections.Counter(r["teacher"] for r in acc)),
           "by_type": dict(collections.Counter(r["type"] for r in acc)),
           "hard_unsolved": {i: [x["why"][:200] for x in att if x["task_id"] == i][-2:] for i in hard},
@@ -113,11 +123,15 @@ def cmd_render(_):
     acc = read_jsonl(DIR / "accepted.jsonl")
     order = {j["id"]: i for i, j in enumerate(jobs())}
     acc = sorted({a["id"]: a for a in acc}.values(), key=lambda a: order.get(a["id"], 10 ** 6))
+    v4 = SET == "v4"   # v4: thoughts kept as generated (no compression, no filler); rows say where the thought came from
     def prep(a):
         for m in a["conversation"]:
-            if m["role"] == "assistant" and m.get("reasoning"): m["reasoning_short"] = compress_thought(m["reasoning"])
-        c, t = rows_for(a)
-        c["teacher"] = t["teacher"] = a["teacher"]
+            if m["role"] == "assistant" and m.get("reasoning") and not v4: m["reasoning_short"] = compress_thought(m["reasoning"])
+        c, t = rows_for(a, filler=not v4)
+        for r in (c, t):
+            r["teacher"] = a["teacher"]
+            if v4: r.update(origin=a["task"].get("_origin", "reused"), slot=a["slot"], kind=a["task"].get("kind"),
+                            thought_source="student" if a["teacher"] == "student" else "teacher")
         return c, t
     with ThreadPoolExecutor(16) as ex: pairs = list(ex.map(prep, acc))
     for name, k in (("sft_call.jsonl", 0), ("sft_think.jsonl", 1)):

@@ -1,21 +1,31 @@
-# data/: every dataset in one place
+# data/
 
-```
-data/
-  bfcl_v4/                      # BFCL V4 (copied from the bfcl-eval package; the official harness reads its own identical copy)
-    BFCL_v4_<category>.json       QUESTIONS (what the model sees): simple_python, multiple, parallel, parallel_multiple,
-                                  irrelevance, multi_turn_base, memory, live_* (6 live single-turn categories)
-    possible_answer/              GROUND TRUTH (what counts as correct), same file names; irrelevance has none (correct = no call)
-    memory_prereq_conversation/   past sessions replayed to fill the memory before memory questions (one file per scenario)
-    multi_turn_func_doc/          tool/API definitions: file system, Twitter, ... and memory_kv / memory_vector / memory_rec_sum
-  bfcl_v3_single_turn/          # V3 Python single-turn files + answers; what the Kaggle baseline ran on; has dataset-metadata.json
-  kaggle_test_candidates/       # public Kaggle `langzhelu/cs682-bfcl-v4-test-candidates`: build.py -> out/ (fixed multi-turn 100 +
-                                  memory 155 test, 1,868 single-turn candidates, 1,623 live training-seed items); README.md = Kaggle description
-  eval_sets/                    # our fixed evaluation id lists, e.g. eval_ids_single_turn_500.json
-  kaggle_dataset/               # what we publish on Kaggle (public `langzhelu/cs682-bfcl-v3-v4`): build.py -> cs682_bfcl_v3_v4.json
-                                  = V3 single-turn (5 categories) + V4 multi_turn_base + memory, with answers, prereq sessions, tool docs
-```
-All files are JSON-lines (one case per line). A case's `id` links the question file to its ground-truth file.
+## Start here: the latest versions
+
+| what | CSV (one row per item, easy to scan) | JSON (full details) | README |
+|---|---|---|---|
+| **eval set** (labelled BFCL pool) | `eval/eval_set_v0.csv` | `eval/eval_set_v0.json` → `items[id]` | [eval/README.md](eval/README.md) |
+| **dev set** (frozen 2026-11-28, 755 episodes) | `eval/dev_v0.csv` | `eval/dev_v0.json` (manifest: ids, capability, family, rule) | [eval/README.md](eval/README.md) |
+| **train set** (training tasks + base/teacher results) | `train/train_set_v0.csv` | `train/train_set_v0.json` → `items[train_id]` | [train/README_train_set.md](train/README_train_set.md) |
+
+- The two are linked by ids:
+  - `train_twin_ids` in the eval CSV are keys of `train/train_set_v0.json` `items`;
+  - `twin_of` in the train CSV is an `id` of `eval/eval_set_v0.json` `items`.
+- Both are drafts that only grow: the rows in them stay, and new labelling and twin runs add rows.
+
+## Folder status
+
+| folder | status | what |
+|---|---|---|
+| `eval/` | **latest** | eval set v0; `runs/` = id lists of the teacher runs |
+| `train/train_set_v0.*`, `train/twins_v0/` | **latest** | train set v0 and the twin tasks + every attempt behind it |
+| `train/train_200_v4/`, `train/tasks_v4/`, `train/composition_v4.json` | **latest**, input | the v4 student-first 200 rows (also listed in train_set_v0) |
+| `train/placebo_200/` | **latest**, control | 200 rows unrelated to tool calling, for the placebo adapter |
+| `train/pilot_200_v2/` | baseline | the pilot adapter's training data, kept to re-run the pilot ([06](../docs/methodology/06_training_data_from_failures.md)) |
+| `bfcl_v4/` | source | BFCL V4 questions + ground truth (copy of the bfcl-eval package data) |
+| `kaggle_test_candidates/` | source | the public Kaggle candidate pool the eval set is labelled from (`build.py` → `out/`) |
+| `eval_sets/` | input | id lists the Kaggle notebooks run: `label_think_*.json` (labelling runs), `eval_ids_v4_1003_w70.json` (the 70/30 set the pilot was scored on) |
+| `archive/` | superseded | V3 data, the old Kaggle dataset, pilot v1, the v3 800 rows, tasks v2/v3, old id lists. Kept for the old reports; code that still reads them finds them there |
 
 ## Where the ground truth is and how each category is graded
 | Category | Question file | Ground truth (`possible_answer/`) | How the model is graded |

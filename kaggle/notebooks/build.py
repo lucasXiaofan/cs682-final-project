@@ -80,6 +80,7 @@ code("""
 MODEL_ID = "auto"       # "auto": the attached base model (langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit), else unsloth/... from Hugging Face
 ADAPTER = "auto"        # "auto": the LoRA adapter attached under /kaggle/input (none attached -> base model); None: force base; or a path
 THINKING = False        # True: Gemma thinking on, the thought channel is stripped before BFCL scores the answer
+TEST_FILE = "eval_ids_v4_1003_w70.json"   # test-id file: a path, or a file name searched under /kaggle/input
 RUN_NAME = ""           # free label stored in summary.json (default: adapter folder name or "base")
 SMOKE = 0               # >0: only this many items per category (memory: one small scenario), for a quick pipeline check
 MAX_NEW_TOKENS = 2048 if THINKING else 1024
@@ -107,8 +108,8 @@ md("## 2. Test ids and the model to evaluate"),
 code("""
 import glob, json, os, pathlib
 W = "/kaggle/working"
-TEST = json.load(open(sorted(glob.glob("/kaggle/input/**/eval_ids_v4_1003_w70.json", recursive=True))[0]))
-LABEL = {x["bfcl_id"]: x["label"] for v in TEST["ids"].values() for x in v}
+TEST = json.load(open(TEST_FILE if os.path.isfile(TEST_FILE) else sorted(glob.glob(f"/kaggle/input/**/{TEST_FILE}", recursive=True))[0]))
+LABEL = {x["bfcl_id"]: x.get("label", "unknown") for v in TEST["ids"].values() for x in v}
 PLAN = {c: [x["bfcl_id"] for x in v] for c, v in TEST["ids"].items()}
 if SMOKE:
     PLAN = {c: ([i for i in v if "notetaker" in i] if c == "memory_kv" else v)[:SMOKE] for c, v in PLAN.items()}
@@ -202,10 +203,23 @@ summ = {"run": RUN_NAME, "model": MODEL_ID, "adapter": ADAPTER, "thinking": THIN
         "accuracy_on_base_right": acc([c for c in cases if c["base_label"] == "right"]),
         "per_category": {cat: {"n": len(xs), "generated": sum(c["generated"] for c in xs), "accuracy": acc(xs)}
                          for cat in PLAN for xs in [[c for c in cases if c["category"] == cat]]},
+        "fix_rate": acc([c for c in cases if c["base_label"] == "wrong"]),            # base-wrong items now right
+        "break_rate": round(1 - acc([c for c in cases if c["base_label"] == "right"]), 4) if any(c["base_label"] == "right" for c in cases) else None,
         "mode": "BFCL prompt mode, greedy", "max_new_tokens": MAX_NEW_TOKENS, "bfcl_eval": BFCL_VERSION, "timing": timing}
+# natural accuracy: the 70/30 set oversamples base-wrong items; reweight each (category, label) stratum to its BFCL V4 share
+WTS = TEST.get("weights")
+if WTS:
+    nat, wsum = 0.0, 0.0
+    for cat, wl in WTS.items():
+        for lab, w in wl.items():
+            xs = [c for c in cases if c["category"] == cat and c["base_label"] == lab]
+            if xs and w > 0: nat += w * acc(xs); wsum += w
+    summ["natural_accuracy"] = round(nat / wsum, 4) if wsum else None
+    summ["headline"] = "natural_accuracy (reweighted); 'accuracy' is the unweighted 70/30 test-set score"
 json.dump(summ, open(f"{W}/summary.json", "w"), indent=1)
 with open(f"{W}/per_case.jsonl", "w") as f:
     for c in cases: f.write(json.dumps(c) + "\\n")
+if summ.get("natural_accuracy") is not None: print(f"{RUN_NAME}: NATURAL accuracy {summ['natural_accuracy']:.1%} (headline) | fix rate {summ['fix_rate']:.1%} | break rate {summ['break_rate']:.1%}")
 print(f"{RUN_NAME}: accuracy {summ['accuracy']:.1%} on {summ['items']} items ({summ['generated']} generated) | "
       f"base-wrong items {summ['accuracy_on_base_wrong']:.1%} | base-right items {summ['accuracy_on_base_right']:.1%}")
 for cat, s in summ["per_category"].items(): print(f"  {cat:24s} n={s['n']:4d}  acc={s['accuracy']:.1%}")
@@ -216,33 +230,35 @@ for cat, s in summ["per_category"].items(): print(f"  {cat:24s} n={s['n']:4d}  a
 TRAIN = [
 md("""
 # CS682 train: QLoRA Gemma 4 E2B on BFCL-style trajectories → public Kaggle Model
-**Base:** `unsloth/gemma-4-E2B-it-unsloth-bnb-4bit` (4-bit), LoRA on attention + MLP, loss on model turns only.
-**Data:** pick it with `DATA`; the matching dataset is already attached (each has `sft_call.jsonl` / `sft_think.jsonl`):
-- `DATA="pilot200v2"`: [`langzhelu/cs682-train-pilot-200-v2`](https://www.kaggle.com/datasets/langzhelu/cs682-train-pilot-200-v2), 200 rows
-- `DATA="train1000"`: [`langzhelu/cs682-train-1000`](https://www.kaggle.com/datasets/langzhelu/cs682-train-1000), all 1,000 rows (the 200 + 800 new, no overlap)
-- `DATA="train800v3"`: [`langzhelu/cs682-train-800-v3`](https://www.kaggle.com/datasets/langzhelu/cs682-train-800-v3), only the 800 new rows
-- `VARIANT="call"`: answers only, trains the model with thinking **off**
-- `VARIANT="think"`: teacher reasoning in Gemma's thought channel, trains with thinking **on**
+**Base:** `unsloth/gemma-4-E2B-it-unsloth-bnb-4bit` (4-bit), LoRA r16 on attention + MLP, loss on model turns only. One notebook, every run:
 
-Fits one T4 in 4-bit: the longest row is 7.9k tokens, `MAX_LEN=8192` keeps every row (longer rows are dropped, never cut).
+| `TRAIN_SIZE` | rows | data |
+|---|---|---|
+| `200` | 200 | [`langzhelu/cs682-train-200-v4`](https://www.kaggle.com/datasets/langzhelu/cs682-train-200-v4) |
+| `500` | 500 | the 200 + the 300 rows of the 800 set marked `in500` (nested: 200 ⊂ 500 ⊂ 1000) |
+| `1000` | 1,000 | [`langzhelu/cs682-train-200-v4`](https://www.kaggle.com/datasets/langzhelu/cs682-train-200-v4) + [`langzhelu/cs682-train-800-v4`](https://www.kaggle.com/datasets/langzhelu/cs682-train-800-v4) |
 
-**How to use** (Kaggle UI): *Copy & Edit* (the copy keeps the attached inputs: the three training datasets, the offline packages
-`langzhelu/cs682-offline-packages`, the base model `langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit`) → Settings: **GPU T4 x2**,
-Internet can stay **off** → set the parameters → **Save Version → Save & Run All**.
+All three have the same mix (70% rows aimed at the base model's failures, 30% anchor rows for skills it already has; 800 = 4x 200 per cell).
+- `VARIANT="think"`: teacher reasoning in Gemma's thought channel → evaluate with `THINKING=True`
+- `VARIANT="call"`: answers only → evaluate with `THINKING=False`
+- `SEED`: 3407 is the default; one repeat with `SEED=1` measures seed variance
+- `PLACEBO=True`: train on [`langzhelu/cs682-train-placebo-200`](https://www.kaggle.com/datasets/langzhelu/cs682-train-placebo-200) (200 general-chat rows, no tool use) instead: the noise-floor control
 
-**Output:** the adapter in `/kaggle/working/adapter/`. **Publish it** as a public Kaggle Model variation
-`<you>/cs682-gemma4-e2b-distill/transformers/<VARIATION>` with the small CPU notebook *cs682-publish-adapter*
-(Add Input → this notebook's output; it needs Internet, which CPU sessions get right away). If you run this notebook with
-Internet **on** and a `KAGGLE_API_TOKEN` secret, it publishes by itself. Evaluate with *cs682-eval-bfcl-w70*.
+**How to use** (Kaggle UI): *Copy & Edit* (keeps the inputs: the three datasets above, `langzhelu/cs682-offline-packages`,
+the model `langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit`) → Settings: **GPU T4 x2**, Internet **off** → set the parameters → **Save Version → Save & Run All**.
+Time on one T4: 200 rows ≈ 35 min, 500 ≈ 1.5 h, 1,000 ≈ 3 h.
 
-**Naming:** `VARIATION = <data>-<variant>-<method>-r<rank>-ep<epochs>[-<tag>]`, e.g. `pilot200v2-think-qlora-r16-ep2`.
-Use `TAG` for anything else you change (`lr2e-4`, `abd`, `seed2`, ...), so every run gets a unique, self-describing name.
+**Output:** the adapter in `/kaggle/working/adapter/`; publish it with the CPU notebook *cs682-publish-adapter* (or here with Internet on +
+a `KAGGLE_API_TOKEN` secret) as `<you>/cs682-gemma4-e2b-distill/transformers/<VARIATION>`; evaluate with *cs682-eval-bfcl-w70*.
+
+**Naming:** `VARIATION = train<TRAIN_SIZE>v4-<VARIANT>-qlora-r<rank>-ep<epochs>[-s<SEED>][-<TAG>]`, placebo: `placebo200-<VARIANT>-...`.
 """),
 code("""
 # ---- parameters ----
-DATA = "pilot200v2"     # "pilot200v2" (200 rows) | "train1000" (all 1,000) | "train800v3" (the 800 new only); also the model-name tag
-VARIANT = "call"        # "call" (thinking off) or "think" (thought channel on every model turn)
-TYPES = "ABCD"          # task types to keep: A call, B abstain, C multi-turn, D memory
+TRAIN_SIZE = 200        # 200 | 500 | 1000  (nested subsets with the same mix)
+VARIANT = "think"       # "think" (thought channel, evaluate with thinking on) | "call" (answers only, evaluate with thinking off)
+SEED = 3407             # 3407 = default; use another value (e.g. 1) for the seed-variance repeat
+PLACEBO = False         # True: 200 general-chat rows instead (noise-floor control); TRAIN_SIZE is ignored
 MAX_LEN = 8192
 EPOCHS, LR, RANK = 2, 1e-4, 16
 TAG = ""                # optional suffix for anything else you changed, e.g. "lr2e-4"
@@ -252,7 +268,10 @@ MODEL_ID = "auto"       # "auto": the attached base model, else unsloth/gemma-4-
 MODEL_OWNER = None      # None = your own Kaggle account
 MODEL_SLUG = "cs682-gemma4-e2b-distill"
 
-VARIATION = f"{DATA}-{VARIANT}-qlora-r{RANK}-ep{EPOCHS:g}" + (f"-{TYPES.lower()}" if TYPES != "ABCD" else "") + (f"-{TAG}" if TAG else "")
+assert TRAIN_SIZE in (200, 500, 1000) and VARIANT in ("think", "call")
+DATA = "placebo200" if PLACEBO else f"train{TRAIN_SIZE}v4"
+TYPES = "P" if PLACEBO else "ABCD"
+VARIATION = f"{DATA}-{VARIANT}-qlora-r{RANK}-ep{EPOCHS:g}" + (f"-s{SEED}" if SEED != 3407 else "") + (f"-{TAG}" if TAG else "")
 print("variation:", VARIATION)
 """),
 code(SETUP),
@@ -260,12 +279,24 @@ writefile("/kaggle/working/sft_qlora.py", read("src/train/sft_qlora.py")),
 code("""
 import glob, subprocess
 import json
-DATASETS = {"pilot200v2": ("cs682-train-pilot-200-v2", 200), "train1000": ("cs682-train-1000", 1000), "train800v3": ("cs682-train-800-v3", 800)}
-slug, n_expected = DATASETS[DATA]
-found = sorted(glob.glob(f"/kaggle/input/**/{slug}/**/sft_{VARIANT}.jsonl", recursive=True))
-assert len(found) == 1, f"DATA={DATA!r} needs the dataset langzhelu/{slug} attached (Add Input); found {found}"
-rows = [json.loads(l) for l in open(found[0]) if l.strip()]
+import random
+def load(slug):
+    found = sorted(glob.glob(f"/kaggle/input/**/{slug}/**/sft_{VARIANT}.jsonl", recursive=True))
+    assert len(found) == 1, f"needs the dataset langzhelu/{slug} attached (Add Input); found {found}"
+    print("reading", found[0]); return [json.loads(l) for l in open(found[0]) if l.strip()]
+if PLACEBO:
+    rows = load("cs682-train-placebo-200")
+else:
+    rows = load("cs682-train-200-v4")
+    if TRAIN_SIZE > 200:
+        more = load("cs682-train-800-v4")
+        rows += [r for r in more if r["in500"]] if TRAIN_SIZE == 500 else more
+n_expected = 200 if PLACEBO else TRAIN_SIZE
 assert len(rows) == n_expected and len({r["id"] for r in rows}) == len(rows), (len(rows), n_expected)
+random.Random(SEED).shuffle(rows)
+print("rows by origin:", {o: sum(r.get("origin", "") == o for r in rows) for o in sorted({r.get("origin", "") for r in rows})},
+      "| by role:", {o: sum(r.get("role", "") == o for r in rows) for o in sorted({r.get("role", "") for r in rows})})
+found = [DATA]
 DATA_FILE = "/kaggle/working/train_rows.jsonl"
 with open(DATA_FILE, "w") as f:
     for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\\n")
@@ -274,7 +305,7 @@ print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdou
 """),
 code("""
 !python /kaggle/working/sft_qlora.py --data {DATA_FILE} --out /kaggle/working/adapter --max-len {MAX_LEN} --types {TYPES} \\
-    --epochs {EPOCHS} --lr {LR} --rank {RANK} --pilot-steps {PILOT_STEPS} --model {MODEL_ID}
+    --epochs {EPOCHS} --lr {LR} --rank {RANK} --pilot-steps {PILOT_STEPS} --model {MODEL_ID} --seed {SEED}
 """),
 code("""
 import json, os
@@ -355,7 +386,65 @@ print(r.stdout[-3000:], r.stderr[-3000:])
 """),
 ]
 
+# ------------------------------------------------------------------------------------------- base-model eval, think vs not
+# Same code as EVAL, but pinned to the bnb-4bit base model (no adapter), one notebook per thinking mode (both together do
+# not fit in one 12 h Kaggle session). Answers: what does the *bnb* base score on the 1,003 test items with / without thinking
+# (the test set's 70/30 labels came from a different, QAT, base run).
+BASE_PATH = "/kaggle/input/gemma-4-e2b-it-unsloth-bnb-4bit/transformers/default/1"
+def base_eval(thinking, test_file="eval_ids_v4_1003_w70.json", run_name=None):
+    mode = "think" if thinking else "nothink"
+    run_name = run_name or f"base-bnb-{mode}"
+    cells = [dict(c) for c in EVAL]
+    cells[0] = md(f"""
+# CS682 baseline: bnb-4bit Gemma 4 E2B base model, thinking **{"ON" if thinking else "OFF"}**, frozen BFCL V4 test set (1,003 items)
+Model: `FastModel.from_pretrained("{BASE_PATH}", load_in_4bit=True)`, **no adapter**, greedy (`do_sample=False`),
+BFCL prompt mode, official `bfcl-eval` scoring. Twin notebook: `cs682-eval-base-{"nothink" if thinking else "think"}`.
+Inputs: `langzhelu/cs682-bfcl-v4-test-w70-1003`, `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`. GPU T4 x2, Internet off.
+Output: `summary.json` (`run` = `base-bnb-{mode}`), `per_case.jsonl`, `bfcl/`, `logs/` (server logs show `thought_chars` per call,
+so you can check that thinking is really {"on" if thinking else "off"}).
+""")
+    cells[1] = code(f"""
+# ---- parameters (pinned: base model, no adapter) ----
+MODEL_ID = "{BASE_PATH}"
+import glob, os
+if not os.path.isdir(MODEL_ID):   # Kaggle sometimes mounts models under /kaggle/input/models/<owner>/...
+    hits = sorted(glob.glob("/kaggle/input/**/gemma-4-e2b-it-unsloth-bnb-4bit/transformers/default/1", recursive=True))
+    MODEL_ID = hits[0] if hits else "auto"
+ADAPTER = None          # base model only
+assert not glob.glob("/kaggle/input/**/adapter_config.json", recursive=True), "an adapter is attached; this notebook is base-only"
+THINKING = {thinking}
+TEST_FILE = "{test_file}"
+RUN_NAME = "{run_name}"
+SMOKE = 0
+MAX_NEW_TOKENS = 2048 if THINKING else 1024
+MAX_SEQ_LEN = 32768
+TIME_BUDGET_H = 10.5    # generation stops after this; unfinished items count as wrong
+BFCL_VERSION = "2026.3.23"
+print("model:", MODEL_ID, "| thinking:", THINKING)
+""")
+    return cells
+
+
+# ------------------------------------------------------------------- thinking-on labels for new test-set candidates
+# base_eval(True) on an id list written into the notebook itself (no dataset upload). Lists: src/scripts/make_label_ids.py.
+def label_think(pool):
+    ids = (ROOT / f"data/eval_sets/label_think_{pool}.json").read_text()
+    n = sum(map(len, json.loads(ids)["ids"].values()))
+    cells = base_eval(True, test_file="/kaggle/working/label_ids.json", run_name=f"label-bnb-think-{pool}")
+    cells[0] = md(f"""
+# CS682 labelling: bnb-4bit Gemma 4 E2B base, thinking **ON**, greedy, {n} BFCL V4 `{pool}` items not yet labelled
+Same code and settings as `cs682-eval-base-think` (2026-11-27). Its `per_case.jsonl` gives the thinking-on label
+(right / wrong) for each item; the new test set is built from these labels (`docs/2026-11-28_bnb_relabel_test_and_train_v4_plan.md`).
+Inputs: `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`. GPU T4 x2, Internet off.
+""")
+    return cells[:2] + [writefile("/kaggle/working/label_ids.json", ids)] + cells[2:]
+
+
 if __name__ == "__main__":
+    for pool in ("candidates", "seeds"):
+        if (ROOT / f"data/eval_sets/label_think_{pool}.json").exists(): save(f"cs682_label_think_{pool}.ipynb", label_think(pool))
+    save("cs682_eval_base_nothink.ipynb", base_eval(False))
+    save("cs682_eval_base_think.ipynb", base_eval(True))
     save("cs682_eval_bfcl_w70.ipynb", EVAL)
     save("cs682_train_qlora.ipynb", TRAIN)
     save("cs682_publish_adapter.ipynb", PUBLISH_NB)

@@ -7,7 +7,7 @@ import collections, html, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 D = ROOT / "data/train/pilot_200_v2"
-TV = ROOT / "data/train/tasks_v2"
+TV = ROOT / "data/archive/train/tasks_v2"
 TYPE_NAME = {"A": "Call is the answer", "B": "No call (abstain)", "C": "Multi-turn, executed", "D": "Memory"}
 CATS = {"A": ["simple_python", "multiple", "parallel", "parallel_multiple", "live_simple", "live_multiple", "live_parallel", "live_parallel_multiple"],
         "B": ["irrelevance", "live_irrelevance"], "C": ["multi_turn_base"], "D": ["memory_kv"]}
@@ -51,7 +51,7 @@ def task_view(a, att):
 
 
 def build():
-    R = json.load(open(D / "report.json")); comp = json.load(open(ROOT / "data/train/composition.json"))
+    R = json.load(open(D / "report.json")); comp = json.load(open(ROOT / "data/archive/train/composition.json"))
     P = comp["pilot_200"]; Tm = R["teachers"]
     acc = jl(D / "accepted.jsonl"); att = jl(D / "attempts.jsonl")
     byid = collections.defaultdict(list)

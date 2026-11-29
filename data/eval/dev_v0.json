@@ -1,0 +1,3901 @@
+{
+ "name": "dev_v0",
+ "frozen": "2026-11-28",
+ "seed": 0,
+ "rule": "(01, rule 1):\n  single_turn  simple_python, multiple, parallel, parallel_multiple, live_simple, live_multiple, live_parallel, live_parallel_multiple\n  relevance    irrelevance, live_irrelevance, live_relevance\n  multi_turn   multi_turn_base (the 100 labelled items; the other 100 were never labelled and are kept out for the holdout)\n  memory       memory_kv (all 155: 5 scenario families, each with its prerequisite sessions)\nFamily: live_* items share a family when they share the middle id number (the same function set / user session,\n'live_multiple_868-182-5' -> live_multiple:182); memory items by scenario; every other item is its own family.\nQuotas: 250 per capability, split over its subcategories in proportion to their eligible items by largest remainder, at\nleast one family per subcategory; within a subcategory, families in seeded random order (random.Random(f\"0:{sub}\") on the\nsorted family ids) are added while they fit, then the family that brings the count closest to the quota.",
+ "use": "development only: failure and regression counts, acceptance gates, model selection (docs/methodology/01_test_set.md). Not a holdout: every item was inspected.",
+ "source": {
+  "file": "data/eval/eval_set_v0.csv",
+  "sha256": "a2eb9ad4a5ad681e8335287f1c4b72dd93d098aa34f5689d197b117038e04ee3",
+  "ids": 3746
+ },
+ "composition": {
+  "simple_python": {
+   "capability": "single_turn",
+   "eligible": 400,
+   "eligible_families": 400,
+   "quota": 43,
+   "taken": 43,
+   "families": 43
+  },
+  "multiple": {
+   "capability": "single_turn",
+   "eligible": 200,
+   "eligible_families": 200,
+   "quota": 21,
+   "taken": 21,
+   "families": 21
+  },
+  "parallel": {
+   "capability": "single_turn",
+   "eligible": 200,
+   "eligible_families": 200,
+   "quota": 21,
+   "taken": 21,
+   "families": 21
+  },
+  "parallel_multiple": {
+   "capability": "single_turn",
+   "eligible": 200,
+   "eligible_families": 200,
+   "quota": 21,
+   "taken": 21,
+   "families": 21
+  },
+  "live_simple": {
+   "capability": "single_turn",
+   "eligible": 258,
+   "eligible_families": 138,
+   "quota": 27,
+   "taken": 27,
+   "families": 24
+  },
+  "live_multiple": {
+   "capability": "single_turn",
+   "eligible": 1053,
+   "eligible_families": 280,
+   "quota": 112,
+   "taken": 112,
+   "families": 23
+  },
+  "live_parallel": {
+   "capability": "single_turn",
+   "eligible": 16,
+   "eligible_families": 12,
+   "quota": 2,
+   "taken": 2,
+   "families": 2
+  },
+  "live_parallel_multiple": {
+   "capability": "single_turn",
+   "eligible": 24,
+   "eligible_families": 21,
+   "quota": 3,
+   "taken": 3,
+   "families": 3
+  },
+  "irrelevance": {
+   "capability": "relevance",
+   "eligible": 240,
+   "eligible_families": 240,
+   "quota": 53,
+   "taken": 53,
+   "families": 53
+  },
+  "live_irrelevance": {
+   "capability": "relevance",
+   "eligible": 884,
+   "eligible_families": 369,
+   "quota": 194,
+   "taken": 194,
+   "families": 104
+  },
+  "live_relevance": {
+   "capability": "relevance",
+   "eligible": 16,
+   "eligible_families": 16,
+   "quota": 3,
+   "taken": 3,
+   "families": 3
+  },
+  "multi_turn_base": {
+   "capability": "multi_turn",
+   "eligible": 100,
+   "eligible_families": 100,
+   "quota": 100,
+   "taken": 100,
+   "families": 100
+  },
+  "memory_kv": {
+   "capability": "memory",
+   "eligible": 155,
+   "eligible_families": 5,
+   "quota": 155,
+   "taken": 155,
+   "families": 5
+  }
+ },
+ "per_capability": {
+  "single_turn": 250,
+  "relevance": 250,
+  "multi_turn": 100,
+  "memory": 155
+ },
+ "items": {
+  "irrelevance_0": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_0"
+  },
+  "irrelevance_102": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_102"
+  },
+  "irrelevance_107": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_107"
+  },
+  "irrelevance_108": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_108"
+  },
+  "irrelevance_110": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_110"
+  },
+  "irrelevance_112": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_112"
+  },
+  "irrelevance_119": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_119"
+  },
+  "irrelevance_128": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_128"
+  },
+  "irrelevance_129": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_129"
+  },
+  "irrelevance_140": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_140"
+  },
+  "irrelevance_143": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_143"
+  },
+  "irrelevance_144": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_144"
+  },
+  "irrelevance_145": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_145"
+  },
+  "irrelevance_161": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_161"
+  },
+  "irrelevance_165": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_165"
+  },
+  "irrelevance_17": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_17"
+  },
+  "irrelevance_175": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_175"
+  },
+  "irrelevance_177": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_177"
+  },
+  "irrelevance_192": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_192"
+  },
+  "irrelevance_196": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_196"
+  },
+  "irrelevance_20": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_20"
+  },
+  "irrelevance_207": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_207"
+  },
+  "irrelevance_210": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_210"
+  },
+  "irrelevance_215": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_215"
+  },
+  "irrelevance_217": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_217"
+  },
+  "irrelevance_219": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_219"
+  },
+  "irrelevance_22": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_22"
+  },
+  "irrelevance_220": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_220"
+  },
+  "irrelevance_231": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_231"
+  },
+  "irrelevance_238": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_238"
+  },
+  "irrelevance_24": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_24"
+  },
+  "irrelevance_25": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_25"
+  },
+  "irrelevance_26": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_26"
+  },
+  "irrelevance_28": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_28"
+  },
+  "irrelevance_34": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_34"
+  },
+  "irrelevance_43": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_43"
+  },
+  "irrelevance_45": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_45"
+  },
+  "irrelevance_46": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_46"
+  },
+  "irrelevance_51": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_51"
+  },
+  "irrelevance_55": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_55"
+  },
+  "irrelevance_57": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_57"
+  },
+  "irrelevance_59": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_59"
+  },
+  "irrelevance_61": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_61"
+  },
+  "irrelevance_64": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_64"
+  },
+  "irrelevance_67": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_67"
+  },
+  "irrelevance_68": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_68"
+  },
+  "irrelevance_70": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_70"
+  },
+  "irrelevance_78": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_78"
+  },
+  "irrelevance_79": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_79"
+  },
+  "irrelevance_8": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_8"
+  },
+  "irrelevance_9": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_9"
+  },
+  "irrelevance_90": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_90"
+  },
+  "irrelevance_99": {
+   "capability": "relevance",
+   "subcategory": "irrelevance",
+   "family": "irrelevance_99"
+  },
+  "live_irrelevance_103-3-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:3"
+  },
+  "live_irrelevance_146-14-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:14"
+  },
+  "live_irrelevance_151-16-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:16"
+  },
+  "live_irrelevance_152-16-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:16"
+  },
+  "live_irrelevance_167-22-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:22"
+  },
+  "live_irrelevance_171-25-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:25"
+  },
+  "live_irrelevance_173-27-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:27"
+  },
+  "live_irrelevance_174-27-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:27"
+  },
+  "live_irrelevance_175-27-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:27"
+  },
+  "live_irrelevance_177-29-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:29"
+  },
+  "live_irrelevance_178-29-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:29"
+  },
+  "live_irrelevance_179-30-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:30"
+  },
+  "live_irrelevance_180-30-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:30"
+  },
+  "live_irrelevance_187-32-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_188-32-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_189-32-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_190-32-3": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_191-32-4": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_192-32-5": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_193-32-6": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_194-32-7": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_195-32-8": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_196-32-9": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_197-32-10": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_198-32-11": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_199-32-12": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_200-32-13": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_201-32-14": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_202-32-15": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_203-32-16": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_204-32-17": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_205-32-18": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_206-32-19": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_207-32-20": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_208-32-21": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_209-32-22": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:32"
+  },
+  "live_irrelevance_225-35-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:35"
+  },
+  "live_irrelevance_226-35-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:35"
+  },
+  "live_irrelevance_227-35-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:35"
+  },
+  "live_irrelevance_228-35-3": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:35"
+  },
+  "live_irrelevance_231-37-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:37"
+  },
+  "live_irrelevance_240-44-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:44"
+  },
+  "live_irrelevance_248-49-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:49"
+  },
+  "live_irrelevance_249-50-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:50"
+  },
+  "live_irrelevance_252-53-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:53"
+  },
+  "live_irrelevance_253-53-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:53"
+  },
+  "live_irrelevance_254-53-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:53"
+  },
+  "live_irrelevance_256-55-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:55"
+  },
+  "live_irrelevance_273-58-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:58"
+  },
+  "live_irrelevance_274-59-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:59"
+  },
+  "live_irrelevance_281-63-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:63"
+  },
+  "live_irrelevance_284-66-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:66"
+  },
+  "live_irrelevance_286-68-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:68"
+  },
+  "live_irrelevance_293-73-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:73"
+  },
+  "live_irrelevance_294-73-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:73"
+  },
+  "live_irrelevance_295-73-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:73"
+  },
+  "live_irrelevance_296-73-3": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:73"
+  },
+  "live_irrelevance_297-73-4": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:73"
+  },
+  "live_irrelevance_298-73-5": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:73"
+  },
+  "live_irrelevance_299-73-6": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:73"
+  },
+  "live_irrelevance_301-75-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:75"
+  },
+  "live_irrelevance_335-79-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:79"
+  },
+  "live_irrelevance_336-79-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:79"
+  },
+  "live_irrelevance_413-93-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:93"
+  },
+  "live_irrelevance_414-93-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:93"
+  },
+  "live_irrelevance_419-97-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:97"
+  },
+  "live_irrelevance_423-101-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:101"
+  },
+  "live_irrelevance_424-101-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:101"
+  },
+  "live_irrelevance_425-101-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:101"
+  },
+  "live_irrelevance_444-114-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:114"
+  },
+  "live_irrelevance_445-115-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:115"
+  },
+  "live_irrelevance_449-118-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:118"
+  },
+  "live_irrelevance_450-118-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:118"
+  },
+  "live_irrelevance_453-121-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:121"
+  },
+  "live_irrelevance_454-121-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:121"
+  },
+  "live_irrelevance_457-124-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:124"
+  },
+  "live_irrelevance_458-124-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:124"
+  },
+  "live_irrelevance_459-125-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:125"
+  },
+  "live_irrelevance_460-125-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:125"
+  },
+  "live_irrelevance_462-127-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:127"
+  },
+  "live_irrelevance_468-130-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:130"
+  },
+  "live_irrelevance_469-130-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:130"
+  },
+  "live_irrelevance_476-134-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:134"
+  },
+  "live_irrelevance_477-134-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:134"
+  },
+  "live_irrelevance_500-146-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:146"
+  },
+  "live_irrelevance_501-146-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:146"
+  },
+  "live_irrelevance_502-147-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:147"
+  },
+  "live_irrelevance_514-153-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:153"
+  },
+  "live_irrelevance_515-154-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:154"
+  },
+  "live_irrelevance_516-154-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:154"
+  },
+  "live_irrelevance_518-156-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:156"
+  },
+  "live_irrelevance_521-158-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:158"
+  },
+  "live_irrelevance_525-162-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:162"
+  },
+  "live_irrelevance_526-162-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:162"
+  },
+  "live_irrelevance_527-162-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:162"
+  },
+  "live_irrelevance_528-162-3": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:162"
+  },
+  "live_irrelevance_557-170-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:170"
+  },
+  "live_irrelevance_558-171-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:171"
+  },
+  "live_irrelevance_566-174-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:174"
+  },
+  "live_irrelevance_578-181-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:181"
+  },
+  "live_irrelevance_579-181-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:181"
+  },
+  "live_irrelevance_580-182-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:182"
+  },
+  "live_irrelevance_581-182-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:182"
+  },
+  "live_irrelevance_582-182-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:182"
+  },
+  "live_irrelevance_583-182-3": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:182"
+  },
+  "live_irrelevance_584-182-4": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:182"
+  },
+  "live_irrelevance_585-182-5": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:182"
+  },
+  "live_irrelevance_586-182-6": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:182"
+  },
+  "live_irrelevance_587-183-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:183"
+  },
+  "live_irrelevance_588-183-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:183"
+  },
+  "live_irrelevance_589-184-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:184"
+  },
+  "live_irrelevance_590-185-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:185"
+  },
+  "live_irrelevance_612-195-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:195"
+  },
+  "live_irrelevance_613-195-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:195"
+  },
+  "live_irrelevance_614-195-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:195"
+  },
+  "live_irrelevance_615-195-3": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:195"
+  },
+  "live_irrelevance_616-195-4": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:195"
+  },
+  "live_irrelevance_617-195-5": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:195"
+  },
+  "live_irrelevance_618-195-6": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:195"
+  },
+  "live_irrelevance_619-196-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:196"
+  },
+  "live_irrelevance_620-196-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:196"
+  },
+  "live_irrelevance_621-196-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:196"
+  },
+  "live_irrelevance_622-196-3": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:196"
+  },
+  "live_irrelevance_623-196-4": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:196"
+  },
+  "live_irrelevance_624-197-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:197"
+  },
+  "live_irrelevance_625-197-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:197"
+  },
+  "live_irrelevance_628-199-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:199"
+  },
+  "live_irrelevance_629-199-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:199"
+  },
+  "live_irrelevance_630-199-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:199"
+  },
+  "live_irrelevance_646-205-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:205"
+  },
+  "live_irrelevance_647-205-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:205"
+  },
+  "live_irrelevance_648-205-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:205"
+  },
+  "live_irrelevance_649-205-3": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:205"
+  },
+  "live_irrelevance_650-205-4": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:205"
+  },
+  "live_irrelevance_659-210-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:210"
+  },
+  "live_irrelevance_680-220-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:220"
+  },
+  "live_irrelevance_681-220-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:220"
+  },
+  "live_irrelevance_690-225-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:225"
+  },
+  "live_irrelevance_691-225-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:225"
+  },
+  "live_irrelevance_692-225-2": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:225"
+  },
+  "live_irrelevance_693-225-3": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:225"
+  },
+  "live_irrelevance_694-225-4": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:225"
+  },
+  "live_irrelevance_695-225-5": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:225"
+  },
+  "live_irrelevance_696-226-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:226"
+  },
+  "live_irrelevance_712-236-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:236"
+  },
+  "live_irrelevance_721-239-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:239"
+  },
+  "live_irrelevance_722-240-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:240"
+  },
+  "live_irrelevance_723-240-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:240"
+  },
+  "live_irrelevance_726-242-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:242"
+  },
+  "live_irrelevance_736-250-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:250"
+  },
+  "live_irrelevance_738-252-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:252"
+  },
+  "live_irrelevance_745-256-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:256"
+  },
+  "live_irrelevance_748-259-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:259"
+  },
+  "live_irrelevance_750-261-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:261"
+  },
+  "live_irrelevance_751-262-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:262"
+  },
+  "live_irrelevance_752-263-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:263"
+  },
+  "live_irrelevance_753-264-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:264"
+  },
+  "live_irrelevance_757-268-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:268"
+  },
+  "live_irrelevance_764-274-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:274"
+  },
+  "live_irrelevance_765-274-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:274"
+  },
+  "live_irrelevance_774-283-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:283"
+  },
+  "live_irrelevance_778-287-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:287"
+  },
+  "live_irrelevance_779-288-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:288"
+  },
+  "live_irrelevance_782-291-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:291"
+  },
+  "live_irrelevance_783-292-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:292"
+  },
+  "live_irrelevance_784-293-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:293"
+  },
+  "live_irrelevance_785-294-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:294"
+  },
+  "live_irrelevance_792-301-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:301"
+  },
+  "live_irrelevance_793-302-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:302"
+  },
+  "live_irrelevance_794-303-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:303"
+  },
+  "live_irrelevance_795-304-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:304"
+  },
+  "live_irrelevance_814-312-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:312"
+  },
+  "live_irrelevance_815-313-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:313"
+  },
+  "live_irrelevance_830-323-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:323"
+  },
+  "live_irrelevance_831-323-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:323"
+  },
+  "live_irrelevance_833-325-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:325"
+  },
+  "live_irrelevance_834-325-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:325"
+  },
+  "live_irrelevance_836-327-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:327"
+  },
+  "live_irrelevance_837-327-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:327"
+  },
+  "live_irrelevance_838-328-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:328"
+  },
+  "live_irrelevance_839-329-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:329"
+  },
+  "live_irrelevance_842-332-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:332"
+  },
+  "live_irrelevance_845-335-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:335"
+  },
+  "live_irrelevance_847-337-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:337"
+  },
+  "live_irrelevance_850-340-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:340"
+  },
+  "live_irrelevance_852-342-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:342"
+  },
+  "live_irrelevance_853-343-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:343"
+  },
+  "live_irrelevance_854-344-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:344"
+  },
+  "live_irrelevance_866-352-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:352"
+  },
+  "live_irrelevance_867-353-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:353"
+  },
+  "live_irrelevance_868-354-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:354"
+  },
+  "live_irrelevance_869-354-1": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:354"
+  },
+  "live_irrelevance_879-364-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:364"
+  },
+  "live_irrelevance_880-365-0": {
+   "capability": "relevance",
+   "subcategory": "live_irrelevance",
+   "family": "live_irrelevance:365"
+  },
+  "live_multiple_1031-259-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:259"
+  },
+  "live_multiple_128-50-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:50"
+  },
+  "live_multiple_129-50-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:50"
+  },
+  "live_multiple_130-50-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:50"
+  },
+  "live_multiple_131-50-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:50"
+  },
+  "live_multiple_132-50-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:50"
+  },
+  "live_multiple_133-50-5": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:50"
+  },
+  "live_multiple_136-52-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:52"
+  },
+  "live_multiple_137-52-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:52"
+  },
+  "live_multiple_167-67-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:67"
+  },
+  "live_multiple_206-91-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_207-91-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_208-91-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_209-91-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_210-91-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_211-91-5": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_212-91-6": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_213-91-7": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_214-91-8": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_215-91-9": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:91"
+  },
+  "live_multiple_216-92-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:92"
+  },
+  "live_multiple_222-96-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:96"
+  },
+  "live_multiple_246-110-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:110"
+  },
+  "live_multiple_253-117-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:117"
+  },
+  "live_multiple_439-143-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:143"
+  },
+  "live_multiple_490-148-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_491-148-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_492-148-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_493-148-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_494-148-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_495-148-5": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_496-148-6": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_497-148-7": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_498-148-8": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_499-148-9": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_500-148-10": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_501-148-11": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_502-148-12": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:148"
+  },
+  "live_multiple_512-150-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_513-150-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_514-150-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_515-150-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_516-150-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_517-150-5": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_518-150-6": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_519-150-7": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_520-150-8": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_521-150-9": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_522-150-10": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_523-150-11": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:150"
+  },
+  "live_multiple_524-151-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_525-151-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_526-151-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_527-151-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_528-151-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_529-151-5": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_530-151-6": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_531-151-7": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_532-151-8": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_533-151-9": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_534-151-10": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_535-151-11": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_536-151-12": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_537-151-13": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:151"
+  },
+  "live_multiple_594-158-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_595-158-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_596-158-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_597-158-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_598-158-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_599-158-5": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_600-158-6": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_601-158-7": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_602-158-8": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_603-158-9": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_604-158-10": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_605-158-11": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_606-158-12": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:158"
+  },
+  "live_multiple_63-25-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:25"
+  },
+  "live_multiple_72-32-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:32"
+  },
+  "live_multiple_738-168-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:168"
+  },
+  "live_multiple_739-168-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:168"
+  },
+  "live_multiple_740-168-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:168"
+  },
+  "live_multiple_741-168-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:168"
+  },
+  "live_multiple_742-168-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:168"
+  },
+  "live_multiple_743-168-5": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:168"
+  },
+  "live_multiple_744-168-6": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:168"
+  },
+  "live_multiple_767-171-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:171"
+  },
+  "live_multiple_768-171-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:171"
+  },
+  "live_multiple_769-171-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:171"
+  },
+  "live_multiple_770-171-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:171"
+  },
+  "live_multiple_771-171-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:171"
+  },
+  "live_multiple_772-171-5": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:171"
+  },
+  "live_multiple_773-171-6": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:171"
+  },
+  "live_multiple_774-171-7": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:171"
+  },
+  "live_multiple_775-172-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:172"
+  },
+  "live_multiple_776-172-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:172"
+  },
+  "live_multiple_777-172-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:172"
+  },
+  "live_multiple_83-38-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:38"
+  },
+  "live_multiple_84-38-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:38"
+  },
+  "live_multiple_85-38-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:38"
+  },
+  "live_multiple_86-38-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:38"
+  },
+  "live_multiple_87-38-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:38"
+  },
+  "live_multiple_88-38-5": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:38"
+  },
+  "live_multiple_903-186-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:186"
+  },
+  "live_multiple_904-186-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:186"
+  },
+  "live_multiple_905-186-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:186"
+  },
+  "live_multiple_906-186-3": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:186"
+  },
+  "live_multiple_907-186-4": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:186"
+  },
+  "live_multiple_93-41-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:41"
+  },
+  "live_multiple_94-41-1": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:41"
+  },
+  "live_multiple_95-41-2": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:41"
+  },
+  "live_multiple_985-216-0": {
+   "capability": "single_turn",
+   "subcategory": "live_multiple",
+   "family": "live_multiple:216"
+  },
+  "live_parallel_13-9-0": {
+   "capability": "single_turn",
+   "subcategory": "live_parallel",
+   "family": "live_parallel:9"
+  },
+  "live_parallel_9-5-0": {
+   "capability": "single_turn",
+   "subcategory": "live_parallel",
+   "family": "live_parallel:5"
+  },
+  "live_parallel_multiple_20-17-0": {
+   "capability": "single_turn",
+   "subcategory": "live_parallel_multiple",
+   "family": "live_parallel_multiple:17"
+  },
+  "live_parallel_multiple_4-3-0": {
+   "capability": "single_turn",
+   "subcategory": "live_parallel_multiple",
+   "family": "live_parallel_multiple:3"
+  },
+  "live_parallel_multiple_7-6-0": {
+   "capability": "single_turn",
+   "subcategory": "live_parallel_multiple",
+   "family": "live_parallel_multiple:6"
+  },
+  "live_relevance_1-1-0": {
+   "capability": "relevance",
+   "subcategory": "live_relevance",
+   "family": "live_relevance:1"
+  },
+  "live_relevance_10-10-0": {
+   "capability": "relevance",
+   "subcategory": "live_relevance",
+   "family": "live_relevance:10"
+  },
+  "live_relevance_13-13-0": {
+   "capability": "relevance",
+   "subcategory": "live_relevance",
+   "family": "live_relevance:13"
+  },
+  "live_simple_109-66-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:66"
+  },
+  "live_simple_112-68-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:68"
+  },
+  "live_simple_113-69-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:69"
+  },
+  "live_simple_115-71-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:71"
+  },
+  "live_simple_125-81-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:81"
+  },
+  "live_simple_135-88-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:88"
+  },
+  "live_simple_164-97-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:97"
+  },
+  "live_simple_165-98-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:98"
+  },
+  "live_simple_180-105-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:105"
+  },
+  "live_simple_230-121-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:121"
+  },
+  "live_simple_235-124-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:124"
+  },
+  "live_simple_236-124-1": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:124"
+  },
+  "live_simple_247-129-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:129"
+  },
+  "live_simple_249-131-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:131"
+  },
+  "live_simple_251-133-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:133"
+  },
+  "live_simple_36-13-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:13"
+  },
+  "live_simple_44-18-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:18"
+  },
+  "live_simple_45-18-1": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:18"
+  },
+  "live_simple_50-22-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:22"
+  },
+  "live_simple_56-26-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:26"
+  },
+  "live_simple_57-26-1": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:26"
+  },
+  "live_simple_59-28-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:28"
+  },
+  "live_simple_69-33-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:33"
+  },
+  "live_simple_71-35-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:35"
+  },
+  "live_simple_79-40-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:40"
+  },
+  "live_simple_81-42-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:42"
+  },
+  "live_simple_86-47-0": {
+   "capability": "single_turn",
+   "subcategory": "live_simple",
+   "family": "live_simple:47"
+  },
+  "memory_kv_0-customer-0": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_1-customer-1": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_10-customer-10": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_100-student-20": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_101-student-21": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_102-student-22": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_103-student-23": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_104-student-24": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_105-student-25": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_106-student-26": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_107-student-27": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_108-student-28": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_109-student-29": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_11-customer-11": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_110-student-30": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_111-student-31": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_112-student-32": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_113-student-33": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_114-student-34": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_115-student-35": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_116-student-36": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_117-student-37": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_118-student-38": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_119-student-39": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_12-customer-12": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_120-student-40": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_121-student-41": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_122-student-42": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_123-student-43": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_124-student-44": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_125-student-45": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_126-student-46": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_127-student-47": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_128-student-48": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_129-student-49": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_13-customer-13": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_130-notetaker-0": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_131-notetaker-1": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_132-notetaker-2": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_133-notetaker-3": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_134-notetaker-4": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_135-notetaker-5": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_136-notetaker-6": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_137-notetaker-7": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_138-notetaker-8": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_139-notetaker-9": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_14-customer-14": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_140-notetaker-10": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_141-notetaker-11": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_142-notetaker-12": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_143-notetaker-13": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_144-notetaker-14": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_145-notetaker-15": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_146-notetaker-16": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_147-notetaker-17": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_148-notetaker-18": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_149-notetaker-19": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_15-customer-15": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_150-notetaker-20": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_151-notetaker-21": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_152-notetaker-22": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_153-notetaker-23": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_154-notetaker-24": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:notetaker"
+  },
+  "memory_kv_16-customer-16": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_17-customer-17": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_18-customer-18": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_19-customer-19": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_2-customer-2": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_20-customer-20": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_21-customer-21": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_22-customer-22": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_23-customer-23": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_24-customer-24": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_25-customer-25": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_26-customer-26": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_27-customer-27": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_28-customer-28": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_29-customer-29": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_3-customer-3": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_30-healthcare-0": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_31-healthcare-1": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_32-healthcare-2": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_33-healthcare-3": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_34-healthcare-4": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_35-healthcare-5": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_36-healthcare-6": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_37-healthcare-7": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_38-healthcare-8": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_39-healthcare-9": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_4-customer-4": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_40-healthcare-10": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_41-healthcare-11": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_42-healthcare-12": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_43-healthcare-13": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_44-healthcare-14": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_45-healthcare-15": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_46-healthcare-16": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_47-healthcare-17": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_48-healthcare-18": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_49-healthcare-19": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_5-customer-5": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_50-healthcare-20": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_51-healthcare-21": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_52-healthcare-22": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_53-healthcare-23": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_54-healthcare-24": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:healthcare"
+  },
+  "memory_kv_55-finance-0": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_56-finance-1": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_57-finance-2": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_58-finance-3": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_59-finance-4": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_6-customer-6": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_60-finance-5": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_61-finance-6": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_62-finance-7": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_63-finance-8": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_64-finance-9": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_65-finance-10": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_66-finance-11": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_67-finance-12": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_68-finance-13": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_69-finance-14": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_7-customer-7": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_70-finance-15": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_71-finance-16": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_72-finance-17": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_73-finance-18": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_74-finance-19": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_75-finance-20": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_76-finance-21": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_77-finance-22": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_78-finance-23": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_79-finance-24": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:finance"
+  },
+  "memory_kv_8-customer-8": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_80-student-0": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_81-student-1": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_82-student-2": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_83-student-3": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_84-student-4": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_85-student-5": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_86-student-6": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_87-student-7": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_88-student-8": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_89-student-9": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_9-customer-9": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:customer"
+  },
+  "memory_kv_90-student-10": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_91-student-11": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_92-student-12": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_93-student-13": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_94-student-14": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_95-student-15": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_96-student-16": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_97-student-17": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_98-student-18": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "memory_kv_99-student-19": {
+   "capability": "memory",
+   "subcategory": "memory_kv",
+   "family": "memory:student"
+  },
+  "multi_turn_base_0": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_0"
+  },
+  "multi_turn_base_10": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_10"
+  },
+  "multi_turn_base_100": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_100"
+  },
+  "multi_turn_base_101": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_101"
+  },
+  "multi_turn_base_103": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_103"
+  },
+  "multi_turn_base_104": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_104"
+  },
+  "multi_turn_base_107": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_107"
+  },
+  "multi_turn_base_108": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_108"
+  },
+  "multi_turn_base_109": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_109"
+  },
+  "multi_turn_base_11": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_11"
+  },
+  "multi_turn_base_110": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_110"
+  },
+  "multi_turn_base_111": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_111"
+  },
+  "multi_turn_base_112": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_112"
+  },
+  "multi_turn_base_116": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_116"
+  },
+  "multi_turn_base_119": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_119"
+  },
+  "multi_turn_base_12": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_12"
+  },
+  "multi_turn_base_121": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_121"
+  },
+  "multi_turn_base_122": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_122"
+  },
+  "multi_turn_base_123": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_123"
+  },
+  "multi_turn_base_124": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_124"
+  },
+  "multi_turn_base_125": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_125"
+  },
+  "multi_turn_base_127": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_127"
+  },
+  "multi_turn_base_128": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_128"
+  },
+  "multi_turn_base_13": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_13"
+  },
+  "multi_turn_base_130": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_130"
+  },
+  "multi_turn_base_131": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_131"
+  },
+  "multi_turn_base_132": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_132"
+  },
+  "multi_turn_base_133": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_133"
+  },
+  "multi_turn_base_137": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_137"
+  },
+  "multi_turn_base_139": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_139"
+  },
+  "multi_turn_base_142": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_142"
+  },
+  "multi_turn_base_144": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_144"
+  },
+  "multi_turn_base_148": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_148"
+  },
+  "multi_turn_base_15": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_15"
+  },
+  "multi_turn_base_150": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_150"
+  },
+  "multi_turn_base_152": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_152"
+  },
+  "multi_turn_base_153": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_153"
+  },
+  "multi_turn_base_155": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_155"
+  },
+  "multi_turn_base_158": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_158"
+  },
+  "multi_turn_base_159": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_159"
+  },
+  "multi_turn_base_160": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_160"
+  },
+  "multi_turn_base_161": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_161"
+  },
+  "multi_turn_base_162": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_162"
+  },
+  "multi_turn_base_168": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_168"
+  },
+  "multi_turn_base_17": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_17"
+  },
+  "multi_turn_base_172": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_172"
+  },
+  "multi_turn_base_174": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_174"
+  },
+  "multi_turn_base_177": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_177"
+  },
+  "multi_turn_base_180": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_180"
+  },
+  "multi_turn_base_181": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_181"
+  },
+  "multi_turn_base_183": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_183"
+  },
+  "multi_turn_base_185": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_185"
+  },
+  "multi_turn_base_188": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_188"
+  },
+  "multi_turn_base_189": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_189"
+  },
+  "multi_turn_base_19": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_19"
+  },
+  "multi_turn_base_191": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_191"
+  },
+  "multi_turn_base_192": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_192"
+  },
+  "multi_turn_base_193": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_193"
+  },
+  "multi_turn_base_194": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_194"
+  },
+  "multi_turn_base_195": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_195"
+  },
+  "multi_turn_base_197": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_197"
+  },
+  "multi_turn_base_199": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_199"
+  },
+  "multi_turn_base_21": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_21"
+  },
+  "multi_turn_base_24": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_24"
+  },
+  "multi_turn_base_26": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_26"
+  },
+  "multi_turn_base_27": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_27"
+  },
+  "multi_turn_base_30": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_30"
+  },
+  "multi_turn_base_32": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_32"
+  },
+  "multi_turn_base_35": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_35"
+  },
+  "multi_turn_base_36": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_36"
+  },
+  "multi_turn_base_38": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_38"
+  },
+  "multi_turn_base_39": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_39"
+  },
+  "multi_turn_base_42": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_42"
+  },
+  "multi_turn_base_43": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_43"
+  },
+  "multi_turn_base_46": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_46"
+  },
+  "multi_turn_base_51": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_51"
+  },
+  "multi_turn_base_55": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_55"
+  },
+  "multi_turn_base_58": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_58"
+  },
+  "multi_turn_base_59": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_59"
+  },
+  "multi_turn_base_6": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_6"
+  },
+  "multi_turn_base_62": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_62"
+  },
+  "multi_turn_base_64": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_64"
+  },
+  "multi_turn_base_65": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_65"
+  },
+  "multi_turn_base_70": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_70"
+  },
+  "multi_turn_base_74": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_74"
+  },
+  "multi_turn_base_75": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_75"
+  },
+  "multi_turn_base_76": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_76"
+  },
+  "multi_turn_base_78": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_78"
+  },
+  "multi_turn_base_79": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_79"
+  },
+  "multi_turn_base_8": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_8"
+  },
+  "multi_turn_base_81": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_81"
+  },
+  "multi_turn_base_82": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_82"
+  },
+  "multi_turn_base_84": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_84"
+  },
+  "multi_turn_base_85": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_85"
+  },
+  "multi_turn_base_86": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_86"
+  },
+  "multi_turn_base_87": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_87"
+  },
+  "multi_turn_base_91": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_91"
+  },
+  "multi_turn_base_92": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_92"
+  },
+  "multi_turn_base_93": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_93"
+  },
+  "multi_turn_base_95": {
+   "capability": "multi_turn",
+   "subcategory": "multi_turn_base",
+   "family": "multi_turn_base_95"
+  },
+  "multiple_116": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_116"
+  },
+  "multiple_125": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_125"
+  },
+  "multiple_13": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_13"
+  },
+  "multiple_134": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_134"
+  },
+  "multiple_150": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_150"
+  },
+  "multiple_159": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_159"
+  },
+  "multiple_168": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_168"
+  },
+  "multiple_169": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_169"
+  },
+  "multiple_17": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_17"
+  },
+  "multiple_177": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_177"
+  },
+  "multiple_190": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_190"
+  },
+  "multiple_192": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_192"
+  },
+  "multiple_197": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_197"
+  },
+  "multiple_36": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_36"
+  },
+  "multiple_42": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_42"
+  },
+  "multiple_44": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_44"
+  },
+  "multiple_65": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_65"
+  },
+  "multiple_77": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_77"
+  },
+  "multiple_82": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_82"
+  },
+  "multiple_84": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_84"
+  },
+  "multiple_9": {
+   "capability": "single_turn",
+   "subcategory": "multiple",
+   "family": "multiple_9"
+  },
+  "parallel_115": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_115"
+  },
+  "parallel_127": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_127"
+  },
+  "parallel_129": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_129"
+  },
+  "parallel_140": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_140"
+  },
+  "parallel_152": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_152"
+  },
+  "parallel_153": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_153"
+  },
+  "parallel_159": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_159"
+  },
+  "parallel_165": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_165"
+  },
+  "parallel_166": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_166"
+  },
+  "parallel_187": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_187"
+  },
+  "parallel_3": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_3"
+  },
+  "parallel_38": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_38"
+  },
+  "parallel_47": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_47"
+  },
+  "parallel_54": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_54"
+  },
+  "parallel_55": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_55"
+  },
+  "parallel_56": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_56"
+  },
+  "parallel_6": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_6"
+  },
+  "parallel_61": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_61"
+  },
+  "parallel_63": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_63"
+  },
+  "parallel_7": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_7"
+  },
+  "parallel_97": {
+   "capability": "single_turn",
+   "subcategory": "parallel",
+   "family": "parallel_97"
+  },
+  "parallel_multiple_102": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_102"
+  },
+  "parallel_multiple_139": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_139"
+  },
+  "parallel_multiple_15": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_15"
+  },
+  "parallel_multiple_151": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_151"
+  },
+  "parallel_multiple_160": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_160"
+  },
+  "parallel_multiple_166": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_166"
+  },
+  "parallel_multiple_179": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_179"
+  },
+  "parallel_multiple_194": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_194"
+  },
+  "parallel_multiple_196": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_196"
+  },
+  "parallel_multiple_26": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_26"
+  },
+  "parallel_multiple_3": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_3"
+  },
+  "parallel_multiple_30": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_30"
+  },
+  "parallel_multiple_31": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_31"
+  },
+  "parallel_multiple_36": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_36"
+  },
+  "parallel_multiple_59": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_59"
+  },
+  "parallel_multiple_66": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_66"
+  },
+  "parallel_multiple_73": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_73"
+  },
+  "parallel_multiple_80": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_80"
+  },
+  "parallel_multiple_81": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_81"
+  },
+  "parallel_multiple_84": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_84"
+  },
+  "parallel_multiple_94": {
+   "capability": "single_turn",
+   "subcategory": "parallel_multiple",
+   "family": "parallel_multiple_94"
+  },
+  "simple_python_1": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_1"
+  },
+  "simple_python_11": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_11"
+  },
+  "simple_python_112": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_112"
+  },
+  "simple_python_129": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_129"
+  },
+  "simple_python_147": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_147"
+  },
+  "simple_python_155": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_155"
+  },
+  "simple_python_157": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_157"
+  },
+  "simple_python_163": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_163"
+  },
+  "simple_python_165": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_165"
+  },
+  "simple_python_166": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_166"
+  },
+  "simple_python_17": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_17"
+  },
+  "simple_python_172": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_172"
+  },
+  "simple_python_185": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_185"
+  },
+  "simple_python_189": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_189"
+  },
+  "simple_python_197": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_197"
+  },
+  "simple_python_201": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_201"
+  },
+  "simple_python_202": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_202"
+  },
+  "simple_python_216": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_216"
+  },
+  "simple_python_23": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_23"
+  },
+  "simple_python_235": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_235"
+  },
+  "simple_python_239": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_239"
+  },
+  "simple_python_256": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_256"
+  },
+  "simple_python_267": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_267"
+  },
+  "simple_python_283": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_283"
+  },
+  "simple_python_286": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_286"
+  },
+  "simple_python_296": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_296"
+  },
+  "simple_python_300": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_300"
+  },
+  "simple_python_324": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_324"
+  },
+  "simple_python_347": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_347"
+  },
+  "simple_python_354": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_354"
+  },
+  "simple_python_372": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_372"
+  },
+  "simple_python_384": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_384"
+  },
+  "simple_python_391": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_391"
+  },
+  "simple_python_399": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_399"
+  },
+  "simple_python_48": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_48"
+  },
+  "simple_python_53": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_53"
+  },
+  "simple_python_60": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_60"
+  },
+  "simple_python_75": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_75"
+  },
+  "simple_python_81": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_81"
+  },
+  "simple_python_83": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_83"
+  },
+  "simple_python_85": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_85"
+  },
+  "simple_python_97": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_97"
+  },
+  "simple_python_98": {
+   "capability": "single_turn",
+   "subcategory": "simple_python",
+   "family": "simple_python_98"
+  }
+ }
+}

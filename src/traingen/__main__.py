@@ -10,7 +10,7 @@ Everything lands in data/train/pilot_<n>/ (attempts.jsonl is append-only; rerunn
 import argparse, collections, json, random, sys, threading, time, traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from .common import COST, OUT, ROOT, append_jsonl, read_jsonl
+from .common import COST, OUT, ROOT, append_jsonl, read_jsonl, train_dir
 
 A = ["simple_python", "multiple", "parallel", "parallel_multiple", "live_simple", "live_multiple", "live_parallel", "live_parallel_multiple"]
 B = ["irrelevance", "live_irrelevance", "live_relevance"]
@@ -238,7 +238,7 @@ def main():
     a = ap.parse_args()
     if a.cmd == "plan":
         out = {"pilot_200": plan(200), "full_1000": plan(1000)}
-        (OUT).mkdir(parents=True, exist_ok=True); json.dump(out, open(OUT / "composition.json", "w"), indent=1)
+        (OUT).mkdir(parents=True, exist_ok=True); json.dump(out, open(train_dir("composition.json"), "w"), indent=1)
         print(json.dumps(out, indent=1))
     elif a.cmd == "build":
         bd = Build(a.n, a.workers); bd.extra_personas = a.extra_personas; bd.run(set(a.only) if a.only else None)

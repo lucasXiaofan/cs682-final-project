@@ -20,4 +20,4 @@ outputs/
 # Local-only
 .venv/
 results/
-video/
+video/.venv-bnb/

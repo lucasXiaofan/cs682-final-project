@@ -32,7 +32,7 @@ def build(run, data, ids, out):
     set_ok = all(ok for _, ok, _ in checks)
     accepted = t["run_complete"] and set_ok
     # old frozen set, re-measured with THIS run's labels (for the change log)
-    old_p = ROOT / "data/eval_sets/eval_ids_v4_1003.json"; old = None
+    old_p = ROOT / "data/archive/eval_sets/eval_ids_v4_1003.json"; old = None
     if old_p.exists():
         od_ = json.load(open(old_p)); verdict = {it["id"]: it["correct"] for it in audit["items"]}
         of = [e for v in od_["ids"].values() for e in v]

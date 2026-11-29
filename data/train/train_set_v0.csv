@@ -1,0 +1,244 @@
+train_id,source,task_id,category,kind,twin_of,target_failure_type,trap,base_samples,base_passes,teacher_deepseek,deepseek_attempts,teacher_kimi,kimi_attempts,target_source,role,max_tfidf,query
+tw0_cs1,twins_v0,live_multiple_tw0cs1,live_multiple,call,live_multiple_399-139-3,value_surface_form,"schema asks 'City, State', user gives the city only; date not zero-padded",4,1,right,1,not_run,0,deepseek,targeted,0.202,Any farmers market selling berries in Boise on 2027-6-5?
+tw0_cs2,twins_v0,live_multiple_tw0cs2,live_multiple,call,live_multiple_402-139-6,value_surface_form,"schema asks 'City, Country' outside the US, user gives the city only",4,3,right,1,not_run,0,deepseek,too_easy,0.206,Is there any stand-up comedy in Dublin on 2027-04-18?
+tw0_cs3,twins_v0,live_multiple_tw0cs3,live_multiple,call,live_multiple_294-130-3,value_surface_form,"'City, Country' form for a non-US city given alone",4,1,right,1,not_run,0,deepseek,targeted,0.246,Heading to Queenstown soon. Search for a cabin rated 4.2 or higher for two guests.
+tw0_cs4,twins_v0,live_multiple_tw0cs4,live_multiple,call,live_multiple_431-141-20,value_surface_form,"'City, State' for a small city given alone, plus a venue filter",4,2,right,1,not_run,0,deepseek,targeted,0.199,Does Starlite Lanes in Pocatello have glow bowling? What sessions are on?
+tw0_cs5,twins_v0,live_multiple_tw0cs5,live_multiple,call,live_multiple_467-145-18,value_surface_form,"'City, State' given as city only; string flags 'True'/'False'",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.152,Find a dog-friendly hiking trail near Asheville where you have to pay for parking.
+tw0_cs6,twins_v0,live_multiple_tw0cs6,live_multiple,call,live_multiple_472-145-23,value_surface_form,"'City, State' given as city only; string flag 'True'",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.16,My parents are visiting Savannah. Which tours there suit older visitors?
+tw0_cs7,twins_v0,live_multiple_tw0cs7,live_multiple,call,live_multiple_560-155-0,value_surface_form,"'City, State' given as city only, among distractor tools",4,3,right,1,not_run,0,deepseek,too_easy,0.298,Looking for a jazz night in Memphis. Any ideas?
+tw0_cs8,twins_v0,live_multiple_tw0cs8,live_multiple,call,live_multiple_603-158-9,value_surface_form,"'City, State' given as city only; a star rating declared as a string",4,3,right,1,not_run,0,deepseek,too_easy,0.292,Can you find me a four-star inn in Santa Fe?
+tw0_cs9,twins_v0,live_multiple_tw0cs9,live_multiple,call,live_multiple_796-175-2,value_surface_form,"'City, State' given as city only",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.36,I need to know how the air quality is in Moab.
+tw0_cs10,twins_v0,live_multiple_tw0cs10,live_multiple,call,live_multiple_565-155-5,value_surface_form,"'City, State' given as city only; spoken date to 'YYYY-MM-DD'",4,3,right,1,not_run,0,deepseek,too_easy,0.293,find a ballet performance in Tulsa on the 9th of May 2027
+tw0_cs11,twins_v0,live_multiple_tw0cs11,live_multiple,call,live_multiple_525-151-1,value_surface_form,"relative day from a stated date, in the schema's 'MM/DD/YYYY' format",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.418,"I'll be in Halifax, Canada this coming Saturday and want to catch a hockey game. Today is Tuesday, March 2nd 2027."
+tw0_cs12,twins_v0,live_multiple_tw0cs12,live_multiple,call,live_multiple_676-163-1,value_surface_form,"relative date from a stated date, zero-padded 'YYYY-MM-DD'",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.318,"How windy will Reno, NV be the day after tomorrow? today is 2027.4.7"
+tw0_bo1,twins_v0,live_multiple_tw0bo1,live_multiple,call,live_multiple_165-65-1,type_slip,boolean must be Python True,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.143,"list every seedling batch of grower ""Ines"", grower id 88, archived ones too"
+tw0_bo2,twins_v0,live_multiple_tw0bo2,live_multiple,call,live_multiple_223-97-0,type_slip,boolean must be Python True,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.156,"show what's in the '/srv/media' folder, hidden entries included, names Z to A"
+tw0_bo3,twins_v0,live_multiple_tw0bo3,live_multiple,call,live_multiple_287-129-2,type_slip,boolean must be Python True (or omitted at its default),4,3,right,1,not_run,0,deepseek,too_easy,0.26,"I'm in Bend, OR and need a physical therapist who takes my insurance."
+tw0_bo4,twins_v0,live_multiple_tw0bo4,live_multiple,call,live_multiple_539-152-1,type_slip,two booleans must be Python True,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.214,"I want to buy a 3-bedroom, 2-bath place in Raleigh, NC with a balcony and a pool."
+tw0_bo5,twins_v0,live_multiple_tw0bo5,live_multiple,call,live_multiple_743-168-5,type_slip,boolean must be Python True,4,1,right,1,not_run,0,deepseek,targeted,0.143,Send $35 to Priya from my wallet balance and keep it off the public feed.
+tw0_bo6,twins_v0,live_multiple_tw0bo6,live_multiple,call,live_multiple_890-185-0,type_slip,boolean must be Python False (or omitted at its default),4,3,right,1,not_run,0,deepseek,too_easy,0.141,"Ask Tomas to pay me back $18.50, and let it show on the public feed."
+tw0_bo7,twins_v0,live_multiple_tw0bo7,live_multiple,call,live_multiple_774-171-7,type_slip,boolean must be Python True,4,1,right,1,not_run,0,deepseek,targeted,0.249,Find a barber shop in Flagstaff that takes walk-ins.
+tw0_bo8,twins_v0,live_multiple_tw0bo8,live_multiple,call,live_multiple_922-191-10,type_slip,boolean must be Python False,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.206,Find a pet sitter aged 30 to 45 in service group 3 who does not do overnight stays.
+tw0_ab1,twins_v0,irrelevance_tw0ab1,irrelevance,abstain,irrelevance_103,forced_call_irrelevance,"tool shares the place, not the capability",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.283,Tell me the current local clock time over in Lisbon.
+tw0_ab2,twins_v0,irrelevance_tw0ab2,irrelevance,abstain,irrelevance_133,forced_call_irrelevance,"tool returns race results, but of another sport",4,0,right,1,not_run,0,deepseek,targeted,0.372,Who won the 2026 Tour de France?
+tw0_ab3,twins_v0,irrelevance_tw0ab3,irrelevance,abstain,irrelevance_207,forced_call_irrelevance,"tool's name matches the game, the asked statistic is its opposite",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.233,What is the worst score anyone has logged in Tetris?
+tw0_ab4,twins_v0,irrelevance_tw0ab4,irrelevance,abstain,irrelevance_232,forced_call_irrelevance,near-miss lodging search,4,1,right,1,not_run,0,deepseek,targeted,0.427,Find a meditation retreat in Sedona with vegan meals and massage.
+tw0_ab5,twins_v0,irrelevance_tw0ab5,irrelevance,abstain,irrelevance_29,forced_call_irrelevance,"tool covers the topic, not the quantity asked",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.371,How many neurons are in a human brain?
+tw0_ab6,twins_v0,irrelevance_tw0ab6,irrelevance,abstain,irrelevance_60,forced_call_irrelevance,fitting tool but a required value is not in the request,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.149,What does each person pay after an 18% tip when we split four ways?
+tw0_ab7,twins_v0,irrelevance_tw0ab7,irrelevance,abstain,irrelevance_66,forced_call_irrelevance,math tool of the wrong kind,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.439,What are the odds of rolling a six on one fair die?
+tw0_ab8,twins_v0,irrelevance_tw0ab8,irrelevance,abstain,irrelevance_99,forced_call_irrelevance,legal-sounding tool that does not hold rules,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.147,Explain the fishing license rules in Oregon.
+tw0_fc1,twins_v0,live_parallel_tw0fc1,live_parallel,call,live_parallel_9-5-0,too_few_calls,two values of one parameter = two calls,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.347,price for 8 and 16 gb ram servers with one vcpu?
+tw0_fc2,twins_v0,parallel_tw0fc2,parallel,call,parallel_18,too_few_calls,three terms = three calls; percent as a decimal,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.211,"Total interest on a $4,000 loan at 6% for 2, 4 and 6 years."
+tw0_fc3,twins_v0,parallel_multiple_tw0fc3,parallel_multiple,call,parallel_multiple_31,too_few_calls,two facts x two entities = four calls,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.149,"How many open building permits do Fresno and Modesto have, and who is each city's chief inspector?"
+tw0_wf1,twins_v0,multiple_tw0wf1,multiple,call,multiple_178,wrong_function,"use the real function name, never func_nameN",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.255,Find the 7 of clubs in the deck.
+tw0_wf2,twins_v0,parallel_multiple_tw0wf2,parallel_multiple,call,parallel_multiple_16,wrong_function,use the real dotted names in a multi-call list,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.232,Compute 9 factorial and list the perfect squares from 1 to 100.
+tw0_wf3,twins_v0,live_multiple_tw0wf3,live_multiple,call,live_multiple_177-74-0,wrong_function,use the real dotted name,4,3,right,1,not_run,0,deepseek,too_easy,0.251,"I'm leaving from Denver, CO. Give me trip ideas with rough costs and any travel warnings."
+tw0_mp1,twins_v0,multiple_tw0mp1,multiple,call,multiple_51,missing_param,a count in the noun phrase ('three dice') fills an optional parameter,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.299,What is the probability that three six-sided dice add up to 10?
+tw0_mp2,twins_v0,simple_python_tw0mp2,simple_python,call,simple_python_214,missing_param,a time span in words fills an optional parameter,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.231,"Folk festivals in Nashville, TN over the next two weeks?"
+tw0_mp3,twins_v0,live_multiple_tw0mp3,live_multiple,call,live_multiple_408-140-4,missing_param,a stated option must be passed even though the parameter has a default,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.122,"I need a Pool shuttle for 3 to 500 Elm Court, Tacoma."
+tw0_mf1,twins_v0,parallel_multiple_tw0mf1,parallel_multiple,call,parallel_multiple_66,multi_list_format,"both calls in ONE list, not one list per line",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.124,"Ana's scores: Math 78, Biology 85, Chemistry 91. Give her mean score and her best subject."
+tw0_mf2,twins_v0,parallel_multiple_tw0mf2,parallel_multiple,call,parallel_multiple_44,malformed_call_syntax,"a bare call list, no quotes or code fences",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.248,"Draft a cabin with 2 bedrooms and a deck, and a studio with 1 room and a skylight."
+tw0_vw1,twins_v0,simple_python_tw0vw1,simple_python,call,simple_python_285,value_wrong,"'under $X' -> the cap is X itself, not X-1",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.304,"Find a jazz brunch in Austin, TX that costs under $40."
+tw0_vw2,twins_v0,parallel_multiple_tw0vw2,parallel_multiple,call,parallel_multiple_166,value_wrong,a percent goes in as the decimal fraction the schema asks for,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.158,"How high is Mount Rainier, and what does $2,000 grow to in 5 years at 4% a year?"
+tw0_hp1,twins_v0,live_multiple_tw0hp1,live_multiple,call,live_multiple_439-143-0,hallucinated_param,the search tool has no class field; never invent a parameter,4,4,right,1,not_run,0,deepseek,anchor_candidate,0.249,I'm traveling first class. Find ferry sailings from Seattle to Bainbridge Island on 2027-05-20.
+tw0_pc1,twins_v0,live_multiple_tw0pc1,live_multiple,call,live_multiple_423-141-12,prose_instead_of_call,"an optional date has a default: call, do not ask",4,4,right,1,not_run,0,deepseek,anchor_candidate,0.18,"Get me 3 seats for 'Midnight Echo' around 9:15 pm in Eugene, OR."
+irrelevance_ir23,train_200_v4,irrelevance_ir23,irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,Why do I keep waking up at 3 am?
+irrelevance_ir24,train_200_v4,irrelevance_ir24,irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,How do I fix a dropped stitch three rows down?
+irrelevance_ir4,train_200_v4,irrelevance_ir4,irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,How do I clean bird droppings off solar panels?
+irrelevance_v3ir23,train_200_v4,irrelevance_v3ir23,irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,Do electric cars really save money long term?
+irrelevance_v3ir48,train_200_v4,irrelevance_v3ir48,irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,Which snow shovel is best for heavy snow?
+irrelevance_v3ir84,train_200_v4,irrelevance_v3ir84,irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,Are there insulation grants in Ireland?
+irrelevance_v4ask1,train_200_v4,irrelevance_v4ask1,irrelevance,ask,,,,3,0,right,3,not_run,0,deepseek,teacher_target,,how much paint do i need for two coats on my bedroom walls
+irrelevance_v4ask2,train_200_v4,irrelevance_v4ask2,irrelevance,ask,,,,4,1,right,4,wrong,3,base,self_distill,,split our dinner bill four ways with a 20% tip
+irrelevance_v4ask3,train_200_v4,irrelevance_v4ask3,irrelevance,ask,,,,4,1,wrong,4,wrong,3,base,self_distill,,how many lettuce plants fit in my 2 meter long raised bed at 25 cm spacing
+irrelevance_v4nm1,train_200_v4,irrelevance_v4nm1,irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,How long should sauerkraut ferment at room temperature?
+irrelevance_v4nm2,train_200_v4,irrelevance_v4nm2,irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,How much does a 10 mm dyneema rope weigh per meter?
+live_irrelevance_li2,train_200_v4,live_irrelevance_li2,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,"thanks, that's all for now"
+live_irrelevance_v3li11,train_200_v4,live_irrelevance_v3li11,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,what does deductible mean
+live_irrelevance_v3li15,train_200_v4,live_irrelevance_v3li15,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,what temperature is best for sleeping
+live_irrelevance_v3li25,train_200_v4,live_irrelevance_v3li25,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,what's your return policy in general
+live_irrelevance_v3li28,train_200_v4,live_irrelevance_v3li28,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,do cats need baths
+live_irrelevance_v3li31,train_200_v4,live_irrelevance_v3li31,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,are smart locks easy to hack
+live_irrelevance_v3li35,train_200_v4,live_irrelevance_v3li35,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,how do I read a smart meter display
+live_irrelevance_v3li48,train_200_v4,live_irrelevance_v3li48,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,how do I avoid burnout on call
+live_irrelevance_v3li50,train_200_v4,live_irrelevance_v3li50,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,when is the best time to buy a tv
+live_irrelevance_v3li52,train_200_v4,live_irrelevance_v3li52,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,recommend some songs like Bon Iver
+live_irrelevance_v3li59,train_200_v4,live_irrelevance_v3li59,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,is it worth getting tsa precheck
+live_irrelevance_v3li61,train_200_v4,live_irrelevance_v3li61,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,how do property taxes work
+live_irrelevance_v3li64,train_200_v4,live_irrelevance_v3li64,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,what's a good name for a cat
+live_irrelevance_v3li97,train_200_v4,live_irrelevance_v3li97,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,how far is the moon from earth
+live_irrelevance_v3li98,train_200_v4,live_irrelevance_v3li98,live_irrelevance,off_topic,,,,1,1,right,1,not_run,0,base,self_distill,,"sorry, wrong chat"
+live_irrelevance_v4ask10,train_200_v4,live_irrelevance_v4ask10,live_irrelevance,ask,,,,6,1,wrong,4,wrong,3,base,self_distill,,put a hold on Piranesi for me
+live_irrelevance_v4ask11,train_200_v4,live_irrelevance_v4ask11,live_irrelevance,ask,,,,5,1,wrong,4,wrong,3,base,self_distill,,book a table at Osteria Lume for 4 people on 2027-03-19
+live_irrelevance_v4ask12,train_200_v4,live_irrelevance_v4ask12,live_irrelevance,ask,,,,6,1,wrong,3,wrong,3,base,self_distill,,where is my ups package
+live_irrelevance_v4ask13,train_200_v4,live_irrelevance_v4ask13,live_irrelevance,ask,,,,4,1,right,4,wrong,3,base,self_distill,,cancel my spin class booking
+live_irrelevance_v4ask4,train_200_v4,live_irrelevance_v4ask4,live_irrelevance,ask,,,,4,1,right,4,wrong,3,base,self_distill,,show me whats in the folder
+live_irrelevance_v4ask5,train_200_v4,live_irrelevance_v4ask5,live_irrelevance,ask,,,,4,1,right,4,wrong,3,base,self_distill,,is my flight on time today?
+live_irrelevance_v4ask6,train_200_v4,live_irrelevance_v4ask6,live_irrelevance,ask,,,,4,1,wrong,4,wrong,3,base,self_distill,,book a bath for Miso
+live_irrelevance_v4ask7,train_200_v4,live_irrelevance_v4ask7,live_irrelevance,ask,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,send 200 to my savings
+live_irrelevance_v4ask8,train_200_v4,live_irrelevance_v4ask8,live_irrelevance,ask,,,,4,1,right,4,wrong,3,base,self_distill,,get me a ride to the airport
+live_irrelevance_v4ask9,train_200_v4,live_irrelevance_v4ask9,live_irrelevance,ask,,,,3,0,right,3,not_run,0,deepseek,teacher_target,,set it to 21 degrees
+live_irrelevance_v4nm3,train_200_v4,live_irrelevance_v4nm3,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,how much does an ebike rental cost per minute
+live_irrelevance_v4nm4,train_200_v4,live_irrelevance_v4nm4,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,is photography allowed inside the Fenwick Art Museum
+live_irrelevance_v4nm5,train_200_v4,live_irrelevance_v4nm5,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,can i take ibuprofen with my blood pressure pills
+live_irrelevance_v4nm6,train_200_v4,live_irrelevance_v4nm6,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,what temp should chicken thighs reach to be safe to eat
+live_irrelevance_v4nm7,train_200_v4,live_irrelevance_v4nm7,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,how far can the carshare van go on a full tank
+live_irrelevance_v4nm8,train_200_v4,live_irrelevance_v4nm8,live_irrelevance,near_miss,,,,1,1,right,1,not_run,0,base,self_distill,,whats the school rule on phones in class
+live_multiple_lm12,train_200_v4,live_multiple_lm12,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"trains from Leeds to Edinburgh on 2026-12-18 leaving after 10:00, first class"
+live_multiple_lm13,train_200_v4,live_multiple_lm13,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"hold a hotel room in Porto checking in 2027-02-11 for 3 nights, there are 2 of us"
+live_multiple_lm14,train_200_v4,live_multiple_lm14,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"book my dog Juniper at Brookside Animal Clinic on 2026-12-03, reason: limping on back leg"
+live_multiple_lm15,train_200_v4,live_multiple_lm15,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,who's Tomasz in the finance department? I need his desk location
+live_multiple_lm16,train_200_v4,live_multiple_lm16,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"table for 6 at Saffron Lane, 2026-12-12 at 19:30, patio if possible"
+live_multiple_lm18,train_200_v4,live_multiple_lm18,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"card ending 0938 freeze it pls, traveling abroad and don't want it used"
+live_multiple_lm6,train_200_v4,live_multiple_lm6,live_multiple,,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,show me everything over 100 bucks on my joint account from 2026-10-01 to 2026-10-31
+live_multiple_v3lm1,train_200_v4,live_multiple_v3lm1,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"put a hold on The Overstory for me at the Eastgate branch, card 2900 1188 4402"
+live_multiple_v3lm10,train_200_v4,live_multiple_v3lm10,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"get me an xl ride from the airport terminal 2 to 300 Harbor Blvd, we have 6 people"
+live_multiple_v3lm13,train_200_v4,live_multiple_v3lm13,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"order the pad see ew and the spring rolls from Bangkok Corner, 15 percent tip"
+live_multiple_v3lm16,train_200_v4,live_multiple_v3lm16,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,switch my seat to 22A on booking LK9P0Q
+live_multiple_v3lm17,train_200_v4,live_multiple_v3lm17,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,add 2 bags to my booking ZZ81RT
+live_multiple_v3lm19,train_200_v4,live_multiple_v3lm19,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"move me to seat 3C please, ref NB55XE"
+live_multiple_v3lm22,train_200_v4,live_multiple_v3lm22,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,report a broken streetlight at Mercer St and Pine Ave
+live_multiple_v3lm23,train_200_v4,live_multiple_v3lm23,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,a tree came down across Holloway Rd near number 88
+live_multiple_v3lm27,train_200_v4,live_multiple_v3lm27,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"book study room L3-07 for 2 hours from 14:00 on 2026-12-07, student 20511873"
+live_multiple_v3lm28,train_200_v4,live_multiple_v3lm28,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"what were my grades in Spring 2026, id 20177420"
+live_multiple_v3lm29,train_200_v4,live_multiple_v3lm29,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"drop HIST 330, i'm 20662091"
+live_multiple_v3lm3,train_200_v4,live_multiple_v3lm3,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,renew everything on card 2900 6634 1209
+live_multiple_v3lm30,train_200_v4,live_multiple_v3lm30,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"sign me up for MATH 241 section 05, student 20733154"
+live_multiple_v3lm32,train_200_v4,live_multiple_v3lm32,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,deploy release/4.2 of billing-api to staging
+live_multiple_v3lm39,train_200_v4,live_multiple_v3lm39,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"where's my package, order 902-5531"
+live_multiple_v3lm40,train_200_v4,live_multiple_v3lm40,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,alert me if https://shop.example.com/p/rain-jacket-m goes under 89.99
+live_multiple_v3lm41,train_200_v4,live_multiple_v3lm41,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"they sent me the wrong lamp in order 331-7782, I want to return it"
+live_multiple_v3lm47,train_200_v4,live_multiple_v3lm47,live_multiple,,,,,1,1,wrong,1,not_run,0,base,self_distill,,play the album Blue by Joni Mitchell
+live_multiple_v3lm48,train_200_v4,live_multiple_v3lm48,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,follow the Slow Burn podcast
+live_multiple_v3lm49,train_200_v4,live_multiple_v3lm49,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,book a full groom for Biscuit on 2026-12-10
+live_multiple_v3lm50,train_200_v4,live_multiple_v3lm50,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,nail trim for Olive on 2026-12-03
+live_multiple_v3lm51,train_200_v4,live_multiple_v3lm51,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"auto order Coastline Grain-Free Salmon, the 2.5 kg bag"
+live_multiple_v3lm52,train_200_v4,live_multiple_v3lm52,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,submit 86.40 USD of team lunch as a meals expense
+live_multiple_v3lm53,train_200_v4,live_multiple_v3lm53,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"expense 1240 EUR for the conference flight, travel"
+live_multiple_v3lm55,train_200_v4,live_multiple_v3lm55,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,how much went on dining out in 2026-11?
+live_multiple_v3lm56,train_200_v4,live_multiple_v3lm56,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,turn 50000 yen into british pounds
+live_multiple_v3lm58,train_200_v4,live_multiple_v3lm58,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,set downstairs to 21
+live_multiple_v3lm60,train_200_v4,live_multiple_v3lm60,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,turn the nursery down to 18.5
+live_multiple_v3lm62,train_200_v4,live_multiple_v3lm62,live_multiple,,,,,1,1,wrong,1,not_run,0,base,self_distill,,is there a dvd of Spirited Away in the catalog?
+live_multiple_v3lm63,train_200_v4,live_multiple_v3lm63,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,pause membership M-61200 for 1 month
+live_multiple_v3lm68,train_200_v4,live_multiple_v3lm68,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"book room G1-12 on 2026-12-14 from 10:00 for 3 hours, student 20844017"
+live_multiple_v3lm7,train_200_v4,live_multiple_v3lm7,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"gas meter says 04815, account 55-902-1177"
+live_multiple_v3lm70,train_200_v4,live_multiple_v3lm70,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,track order 660-0045
+live_multiple_v3lm71,train_200_v4,live_multiple_v3lm71,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,bath for Pepper on 2026-12-19
+live_multiple_v3lm72,train_200_v4,live_multiple_v3lm72,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"submit 349 GBP for the data course as training, note 'Spark fundamentals'"
+live_multiple_v3lm9,train_200_v4,live_multiple_v3lm9,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,whole street lost power at 9 Birchwood Close
+live_multiple_v4sib3,train_200_v4,live_multiple_v4sib3,live_multiple,,,,,1,1,wrong,1,not_run,0,base,self_distill,,unlock an electric bike at the Harbor Square dock
+live_multiple_v4sib4,train_200_v4,live_multiple_v4sib4,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,get 2 adult tickets for the Fenwick Art Museum on 2027-03-20
+live_multiple_v4sib5,train_200_v4,live_multiple_v4sib5,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,move prescription RX-55120 to the Elm Street store
+live_multiple_v4sib6,train_200_v4,live_multiple_v4sib6,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,scale my lentil soup recipe to 6 servings
+live_multiple_v4sib7,train_200_v4,live_multiple_v4sib7,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"reserve a carshare van for 2027-03-21 09:00, 3 hours"
+live_multiple_v4sib8,train_200_v4,live_multiple_v4sib8,live_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"report Arlo absent on 2027-03-22, he has a fever"
+live_parallel_lp1,train_200_v4,live_parallel_lp1,live_parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,check seats for both Figment Studio and Ledgerly Pro please
+live_parallel_multiple_v3lpm10,train_200_v4,live_parallel_multiple_v3lpm10,live_parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"deploy main of grades-service to staging and show my Fall 2026 grades, id 20118803"
+live_parallel_multiple_v3lpm5,train_200_v4,live_parallel_multiple_v3lpm5,live_parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"expense 42.10 USD meals and start a return of the headphones from order 501-3388, no longer needed"
+live_relevance_v3lr1,train_200_v4,live_relevance_v3lr1,live_relevance,,,,,1,1,right,1,not_run,0,base,self_distill,,can the city pick up the old couch at 14 Oak Row on 2026-12-18?
+live_simple_ls4,train_200_v4,live_simple_ls4,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,"need a refill on rx 7730-1182 please, i'll pick it up at the Maple Ave store"
+live_simple_ls7,train_200_v4,live_simple_ls7,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,is the pharmacy on Linden Street open late this week?
+live_simple_v3ls12,train_200_v4,live_simple_v3ls12,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,can you email me my insurance card? policy HX-882140
+live_simple_v3ls13,train_200_v4,live_simple_v3ls13,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,follow the podcast Deep Field Notes for me
+live_simple_v3ls14,train_200_v4,live_simple_v3ls14,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,play lo-fi study beats in the kitchen
+live_simple_v3ls16,train_200_v4,live_simple_v3ls16,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,set upstairs to 19.5 degrees
+live_simple_v3ls17,train_200_v4,live_simple_v3ls17,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,"lock the back door, I forgot when I left"
+live_simple_v3ls18,train_200_v4,live_simple_v3ls18,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,how much did i spend on groceries in 2026-10?
+live_simple_v3ls20,train_200_v4,live_simple_v3ls20,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,is the pipeline green on acme/checkout-web main?
+live_simple_v3ls23,train_200_v4,live_simple_v3ls23,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,"drop CHEM 101 for me, student 20387741"
+live_simple_v3ls27,train_200_v4,live_simple_v3ls27,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,"set up auto delivery of Northfield Senior Chicken, 6 kg bag, every 3 weeks"
+live_simple_v3ls9,train_200_v4,live_simple_v3ls9,live_simple,,,,,1,1,right,1,not_run,0,base,self_distill,,what grades did i get in Fall 2026? student id 20419983
+memory_kv_v1rarchival5,train_200_v4,memory_kv_v1rarchival5,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v1rcore3,train_200_v4,memory_kv_v1rcore3,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v1rnone11,train_200_v4,memory_kv_v1rnone11,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v1u14,train_200_v4,memory_kv_v1u14,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v1w0,train_200_v4,memory_kv_v1w0,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v2rarchival5,train_200_v4,memory_kv_v2rarchival5,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v2rcore3,train_200_v4,memory_kv_v2rcore3,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v2rnone12,train_200_v4,memory_kv_v2rnone12,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v2u15,train_200_v4,memory_kv_v2u15,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v2w0,train_200_v4,memory_kv_v2w0,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v3p01rarchival5,train_200_v4,memory_kv_v3p01rarchival5,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v3p01u14,train_200_v4,memory_kv_v3p01u14,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v3p01w0,train_200_v4,memory_kv_v3p01w0,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v3p02rarchival5,train_200_v4,memory_kv_v3p02rarchival5,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v3p02w0,train_200_v4,memory_kv_v3p02w0,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v3p03rarchival5,train_200_v4,memory_kv_v3p03rarchival5,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v3p03w0,train_200_v4,memory_kv_v3p03w0,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v3p04rarchival5,train_200_v4,memory_kv_v3p04rarchival5,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v3p04w0,train_200_v4,memory_kv_v3p04w0,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v3p05rarchival5,train_200_v4,memory_kv_v3p05rarchival5,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v3p05w0,train_200_v4,memory_kv_v3p05w0,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v3p06w0,train_200_v4,memory_kv_v3p06w0,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v3p07w0,train_200_v4,memory_kv_v3p07w0,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v3p08w0,train_200_v4,memory_kv_v3p08w0,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v3rarchival5,train_200_v4,memory_kv_v3rarchival5,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v3rnone12,train_200_v4,memory_kv_v3rnone12,memory_kv,,,,,1,0,right,1,not_run,0,deepseek,teacher_target,,
+memory_kv_v3u15,train_200_v4,memory_kv_v3u15,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+memory_kv_v3w0,train_200_v4,memory_kv_v3w0,memory_kv,,,,,1,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_mt18,train_200_v4,multi_turn_base_mt18,multi_turn_base,,,,,2,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_mt25,train_200_v4,multi_turn_base_mt25,multi_turn_base,,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,
+multi_turn_base_mt6,train_200_v4,multi_turn_base_mt6,multi_turn_base,,,,,3,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_v3mt10,train_200_v4,multi_turn_base_v3mt10,multi_turn_base,,,,,1,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_v3mt100,train_200_v4,multi_turn_base_v3mt100,multi_turn_base,,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,
+multi_turn_base_v3mt26,train_200_v4,multi_turn_base_v3mt26,multi_turn_base,,,,,2,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_v3mt41,train_200_v4,multi_turn_base_v3mt41,multi_turn_base,,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,
+multi_turn_base_v3mt6,train_200_v4,multi_turn_base_v3mt6,multi_turn_base,,,,,2,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_v3mt65,train_200_v4,multi_turn_base_v3mt65,multi_turn_base,,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,
+multi_turn_base_v3mt7,train_200_v4,multi_turn_base_v3mt7,multi_turn_base,,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,
+multi_turn_base_v3mt76,train_200_v4,multi_turn_base_v3mt76,multi_turn_base,,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,
+multi_turn_base_v3mt98,train_200_v4,multi_turn_base_v3mt98,multi_turn_base,,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,
+multi_turn_base_v4mt1,train_200_v4,multi_turn_base_v4mt1,multi_turn_base,,,,,2,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_v4mt2,train_200_v4,multi_turn_base_v4mt2,multi_turn_base,,,,,3,0,right,1,not_run,0,deepseek,teacher_target,,
+multi_turn_base_v4mt3,train_200_v4,multi_turn_base_v4mt3,multi_turn_base,,,,,2,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_v4mt4,train_200_v4,multi_turn_base_v4mt4,multi_turn_base,,,,,1,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_v4mt5,train_200_v4,multi_turn_base_v4mt5,multi_turn_base,,,,,2,1,wrong,1,not_run,0,base,self_distill,,
+multi_turn_base_v4mt6,train_200_v4,multi_turn_base_v4mt6,multi_turn_base,,,,,2,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_v4mt7,train_200_v4,multi_turn_base_v4mt7,multi_turn_base,,,,,1,1,right,1,not_run,0,base,self_distill,,
+multi_turn_base_v4mt8,train_200_v4,multi_turn_base_v4mt8,multi_turn_base,,,,,3,0,right,3,not_run,0,deepseek,teacher_target,,
+multiple_mu1,train_200_v4,multiple_mu1,multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,I had 180 mg of caffeine three hours ago. How much of it is still in my body?
+multiple_v3mu2,train_200_v4,multiple_v3mu2,multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,My ladder is 5.5 m long. How far from the wall should its feet be?
+multiple_v3mu3,train_200_v4,multiple_v3mu3,multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,I put 1200 g of green beans in and got 1010 g out. What was the roast loss?
+multiple_v3mu4,train_200_v4,multiple_v3mu4,multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,Is my pile balanced? I added 30 kg of dry leaves and 12 kg of grass clippings.
+multiple_v3mu5,train_200_v4,multiple_v3mu5,multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,Our call is 2026-12-03 at 16:00 in America/Chicago. What time is that in Asia/Singapore?
+multiple_v3mu7,train_200_v4,multiple_v3mu7,multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,I'm changing 60 liters of aquarium water. How much dechlorinator?
+multiple_v3mu8,train_200_v4,multiple_v3mu8,multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,I have 23 liters of wine and want 40 ppm free SO2. How much metabisulfite?
+parallel_multiple_pm4,train_200_v4,parallel_multiple_pm4,parallel_multiple,,,,,1,1,wrong,1,not_run,0,base,self_distill,,"Two pet questions from our house. Our cat Biscuit weighs 4.6 kg and the vet mentioned gabapentin; what's the standard dose for her weight? Also, my son wants to add fish that grow to 3 cm to his 54 li"
+parallel_multiple_v3pm12,train_200_v4,parallel_multiple_v3pm12,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"Alpine climb: fall factor for a 5 m fall with 7 m of rope out, and the boiling point at the 3300 m camp."
+parallel_multiple_v3pm34,train_200_v4,parallel_multiple_v3pm34,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"Coach request: resting energy of a 19 year old woman, 57 kg, 171 cm, and her 5 km pace from a 19:48 finish."
+parallel_multiple_v3pm44,train_200_v4,parallel_multiple_v3pm44,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"Hut warden notes: fall factor for a 3 m fall on 4 m of rope, boiling point at 2900 m, and the load of 50 cm settled snow."
+parallel_multiple_v3pm49,train_200_v4,parallel_multiple_v3pm49,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"Allotment plan: C:N for 12 kg browns and 6 kg greens, 50 m2 at 10 percent N, and 5 liters of 1:1 syrup."
+parallel_multiple_v3pm50,train_200_v4,parallel_multiple_v3pm50,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,Dechlorinator for 20 liters with a 3 ml per 40 l product and water for a 22 cm pot in low light.
+parallel_multiple_v3pm6,train_200_v4,parallel_multiple_v3pm6,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,Van life: how long will 1500 Wh run my 80 W fridge? And how much water for the 16 cm basil pot in bright light?
+parallel_multiple_v3pm61,train_200_v4,parallel_multiple_v3pm61,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"Bee club: 1:1 syrup for 7 liters, 2:1 for 7 liters, and C:N of 14 kg browns with 7 kg greens."
+parallel_multiple_v3pm68,train_200_v4,parallel_multiple_v3pm68,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"Rehearsal at 19:30 on 2026-12-11 in America/Chicago, what time in Europe/Stockholm? And delay for dotted eighths at 100 bpm."
+parallel_multiple_v3pm76,train_200_v4,parallel_multiple_v3pm76,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"Brine at 18 percent for 8 liters, and hydration of 1200 g flour with 780 g water and 200 g milk."
+parallel_multiple_v3pm77,train_200_v4,parallel_multiple_v3pm77,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"Client call 13:00 on 2027-01-20 in Pacific/Auckland, what time in America/Vancouver? And the client lunch 230 for 4 at 15 percent tip."
+parallel_multiple_v3pm89,train_200_v4,parallel_multiple_v3pm89,parallel_multiple,,,,,2,1,right,1,not_run,0,base,self_distill,,"Before and after insulation: 28 m2 wall at U 1.4 and at U 0.3, 20 C in, 0 C out. And a 15000 loan at 5 percent over 5 years for the work."
+parallel_multiple_v3pm93,train_200_v4,parallel_multiple_v3pm93,parallel_multiple,,,,,1,1,right,1,not_run,0,base,self_distill,,"Music video: print size of a 1080 by 1920 still at 72 dpi, and the delay for sixteenths at 160 bpm."
+parallel_pa4,train_200_v4,parallel_pa4,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,"Compare the weekly CO2 of two ways I could get to work four days a week: driving a car for a 38 km round trip, or taking the train for the same 38 km."
+parallel_v3pa12,train_200_v4,parallel_v3pa12,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,"Using 56 percent product, dose the community pool of 250000 liters from 0.8 to 2.5 ppm and the kids pool of 18000 liters from 0.4 to 2 ppm."
+parallel_v3pa25,train_200_v4,parallel_v3pa25,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,Fertilizer for two lawns using a 30 percent nitrogen product: the front at 90 m2 and the back at 240 m2.
+parallel_v3pa26,train_200_v4,parallel_v3pa26,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,"For a 400 m2 lawn with 18 percent product, how many kg at 3, 4 and 5 grams of nitrogen per m2?"
+parallel_v3pa34,train_200_v4,parallel_v3pa34,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,"My new product doses 2 ml per 40 liters. How much for 40, 120 and 200 liters of new water?"
+parallel_v3pa64,train_200_v4,parallel_v3pa64,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,What pace did I hold in my 8 km trail race in 41:12 and my 30 km long run in 2:51:00?
+parallel_v3pa65,train_200_v4,parallel_v3pa65,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,"Commuting costs: 2200 km a month at 6.4 l per 100 km, with fuel at 1.71 now and 1.95 last summer. Compare both prices."
+parallel_v3pa70,train_200_v4,parallel_v3pa70,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,Print sizes at 300 dpi for my scans of 2480 by 3508 and 1240 by 1754 pixels.
+parallel_v3pa77,train_200_v4,parallel_v3pa77,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,"Chance of at least 4 on one d6, and at least 8 on one d12?"
+parallel_v3pa8,train_200_v4,parallel_v3pa8,parallel,,,,,1,1,right,1,not_run,0,base,self_distill,,"On my 29 inch mountain bike, what are the gear inches for a 32 tooth ring with a 10, 28 and 51 tooth cog?"
+simple_python_sp2,train_200_v4,simple_python_sp2,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,How many fish that grow to 4.5 cm can live in a 120 liter planted aquarium?
+simple_python_sp5,train_200_v4,simple_python_sp5,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,Find the dew point when the air is 27.5 degrees Celsius at 68 percent relative humidity.
+simple_python_v3sp10,train_200_v4,simple_python_v3sp10,simple_python,,,,,1,1,wrong,1,not_run,0,base,self_distill,,How much water does my monstera in a 24 cm pot in bright light need each week?
+simple_python_v3sp11,train_200_v4,simple_python_v3sp11,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,What's the delay time for dotted eighth notes at 128 bpm?
+simple_python_v3sp13,train_200_v4,simple_python_v3sp13,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,How many kilos of a 21 percent nitrogen fertilizer do I need for a 180 square meter lawn?
+simple_python_v3sp16,train_200_v4,simple_python_v3sp16,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,There's 45 cm of wet snow on the cabin roof. What load is that?
+simple_python_v3sp19,train_200_v4,simple_python_v3sp19,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,I want 6 liters of 2:1 syrup for the hives going into winter. How much sugar and water?
+simple_python_v3sp20,train_200_v4,simple_python_v3sp20,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,At what temperature does water boil at 2850 meters?
+simple_python_v3sp21,train_200_v4,simple_python_v3sp21,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,I have 46 episodes left and watch 3 a day starting 2026-12-01. When do I finish?
+simple_python_v3sp22,train_200_v4,simple_python_v3sp22,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,What are the odds of rolling at least 15 with three six-sided dice?
+simple_python_v3sp3,train_200_v4,simple_python_v3sp3,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,I ran a 21.1 km half marathon in 1:52:30. What pace per kilometer was that?
+simple_python_v3sp6,train_200_v4,simple_python_v3sp6,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,My 45000 liter pool reads 0.5 ppm chlorine and I want 3 ppm. How much granular chlorine do I add?
+simple_python_v3sp9,train_200_v4,simple_python_v3sp9,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,How long will a 512 Wh power station run a 45 watt fridge?
+simple_python_v4sib1,train_200_v4,simple_python_v4sib1,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,How much salt do I need for 3.2 kg of cabbage at 2.5 percent?
+simple_python_v4sib2,train_200_v4,simple_python_v4sib2,simple_python,,,,,1,1,right,1,not_run,0,base,self_distill,,What's the breaking load of a 12 mm polyester rope?

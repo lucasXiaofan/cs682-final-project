@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--rank", type=int, default=16)
     ap.add_argument("--batch", type=int, default=1)
     ap.add_argument("--grad-accum", type=int, default=8)
+    ap.add_argument("--seed", type=int, default=3407, help="LoRA init + data order; 3407 = all runs before 2026-11-28")
     ap.add_argument("--types", default="ABCD", help="keep only these task types, e.g. AB for a 2048-token Kaggle run")
     ap.add_argument("--pilot-steps", type=int, default=0, help=">0: train this many steps on the LONGEST rows, print peak VRAM, exit")
     ap.add_argument("--gguf", default="", help="also export a merged GGUF, e.g. q4_k_m (for the Mac / Unsloth Studio harness)")
@@ -37,7 +38,7 @@ def main():
     model, tok = FastModel.from_pretrained(a.model, max_seq_length=a.max_len, load_in_4bit=True, full_finetuning=False)
     model = FastModel.get_peft_model(model, finetune_vision_layers=False, finetune_language_layers=True,
                                      finetune_attention_modules=True, finetune_mlp_modules=True,
-                                     r=a.rank, lora_alpha=a.rank, lora_dropout=0, bias="none", random_state=3407,
+                                     r=a.rank, lora_alpha=a.rank, lora_dropout=0, bias="none", random_state=a.seed,
                                      use_gradient_checkpointing="unsloth")
     text_tok = getattr(tok, "tokenizer", tok)
 
@@ -55,7 +56,7 @@ def main():
     cfg = SFTConfig(dataset_text_field="text", max_length=a.max_len, per_device_train_batch_size=a.batch,
                     gradient_accumulation_steps=a.grad_accum, num_train_epochs=a.epochs if not a.pilot_steps else 1,
                     max_steps=a.pilot_steps or -1, learning_rate=a.lr, warmup_steps=max(1, int(0.05 * steps_per_epoch * a.epochs)),
-                    lr_scheduler_type="cosine", optim="adamw_8bit", weight_decay=0.01, logging_steps=5, seed=3407,
+                    lr_scheduler_type="cosine", optim="adamw_8bit", weight_decay=0.01, logging_steps=5, seed=a.seed, data_seed=a.seed,
                     fp16=not is_bf16_supported(), bf16=is_bf16_supported(), output_dir=a.out + "_ckpt", save_strategy="no",
                     report_to="none", dataset_num_proc=1, group_by_length=not a.pilot_steps)
     tr = SFTTrainer(model=model, tokenizer=tok, train_dataset=ds, args=cfg)

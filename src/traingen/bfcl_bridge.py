@@ -5,7 +5,7 @@ system prompt = BFCL's function-calling prompt with the function JSON, tool resu
 repr([{'role': 'tool', 'name': <call>, 'content': <result>}]), consecutive same-role messages are merged (`to_gemma`).
 We subclass BFCL's OpenAICompletionsHandler (prompting mode) and only swap the HTTP call for the OpenRouter teacher.
 """
-import ast, contextlib, copy, io, os, sys, threading, time, types
+import ast, contextlib, copy, io, os, re, sys, threading, time, types
 
 from bfcl_eval.constants.enums import Language, ReturnFormat
 from bfcl_eval.constants import executable_backend_config as ebc
@@ -168,6 +168,43 @@ def verify_abstain(reply, max_chars=400):
     if t.startswith("[") or "(" in t.split("\n")[0][:40] and "=" in t[:80]: return {"valid": False, "why": "call-like text"}
     if len(t) > max_chars or len(t) < 15: return {"valid": False, "why": f"length {len(t)}"}
     return {"valid": True, "why": ""}
+
+
+def verify_ask(reply, ask_terms, max_chars=300):
+    """v4 'ask' tasks (a fitting tool, a required value missing): no call, a short question that names the missing value
+    (one of ask_terms, e.g. ["directory", "path", "folder"])."""
+    t = reply.strip()
+    if contains_call(t) or t.startswith("["): return {"valid": False, "why": "called instead of asking"}
+    request = re.search(r"\b(please|could you|can you|would you|let me know|tell me|provide|specify|share|which|what)\b", t, re.I)
+    if "?" not in t and not request: return {"valid": False, "why": "no question"}   # "Please provide X." is a valid ask
+    if not 10 <= len(t) <= max_chars: return {"valid": False, "why": f"length {len(t)}"}
+    if not any(w.lower() in t.lower() for w in ask_terms): return {"valid": False, "why": f"does not ask for {ask_terms}"}
+    return {"valid": True, "why": ""}
+
+
+def batched_dependency(conv):
+    """v4 rule: a step must not hold a call whose argument value first appears in the tool result of an EARLIER call
+    of the SAME step (the value could not have been known). Returns a reason string or ''. Works on the student-format
+    conversation (assistant call list -> user message with repr([{'role': 'tool', 'name': <call>, 'content': <result>}]))."""
+    seen = ""
+    for k, m in enumerate(conv):
+        c = m.get("content") or ""
+        if m["role"] != "assistant" or not one_list(c):
+            seen += c; continue
+        calls = ast.parse(c.strip(), mode="eval").body.elts
+        if len(calls) > 1 and k + 1 < len(conv):
+            try: res = ast.literal_eval(conv[k + 1]["content"])
+            except Exception: res = None
+            if isinstance(res, list) and len(res) == len(calls):
+                for j, call in enumerate(calls[1:], 1):
+                    vals = [kw.value.value for kw in call.keywords if isinstance(kw.value, ast.Constant)]
+                    for v in vals:
+                        s = str(v)
+                        if len(s) < 3 or s in seen: continue
+                        if any(s in str(r.get("content", "")) for r in res[:j] if isinstance(r, dict)):
+                            return f"batched dependent call: {ast.unparse(call)[:80]} uses {s!r} from an earlier result in the same step"
+        seen += c
+    return ""
 
 
 def decode_turns(responses):

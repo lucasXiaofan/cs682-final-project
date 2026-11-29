@@ -1,0 +1,345 @@
+{
+ "rule": "  uv run python -m src.traingen.select_v4          # -> data/train/tasks_v4/plan.json (re-run when new labels arrive)",
+ "labels_from": [
+  "results/kaggle/cs682-eval-base-think/per_case.jsonl",
+  "results/kaggle/cs682-label-think-candidates/per_case.jsonl"
+ ],
+ "pool": {
+  "simple_python": {
+   "wrong": 33,
+   "right": 367
+  },
+  "multiple": {
+   "wrong": 15,
+   "right": 185
+  },
+  "parallel": {
+   "wrong": 28,
+   "right": 172
+  },
+  "parallel_multiple": {
+   "wrong": 51,
+   "right": 149
+  },
+  "irrelevance": {
+   "wrong": 37,
+   "right": 203
+  },
+  "live_simple": {
+   "wrong": 26,
+   "right": 74
+  },
+  "live_multiple": {
+   "wrong": 88,
+   "right": 212
+  },
+  "live_parallel": {
+   "wrong": 3,
+   "right": 5
+  },
+  "live_parallel_multiple": {
+   "wrong": 2,
+   "right": 10
+  },
+  "live_irrelevance": {
+   "wrong": 36,
+   "right": 164
+  },
+  "live_relevance": {
+   "wrong": 2,
+   "right": 6
+  },
+  "multi_turn_base": {
+   "wrong": 69,
+   "right": 31
+  },
+  "memory_kv": {
+   "wrong": 140,
+   "right": 15
+  }
+ },
+ "quota": {
+  "simple_python": {
+   "targeted": 7,
+   "anchor": 8,
+   "n": 15
+  },
+  "multiple": {
+   "targeted": 3,
+   "anchor": 4,
+   "n": 7
+  },
+  "parallel": {
+   "targeted": 6,
+   "anchor": 4,
+   "n": 10
+  },
+  "parallel_multiple": {
+   "targeted": 10,
+   "anchor": 3,
+   "n": 13
+  },
+  "irrelevance": {
+   "targeted": 7,
+   "anchor": 4,
+   "n": 11
+  },
+  "live_simple": {
+   "targeted": 8,
+   "anchor": 4,
+   "n": 12
+  },
+  "live_multiple": {
+   "targeted": 33,
+   "anchor": 16,
+   "n": 49
+  },
+  "live_parallel": {
+   "targeted": 1,
+   "anchor": 0,
+   "n": 1
+  },
+  "live_parallel_multiple": {
+   "targeted": 1,
+   "anchor": 1,
+   "n": 2
+  },
+  "live_irrelevance": {
+   "targeted": 16,
+   "anchor": 15,
+   "n": 31
+  },
+  "live_relevance": {
+   "targeted": 1,
+   "anchor": 0,
+   "n": 1
+  },
+  "multi_turn_base": {
+   "targeted": 19,
+   "anchor": 1,
+   "n": 20
+  },
+  "memory_kv": {
+   "targeted": 28,
+   "anchor": 0,
+   "n": 28
+  }
+ },
+ "abstain_kinds": {
+  "irrelevance": {
+   "off_topic": 5,
+   "near_miss": 3,
+   "ask": 3
+  },
+  "live_irrelevance": {
+   "off_topic": 11,
+   "near_miss": 10,
+   "ask": 10
+  }
+ },
+ "memory_split": {
+  "W": 11,
+  "R_archival": 8,
+  "R_core": 2,
+  "R_none": 3,
+  "U": 4
+ },
+ "reused": {
+  "irrelevance": [
+   "ir4",
+   "v3ir23",
+   "ir24",
+   "ir23",
+   "v3ir84",
+   "v3ir48"
+  ],
+  "live_irrelevance": [
+   "v3li31",
+   "v3li48",
+   "v3li15",
+   "v3li25",
+   "li2",
+   "v3li64",
+   "v3li28",
+   "v3li59",
+   "v3li11",
+   "v3li98",
+   "v3li50",
+   "v3li61",
+   "v3li52",
+   "v3li35",
+   "v3li97"
+  ],
+  "simple_python": [
+   "sp2",
+   "v3sp20",
+   "v3sp16",
+   "v3sp3",
+   "sp5",
+   "v3sp11",
+   "v3sp9",
+   "v3sp22",
+   "v3sp6",
+   "v3sp21",
+   "v3sp19",
+   "v3sp13",
+   "v3sp10"
+  ],
+  "multiple": [
+   "mu1",
+   "v3mu3",
+   "v3mu5",
+   "v3mu2",
+   "v3mu7",
+   "v3mu4",
+   "v3mu8"
+  ],
+  "parallel": [
+   "v3pa12",
+   "v3pa34",
+   "v3pa64",
+   "v3pa26",
+   "v3pa65",
+   "pa4",
+   "v3pa8",
+   "v3pa70",
+   "v3pa77",
+   "v3pa25"
+  ],
+  "parallel_multiple": [
+   "v3pm49",
+   "v3pm76",
+   "pm4",
+   "v3pm34",
+   "v3pm6",
+   "v3pm12",
+   "v3pm50",
+   "v3pm93",
+   "v3pm61",
+   "v3pm68",
+   "v3pm89",
+   "v3pm77",
+   "v3pm44"
+  ],
+  "live_simple": [
+   "v3ls27",
+   "v3ls12",
+   "ls7",
+   "v3ls23",
+   "v3ls20",
+   "ls4",
+   "v3ls13",
+   "v3ls14",
+   "v3ls9",
+   "v3ls18",
+   "v3ls17",
+   "v3ls16"
+  ],
+  "live_multiple": [
+   "v3lm47",
+   "v3lm63",
+   "v3lm53",
+   "v3lm9",
+   "lm12",
+   "v3lm28",
+   "lm14",
+   "v3lm68",
+   "v3lm71",
+   "lm18",
+   "lm16",
+   "v3lm16",
+   "v3lm58",
+   "v3lm39",
+   "lm6",
+   "lm15",
+   "v3lm70",
+   "v3lm29",
+   "v3lm52",
+   "v3lm55",
+   "v3lm72",
+   "v3lm10",
+   "v3lm7",
+   "v3lm19",
+   "v3lm50",
+   "v3lm30",
+   "v3lm1",
+   "v3lm27",
+   "v3lm49",
+   "v3lm62",
+   "v3lm23",
+   "v3lm3",
+   "v3lm60",
+   "v3lm41",
+   "v3lm51",
+   "v3lm13",
+   "v3lm48",
+   "lm13",
+   "v3lm40",
+   "v3lm17",
+   "v3lm32",
+   "v3lm56",
+   "v3lm22"
+  ],
+  "live_parallel": [
+   "lp1"
+  ],
+  "live_parallel_multiple": [
+   "v3lpm5",
+   "v3lpm10"
+  ],
+  "live_relevance": [
+   "v3lr1"
+  ],
+  "multi_turn_base": [
+   "v3mt100",
+   "v3mt41",
+   "v3mt65",
+   "v3mt10",
+   "v3mt76",
+   "mt6",
+   "mt25",
+   "v3mt98",
+   "v3mt26",
+   "mt18",
+   "v3mt7",
+   "v3mt6"
+  ]
+ },
+ "reused_kind": {
+  "ir4": "near_miss",
+  "v3ir23": "off_topic",
+  "ir24": "off_topic",
+  "ir23": "off_topic",
+  "v3ir84": "off_topic",
+  "v3ir48": "off_topic",
+  "v3li31": "near_miss",
+  "v3li48": "near_miss",
+  "v3li15": "near_miss",
+  "v3li25": "near_miss",
+  "li2": "off_topic",
+  "v3li64": "off_topic",
+  "v3li28": "off_topic",
+  "v3li59": "off_topic",
+  "v3li11": "off_topic",
+  "v3li98": "off_topic",
+  "v3li50": "off_topic",
+  "v3li61": "off_topic",
+  "v3li52": "off_topic",
+  "v3li35": "off_topic",
+  "v3li97": "off_topic"
+ },
+ "new": {
+  "irrelevance:near_miss": 2,
+  "irrelevance:ask": 3,
+  "simple_python:sibling": 2,
+  "live_irrelevance:near_miss": 6,
+  "live_irrelevance:ask": 10,
+  "live_multiple:sibling": 6,
+  "multi_turn_base:chain": 8
+ },
+ "totals": {
+  "reused_ABC": 135,
+  "new": 37,
+  "memory": 28
+ }
+}

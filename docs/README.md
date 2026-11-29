@@ -3,6 +3,8 @@ One dated note per work session; each states what was run, the numbers, and cave
 
 **Start here:** `base_model_acceptance.html` (+ `.json`): stable, undated acceptance page for the base-model run and the 70/30 test set (`eval_ids_v4_1003_w70.json`). Built by `python3 -m src.report.acceptance_page` from the raw BFCL files. `agent_task_template.md`: reusable task/acceptance template for agents.
 
+**Methodology:** `methodology/`: why the test set and training data are built this way (literature + our own runs), the evaluation protocol, and recommended changes. Current run plan: `2026-11-28_bnb_relabel_test_and_train_v4_plan.md`.
+
 **Failure analysis:** `failure_taxonomy_and_strategies.html`: every one of the 761 base-wrong cases classified into 22 failure types (category x type tables, 702-item test-set view, one real example per type, strategy map with verifier rules and row quotas, plan gaps). Built by `uv run python src/report/failure_taxonomy.py`, which also writes `results/testset_labels_e2b_q4/failure_taxonomy.json` (per-case id, type, evidence).
 
 - `2026-11-02_e2b_baseline_and_eval_design.md`: Gemma 4 E2B baseline on BFCL, error breakdown, evaluation-set design.

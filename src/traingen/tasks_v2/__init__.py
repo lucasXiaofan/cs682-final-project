@@ -1,9 +1,9 @@
 """Hand-written v2 pilot tasks (Claude Code). `export()` writes them to data/train/tasks_v2/*.json, the files the run reads."""
 import copy, json
 
-from ..common import OUT
+from ..common import OUT, train_dir
 
-DIR = OUT / "tasks_v2"
+DIR = train_dir("tasks_v2")
 FILES = {"A": "A_single.json", "B": "B_single.json", "C": "C_multiturn.json", "D": "D_personas.json"}
 
 

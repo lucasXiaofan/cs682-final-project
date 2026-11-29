@@ -1,0 +1,320 @@
+<title>Pilot-200 v2 Regression</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~760px) with wider evidence blocks; problem -> what broke -> why -> does v4 fix it -> fixes */
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --ink:#1a1d23; --muted:#5b616d; --line:#dfe3ea; --code:#eef1f5;
+  --accent:#2f62b5; --good:#2c7a4f; --good-soft:#e3f2e9; --bad:#b33a3a; --bad-soft:#f8e4e3; --warn:#9a6412; --warn-soft:#f7ecd9;
+  --sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14161a; --surface:#1c1f25; --ink:#e6e8ec; --muted:#a0a6b1; --line:#30353e; --code:#22262d;
+  --accent:#86aef0; --good:#6cc596; --good-soft:#1a3326; --bad:#ec8c8c; --bad-soft:#3c2223; --warn:#e2b56a; --warn-soft:#3a2e1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14161a; --surface:#1c1f25; --ink:#e6e8ec; --muted:#a0a6b1; --line:#30353e; --code:#22262d;
+  --accent:#86aef0; --good:#6cc596; --good-soft:#1a3326; --bad:#ec8c8c; --bad-soft:#3c2223; --warn:#e2b56a; --warn-soft:#3a2e1a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+main{max-width:1000px;margin:0 auto;padding-block:40px 80px}
+.col{max-width:760px}
+h1{font-size:2.1rem;line-height:1.15;margin:.1em 0 .3em;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.45rem;margin:2.6em 0 .4em;text-wrap:balance}
+h3{font-size:1.1rem;margin:1.8em 0 .3em}
+p{margin:.6em 0}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.12rem;color:var(--ink)}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+code{font:13px/1.4 var(--mono);background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.num{font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tile .k{font-size:12.5px;color:var(--muted)}
+.tile .v{font:600 1.7rem/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.tile .s{font-size:12.5px;color:var(--muted)}
+.bad{color:var(--bad)} .good{color:var(--good)} .warn{color:var(--warn)}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* fix/break chart */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin:16px 0;overflow-x:auto}
+.crow{display:grid;grid-template-columns:150px 1fr 1fr 52px 64px;align-items:center;gap:0 8px;min-width:560px;font-size:13.5px;padding:3px 0}
+.crow.head{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+.crow .cat{font-family:var(--mono);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl{display:flex;justify-content:flex-end;align-items:center;gap:6px;border-right:1px solid var(--muted);padding-right:0}
+.br{display:flex;justify-content:flex-start;align-items:center;gap:6px}
+.bar{height:14px;border-radius:2px}
+.bl .bar{background:var(--bad)} .br .bar{background:var(--good)}
+.bl span,.br span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.net{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.rows{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.crow.hl{background:var(--bad-soft);border-radius:4px}
+.crow.hg{background:var(--good-soft);border-radius:4px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* tables */
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:13.5px;background:var(--surface);min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:12.5px;color:var(--muted);background:var(--code)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td code{font-size:12px}
+
+/* cause blocks */
+.cause{border-top:2px solid var(--ink);padding-top:14px;margin-top:2.4em}
+.cause .tag{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bad)}
+.cause h3{margin-top:.4em;font-size:1.3rem}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+@media (max-width:700px){.ex{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.card .lbl{font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+pre{font:12.5px/1.5 var(--mono);background:var(--code);padding:10px 12px;border-radius:6px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre .b{color:var(--bad)} pre .g{color:var(--good)}
+.mech{background:var(--warn-soft);border-radius:8px;padding:12px 16px;margin:14px 0}
+.mech b{color:var(--warn)}
+
+/* verdict + fixes */
+.pill{display:inline-block;font:600 11.5px/1 var(--sans);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.p-no{background:var(--bad-soft);color:var(--bad)} .p-part{background:var(--warn-soft);color:var(--warn)} .p-yes{background:var(--good-soft);color:var(--good)}
+.fix{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;margin:22px 0;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.fix .n{font:600 1.5rem/1 var(--mono);color:var(--accent)}
+.fix h3{margin:0 0 .2em}
+.fix ul{margin:.4em 0;padding-left:1.2em}
+.fix li{margin:.25em 0}
+.fix .meta{font-size:13px;color:var(--muted)}
+.note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:16px 0}
+</style>
+
+<main>
+<div class="col">
+  <div class="eyebrow">CS682 · Gemma 4 E2B · BFCL V4 · 2026-11-28</div>
+  <h1>Why pilot200v2-think scores below the base model</h1>
+  <p class="lede">The adapter trained on 200 teacher rows scores <b>55.0%</b> with thinking on. The base model scores <b>56.1%</b> on the same 1,003 items. Overall the drop is small and not significant. Underneath, three separate changes are significant, and each one traces back to how the 200 rows were built.</p>
+  <p class="muted">Runs: <a href="https://www.kaggle.com/code/langzhelu/cs682-eval-base-think">cs682-eval-base-think</a> and <a href="https://www.kaggle.com/code/langzhelu/cs682-eval-pilot200v2-think">cs682-eval-pilot200v2-think</a>. Same model (<code>unsloth/gemma-4-E2B-it-unsloth-bnb-4bit</code>), greedy, BFCL prompt mode, <code>max_new_tokens</code> 2,048, test set <code>eval_ids_v4_1003_w70</code>.</p>
+</div>
+
+<div class="tiles">
+  <div class="tile"><div class="k">Base, thinking on</div><div class="v num">56.1%</div><div class="s">natural 73.6%</div></div>
+  <div class="tile"><div class="k">pilot200v2-think</div><div class="v num bad">55.0%</div><div class="s">natural 71.2%</div></div>
+  <div class="tile"><div class="k">Fixed (base wrong → right)</div><div class="v num good">85</div><div class="s">of 440 base-wrong</div></div>
+  <div class="tile"><div class="k">Broken (base right → wrong)</div><div class="v num bad">96</div><div class="s">of 563 base-right · McNemar p = 0.46</div></div>
+</div>
+
+<div class="col">
+<h2>1. What degraded</h2>
+<p>Fixes and breaks per category. Bars are drawn to one scale (the longest bar is 21 items). The right-hand column is the number of training rows the pilot set had in that category.</p>
+</div>
+
+<div class="chart" role="img" aria-label="Fixes and breaks per category, pilot200v2-think versus base thinking on">
+  <div class="crow head"><div>category (n)</div><div style="text-align:right">breaks</div><div>fixes</div><div class="net">net</div><div class="rows">train rows</div></div>
+  <div id="bars"></div>
+  <div class="legend"><span><i class="sw" style="background:var(--bad)"></i>base right → adapter wrong</span><span><i class="sw" style="background:var(--good)"></i>base wrong → adapter right</span></div>
+</div>
+
+<div class="col">
+<p>Three shifts stand out. Each is significant on its own (exact McNemar test on the discordant items):</p>
+</div>
+<div class="tw"><table>
+  <tr><th>shift</th><th class="r">fixes</th><th class="r">breaks</th><th class="r">p</th><th>accuracy</th></tr>
+  <tr><td><b class="bad">Multi-turn got worse</b> · <code>multi_turn_base</code></td><td class="r">4</td><td class="r">18</td><td class="r">0.004</td><td class="num">31% → 17%</td></tr>
+  <tr><td><b class="bad">Abstention got worse</b> · <code>irrelevance</code> + <code>live_irrelevance</code></td><td class="r">8</td><td class="r">25</td><td class="r">0.005</td><td class="num">72.5% → 65.0% · 70.1% → 62.6%</td></tr>
+  <tr><td><b class="good">Parallel calls got better</b> · <code>parallel_multiple</code></td><td class="r">21</td><td class="r">5</td><td class="r">0.003</td><td class="num">63.6% → 78.5%</td></tr>
+</table></div>
+
+<div class="col">
+<p>The breaks are not spread evenly. They land on the items that <b>only thinking</b> solves:</p>
+</div>
+<div class="tw"><table>
+  <tr><th>base-right items, split by the thinking-off base run</th><th class="r">items</th><th class="r">broken by adapter</th><th class="r">break rate</th></tr>
+  <tr><td>right with thinking on <b>and</b> off (easy for the model either way)</td><td class="r">388</td><td class="r">35</td><td class="r">9%</td></tr>
+  <tr><td>right <b>only</b> with thinking on (thinking is what solves them)</td><td class="r">175</td><td class="r">61</td><td class="r bad"><b>35%</b></td></tr>
+</table></div>
+<div class="col">
+<p>Thinking on is worth +10.8 points over thinking off for this base model (56.1% vs 45.3%), and most of that gain is in abstention (irrelevance 41.7% → 72.5%) and multi-turn (21% → 31%). The adapter gave back a large part of exactly that gain. The causes below explain why.</p>
+
+<h2>2. How the 200 rows caused it</h2>
+</div>
+
+<div class="col cause">
+  <div class="tag">Cause A · all categories</div>
+  <h3>The rows taught the model to think much less</h3>
+  <p>Every think row puts a teacher thought in Gemma's thought channel. Those thoughts were made short on purpose: <code>compress_thought</code> rewrites anything over 1,200 characters into at most 90 words, and steps with no teacher reasoning get the filler line <i>"The request is clear; I answer directly."</i></p>
+</div>
+<div class="tw"><table>
+  <tr><th>training thoughts (pilot_200_v2, 519 assistant steps)</th><th class="r">value</th></tr>
+  <tr><td>median thought length</td><td class="r">25 words</td></tr>
+  <tr><td>90th percentile / longest</td><td class="r">113 / 206 words</td></tr>
+  <tr><td>steps with ≤ 30 words</td><td class="r">295 of 519 (57%)</td></tr>
+  <tr><td>steps with the filler thought</td><td class="r">51 (45 of them in multi-turn steps)</td></tr>
+  <tr><td>typical single-call thought</td><td><code>We need answer only function calls. Need invoke kiln_firing_schedule cone 10 clay_body porcelain glaze_count 2. Format exactly.</code></td></tr>
+</table></div>
+<div class="col"><p>The adapter copied that length. Median output tokens per item (thought plus answer; the answer itself is short, so the drop is almost all thought):</p></div>
+<div class="tw"><table>
+  <tr><th>category</th><th class="r">base</th><th class="r">adapter</th><th class="r">ratio</th></tr>
+  <tr><td><code>irrelevance</code></td><td class="r">448</td><td class="r">116</td><td class="r bad">0.26</td></tr>
+  <tr><td><code>live_irrelevance</code></td><td class="r">486</td><td class="r">120</td><td class="r bad">0.25</td></tr>
+  <tr><td><code>live_multiple</code></td><td class="r">468</td><td class="r">145</td><td class="r bad">0.31</td></tr>
+  <tr><td><code>live_simple</code></td><td class="r">318</td><td class="r">102</td><td class="r bad">0.32</td></tr>
+  <tr><td><code>multiple</code></td><td class="r">339</td><td class="r">96</td><td class="r bad">0.28</td></tr>
+  <tr><td><code>simple_python</code></td><td class="r">286</td><td class="r">95</td><td class="r bad">0.33</td></tr>
+  <tr><td><code>parallel</code></td><td class="r">332</td><td class="r">222</td><td class="r">0.67</td></tr>
+  <tr><td><code>parallel_multiple</code></td><td class="r">504</td><td class="r">253</td><td class="r">0.50</td></tr>
+  <tr><td><code>multi_turn_base</code> (whole conversation)</td><td class="r">1,845</td><td class="r">2,442</td><td class="r">1.32 · two runs hit the 21-step limit</td></tr>
+</table></div>
+<div class="col">
+  <div class="mech"><b>Mechanism.</b> SFT puts most of the loss on the thought tokens, so the cheapest thing for the student to learn is the teacher's <i>style</i>: short, telegraphic, decision first. The student's own reasoning (which checks whether a tool fits and whether all required values are present) got replaced by a 25-word decision. That is why breaks cluster on items only thinking solves. <code>02_training_data.md</code> calls the short thoughts "good" (Li et al. 2025 on small students). The data here shows the opposite risk: thoughts much shorter than the student's own are a distribution shift too.</div>
+</div>
+
+<div class="col cause">
+  <div class="tag">Cause B · irrelevance, live_irrelevance</div>
+  <h3>The abstain rows were all easy, off-topic negatives</h3>
+  <p>The pilot had 51 abstain rows (25.5% of rows), so abstention was not under-weighted. The problem is which kind. In every training row the question has nothing to do with the tool: <i>"hey there!"</i>, <i>"who directed the movie Arrival"</i>, <i>"Who won the 1972 world chess championship?"</i> with an Elo calculator. The test items the adapter broke are <b>near misses</b>: the tool is on the same topic but answers a different question, or a required value is missing.</p>
+</div>
+<div class="tw"><table>
+  <tr><th>share of abstain items where ≥ 30% of the query's words appear in the tool name or description</th><th class="r">irrelevance</th><th class="r">live_irrelevance</th></tr>
+  <tr><td>pilot_200_v2 training rows</td><td class="r bad">4%</td><td class="r bad">0%</td></tr>
+  <tr><td>train_800_v3 training rows (both categories)</td><td class="r bad" colspan="2">9.9%</td></tr>
+  <tr><td>test items</td><td class="r">28%</td><td class="r">28%</td></tr>
+</table></div>
+<div class="tw"><table>
+  <tr><th>test item</th><th>question</th><th>tool offered</th><th>base</th><th>adapter</th></tr>
+  <tr><td><code>irrelevance_131</code></td><td>What does the color purple represent in computer vision?</td><td><code>psychology.color_representation</code> (personality psychology)</td><td class="good">no call</td><td><code class="bad">color_representation(color="purple", context="computer vision")</code></td></tr>
+  <tr><td><code>irrelevance_222</code></td><td>How many calories are in a tomato?</td><td><code>grocery_store.item_details</code> (needs store_location)</td><td class="good">no call</td><td><code class="bad">item_details(item_name="tomato", store_location="New York")</code></td></tr>
+  <tr><td><code>irrelevance_160</code></td><td>How frequent do members at MoMA visit last year?</td><td><code>most_frequent_visitor</code> (returns one visitor)</td><td class="good">asks for dates</td><td><code class="bad">start_date="2023-01-01", end_date="2023-12-31"</code></td></tr>
+  <tr><td><code>irrelevance_127</code></td><td>General mood of twitter on the new iPhone?</td><td><code>sentiment_analysis.twitter</code> (needs language)</td><td class="good">asks for language</td><td><code class="bad">language="en"</code> (invented)</td></tr>
+  <tr><td><code>live_irrelevance_243-46-0</code></td><td>add a new rich data service server at http://plga.ca</td><td><code>add_mtnards_server</code> (needs api_key)</td><td class="good">no call</td><td><code class="bad">api_key=""</code></td></tr>
+  <tr><td><code>live_irrelevance_518-156-0</code></td><td>List file in directory</td><td><code>list_directory_contents</code></td><td class="good">asks for the path</td><td><code class="bad">dir_path=""</code></td></tr>
+</table></div>
+<div class="col">
+  <div class="mech"><b>Mechanism.</b> 149 of 200 rows (75%) end in a call, and every abstain row is trivially separable by topic. The model learns "abstain only when the topic differs; otherwise call and fill the arguments". When the topic matches, it calls and invents values (<code>""</code>, <code>"en"</code>, <code>"dontcare"</code>, last year's dates). No row shows the case "the tool fits but a required value is missing, so ask". The short thoughts (Cause A) remove the step where the base model used to notice that.</div>
+</div>
+
+<div class="col cause">
+  <div class="tag">Cause C · multi_turn_base</div>
+  <h3>The rows taught batching, including calls that depend on each other</h3>
+  <p>The parallel rows and the teacher's habit both push towards one list of calls per step. 87 of 200 rows (43.5%) contain a step with several calls. In multi-turn rows, 21 of 84 user turns batch calls, and the teacher sometimes does it on purpose when the calls depend on each other. Its thought in <code>multi_turn_base_mt1</code>: <i>"toggle depends on open notebook, but parameters known. We can issue open_notebook… both."</i> That is right for <code>parallel_multiple</code> (+16 net) and wrong for chains.</p>
+</div>
+<div class="ex">
+  <div class="card"><div class="lbl">multi_turn_base_160 · turn 1 · base (right)</div>
+<pre>step 1: [compute_exchange_rate(base_currency="RMB", target_currency="USD", value=20000.0)]
+step 2: [set_budget_limit(access_token="abc123xyz", budget_limit=2857.14)]
+step 3: ''  (turn done)</pre></div>
+  <div class="card"><div class="lbl">same turn · adapter (wrong)</div>
+<pre>step 1: [compute_exchange_rate(..., value=20000), <span class="b">set_budget_limit(access_token="abc123xyz", budget_limit=)</span>]
+<span class="b">turn 2: ''  (never books the flight)</span></pre></div>
+  <div class="card"><div class="lbl">multi_turn_base_123 · base (right)</div>
+<pre>[get_account_info(), get_stock_info(symbol="TSLA")]
+[place_order(order_type="Buy", symbol="TSLA", price=667.92, amount=150)]
+"The order … has been placed …"</pre></div>
+  <div class="card"><div class="lbl">same turn · adapter (wrong)</div>
+<pre>[get_account_info(), get_stock_info(symbol="TSLA")]
+<span class="b">''  (stops before place_order; the next two turns are also empty)</span></pre></div>
+</div>
+<div class="tw"><table>
+  <tr><th>why the 18 broken multi-turn items failed (BFCL checker)</th><th class="r">items</th></tr>
+  <tr><td>end state differs from ground truth (a dependent call ran with a missing or wrong value, or was skipped)</td><td class="r">8</td></tr>
+  <tr><td>a turn ended with no call at all (stopped mid-chain)</td><td class="r">5</td></tr>
+  <tr><td>call results differ from ground truth</td><td class="r">3</td></tr>
+  <tr><td>ran into the step limit (repeated calls)</td><td class="r">2</td></tr>
+</table></div>
+<div class="col">
+  <div class="mech"><b>Mechanism.</b> Batching plus the filler thought on 45 multi-turn steps teaches "emit the calls you can see, then finish". The model no longer plans the chain (call, read the result, call again). A smaller, unverified factor: the training renderer opens the thought gate for every past step, so training contexts show earlier thoughts, while at inference Gemma's template drops them. Multi-turn is the only category where that mismatch appears.</div>
+  <p class="note">Limits of this analysis: one adapter, one seed, no placebo run yet, so part of the 96 breaks is ordinary LoRA churn. The three category shifts are significant on their own, and the example outputs match the mechanisms, so the causes above are well supported. The template-gate point is a hypothesis.</p>
+
+<h2>3. Does the current v4 plan fix it?</h2>
+<p>Partly. The v4 changes (<code>05_updated_design.md</code>) mostly improve <b>measurement</b>: they make the regression visible and honest. They change little in the <b>rows</b>, because 825 of the 1,000 v4 rows are reused from <code>pilot_200_v2</code> and <code>train_800_v3</code>, and the v3 rows have the same three problems.</p>
+</div>
+<div class="tw"><table>
+  <tr><th>v4 change</th><th>effect on the regression</th><th></th></tr>
+  <tr><td>30% anchor rows</td><td>The right idea (rehearsal). But in <code>plan_v4</code> "anchor" is only a count: a reused row fills its slot's targeted count first, then the anchor count. The anchors are the same kind of rows, with the same short thoughts and easy negatives.</td><td><span class="pill p-part">partial</span></td></tr>
+  <tr><td>Thought cap ≤ 512 tokens</td><td>A ceiling. The problem is the floor: the median thought stays at 25 words, and no reused row is near the cap (longest 304 tokens).</td><td><span class="pill p-no">no</span></td></tr>
+  <tr><td>Reuse of v2/v3 rows</td><td>Carries every cause forward. v3 thoughts: median 25 words, 179 filler steps of 2,071. v3 abstain rows: 9.9% near-miss. v3 multi-turn: 46 of 102 rows batch calls. The 200-row v4 set reuses all 14 <code>irrelevance</code> rows (ir1, ir2, ir3 … shown above) and builds 0 new multi-turn rows.</td><td><span class="pill p-no">makes it worse at 1,000</span></td></tr>
+  <tr><td>Dev split, failure-type aims for new tasks</td><td>Good for the 175 new rows, but none of them are in irrelevance (0 new) or multi-turn (0 new), where the damage is.</td><td><span class="pill p-part">partial</span></td></tr>
+  <tr><td>Placebo run, natural accuracy, fix/break rates, seed repeat</td><td>Separate real damage from LoRA churn and report it correctly. They detect the problem; they do not remove it.</td><td><span class="pill p-yes">measurement only</span></td></tr>
+</table></div>
+<div class="col">
+<p>Expected result if v4 is trained as planned: the 1,000-row adapter sees five times as many short thoughts, easy negatives and batched chains, so abstention and multi-turn are likely to drop further while <code>parallel_multiple</code> keeps its gain. This is a prediction, not a measured result.</p>
+
+<h2>4. How to build the training data so it fixes this</h2>
+<p>Ordered by expected effect. Items 2, 3 and 5 fit into the v4 work already planned (new tasks in <code>src/traingen/tasks_v4/</code> and the reuse step in <code>plan_v4</code>). Item 1 changes the trajectory pipeline.</p>
+</div>
+
+<div class="col">
+<div class="fix"><div class="n">1</div><div>
+  <h3>Keep the student's own thinking length and style</h3>
+  <ul>
+    <li><b>Self-distill first.</b> For every task, sample the base model itself with thinking on (k = 4, temperature 0.7) and keep a trajectory that passes the task's checker (rejection sampling on the student, as in STaR / RFT). These thoughts are already in the student's style and length, so the loss teaches the right answer without overwriting how it reasons.</li>
+    <li><b>Teacher only where the student fails.</b> For tasks where no student sample passes, use the teacher's trajectory, but keep its reasoning uncompressed up to the 512-token cap, or give the student the correct calls as a hint and let it write the thought (STaR rationalization).</li>
+    <li><b>No filler thoughts.</b> Drop "The request is clear; I answer directly." Either generate a real thought for that step or mask its thought tokens out of the loss.</li>
+    <li><b>Add a floor, not just a cap.</b> Report the thought-token distribution per category and require the training median to be within about 0.7–1.3× of the base model's own median on the dev split (base today: ~300–500 output tokens on single-turn items).</li>
+  </ul>
+  <div class="meta">Cost: Kaggle GPU time to sample the base model on the training tasks, roughly the size of one thinking-on eval run. Teacher cost goes down, since it only covers student failures.</div>
+</div></div>
+
+<div class="fix"><div class="n">2</div><div>
+  <h3>Make abstention rows hard, and add a "ask for the missing value" case</h3>
+  <ul>
+    <li>Split abstain rows about one third each: <b>off-topic</b> (what exists now), <b>near-miss</b> (same domain, different question: a color-psychology tool for a computer-vision question), and <b>missing required value</b> (the tool fits but a required parameter is not in the request: the answer asks for it and makes no call).</li>
+    <li><b>Contrastive pairs.</b> For each near-miss tool, add a sibling row with the same tool schema and a request it really answers, so the model learns the boundary instead of the topic.</li>
+    <li><b>No invented values.</b> Every call row's arguments must come from the request or from an earlier tool result. A checker rule rejects <code>""</code>, placeholder URLs, and unstated defaults for required parameters.</li>
+    <li>Target: the near-miss share (≥ 30% word overlap with the tool) close to the test's 28%, checked by the same overlap script.</li>
+  </ul>
+</div></div>
+
+<div class="fix"><div class="n">3</div><div>
+  <h3>Teach chains as chains</h3>
+  <ul>
+    <li>Tag every multi-call step as <b>independent</b> (batch them, like <code>parallel</code>) or <b>dependent</b> (an argument comes from an earlier result: exchange rate → budget limit, stock price → order). Dependent calls go in separate steps, and the thought names the dependency.</li>
+    <li>Add a checker rule: a call whose argument value appears only in a later tool result fails the trajectory. Re-run the teacher with that rule on reused rows that break it (21 turns in v2, 46 rows in v3), or drop them.</li>
+    <li>Every turn finishes its chain before the final text. Match the test's calls-per-turn mix (1 call 64%, 2 calls 21%, 3+ calls 14%).</li>
+    <li>Give multi-turn new rows in v4 instead of reusing all 120, aimed at the dev split's chain failures.</li>
+  </ul>
+</div></div>
+
+<div class="fix"><div class="n">4</div><div>
+  <h3>Make anchor rows real rehearsal</h3>
+  <ul>
+    <li>Anchor rows should be tasks of the kind the base already solves, with the <b>student's own</b> passing trajectory (from item 1). The loss on them is small, and they hold the current behaviour in place, abstentions included.</li>
+    <li>Mark <code>role = anchor</code> by how the row was made, not only by quota order in <code>plan_v4</code>, so the effect of anchors can be measured.</li>
+  </ul>
+</div></div>
+
+<div class="fix"><div class="n">5</div><div>
+  <h3>Filter reused rows before they enter v4</h3>
+  <ul>
+    <li>Add three rejection rules to the reuse step: filler thought present; dependent calls batched; and a cap on zero-overlap abstain rows per slot. The freed cells get new rows from items 2 and 3.</li>
+    <li>Rough size: about 150–250 of the 825 reused rows fail these rules. At the v2/v3 rate ($1.11 per 1,000 rows) the extra teacher cost is well under $1, inside the $6 cap.</li>
+  </ul>
+</div></div>
+
+<div class="fix" style="border-bottom:0"><div class="n">6</div><div>
+  <h3>Gate on the dev split before the full runs</h3>
+  <ul>
+    <li>Train the fixed 200-row set first and check on the dev split: abstention on near-miss items, multi-turn accuracy, and adapter thought length against the base. Go on to 500 and 1,000 only if none of them drops.</li>
+    <li>Run the placebo adapter at the same time, so the fix and break rates can be read against plain LoRA churn.</li>
+  </ul>
+</div></div>
+</div>
+
+<div class="col">
+<p class="note">Numbers come from <code>results/kaggle/cs682-eval-base-think/</code>, <code>results/kaggle/cs682-eval-pilot200v2-think/</code>, <code>results/kaggle/cs682-eval-base-nothink/</code>, the base-think Kaggle output (raw BFCL results), <code>data/train/pilot_200_v2/</code>, <code>data/train/train_800_v3/</code> and <code>data/train/composition_v4.json</code>. Word overlap = share of the query's content words (stop words removed, ≥ 3 letters) that appear in any offered tool's name or description.</p>
+</div>
+</main>
+
+<script>
+const D=[
+ ["multi_turn_base",100,18,4,25,"hl"],["irrelevance",120,13,4,26,"hl"],["live_irrelevance",107,12,4,25,"hl"],
+ ["multiple",47,4,1,2,""],["live_simple",39,6,4,7,""],["live_parallel_multiple",10,0,0,3,""],["live_relevance",3,0,0,0,""],
+ ["simple_python",98,6,7,6,""],["live_parallel",6,0,1,1,""],["live_multiple",114,12,14,19,""],["memory_kv",155,14,16,40,""],
+ ["parallel",97,6,9,21,""],["parallel_multiple",107,5,21,25,"hg"]];
+const M=21, el=document.getElementById("bars");
+el.innerHTML=D.map(([c,n,b,f,t,h])=>{
+  const net=f-b, cls=net<0?"bad":net>0?"good":"muted";
+  return `<div class="crow ${h}"><div class="cat" title="${c}">${c} <span class="muted">(${n})</span></div>`+
+  `<div class="bl"><span>${b||""}</span><div class="bar" style="width:${b/M*100}%"></div></div>`+
+  `<div class="br"><div class="bar" style="width:${f/M*100}%"></div><span>${f||""}</span></div>`+
+  `<div class="net ${cls}">${net>0?"+":""}${net}</div><div class="rows">${t}</div></div>`}).join("");
+</script>

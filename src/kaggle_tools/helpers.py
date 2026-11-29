@@ -2,7 +2,7 @@
 Credentials: KAGGLE_API_TOKEN in the environment or in the repo's .env (loaded here). Never hard-coded.
 
     from src.kaggle_tools import helpers as k
-    k.upload_dataset("data/bfcl_v3_single_turn")                       # one-time / when data changes
+    k.upload_dataset("data/archive/bfcl_v3_single_turn")                       # one-time / when data changes
     ref = k.push_notebook("tutorial/kaggle_gemma4_e2b_bfcl_baseline.ipynb", "gemma4-e2b-bfcl-baseline",
                           datasets=["langzhelu/bfcl-v3-python-cs682"], models=["google/gemma-4/transformers/gemma-4-e2b-it/1"])
     k.wait(ref)                         # blocks until COMPLETE / ERROR (prints status every 60 s, bounded by max_hours)

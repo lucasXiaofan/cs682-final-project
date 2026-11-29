@@ -32,7 +32,7 @@ if step == "generate":
     ids = set(want)
     for i in want: ids.update(by[i].get("depends_on", []))
     json.dump({cat: sorted(ids, key=order.index)}, open(os.environ["BFCL_PROJECT_ROOT"] + "/test_case_ids_to_generate.json", "w"))
-    sys.argv = ["bfcl", "generate", "--model", NAME, "--test-category", cat, "--run-ids", "--skip-server-setup", "--num-threads", "1"]
+    sys.argv = ["bfcl", "generate", "--model", NAME, "--test-category", cat, "--run-ids", "--skip-server-setup", "--num-threads", os.environ.get("BFCL_THREADS", "1")]
 else:
     sys.argv = ["bfcl", "evaluate", "--model", NAME, "--test-category", cat, "--partial-eval"]
 from bfcl_eval.__main__ import cli
