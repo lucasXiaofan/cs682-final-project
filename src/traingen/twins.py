@@ -26,7 +26,7 @@ SHORT = {TEACHER_MODEL: "deepseek", FALLBACK_MODEL: "kimi", STUDENT_MODEL: "base
 BASE_SAMPLES = 4
 TEACHER = [(TEACHER_MODEL, 0.6), (TEACHER_MODEL, 0.9), (TEACHER_MODEL, 1.0),
            (FALLBACK_MODEL, 0.6)]   # Kimi: one try only (2026-11-28: $78 of Kimi for 63 solved eval items)
-EVAL_CSV = ROOT / "data/eval/eval_set_v0.csv"
+EVAL_CSV = ROOT / "data/eval/pool_v0.csv"
 
 
 def authored():
@@ -43,6 +43,8 @@ def cmd_export(_):
     from .validate_tasks import check_A, check_B
     from . import leakcheck
     ev = {r["id"]: r for r in csv.DictReader(open(EVAL_CSV))}
+    asg = ROOT / "data/eval/assignment_v1.json"   # docs/methodology/01_test_set.md rule 1: twins only from train_source
+    use = json.load(open(asg))["assigned_to"] if asg.exists() else {}
     T, report = authored(), {}
     ids = collections.Counter(t["train_id"] for t in T)
     for t in T:
@@ -51,6 +53,7 @@ def cmd_export(_):
         for i in t["twin_of"]:
             if i not in ev: errs.append(f"twin_of {i} is not in the eval set")
             elif ev[i]["base_think"] == "right": errs.append(f"twin_of {i} is base-right")
+            elif use and use.get(i) != "train_source": errs.append(f"twin_of {i} is in {use.get(i)}, not train_source")
         ok, why, sim = leakcheck.check(t["functions"], t["query"])
         if not ok: errs.append(f"leak: {why}")
         t["max_tfidf"] = round(sim, 3)

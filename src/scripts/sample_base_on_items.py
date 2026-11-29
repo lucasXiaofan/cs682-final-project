@@ -35,7 +35,7 @@ def main():
     ap.add_argument("--k", type=int, default=4); ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--out", default="results/analysis/base_samples_twin_parents.jsonl")
     a = ap.parse_args()
-    items = json.load(open(ROOT / "data/eval/eval_set_v0.json"))["items"]
+    items = json.load(open(ROOT / "data/eval/pool_v0.json"))["items"]
     ids = a.ids.split(",") if a.ids else []
     if a.twin_parents:
         ids = sorted({i for t in json.load(open(ROOT / "data/train/twins_v0/tasks.json")) for i in t["twin_of"]})

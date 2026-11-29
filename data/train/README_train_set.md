@@ -22,7 +22,7 @@ The task source is `src/traingen/twins_v0/*.py`, written by Claude Code.
 | column | meaning |
 |---|---|
 | `source` | `twins_v0` (written per base-wrong eval item) or `train_200_v4` (written per category) |
-| `twin_of` | the eval item(s) whose failure mechanism the task carries; ids match `data/eval/eval_set_v0.csv` |
+| `twin_of` | the eval item(s) whose failure mechanism the task carries; ids match `data/eval/pool_v0.csv` |
 | `target_failure_type` | that item's failure type |
 | `trap` | the mechanism in one line |
 | `base_samples`, `base_passes` | bnb base, thinking on, T 0.7, same checker. Twins: always 4 samples. v4: up to 3, stopped at the first pass |

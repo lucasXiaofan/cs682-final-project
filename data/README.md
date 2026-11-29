@@ -4,20 +4,22 @@
 
 | what | CSV (one row per item, easy to scan) | JSON (full details) | README |
 |---|---|---|---|
-| **eval set** (labelled BFCL pool) | `eval/eval_set_v0.csv` | `eval/eval_set_v0.json` → `items[id]` | [eval/README.md](eval/README.md) |
-| **dev set** (frozen 2026-11-28, 755 episodes) | `eval/dev_v0.csv` | `eval/dev_v0.json` (manifest: ids, capability, family, rule) | [eval/README.md](eval/README.md) |
+| **final eval set** (frozen 2026-11-29, 613 items, run once per candidate model) | `eval/eval_set_v1.csv` | `eval/eval_set_v1.json` → `items[id]` | [eval/README.md](eval/README.md) |
+| **quick dev set** (frozen 2026-11-29, 181 items, ~1 h on Kaggle) | `eval/dev_v1.csv` | `eval/dev_v1.json` → `items[id]` | [eval/README.md](eval/README.md) |
+| labelled pool (3,746 BFCL items both sets were drawn from) | `eval/pool_v0.csv` | `eval/pool_v0.json` → `items[id]` | [eval/README.md](eval/README.md) |
 | **train set** (training tasks + base/teacher results) | `train/train_set_v0.csv` | `train/train_set_v0.json` → `items[train_id]` | [train/README_train_set.md](train/README_train_set.md) |
 
-- The two are linked by ids:
-  - `train_twin_ids` in the eval CSV are keys of `train/train_set_v0.json` `items`;
-  - `twin_of` in the train CSV is an `id` of `eval/eval_set_v0.json` `items`.
-- Both are drafts that only grow: the rows in them stay, and new labelling and twin runs add rows.
+- The sets are linked by ids:
+  - `train_twin_ids` in the pool CSV are keys of `train/train_set_v0.json` `items`;
+  - `twin_of` in the train CSV is an `id` of `eval/pool_v0.json` `items`.
+- New training tasks are written only from pool items assigned `train_source` in `eval/assignment_v1.json`, never from the eval or dev set.
+- The eval and dev sets are frozen. The pool and the train set only grow.
 
 ## Folder status
 
 | folder | status | what |
 |---|---|---|
-| `eval/` | **latest** | eval set v0; `runs/` = id lists of the teacher runs |
+| `eval/` | **latest** | final eval set v1, dev set v1, the labelled pool v0, the split assignment; `runs/` = id lists of the teacher runs |
 | `train/train_set_v0.*`, `train/twins_v0/` | **latest** | train set v0 and the twin tasks + every attempt behind it |
 | `train/train_200_v4/`, `train/tasks_v4/`, `train/composition_v4.json` | **latest**, input | the v4 student-first 200 rows (also listed in train_set_v0) |
 | `train/placebo_200/` | **latest**, control | 200 rows unrelated to tool calling, for the placebo adapter |

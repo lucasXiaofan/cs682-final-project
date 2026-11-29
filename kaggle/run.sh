@@ -9,6 +9,7 @@
 # run options:
 #   --dataset user/name     attach a Kaggle dataset (repeatable)
 #   --model owner/model/framework/variation/version   attach a Kaggle model (repeatable)
+#   --kernel user/slug      attach another notebook's output, e.g. a training run's adapter (repeatable)
 #   --gpu NvidiaTeslaT4     accelerator (default); use "none" for CPU
 #   --internet              enable internet in the kernel (default off)
 #   --out DIR               where to download results (default: results/kaggle/SLUG)
@@ -39,10 +40,11 @@ status) kstatus "${1:?usage: status user/slug}" ;;
 output) kaggle kernels output "${1:?usage: output REF OUT_DIR}" -p "${2:?usage: output REF OUT_DIR}" ;;
 run)
   nb="${1:?usage: run NOTEBOOK SLUG [options]}"; slug="${2:?usage: run NOTEBOOK SLUG [options]}"; shift 2
-  gpu=NvidiaTeslaT4; internet=false; public=false; wait=1; out="results/kaggle/$slug"; datasets=(); models=()
+  gpu=NvidiaTeslaT4; internet=false; public=false; wait=1; out="results/kaggle/$slug"; datasets=(); models=(); kernels=()
   while [[ $# -gt 0 ]]; do case "$1" in
     --dataset) datasets+=("$2"); shift 2;;
     --model) models+=("$2"); shift 2;;
+    --kernel) kernels+=("$2"); shift 2;;
     --gpu) gpu="$2"; shift 2;;
     --internet) internet=true; shift;;
     --out) out="$2"; shift 2;;
@@ -56,14 +58,15 @@ run)
   cp "$nb" "$tmp/"
   # generate kernel-metadata.json (the file `kaggle kernels push` requires)
   python3 - "$tmp/kernel-metadata.json" "$ref" "$(basename "$nb")" "$gpu" "$internet" "$public" \
-    "$(IFS=,; echo "${datasets[*]:-}")" "$(IFS=,; echo "${models[*]:-}")" <<'PY'
+    "$(IFS=,; echo "${datasets[*]:-}")" "$(IFS=,; echo "${models[*]:-}")" "$(IFS=,; echo "${kernels[*]:-}")" <<'PY'
 import json, sys
-path, ref, nb, gpu, net, pub, ds, ms = sys.argv[1:]
+path, ref, nb, gpu, net, pub, ds, ms, ks = sys.argv[1:]
 json.dump({"id": ref, "title": ref.split("/")[1], "code_file": nb, "language": "python",
            "kernel_type": "notebook", "is_private": pub != "true", "enable_gpu": gpu != "none",
            "enable_internet": net == "true",
            "dataset_sources": [d for d in ds.split(",") if d],
-           "model_sources": [m for m in ms.split(",") if m]}, open(path, "w"), indent=1)
+           "model_sources": [m for m in ms.split(",") if m],
+           "kernel_sources": [k for k in ks.split(",") if k]}, open(path, "w"), indent=1)
 PY
   acc=(); [[ "$gpu" != none ]] && acc=(--accelerator "$gpu")
   kaggle kernels push -p "$tmp" ${acc[@]+"${acc[@]}"}      # <- THIS uploads the notebook and starts the run

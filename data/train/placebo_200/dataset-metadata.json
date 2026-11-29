@@ -1,0 +1,7 @@
+{
+  "title": "cs682-train-placebo-200",
+  "id": "langzhelu/cs682-train-placebo-200",
+  "licenses": [{"name": "CC-BY-SA-3.0"}],
+  "subtitle": "200 Dolly-15k chat rows, no tool use: placebo control for CS682 LoRA runs",
+  "description": "Placebo control for the CS682 Gemma 4 E2B distillation experiments. 200 rows of databricks/databricks-dolly-15k (CC BY-SA 3.0) with code/function/API/tool mentions removed, seed 0. sft_call.jsonl: user -> Dolly answer. sft_think.jsonl: the same plus a short thought written by DeepSeek V4.1 Flash. Format {id, type: P, category: placebo_chat, variant, messages, text}; text = Gemma 4 chat template. Train with --types P."
+}

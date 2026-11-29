@@ -1,49 +1,59 @@
-# data/eval: the labelled eval pool (draft v0)
+# data/eval: the final eval set, the quick dev set and the labelled pool
 
 | file | what |
 |---|---|
-| `eval_set_v0.csv` | one row per BFCL item, keyed by `id` (the BFCL id) |
-| `eval_set_v0.json` | the same items in full under `items[id]`; memory prerequisite sessions under `memory_prereqs` |
-| `runs/` | id lists of the teacher runs on this pool |
-| `dev_v0.json` | **frozen development manifest** (755 ids): capability, subcategory, family, sampling rule, sha256 of the pool it was drawn from |
-| `dev_v0.csv` | the eval CSV columns plus `capability`, for the dev ids only (refresh with `uv run python -m src.scripts.build_dev_manifest --view`) |
+| **`eval_set_v1.csv` / `.json`** | **final eval set**, frozen 2026-11-29, 613 items. Run once per candidate model (final adapter, placebo, ablations). Never inspect its items or write training tasks from them |
+| **`dev_v1.csv` / `.json`** | **quick dev set**, frozen 2026-11-29, 181 items. A sanity check after each training change (~1 h on Kaggle); rerun freely, but do not write training tasks from it |
+| `pool_v0.csv` / `.json` | the labelled pool both were drawn from: 3,746 BFCL items with base label, error type, teacher result and twins (was `eval_set_v0`) |
+| `assignment_v1.json` | every pool id → `eval_set_v1` / `dev_v1` / `train_source` (write new training tasks only from these) / `held_back` (a sibling of an eval or dev item: unused) |
+| `runs/` | id lists of the teacher runs on the pool |
 
-Build: `uv run python -m src.scripts.build_eval_table` (sources and column rules are in its docstring).
+Design and reasons: [docs/methodology/01_test_set.md](../../docs/methodology/01_test_set.md). Build: `uv run python -m src.scripts.build_final_eval` (refuses to overwrite the frozen sets). The old 755-item `dev_v0` is in `data/archive/eval_sets/`.
 
-**dev_v0** follows [01](../../docs/methodology/01_test_set.md):
-- 4 capabilities with up to 250 episodes each, drawn from whole families with seed 0;
-- base correctness, teacher success and adapter results play no part in choosing items;
-- composition: single-turn 250, relevance 250, multi-turn 100 (every labelled item), memory 155 (all 5 scenarios).
+## Composition
 
-**dev_v0 is development material, not a holdout.** Every item in the pool was inspected. The only untouched BFCL items left are the 100 unlabelled multi_turn_base items. Single-turn, relevance and memory need independently authored families for the holdout (01, rule 2).
+| set | single-turn W/R | relevance W/R | multi-turn W/R | memory W/R | total |
+|---|---:|---:|---:|---:|---:|
+| `eval_set_v1` | 150 / 150 | 99 / 100 | 46 / 20 | 38 / 10 (healthcare, finance) | 613 |
+| `dev_v1` | 40 / 40 | 30 / 30 | 11 / 5 | 24 / 1 (notetaker) | 181 |
 
-**Draft status.**
-- The rows are final; the set grows. New labelling runs add rows:
-  - the 1,623 live seeds;
-  - the other 100 multi-turn items;
-  - a second, sampled label.
-- New teacher runs fill `teacher_*` columns for rows that are still `not_run`.
-- The frozen dev/test split is drawn from this pool later ([01](../../docs/methodology/01_test_set.md)).
+W/R = the base gets it wrong / right: bnb-4bit Gemma 4 E2B, thinking on, greedy, `bfcl-eval` 2026.3.23. That is the label of the existing Kaggle runs; no new labelling was done.
+- The eval set holds no item that was read one by one (docs, case pages, twins) and none of their family members.
+- Neither set has a training twin.
 
-## CSV columns
+## Run and score
 
-Rows: the wrong items first, grouped by `error_type` from common to rare (the order of [01b](../../docs/methodology/01b_test_set_failure_analysis.md)), then the right items.
+| step | how |
+|---|---|
+| run | Kaggle notebook `kaggle/notebooks/cs682_eval_eval_set_v1_think.ipynb` or `cs682_eval_dev_v1_think.ipynb`. The ids are embedded, so you only attach the adapter |
+| score | `uv run python -m src.scripts.score_eval_run per_case.jsonl --set eval_set_v1 --placebo <placebo per_case.jsonl>` |
 
+Never report the raw accuracy on these sets: they are 50/50-ish by design. Report instead:
+- `f`: fixed / base-wrong;
+- `b`: broke / base-right;
+- `d`: natural-weighted change;
+- the gaps to the placebo.
+
+## CSV columns (eval_set_v1, dev_v1)
+
+Rows: wrong items first, grouped by `error_type` from common to rare, then right items.
 
 | column | values |
 |---|---|
-| `id` | BFCL id, also the key in `eval_set_v0.json` → `items` |
-| `base_think` | `right` / `wrong`: base model (bnb-4bit), thinking on, greedy, official bfcl-eval checker |
-| `base_nothink` | `right` / `wrong` with thinking off; blank = not labelled (only the 1,003-item subset has it) |
+| `id` | BFCL id; key in the JSON's `items` (full question, schemas, gold, base answer, teacher answer) |
+| `capability` | `single_turn` / `relevance` / `multi_turn` / `memory` |
+| `base_think` | `right` / `wrong`: the stratum |
+| `base_nothink` | same model with thinking off; blank = not labelled. `wrong` + `right` here marks a boundary item |
 | `error_type` | failure type of a wrong item ([01b](../../docs/methodology/01b_test_set_failure_analysis.md)) |
-| `teacher` | `deepseek` (DeepSeek V4.1 Flash solved it) · `kimi` (DeepSeek failed, Kimi K3.1 Pro solved it) · `failed` (both wrong) · `not_run` (base-right items, or not run yet). `kimi_skipped` = DeepSeek wrong and Kimi never ran on it (the Kimi run was stopped for cost before the 46 memory items) |
-| `train_twin_ids` | training twins of this item, `;`-separated. Each id is a key of `data/train/train_set_v0.json` → `items` (one row of `train_set_v0.csv`); the task alone is also in `data/train/twins_v0/tasks.json` |
+| `teacher` | `deepseek` / `kimi` solved it, `failed` (neither did), `kimi_skipped` (DeepSeek failed, Kimi not run), `not_run` (base-right) |
 
-The checker's error message, the base and teacher answers, the query, the gold and the full schema are in the JSON.
+The JSON is also the Kaggle test-id file: `name` + `ids` = {category: [{bfcl_id, label}]}. It also records:
+- `natural_base_accuracy`, used for `d`;
+- the rule, seed and pool sha256;
+- `memory_prereqs` for its scenarios.
 
-## Twins and the test set
+## pool_v0 columns
 
-A twin carries the item's failure mechanism, not its content: new domain, new function and parameter names, and it passes the BFCL leak check.
-- Twins are written by reading the item, so a twinned item is no longer held out.
-- **When the split is frozen, every item with a non-empty `train_twin_ids` goes to the dev split, never to the holdout.** This matches [06](../../docs/methodology/06_training_data_from_failures.md): tasks are written from failures observed in development.
-- On dev, report the fix rate separately for items with and without a twin. The twinned slice measures whether the taught mechanism transfers. The holdout stays untouched.
+These are the columns above minus `capability`, plus `train_twin_ids`: the training twins of the item, `;`-separated. Each one is a key of `data/train/train_set_v0.json` → `items`.
+
+Twins are written from `train_source` items only (`assignment_v1.json`).

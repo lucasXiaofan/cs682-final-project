@@ -3,10 +3,10 @@
   uv run python -m src.scripts.build_eval_table [--tag base-wrong-v0]
 
 Writes (a draft that grows; rows already in it stay valid when more labels / teacher runs / twins are added):
-  data/eval/eval_set_v0.json   every item in full: BFCL entry (question, functions, multi-turn config, memory scenario),
+  data/eval/pool_v0.json   every item in full: BFCL entry (question, functions, multi-turn config, memory scenario),
                                ground truth, base answer, labels, failure type + evidence, teacher result + answer, train ids.
                                Memory prerequisite sessions are stored once under "memory_prereqs".
-  data/eval/eval_set_v0.csv    one row per item, keyed by `id` (= BFCL id = the key in the JSON's "items"), 7 columns:
+  data/eval/pool_v0.csv    one row per item, keyed by `id` (= BFCL id = the key in the JSON's "items"), 7 columns:
                                id, base_think, base_nothink (right/wrong; blank = no thinking-off label),
                                error_type (wrong items), teacher (not_run | deepseek | kimi | failed | kimi_skipped), train_twin_ids
                                (-> data/train/train_set_v0.json items[train_id]). Wrong items first, by error type, common to rare.
@@ -140,18 +140,18 @@ def main():
         need_pre |= more
 
     OUT.mkdir(parents=True, exist_ok=True)
-    meta = {"name": "eval_set_v0", "status": "draft: the labelled pool; the frozen dev/test split is drawn from it (docs/methodology/01_test_set.md)",
+    meta = {"name": "pool_v0", "status": "draft: the labelled pool; the frozen dev/test split is drawn from it (docs/methodology/01_test_set.md)",
             "base_model": "unsloth/gemma-4-E2B-it-unsloth-bnb-4bit, BFCL V4 prompt mode, thinking on, greedy, bfcl-eval 2026.3.23",
             "teacher": "deepseek/deepseek-v4.1-flash-1017 (T 0.6, thinking on), then moonshotai/kimi-k3.1-pro on DeepSeek's misses; same BFCL loop",
             "failure_taxonomy": "src/report/failure_taxonomy_bnb.py, docs/methodology/01b_test_set_failure_analysis.md",
             "label_runs": sorted(set(run_of.values())), "bfcl_category_size": BFCL_N, "columns": __doc__.split("Sources")[1]}
     json.dump({"meta": meta, "items": items, "memory_prereqs": {p: prereqs[p] for p in sorted(need_pre) if p in prereqs}},
-              open(OUT / "eval_set_v0.json", "w"), ensure_ascii=False)
+              open(OUT / "pool_v0.json", "w"), ensure_ascii=False)
     # wrong items first, grouped by error type from common to rare (as in 01b), then the right items; ids in natural order
     freq = collections.Counter(r["error_type"] for r in rows if r["base_think"] == "wrong")
     nat = lambda i: [int(x) if x.isdigit() else x for x in __import__("re").split(r"(\d+)", i)]
     rows.sort(key=lambda r: (r["base_think"] == "right", -freq.get(r["error_type"], 0), r["error_type"], nat(r["id"])))
-    with open(OUT / "eval_set_v0.csv", "w", newline="") as fh:
+    with open(OUT / "pool_v0.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     n_w = sum(1 for r in rows if r["base_think"] == "wrong")
     print(f"{len(rows)} items ({n_w} base-wrong), teacher on wrong: {dict(collections.Counter(r['teacher'] for r in rows if r['base_think'] == 'wrong'))}, "

@@ -5,7 +5,7 @@ Each has a local HTML copy in `docs/` and a command that rebuilds it from the re
 
 ## 2026-11-28 · BFCL Error Types
 **Link:** https://claude.ai/artifact/WGywSzB4QJDX5AEdU9D9F2
-**Local:** `docs/2026-11-28_error_types.html` · **Rebuild:** `uv run python -m src.scripts.build_eval_table && uv run python -m src.traingen.twins table && uv run python -m src.report.error_types_page` (data: `data/eval/eval_set_v0.json`, `data/train/twins_v0/`; analysis: [01b](methodology/01b_test_set_failure_analysis.md))
+**Local:** `docs/2026-11-28_error_types.html` · **Rebuild:** `uv run python -m src.scripts.build_eval_table && uv run python -m src.traingen.twins table && uv run python -m src.report.error_types_page` (data: `data/eval/pool_v0.json`, `data/train/twins_v0/`; analysis: [01b](methodology/01b_test_set_failure_analysis.md))
 
 - **Rank.** All 26 error types of the base model (bnb-4bit, thinking on, greedy) over the 530 wrong items of 2,123 labelled, most frequent first. Each bar is split by teacher outcome: DeepSeek solves, Kimi solves, both fail, pending.
 - **Per type.**

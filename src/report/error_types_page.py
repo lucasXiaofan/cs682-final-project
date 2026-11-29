@@ -3,7 +3,7 @@ answer, teacher result) and the training twins written for that type.
 
   uv run python -m src.report.error_types_page        # -> docs/2026-11-28_error_types.html
 
-Reads data/eval/eval_set_v0.{json,csv} (src/scripts/build_eval_table.py) and data/train/twins_v0/ (src/traingen/twins.py).
+Reads data/eval/pool_v0.{json,csv} (src/scripts/build_eval_table.py) and data/train/twins_v0/ (src/traingen/twins.py).
 Explanations of each type are written here (MEANING); the detection rules come from src/report/failure_taxonomy.py.
 """
 import collections, csv, html, json, pathlib, re
@@ -206,9 +206,14 @@ def twin_card(t, att, acc):
     return f"<article class='ex twin'>{''.join(parts)}</article>"
 
 
+USE = {}
+
+
 def main():
-    D = json.load(open(ROOT / "data/eval/eval_set_v0.json")); items = D["items"]
-    rows = {r["id"]: r for r in csv.DictReader(open(ROOT / "data/eval/eval_set_v0.csv"))}
+    global USE
+    asg = ROOT / "data/eval/assignment_v1.json"; USE = json.load(open(asg))["assigned_to"] if asg.exists() else {}
+    D = json.load(open(ROOT / "data/eval/pool_v0.json")); items = D["items"]
+    rows = {r["id"]: r for r in csv.DictReader(open(ROOT / "data/eval/pool_v0.csv"))}
     wrong = [r for r in rows.values() if r["base_think"] == "wrong"]
     by = collections.defaultdict(list)
     for r in wrong: by[r["error_type"]].append(r)
@@ -246,13 +251,15 @@ def main():
         twinned = {i for tt in twins_of_type.get(t, []) for i in tt["twin_of"]}
         def score(r):   # an item with a twin first, then a teacher-solved one, then different categories
             return (r["id"] not in twinned, r["teacher"] not in ("deepseek", "kimi"), r["id"])
+        # examples only from train_source: eval_set_v1 / dev_v1 items (and their held_back siblings) are never shown
+        ex = [r for r in rs if USE.get(r["id"], "train_source") == "train_source"]
         pick, cats = [], set()
-        for r in sorted(rs, key=score):
+        for r in sorted(ex, key=score):
             c = items[r["id"]]["category"]
-            if len(pick) == 1 and c in cats and any(items[x["id"]]["category"] not in cats for x in rs): continue
+            if len(pick) == 1 and c in cats and any(items[x["id"]]["category"] not in cats for x in ex): continue
             pick.append(r); cats.add(c)
             if len(pick) == 2: break
-        if len(pick) < 2: pick += [r for r in sorted(rs, key=score) if r not in pick][:2 - len(pick)]
+        if len(pick) < 2: pick += [r for r in sorted(ex, key=score) if r not in pick][:2 - len(pick)]
         m, fix = MEANING.get(t, ("", ""))
         cats_n = collections.Counter(items[r["id"]]["category"] for r in rs).most_common(3)
         solved = tc["deepseek"] + tc["kimi"]
@@ -359,7 +366,7 @@ whether the teacher (DeepSeek, then Kimi) solves it, and the training twins writ
 <span>Last column: training twins written ({{N_TW}} in all). Click a row for its examples.</span></div>
 <div class="rank"><div class="rk hd"><span>#</span><span>error type</span><span>group</span><span>wrong items, by teacher outcome</span><span style="text-align:right">n</span><span style="text-align:right">share</span><span style="text-align:right">twins</span></div>{{RANK}}</div>
 {{SECTIONS}}
-<p class="note" style="margin-top:40px">Data: <code>data/eval/eval_set_v0.json</code>, <code>data/train/train_set_v0.json</code>. Rebuild: <code>uv run python -m src.report.error_types_page</code>.
+<p class="note" style="margin-top:40px">Data: <code>data/eval/pool_v0.json</code>, <code>data/train/train_set_v0.json</code>. Rebuild: <code>uv run python -m src.report.error_types_page</code>.
 Expected answers show BFCL's accepted values; dimmed arguments are optional (may be left out); <code>a | b</code> means either is accepted.</p>
 </div>
 """

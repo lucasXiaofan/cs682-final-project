@@ -440,7 +440,54 @@ Inputs: `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`. GPU T4 
     return cells[:2] + [writefile("/kaggle/working/label_ids.json", ids)] + cells[2:]
 
 
+# ------------------------------------------------------------- placebo adapter (noise floor, docs/methodology/01_test_set.md)
+# TRAIN with PLACEBO=True, VARIANT="think", default seed and recipe: the same QLoRA update size as a 200-row tool-use run, on
+# 200 Dolly-15k chat rows with no tool use. Evaluate it with cs682_eval_{dev_v1,eval_set_v1}_think (attach this output).
+def placebo_train():
+    cells = [dict(c) for c in TRAIN]
+    cells[0] = md("""
+# CS682 placebo adapter: QLoRA Gemma 4 E2B on 200 general-chat rows (no tool use), thinking variant
+The noise-floor control of `docs/methodology/01_test_set.md` (rule 4): the same recipe as every tool-use run (LoRA r16, 2 epochs,
+lr 1e-4, batch 1 x grad-accum 8, max length 8,192, seed 3407), trained on `langzhelu/cs682-train-placebo-200`
+(`sft_think.jsonl`: 200 rows of databricks-dolly-15k, CC BY-SA 3.0, each with a short thought). Whatever it fixes or breaks
+on BFCL is churn from a LoRA update, not learned tool use.
+Inputs: `langzhelu/cs682-train-placebo-200`, `langzhelu/cs682-offline-packages`, model `langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit`.
+GPU T4 x2, Internet off. Output: `/kaggle/working/adapter/` (variation `placebo200-think-qlora-r16-ep2`); not published.
+""")
+    src = cells[1]["source"]
+    assert "PLACEBO = False" in src and "PUBLISH = True" in src and 'VARIANT = "think"' in src
+    cells[1] = code(src.replace("PLACEBO = False", "PLACEBO = True").replace("PUBLISH = True", "PUBLISH = False"))
+    return cells
+
+
+# ----------------------------------------------------------- final eval set / quick dev set (ids embedded, no dataset upload)
+# EVAL on data/eval/eval_set_v1.json or dev_v1.json (docs/methodology/01_test_set.md), thinking on. Attach the adapter to test
+# (none = base). Score the downloaded per_case.jsonl with src/scripts/score_eval_run.py.
+def eval_split(split):
+    S = json.loads((ROOT / f"data/eval/{split}.json").read_text())
+    ids = json.dumps({"name": S["name"], "frozen": S["frozen"], "ids": S["ids"]})
+    hours = {"eval_set_v1": "3-4 h", "dev_v1": "about 1 h"}[split]
+    cells = [dict(c) for c in EVAL]
+    cells[0] = md(f"""
+# CS682 eval on `{split}` ({S["n"]} BFCL V4 items, {S["frozen"]}): Gemma 4 E2B bnb-4bit + optional LoRA, thinking **ON**
+{S["use"]}
+Strata: {", ".join(f"{k} {v}" for k, v in S["per_capability_stratum"].items())}. Design: `docs/methodology/01_test_set.md`.
+**How to use:** Copy & Edit → Add Input: your adapter (none = base model) → GPU T4 x2, Internet off → Save & Run All.
+Runtime {hours} on 2x T4. Then download `per_case.jsonl` and run
+`uv run python -m src.scripts.score_eval_run per_case.jsonl --set {split} [--placebo <placebo per_case.jsonl>]`.
+Inputs: `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`.
+""")
+    src = cells[1]["source"]
+    assert 'THINKING = False' in src and 'TEST_FILE = "eval_ids_v4_1003_w70.json"' in src
+    cells[1] = code(src.replace('THINKING = False', 'THINKING = True').replace(
+        'TEST_FILE = "eval_ids_v4_1003_w70.json"', 'TEST_FILE = "/kaggle/working/test_ids.json"'))
+    return cells[:2] + [writefile("/kaggle/working/test_ids.json", ids)] + cells[2:]
+
+
 if __name__ == "__main__":
+    save("cs682_train_placebo_think.ipynb", placebo_train())
+    for split in ("eval_set_v1", "dev_v1"):
+        if (ROOT / f"data/eval/{split}.json").exists(): save(f"cs682_eval_{split}_think.ipynb", eval_split(split))
     for pool in ("candidates", "seeds"):
         if (ROOT / f"data/eval_sets/label_think_{pool}.json").exists(): save(f"cs682_label_think_{pool}.ipynb", label_think(pool))
     save("cs682_eval_base_nothink.ipynb", base_eval(False))

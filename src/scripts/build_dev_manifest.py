@@ -17,13 +17,13 @@ least one family per subcategory; within a subcategory, families in seeded rando
 sorted family ids) are added while they fit, then the family that brings the count closest to the quota. Capabilities with
 fewer than 250 eligible items are taken whole.
 Writes data/eval/dev_v0.json (manifest: ids, capability, subcategory, family, rule, eval-set sha256) and data/eval/dev_v0.csv
-(the eval_set_v0.csv columns plus capability, for the selected ids; rebuilt from eval_set_v0.csv on every run with --view).
+(SUPERSEDED by src/scripts/build_final_eval.py (eval_set_v1, dev_v1). The pool_v0.csv columns plus capability, rebuilt from pool_v0.csv on every run with --view).
 """
 import argparse, collections, csv, datetime, hashlib, json, pathlib, random, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-EVAL_CSV = ROOT / "data/eval/eval_set_v0.csv"
-OUT = ROOT / "data/eval/dev_v0.json"; OUT_CSV = ROOT / "data/eval/dev_v0.csv"
+EVAL_CSV = ROOT / "data/eval/pool_v0.csv"
+OUT = ROOT / "data/archive/eval_sets/dev_v0.json"; OUT_CSV = ROOT / "data/archive/eval_sets/dev_v0.csv"
 CAP = {"single_turn": ["simple_python", "multiple", "parallel", "parallel_multiple", "live_simple", "live_multiple",
                        "live_parallel", "live_parallel_multiple"],
        "relevance": ["irrelevance", "live_irrelevance", "live_relevance"], "multi_turn": ["multi_turn_base"], "memory": ["memory_kv"]}
@@ -73,7 +73,7 @@ def view(sel):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--view", action="store_true", help="only rewrite dev_v0.csv from the frozen manifest + the current eval_set_v0.csv")
+    ap.add_argument("--view", action="store_true", help="only rewrite dev_v0.csv from the frozen manifest + the current pool_v0.csv")
     a = ap.parse_args()
     if a.view:
         view(json.load(open(OUT))["items"]); print("wrote", OUT_CSV.relative_to(ROOT)); return
