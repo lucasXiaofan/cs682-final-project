@@ -1,0 +1,420 @@
+<title>CS682 Poster Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a single reading column of poster panels, with a scaled A1 mock-up as the map of the poster. */
+:root {
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --ink: #17212e;
+  --ink-2: #4f5d70;
+  --rule: #d9e0ea;
+  --accent: #1f5fa8;
+  --accent-soft: #e3edf9;
+  --warn: #9a5b00;
+  --warn-soft: #fdf1dc;
+  --s1: #257de0; /* pilot-200 */
+  --s2: #f47230; /* placebo */
+  --s3: #00b894; /* twins103 */
+  --grid: #e6ebf2;
+  --zero: #8794a6;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --panel: #171e28; --ink: #e8edf4; --ink-2: #a3afc0; --rule: #2a3442;
+    --accent: #7fb2ee; --accent-soft: #1b2a3d; --warn: #f0b860; --warn-soft: #2e2414;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --grid: #232c39; --zero: #6c7a8e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --panel: #171e28; --ink: #e8edf4; --ink-2: #a3afc0; --rule: #2a3442;
+  --accent: #7fb2ee; --accent-soft: #1b2a3d; --warn: #f0b860; --warn-soft: #2e2414;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --grid: #232c39; --zero: #6c7a8e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 24px; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--ink-2); }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+.stack { display: grid; gap: 12px; }
+header.top { display: grid; gap: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--ink-2); }
+.meta b { color: var(--ink); font-weight: 600; }
+.pill { display: inline-block; font-family: var(--f-mono); font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+section.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sec-head .num { font-family: var(--f-mono); font-size: 13px; color: var(--ink-2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.two > * { min-width: 0; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+ul.tight { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.callout { border-left: 3px solid var(--accent); padding: 8px 14px; background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+.callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+.formula { font-family: var(--f-mono); font-size: 15px; padding: 10px 14px; border: 1px dashed var(--rule); border-radius: 6px; overflow-x: auto; white-space: nowrap; }
+
+/* A1 mock-up */
+.mock-wrap { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 24px; align-items: start; }
+@media (max-width: 760px) { .mock-wrap { grid-template-columns: 1fr; } }
+.mock { aspect-ratio: 594 / 841; max-width: 100%; width: 100%; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); padding: 3%; display: grid; grid-template-rows: 9% 1fr 5%; gap: 2%; }
+.mock .band { background: var(--accent); color: var(--panel); border-radius: 3px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--f-display); font-weight: 700; font-size: clamp(9px, 1.6vw, 13px); padding: 4px; }
+.mock .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; min-height: 0; }
+.mock .col { display: grid; gap: 4%; min-height: 0; }
+.mock .box { background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 5px; font-size: clamp(8px, 1.3vw, 11px); line-height: 1.25; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.mock .box b { font-family: var(--f-mono); color: var(--accent); }
+.mock .box.fig { background: var(--accent-soft); }
+.mock .foot { border-top: 1px solid var(--rule); font-size: clamp(7px, 1.1vw, 10px); color: var(--ink-2); display: flex; align-items: center; justify-content: space-between; }
+ol.panels { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+ol.panels li::marker { font-family: var(--f-mono); color: var(--accent); }
+
+/* pipeline */
+.flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.step { flex: 1 1 150px; min-width: 0; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; background: var(--panel); }
+.step .k { font-family: var(--f-mono); font-size: 11px; color: var(--ink-2); letter-spacing: 0.06em; text-transform: uppercase; }
+.step .t { font-weight: 600; }
+.step .d { font-size: 14px; color: var(--ink-2); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.split .step.tg { border-color: var(--s3); }
+.split .step.an { border-color: var(--zero); }
+@media (max-width: 560px) { .split { grid-template-columns: 1fr; } }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.n { font-variant-numeric: tabular-nums; font-family: var(--f-mono); font-size: 13px; white-space: nowrap; }
+.good { color: var(--s3); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+
+/* charts */
+.chart { display: grid; gap: 8px; min-width: 0; position: relative; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+svg text { fill: var(--ink-2); font-family: var(--f-body); }
+svg .lbl { fill: var(--ink); font-weight: 600; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); font-size: 13px; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); z-index: 5; }
+details summary { cursor: pointer; font-size: 14px; color: var(--accent); }
+details summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+
+/* tools */
+.tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (max-width: 760px) { .tools { grid-template-columns: 1fr; } }
+.tool { border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tool.rec { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.todo { display: grid; gap: 8px; }
+.todo div { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
+.box-ck { width: 16px; height: 16px; border: 1.5px solid var(--ink-2); border-radius: 3px; margin-top: 4px; }
+@media (prefers-reduced-motion: no-preference) { .bar, .dot { transition: opacity .15s; } }
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <span class="eyebrow">CS682 final project · poster brief · 2026-11-30</span>
+  <h1>Distilling verified tool use into Gemma 4 E2B without breaking what it already does</h1>
+  <p class="muted">What the A1 poster should say: the training-data method, how we measure it, what each version of the training data did, and what is still open. Every number here comes from <code>docs/methodology/</code> or a scored Kaggle run in <code>results/kaggle/</code>.</p>
+  <div class="meta">
+    <span><b>Student</b> Gemma 4 E2B, bnb-4bit, thinking on</span>
+    <span><b>Benchmark</b> BFCL V4 (<code>bfcl-eval 2026.3.23</code>)</span>
+    <span><b>Training</b> QLoRA r16, lr 1e-4, 2 epochs, 1×T4</span>
+    <span><b>Poster due</b> 2026-12-02</span>
+  </div>
+</header>
+
+<!-- ======================= A1 layout ======================= -->
+<section class="panel">
+  <div class="sec-head"><h2>Proposed poster layout</h2><span class="pill">A1 portrait · 3 columns</span></div>
+  <div class="mock-wrap">
+    <div class="mock" role="img" aria-label="Scaled A1 portrait poster mock-up with a title band, three columns of eight panels and a footer">
+      <div class="band">Distilling verified tool use into a 2B student</div>
+      <div class="cols">
+        <div class="col">
+          <div class="box"><b>1</b>Question &amp; setup</div>
+          <div class="box"><b>2</b>Why raw accuracy lies</div>
+          <div class="box fig"><b>3</b>Eval design: f, b, d, placebo</div>
+        </div>
+        <div class="col">
+          <div class="box fig"><b>4</b>Pilot-200: what broke (chart A)</div>
+          <div class="box fig"><b>5</b>Twin pipeline (diagram)</div>
+        </div>
+        <div class="col">
+          <div class="box"><b>6</b>Data versions table</div>
+          <div class="box fig"><b>7</b>Current results (chart B)</div>
+          <div class="box"><b>8</b>Next steps</div>
+        </div>
+      </div>
+      <div class="foot"><span>refs · repo QR</span><span>CS682 · UMass</span></div>
+    </div>
+    <div class="stack">
+      <p>The story reads left to right: a first fine-tune hurt the model, we found out why, we rebuilt both the evaluation and the data, and the first adapter on the new data is the first one to point the right way.</p>
+      <ol class="panels">
+        <li><b>Question &amp; setup.</b> Can a 2B model learn BFCL tool use from cheap teachers' verified trajectories? Student, teachers, benchmark, fixed QLoRA recipe.</li>
+        <li><b>Why raw accuracy lies.</b> The pilot looked like −1.1 pp on the enriched set; reweighted to BFCL's own mix it was −6.3 pp. The same flip rates on a 70%-wrong mix would show +8.4 pp.</li>
+        <li><b>Evaluation design.</b> Stratified 50/50 wrong/right per capability, f / b / d, placebo adapter as noise floor, frozen sets, decision rules fixed in advance.</li>
+        <li><b>Pilot-200: what broke.</b> Chart A. Damage sits in relevance and multi-turn; thinking-only items broke at 35%.</li>
+        <li><b>Twin pipeline.</b> The diagram below: parent → twin → base check → targeted (teacher) or anchor (student's own trace).</li>
+        <li><b>Data versions.</b> pilot_200_v2 → v4 student-first → twins_v0 → twins_v1 / twins103, one lesson each.</li>
+        <li><b>Current results.</b> Chart B, plus a clear note that the runs are on different item sets.</li>
+        <li><b>Next steps.</b> Three or four bullets.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="callout warn"><b>Check the print size first.</b> "2×3 ft" is 24×36 in (610×914 mm, ARCH D). A1 is 594×841 mm (23.4×33.1 in). They are close but not the same shape (1:1.5 vs 1:1.41). Ask the printer which one, and set the canvas to it before laying anything out.</div>
+</section>
+
+<!-- ======================= Method ======================= -->
+<section class="panel">
+  <div class="sec-head"><span class="num">Panels 1–3</span><h2>The question and the evaluation</h2></div>
+  <div class="two">
+    <div class="stack">
+      <h3>Question</h3>
+      <p>Can we fix the specific BFCL failures of a 2B student by fine-tuning on verified trajectories from cheap frontier teachers, and do it without breaking the items it already gets right?</p>
+      <ul class="tight">
+        <li>Base model fails on argument form (32% of wrong items), memory (26%), abstention (15%), multi-turn (13%).</li>
+        <li>Most single-turn errors are schema near-misses: "City, State", float vs int, missing year.</li>
+        <li>Teachers: DeepSeek V4.1 Flash ($0.013 per solved item), Gemma 4 31B; Kimi K3.1 Pro is about 100× more and is held back.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>Evaluation built for fix vs. break</h3>
+      <ul class="tight">
+        <li><b>Three disjoint uses of 3,746 labelled items:</b> <code>eval_set_v1</code> 613 (final, once per model), <code>dev_v1</code> 181 (rerun freely), <code>train_source</code> 2,058 (the only place twins may come from).</li>
+        <li><b>Stratified by base outcome</b>, about 50/50 wrong/right per capability, so fix and break rates get equal precision.</li>
+        <li><b>Placebo adapter</b>: same recipe on 200 Dolly chat rows. It measures the churn any LoRA causes.</li>
+        <li>Decision rules fixed before results: f-gap CI above 0, b-gap under +5 pp, d ≥ 0.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="formula">d<sub>c</sub> = (1 − p<sub>c</sub>)·f<sub>c</sub> − p<sub>c</sub>·b<sub>c</sub> &nbsp;&nbsp; p = natural base accuracy: single-turn 78.5% · relevance 84.6% · multi-turn 31.0% · memory 9.7%</div>
+  <p class="muted">f = share of base-wrong items now right, b = share of base-right items now wrong, d = the change BFCL's own mix would show. The headline is the mean of d over the four capabilities, and the gaps f − f<sub>placebo</sub>, b − b<sub>placebo</sub>.</p>
+</section>
+
+<!-- ======================= Pipeline ======================= -->
+<section class="panel">
+  <div class="sec-head"><span class="num">Panel 5</span><h2>Current training-data method: twins</h2></div>
+  <p>A twin is a new task written for one base-wrong parent. It keeps the parent's trap and difficulty (same number of tools, schema length, wording noise) but changes the domain, names and values. Each twin ships with its own checker and passes a leak check against all of BFCL V4.</p>
+  <div class="flow" aria-label="Twin pipeline steps">
+    <div class="step"><span class="k">1 · parent</span><span class="t">Base-wrong item</span><span class="d">from <code>train_source</code> only (327 base-wrong); <code>twins.py</code> rejects others</span></div>
+    <div class="step"><span class="k">2 · write</span><span class="t">Claude Code writes twin + checker</span><span class="d">same trap, same difficulty; leak check: names, 8-grams, TF-IDF &lt; 0.6</span></div>
+    <div class="step"><span class="k">3 · base check</span><span class="t">Student sampled ≤ 2× at T 0.7</span><span class="d">on the Mac copy of the T4 server (98.8% label agreement)</span></div>
+  </div>
+  <div class="split">
+    <div class="step tg"><span class="k">fails sample 1, or 1 of 2</span><span class="t">Targeted row (distillation)</span><span class="d">DeepSeek-medium or Gemma 4 31B, up to 3 tries; first trajectory the checker accepts. Thought kept unedited.</span></div>
+    <div class="step an"><span class="k">passes 2 of 2</span><span class="t">Anchor row (rehearsal)</span><span class="d">the student's own passing trace, its full thought included. Protects what it already does.</span></div>
+  </div>
+  <div class="flow">
+    <div class="step"><span class="k">4 · render</span><span class="t">think row + call row</span><span class="d">same calls; the call row only drops the thought, never a second generation</span></div>
+    <div class="step"><span class="k">5 · train</span><span class="t">QLoRA, fixed recipe</span><span class="d">r16, lr 1e-4, 2 epochs, seed 3407; only the data changes between runs</span></div>
+    <div class="step"><span class="k">6 · score</span><span class="t">dev_v1, then eval_set_v1 once</span><span class="d">f, b, d per capability vs. base and placebo</span></div>
+  </div>
+  <div class="callout">Target recipe for 200 rows: <b>140 targeted / 60 anchors</b>, allocated by the evaluation's own weights (memory and multi-turn get most targeted rows because a fix there moves d the most; anchors go where the pilot broke the most).</div>
+</section>
+
+<!-- ======================= Versions ======================= -->
+<section class="panel">
+  <div class="sec-head"><span class="num">Panel 6</span><h2>Training data versions and what each one taught us</h2></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Version</th><th>What it was</th><th>Result</th><th>Lesson → change</th></tr></thead>
+      <tbody>
+        <tr><td><b>pilot_200_v2</b></td><td>197 DeepSeek + 3 Kimi rows, thoughts compressed (median 25 words)</td><td class="n"><span class="bad">85 fixed / 96 broken</span><br>d = −6.3 pp<br>vs placebo: b +13.2 pp</td><td>Needs rehearsal; never compress thoughts (adapter's outputs fell to 0.25–0.33× the base's length); abstention rows were too easy</td></tr>
+        <tr><td><b>v4 student-first</b></td><td>199 rows; 173 were the student's own traces, 26 DeepSeek's</td><td class="n">not trained</td><td>That is self-distillation, not distillation. Kept only as an anchor source</td></tr>
+        <tr><td><b>twins_v0</b></td><td>43 twins written from base-wrong parents</td><td class="n">7 targeted<br>36 too easy</td><td>Twins were cleaner than their parents. Copy the difficulty, not just the trap; filter by sampling the base</td></tr>
+        <tr><td><b>twins_v1</b> (current)</td><td>221 twins so far: 160 targeted, 61 anchors. Teacher passes: DeepSeek 79, Gemma 31B 75</td><td class="n">growing</td><td>Hard multi-turn twins are the bottleneck (~3 min per base sample on the Mac)</td></tr>
+        <tr><td><b>twins103</b></td><td>60 targeted twins solved by both teachers + 43 anchors. Two sets, one per teacher</td><td class="n"><span class="good">Gemma-31B set on dev: 21.9 fixed / 14.5 broken %</span><br>d = +2.6 pp</td><td>First adapter with a positive d. DeepSeek set trained, dev run not scored yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">Thought length per model turn (median, characters): DeepSeek targeted rows 116, Gemma 31B 417, the student's own anchors 1,165. Final train loss on the same 103 tasks: 1.17 with DeepSeek targets vs 0.61 with Gemma 31B targets. Gemma 31B is the student's own family, and its targets were easier for the student to fit.</p>
+</section>
+
+<!-- ======================= Results ======================= -->
+<section class="panel">
+  <div class="sec-head"><span class="num">Panels 4 &amp; 7</span><h2>Results so far</h2></div>
+
+  <div class="chart" id="chartA">
+    <h3>Chart A · natural-weighted change d per capability (pp)</h3>
+    <div class="legend">
+      <span><i style="background:var(--s1)"></i>pilot-200 (old 1,003-item set)</span>
+      <span><i style="background:var(--s2)"></i>placebo (eval_set_v1, 613)</span>
+      <span><i style="background:var(--s3)"></i>twins103 · Gemma 31B (dev_v1, 181)</span>
+    </div>
+    <div class="tbl" style="border:0"><svg id="svgA" viewBox="0 0 720 320" width="100%" style="min-width:520px;display:block" role="img" aria-label="Grouped bar chart of natural-weighted change per capability for three adapters"></svg></div>
+  </div>
+
+  <div class="two">
+    <div class="chart" id="chartB">
+      <h3>Chart B · fix rate vs. break rate, pooled</h3>
+      <svg id="svgB" viewBox="0 0 380 320" width="100%" role="img" aria-label="Scatter of pooled fix rate against break rate for three adapters"></svg>
+    </div>
+    <div class="stack">
+      <h3>How to read it</h3>
+      <ul class="tight">
+        <li><b>Pilot-200</b> fixed about as much as it broke, and lost most in relevance (−11.1) and multi-turn (−14.0). Against the placebo on shared items, its multi-turn break gap was +35 pp, so that damage was real.</li>
+        <li><b>Placebo</b> is near zero overall (d −0.4) but still breaks 30% of multi-turn and 8 of 10 memory right items. Any LoRA does that.</li>
+        <li><b>twins103 · Gemma 31B</b> has the highest fix rate (21.9%) and positive d (+2.6, 95% CI −4.3 to +10.0). On base-wrong items the teachers could solve, it fixed 20 of 56 (35.7%).</li>
+        <li>Relevance is still negative for every tool-use adapter (−7.4 here): only 1 targeted relevance row made it into twins103.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout warn"><b>Caveat for the poster.</b> The three runs are on different item sets (old 1,003 set, eval_set_v1, dev_v1). Read them as directions, not as a clean comparison. The dev set's pooled interval is about ±8–9 pp, and the dev gate (gap to the placebo on the same items) cannot be checked until the placebo is run on dev_v1.</div>
+
+  <details>
+    <summary>Show the numbers as a table</summary>
+    <div class="tbl" style="margin-top:10px">
+      <table>
+        <thead><tr><th>Run</th><th>Item set</th><th>Single</th><th>Relevance</th><th>Multi-turn</th><th>Memory</th><th>Mean d</th><th>Pooled f / b</th></tr></thead>
+        <tbody id="dataRows"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<!-- ======================= Next ======================= -->
+<section class="panel">
+  <div class="sec-head"><span class="num">Panel 8</span><h2>What is left</h2></div>
+  <div class="todo">
+    <div><span class="box-ck"></span><span>Run the placebo on <code>dev_v1</code> so the dev gate (f-gap &gt; 0, b-gap &lt; +5 pp) can actually be checked.</span></div>
+    <div><span class="box-ck"></span><span>Score the twins103 DeepSeek adapter on <code>dev_v1</code>: the teacher comparison (short vs. long thoughts).</span></div>
+    <div><span class="box-ck"></span><span>Fill the 200-row recipe: more targeted relevance and single-turn twins (7 each so far, 14–15 needed).</span></div>
+    <div><span class="box-ck"></span><span>Seed repeat of the chosen recipe, then one final run on <code>eval_set_v1</code>.</span></div>
+    <div><span class="box-ck"></span><span>Optional: think vs. call ablation; nested 500 / 1,000 rows.</span></div>
+  </div>
+</section>
+
+<!-- ======================= Tools ======================= -->
+<section class="panel">
+  <div class="sec-head"><h2>Drafting the poster</h2><span class="pill">editable first draft</span></div>
+  <div class="tools">
+    <div class="tool rec">
+      <span class="pill">recommended for the printed file</span>
+      <h3>LaTeX poster from the repo</h3>
+      <p>Claude Code writes a <code>beamerposter</code> poster with the Gemini theme (or <code>tikzposter</code>) next to <code>proposal/</code>, and builds it with <code>tectonic</code>, which the repo already uses. Charts come out of matplotlib as vector PDFs from the same result files. Output is a print-ready PDF at the exact size, and every number traces back to the repo.</p>
+    </div>
+    <div class="tool">
+      <h3>Claude Design</h3>
+      <p>The Design artifact type lays out posters as artboards on a canvas. Claude can draft the full layout at the poster's size, and you can move panels and edit text on the canvas. Good for agreeing on the look quickly. Check its export before relying on it for print.</p>
+    </div>
+    <div class="tool">
+      <h3>PowerPoint, Keynote or Google Slides</h3>
+      <p>Set one slide to 24×36 in (or 23.4×33.1 in for A1). Easiest for teammates to edit together; export to PDF for the printer. Claude can build the .pptx with the panels in place.</p>
+    </div>
+    <div class="tool">
+      <h3>Canva or Figma</h3>
+      <p>Canva has A1 and 24×36 poster templates; Figma gives precise grids. Both export print PDFs. Paste text from this page and the chart SVGs.</p>
+    </div>
+  </div>
+  <p class="muted">Print rules of thumb for this size: title about 90–110 pt, panel headings 40–48 pt, body text at least 24–28 pt, figures as vector (PDF/SVG), about 800 words in total.</p>
+</section>
+
+<p class="muted" style="font-size:13px">Sources: <code>docs/methodology/01_test_set.md</code>, <code>02_training_data.md</code>, <code>01b_test_set_failure_analysis.md</code>, <code>docs/report/teacher_search.md</code>, <code>data/train/sft_twins103_manifest.json</code>, <code>data/train/twins.csv</code>; twins103 dev scores from <code>uv run python -m src.scripts.score_eval_run results/kaggle/cs682-eval-twins103-gemma31b-dev-v1/per_case.jsonl --set dev_v1</code>.</p>
+
+</div>
+
+<script>
+(function () {
+  const runs = [
+    { key: "pilot", name: "pilot-200", set: "old 1,003 set", color: "var(--s1)", d: [-1.2, -11.1, -14.0, 1.3, -6.3], f: 19.3, b: 17.1 },
+    { key: "placebo", name: "placebo", set: "eval_set_v1", color: "var(--s2)", d: [-1.4, -0.5, -6.3, 6.5, -0.4], f: 16.5, b: 10.4 },
+    { key: "twins", name: "twins103 · Gemma 31B", set: "dev_v1", color: "var(--s3)", d: [-5.3, -7.4, 6.3, 16.7, 2.6], f: 21.9, b: 14.5 }
+  ];
+  const caps = ["Single-turn", "Relevance", "Multi-turn", "Memory", "Mean of 4"];
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const fmt = v => (v > 0 ? "+" : "") + v.toFixed(1);
+
+  function tipFor(container) {
+    const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; container.appendChild(tip);
+    return {
+      show(evt, text) {
+        const r = container.getBoundingClientRect();
+        tip.textContent = text; tip.hidden = false;
+        tip.style.left = (evt.clientX - r.left) + "px"; tip.style.top = (evt.clientY - r.top) + "px";
+      },
+      hide() { tip.hidden = true; }
+    };
+  }
+
+  // Chart A
+  const A = document.getElementById("svgA"), tA = tipFor(document.getElementById("chartA"));
+  const W = 720, H = 320, m = { l: 48, r: 12, t: 16, b: 40 };
+  const yMin = -16, yMax = 20, y = v => m.t + (yMax - v) / (yMax - yMin) * (H - m.t - m.b);
+  for (let v = -15; v <= 20; v += 5) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--zero)" : "var(--grid)", "stroke-width": v === 0 ? 1.5 : 1 }, A);
+    const t = el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12 }, A); t.textContent = fmt(v).replace("+0.0", "0").replace(".0", "");
+  }
+  const gw = (W - m.l - m.r) / caps.length, bw = 30, gap = 2;
+  caps.forEach((c, i) => {
+    const cx = m.l + gw * i + gw / 2;
+    if (i === 4) el("line", { x1: m.l + gw * i + 4, x2: m.l + gw * i + 4, y1: m.t, y2: H - m.b, stroke: "var(--rule)", "stroke-dasharray": "3 3" }, A);
+    const t = el("text", { x: cx, y: H - 14, "text-anchor": "middle", "font-size": 13, class: i === 4 ? "lbl" : "" }, A); t.textContent = c;
+    runs.forEach((r, j) => {
+      const v = r.d[i], x = cx - (bw * 3 + gap * 2) / 2 + j * (bw + gap);
+      const y0 = y(0), y1 = y(v), top = Math.min(y0, y1), h = Math.max(Math.abs(y1 - y0), 1);
+      const bar = el("rect", { x, y: top, width: bw, height: h, rx: 3, fill: r.color, class: "bar", tabindex: 0 }, A);
+      const txt = `${r.name} · ${c}: d ${fmt(v)} pp (${r.set})`;
+      bar.addEventListener("mousemove", e => tA.show(e, txt)); bar.addEventListener("mouseleave", tA.hide);
+      bar.addEventListener("focus", () => { const b = bar.getBoundingClientRect(); tA.show({ clientX: b.left + b.width / 2, clientY: b.top }, txt); });
+      bar.addEventListener("blur", tA.hide);
+      if (i === 4) { const l = el("text", { x: x + bw / 2, y: v >= 0 ? y1 - 6 : y1 + 15, "text-anchor": "middle", "font-size": 12, class: "lbl" }, A); l.textContent = fmt(v); }
+    });
+  });
+
+  // Chart B
+  const B = document.getElementById("svgB"), tB = tipFor(document.getElementById("chartB"));
+  const BW = 380, BH = 320, n = { l: 48, r: 16, t: 14, b: 46 }, max = 25;
+  const bx = v => n.l + v / max * (BW - n.l - n.r), by = v => n.t + (max - v) / max * (BH - n.t - n.b);
+  for (let v = 0; v <= max; v += 5) {
+    el("line", { x1: bx(v), x2: bx(v), y1: n.t, y2: BH - n.b, stroke: "var(--grid)" }, B);
+    el("line", { x1: n.l, x2: BW - n.r, y1: by(v), y2: by(v), stroke: "var(--grid)" }, B);
+    el("text", { x: bx(v), y: BH - n.b + 16, "text-anchor": "middle", "font-size": 12 }, B).textContent = v;
+    el("text", { x: n.l - 8, y: by(v) + 4, "text-anchor": "end", "font-size": 12 }, B).textContent = v;
+  }
+  el("line", { x1: bx(0), y1: by(0), x2: bx(max), y2: by(max), stroke: "var(--zero)", "stroke-dasharray": "4 4" }, B);
+  el("text", { x: bx(23.5), y: by(23.5) + 16, "text-anchor": "end", "font-size": 11 }, B).textContent = "fixes = breaks";
+  el("text", { x: (n.l + BW - n.r) / 2, y: BH - 8, "text-anchor": "middle", "font-size": 12.5 }, B).textContent = "break rate b on base-right items (%)";
+  const yl = el("text", { x: 14, y: (n.t + BH - n.b) / 2, "text-anchor": "middle", "font-size": 12.5, transform: `rotate(-90 14 ${(n.t + BH - n.b) / 2})` }, B); yl.textContent = "fix rate f on base-wrong items (%)";
+  el("text", { x: bx(1), y: by(24), "font-size": 11 }, B).textContent = "↖ better";
+  const offs = { pilot: [10, 4], placebo: [10, 4], twins: [-10, -10] };
+  runs.forEach(r => {
+    const g = el("g", {}, B);
+    el("circle", { cx: bx(r.b), cy: by(r.f), r: 13, fill: "transparent" }, g);
+    const d = el("circle", { cx: bx(r.b), cy: by(r.f), r: 6.5, fill: r.color, stroke: "var(--panel)", "stroke-width": 2, class: "dot", tabindex: 0 }, g);
+    const [ox, oy] = offs[r.key];
+    const t = el("text", { x: bx(r.b) + ox, y: by(r.f) + oy, "text-anchor": ox < 0 ? "end" : "start", "font-size": 12, class: "lbl" }, B); t.textContent = r.name;
+    const txt = `${r.name}: f ${r.f}%, b ${r.b}% (${r.set})`;
+    g.addEventListener("mousemove", e => tB.show(e, txt)); g.addEventListener("mouseleave", tB.hide);
+    d.addEventListener("focus", () => { const b = d.getBoundingClientRect(); tB.show({ clientX: b.left + b.width / 2, clientY: b.top }, txt); });
+    d.addEventListener("blur", tB.hide);
+  });
+
+  // Table
+  const tb = document.getElementById("dataRows");
+  runs.forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><b>${r.name}</b></td><td>${r.set}</td>` + r.d.map(v => `<td class="n">${fmt(v)}</td>`).join("") + `<td class="n">${r.f} / ${r.b}</td>`;
+    tb.appendChild(tr);
+  });
+})();
+</script>

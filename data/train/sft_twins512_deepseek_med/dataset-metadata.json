@@ -1,0 +1,11 @@
+{
+ "title": "cs682-train-twins512-deepseek-med",
+ "id": "shashankbhatt/cs682-train-twins512-deepseek-med",
+ "licenses": [
+  {
+   "name": "CC-BY-SA-4.0"
+  }
+ ],
+ "subtitle": "512 BFCL-style twin trajectories, targeted rows by deepseek_med",
+ "description": "CS682 twin set. 332 targeted twins solved by deepseek_med, 180 anchors (the base model's own passing traces). sft_think.jsonl / sft_call.jsonl, Gemma 4 chat template. Train with --types ABCD."
+}

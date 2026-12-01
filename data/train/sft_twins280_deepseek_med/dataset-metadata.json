@@ -1,0 +1,11 @@
+{
+ "title": "cs682-train-twins280-deepseek-med",
+ "id": "langzhelu/cs682-train-twins280-deepseek-med",
+ "licenses": [
+  {
+   "name": "CC-BY-SA-4.0"
+  }
+ ],
+ "subtitle": "280 BFCL-style twin trajectories, targeted rows by deepseek_med",
+ "description": "CS682 two-teacher comparison. 179 targeted twins solved by both DeepSeek V4.1 Flash (medium) and Gemma 4 31B, written here by deepseek_med; 101 anchors (the base model's own passing traces, identical in both sets). sft_think.jsonl / sft_call.jsonl, Gemma 4 chat template. Train with --types ABCD."
+}

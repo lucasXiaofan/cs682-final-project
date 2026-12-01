@@ -14,6 +14,7 @@ _lock = threading.Lock()
 COST = {"usd": 0.0, "calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
 COST_BY_MODEL = {}   # model -> {"usd", "calls"}
 FALLBACK_MODEL = "moonshotai/kimi-k3.1-pro"
+REASONING = {}   # model -> OpenRouter reasoning body, e.g. {"effort": "medium"} (set by `twins teach`); default {"enabled": True}
 
 
 def load_env():
@@ -64,7 +65,8 @@ def chat_student(messages, temperature=0.7, max_tokens=STUDENT_MAX_NEW, tries=3)
 def chat(messages, reasoning=True, temperature=0.6, max_tokens=8000, json_mode=False, tries=5, model=None):
     """One teacher call. Returns {content, reasoning, usage}. Retries on transport errors and empty replies."""
     if model == STUDENT_MODEL: return chat_student(messages, temperature, max_tokens)
-    body = {"reasoning": {"enabled": bool(reasoning)}}
+    if model == FALLBACK_MODEL: tries = 1   # Kimi: exactly one call per attempt, no retry on errors or empty replies (2026-11-29)
+    body = {"reasoning": (REASONING.get(model or TEACHER_MODEL, {"enabled": True}) if reasoning else {"enabled": False})}
     if json_mode: body["response_format"] = {"type": "json_object"}
     last = None
     for i in range(tries):

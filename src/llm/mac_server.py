@@ -103,10 +103,12 @@ class H(BaseHTTPRequestHandler):
         req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         t0 = time.time()
         try: thought, text, n_in, n_out = generate(req["messages"], req.get("max_tokens") or 1024, req.get("temperature") or 0.0, req.get("seed"))
-        except Exception:
-            traceback.print_exc(); torch.mps.empty_cache(); thought, text, n_in, n_out = "", "", 0, 0
+        except Exception as e:   # e.g. MPS out of memory under PYTORCH_MPS_HIGH_WATERMARK_RATIO: an error, never an empty reply
+            traceback.print_exc(); torch.mps.empty_cache()   # (an empty 200 would be scored as a base failure and mislabel the twin)
+            print(json.dumps({"t": round(time.time() - t0, 2), "error": f"{type(e).__name__}: {str(e)[:200]}"}), flush=True)
+            return self._send({"error": {"message": f"{type(e).__name__}: {str(e)[:500]}"}}, 503)
         print(json.dumps({"t": round(time.time() - t0, 2), "in": n_in, "out": n_out, "thought_chars": len(thought),
-                          "text": text[:300]}), flush=True)
+                          "mps_gb": round(torch.mps.driver_allocated_memory() / 2**30, 1), "text": text[:300]}), flush=True)
         self._send({"id": "x", "object": "chat.completion", "created": int(t0), "model": "local",
                     "choices": [{"index": 0, "finish_reason": "stop",
                                  "message": {"role": "assistant", "content": text, "reasoning_content": thought}}],   # BFCL reads only content

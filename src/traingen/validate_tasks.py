@@ -59,6 +59,8 @@ def check_A(t):
                 if v == "": continue
                 if props[k]["type"] == "dict":
                     if not (isinstance(v, dict) and all(isinstance(x, list) for x in v.values())): errs.append(f"{name}.{k}: dict gold format")
+                    elif any(isinstance(y, list) for x in v.values() for y in x):   # G() already wraps dict values: pass plain values
+                        errs.append(f"{name}.{k}: dict gold values wrapped twice (pass plain values to G)")
                     continue
                 if not _type_ok(v, props[k]): errs.append(f"{name}.{k}: {v!r} is not {props[k]['type']}")
                 if "enum" in props[k] and v not in props[k]["enum"]: errs.append(f"{name}.{k}: {v!r} not in enum")

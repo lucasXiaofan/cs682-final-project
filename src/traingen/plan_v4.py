@@ -18,7 +18,7 @@ from .common import OUT, ROOT, read_jsonl, train_dir
 
 D_SPLIT = {"W": 60, "R_archival": 45, "R_core": 10, "R_none": 15, "U": 20}
 TEST = ROOT / "data/eval_sets/eval_ids_v4_bnb_w70.json"
-OLD = [("pilot_200_v2", OUT / "pilot_200_v2"), ("train_800_v3", train_dir("train_800_v3"))]
+OLD = [("pilot_200_v2", train_dir("pilot_200_v2")), ("train_800_v3", train_dir("train_800_v3"))]
 NEW = OUT / "new_v4"
 COMP = OUT / "composition_v4.json"
 MAX_THOUGHT_TOK, MAX_LEN = 512, 8192

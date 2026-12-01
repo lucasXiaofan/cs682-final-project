@@ -1,190 +1,86 @@
-# 02. Training data: size, mix, synthesis, checks, think vs. call
+# 02. Training data for distillation
 
-**Where each design choice comes from.** Every choice below is tagged:
+**Goal.** Teach the Gemma 4 E2B student (bnb-4bit, thinking on) to fix the failure types it has on BFCL, using verified trajectories from a stronger teacher, without breaking what it already does well. Most rows are **distillation**, with targets written by the teacher. A smaller share is **self-distillation rehearsal**: the student's own correct traces, which keep its original thinking.
 
-| tag | source |
-|---|---|
-| **[lit]** | the literature (papers in [references.md](references.md)) |
-| **[pilot]** | our own analysis of why the first adapter `pilot200v2-think-qlora-r16-ep2` scored below the base model (2026-11-28; page: `docs/2026-11-28_pilot200v2_regression.html`, https://claude.ai/artifact/AbMGFvxZdUw8vEAKbWGNio) |
-| **[lit + pilot]** | a literature method that we adopt because the pilot analysis showed we need it |
+Measured by [01](01_test_set.md): fix rate f on base-wrong items and break rate b on base-right items, both against the placebo, on `dev_v1` and then once on `eval_set_v1`.
 
-Status words: **adopted** (in the v4 plan of [05](05_updated_design.md)), **proposed** (from the pilot analysis, not yet in code; steps in [the to-do list](#to-do-training-data-v4-after-the-pilot-analysis)).
+## The pipeline
 
-## What the first 200 rows did (pilot analysis, summary)
-
-Base model (thinking on) vs. `pilot200v2-think` on the same 1,003 items: 56.1% → 55.0%, 85 fixes / 96 breaks, McNemar p = 0.46.
-Overall, the drop could be noise. Three category shifts are significant on their own:
-
-| shift | fixes / breaks | exact p | accuracy |
-|---|---|---|---|
-| multi-turn worse (`multi_turn_base`) | 4 / 18 | 0.004 | 31% → 17% |
-| abstention worse (`irrelevance` + `live_irrelevance`) | 8 / 25 | 0.005 | 72.5 → 65.0, 70.1 → 62.6 |
-| parallel calls better (`parallel_multiple`) | 21 / 5 | 0.003 | 63.6 → 78.5 |
-
-Breaks cluster on items that **only thinking** solves: 61 of 175 (35%) items that the base gets right with thinking on but wrong with it off were broken.
-Only 35 of 388 (9%) items it gets right in both modes were broken. Three properties of the rows explain this:
-
-1. **Thinking collapse.** Training thoughts have a median of 25 words (p90 113). `compress_thought` rewrites long reasoning into ≤ 90 words, and 51 of 519 steps
-   (45 of them multi-turn) carry the filler "The request is clear; I answer directly." The adapter copied the length. Its median output on single-turn
-   categories is 0.25-0.33x the base's (e.g. `irrelevance` 448 → 116 tokens), so the deliberation that thinking mode adds was lost.
-2. **Easy negatives only.** All 51 abstain rows ask questions unrelated to the tool ("hey there!", "who directed Arrival"). Near-miss share
-   (≥ 30% of the query's words in the tool's name or description): 4% / 0% in training vs. 28% in the test. The broken test items are near misses. The adapter
-   calls the on-topic tool and invents values (`api_key=""`, `language="en"`, last year's dates). No row shows "the tool fits, but a required value is missing, so ask".
-3. **Batching dependent calls.** 87 of 200 rows contain a step with several calls. 21 of 84 multi-turn user turns batch them, sometimes on purpose when the calls depend on each other.
-   In the test, the adapter sends `set_budget_limit(budget_limit=)` in the same step as the exchange-rate lookup it needs, and it stops chains early
-   (8 state mismatches, 5 empty turns among the 18 breaks). The same signal explains the `parallel_multiple` gain.
-
-The reused v3 rows have the same properties: thought median 25 words, 179 filler steps of 2,071, 9.9% near-miss abstains, 46 of 102 multi-turn rows batched.
-So the v4 plan as adopted (825 of 1,000 rows reused) would carry all three forward. The sections below are written with that in mind.
-
-Limits: one adapter, one seed, no placebo run yet. Part of the 96 breaks is ordinary LoRA churn. The three shifts are significant, and the example
-outputs match the mechanisms. The training/inference mismatch in the thought gate (see *Think vs. call*) is a hypothesis.
-
-## How many rows
-
-| evidence | rows | lesson |
+| step | what | output |
 |---|---|---|
-| LIMA (Zhou et al. 2023) | 1,000 | a small, curated set can align a strong pretrained model |
-| s1K (Muennighoff et al. 2025) | 1,000 | **selection matters**: difficulty + diversity + quality together beat random, longest-trace or diversity-only selection |
-| LIMO (Ye et al. 2025) | 817 | curated reasoning samples can draw out abilities the base model already has |
-| APIGen / xLAM (Liu et al. 2024) | 60,000 | broad function-calling skill from scratch needs far more data, verified in several stages |
-| FireAct / AgentTuning | 500-1,900 agent trajectories | a few hundred to a few thousand trajectories already change agent behaviour |
+| 1. Fix the recipe | size, mix (targeted / anchor), allocation per capability and failure type, training settings: the table below, before any row is written | this doc |
+| 2. Pick parents | base-wrong items from **`train_source`** only (2,058 pool items; 327 base-wrong), never from `eval_set_v1` or `dev_v1`. `twins.py` rejects a twin whose parent is elsewhere | `data/eval/assignment_v1.json` |
+| 3. Write the twin | Claude Code writes a new task with the parent's failure mechanism and its difficulty, plus a checker; leak check | `src/traingen/twins_v*/` |
+| 4. Twin difficulty check | sample the base at most 2× (2026-11-30): sample 1 fails → targeted, stop; pass then fail → targeted; pass, pass → anchor | `twins.py run` (or `twins.py pipeline`) |
+| 5. Teacher answers | DeepSeek V4.1 Flash up to 3 attempts, then Kimi K3.1 Pro once; thinking on; keep the first trajectory the checker accepts | `accepted.jsonl` |
+| 6. Build rows | `think` row = thought + calls; `call` row = the same calls, thought removed; audit; publish | `data/train/train_set_v*.{csv,json}` |
 
-- **[lit] adopted.** Our goal is narrow: fix specific failure types of an instruction-tuned model that can already call tools. That puts us in the LIMA / s1K regime,
-  where **~1,000 high-quality, verified rows** is a reasonable upper size.
-- **[lit] adopted.** **200 ⊂ 500 ⊂ 1,000, nested**, with the same distribution, gives a three-point size curve with no confound from changing the mix.
-- **[pilot] proposed.** The size curve only means something if the 200-row point does not regress. Train the fixed 200-row set first and gate the 500 / 1,000 runs on
-  the dev split (to-do T12). More rows of the pilot kind would multiply the three signals above by 5.
+**Why step 2 says `train_source` and not the eval set.** A twin carries the parent's exact trap. If the parent is an eval item, a fix on that item measures the twin, not distillation. The eval set and dev set are only for measuring ([01](01_test_set.md), rule 1).
 
-## Which mix of tasks
+## What the earlier rounds taught us
 
-**Old rule (pilot_200_v2):** rows per category in proportion to the base model's **wrong** count per category on the test set.
-**[lit]** This follows the error-driven idea (LLM2LLM, Lee et al. 2024: generate new data from the student's failures; s1K: pick hard examples). It has three problems:
+| round | what happened | lesson |
+|---|---|---|
+| pilot-200 (197 DeepSeek + 3 Kimi rows) | 85 fixes / 96 breaks. Natural-weighted −6.3 pp. Breaks concentrated in relevance (−11 pp), multi-turn (−14 pp) and items only thinking solves (35% broken) | rehearsal is needed. Thought length matters. Abstention rows were too easy (no near misses) |
+| pilot thoughts | median 25 words after `compress_thought`; the adapter's outputs were 0.25–0.33× the base's length | never compress thoughts; check thought length against the base |
+| v4 student-first | 173 of 199 accepted rows were the student's own (87%), 26 the teacher's | this is mostly self-distillation, not distillation; reuse it only for anchors |
+| twins_v0 (43 twins) | only 7 targeted. 36 were too easy for the base. 17 of the 43 parents were unstable (greedy-wrong, but passed ≥ 3/4 when sampled). 21 of the 26 stable parents got an easier twin (2–3 short tools vs. the parent's 4–5 long ones) | filter parents by sampling; copy the parent's difficulty, not just its trap |
+| teacher runs on 891 base-wrong items | DeepSeek solved 433 at **$0.013 per solved item**. Kimi solved 63 of 412 DeepSeek failures (15%) at **$1.25 per solved item**. Both fail most BFCL abstention items the base fails: they make the same call | DeepSeek first, Kimi once. Abstention twins need clear-cut checkers |
+| thought length | DeepSeek's accepted thoughts on the 43 twins: median 174 characters. The base's own thoughts on their 43 parents (172 samples): 1,548 (p90 2,975) | DeepSeek thoughts are ~9× shorter than the student's: the pilot's collapse risk again (rule 6) |
 
-1. **Nothing protects skills the base already has.** **[lit + pilot]** The first adapter broke 17% of base-right items, most often abstention and multi-turn.
-   The standard fix is **rehearsal / replay**: mix in examples of skills to keep (Dong et al. 2024 find that the *amount* of each skill's data matters more than the exact ratio).
-   LoRA forgets less than full fine-tuning (Biderman et al. 2024), but not nothing.
-2. **The counts came from the test set.** **[lit]** See 01: use a dev split, or at least only category-level counts, never test-item text or outputs.
-3. **Counts favour big categories, not fixable ones.** Memory has 140 wrong items, but many memory failures need retrieval behaviour that 200 rows may not teach,
-   while format-type failures in `parallel` are fixed quickly. Proportional-to-failures is a fair default, but do not read a small gain in a big category as "distillation failed".
+## Design choices, most important first
 
-**Current rule (adopted, 70/30 mirror of the test set):**
-
-| share | what | how allocated | source |
+| # | Design choice (concrete) | Reason | Source |
 |---|---|---|---|
-| ~70% **targeted** | tasks aimed at the base model's failure types (failure taxonomy on the dev split) | proportional to failure counts per (category, failure type), largest remainder | [lit] LLM2LLM, s1K |
-| ~30% **anchor** | tasks of every category where the base model is usually right | in proportion to each category's base-right stratum weight | [lit] rehearsal (Dong et al. 2024) |
+| 1 | **Parents only from `train_source`.** Never write twins or other training tasks from `eval_set_v1` or `dev_v1`, and never use teacher outputs on those items as rows. Enforced in `twins.py`. | A twin of a measured item turns its fix into memorisation of the trap. A dev set used for writing data stops predicting the eval set. | [01](01_test_set.md) rule 1. [Dwork et al., 2015](https://arxiv.org/abs/1506.02629). |
+| 2 | **Mostly distillation: 70% targeted rows with verified teacher trajectories** (140 of 200), on tasks the base fails (rule 8: first sample fails, or 1 of 2) and a teacher solves. | The research question is distillation. A target the student cannot produce itself is what moves the fix rate. The v4 set (87% the student's own) tests something else. | Targeted data from student failures: [LLM2LLM, Lee et al., 2024](https://arxiv.org/abs/2403.15042). Adversarial distillation (find hard instructions, generate similar new ones): [Lion, Jiang et al., EMNLP 2023](https://arxiv.org/abs/2305.12870). [Targeted Data Generation, He et al., 2023](https://arxiv.org/abs/2305.17804). |
+| 3 | **30% rehearsal anchors from the student itself** (60 of 200): tasks the base passes 2/2 (3/3 before 2026-11-30), with one of its own passing traces, thought included. They are allocated to the capabilities the pilot broke most (rule 9). | This is the "keep the original model's thinking" share. Training on the model's own correct outputs keeps it close to its distribution and reduces forgetting. The pilot had no real rehearsal and broke 17% of right items. Published replay shares range from 1% of a 100K-example task (Scialom) to every item the model already gets right (S3FT). In a 200-row set, 1% would be 2 rows, so we take 30% and can test 10% later. | [S3FT, Gupta et al., NAACL Findings 2025](https://aclanthology.org/2025.findings-naacl.349) (own correct answers where right, gold elsewhere: halves the forgetting). [SDFT, Yang et al., ACL 2024](https://arxiv.org/abs/2402.13669). [SSR, Huang et al., ACL 2024](https://arxiv.org/abs/2403.01244). [Scialom et al., EMNLP 2022](https://aclanthology.org/2022.emnlp-main.410) (1% rehearsal kept ~100% of earlier tasks). Amount per skill matters: [Dong et al., ACL 2024](https://arxiv.org/abs/2310.05492). |
+| 4 | **Size: 200 rows first**, the same as the pilot and the placebo. Grow to nested 200 ⊂ 500 ⊂ 1,000 only after the 200-row adapter passes the dev gate. | A narrow fix to a model that already calls tools is in the small-data regime. 200 rows train in about 35 minutes on one T4, so a seed repeat and the placebo are affordable. Matching the placebo's row count and steps keeps the noise floor valid. | [LIMA](https://arxiv.org/abs/2305.11206) (1K). [s1K](https://arxiv.org/abs/2501.19393) (1K, selection matters). [LIMO](https://arxiv.org/abs/2502.03387) (817). [FireAct](https://arxiv.org/abs/2310.05915) (500 agent trajectories). Our timing: pilot 35.4 min, placebo 5.4 min. |
+| 5 | **No parent filter: the twin's own check decides** (rule 8). Sampling the parent 4× first is optional, and recorded as a diagnostic only. | In twins_v0 a stable parent raised the share of hard twins only from 12% (2 of 17 unstable parents) to 19% (5 of 26 stable). Most easy twins came from twins being cleaner than their parents, which rule 7 fixes. The parent check cost about an hour of Mac time per batch for that small gain. | twins_v0 + `results/analysis/base_samples_twin_parents.jsonl`. Partial v1 parent samples: `results/analysis/base_samples_parents_v1.jsonl`. |
+| 6 | **Thought length and source are controlled.** Keep the teacher's reasoning unedited; never compress it. Per capability, the targeted rows' median thought must be ≥ 0.5× the base's own median (1,548 characters). If a teacher's thought is shorter, first re-ask the teacher with an instruction to reason step by step. Otherwise the student writes the thought given the verified teacher calls as a hint (STaR rationalization), capped at 30% of targeted rows. Every row stores `thought_source` = teacher / rationalized / student. | DeepSeek's thoughts are ~9× shorter than the student's. The pilot's short thoughts erased the thinking-mode gains, and items only thinking solves broke at 35%. Small students learn best from reasoning close to their own length, and from smaller teachers or mixes. Tested 2026-11-29 on 8–10 accepted twins: DeepSeek's `reasoning.effort` low…xhigh does not change the length (median 160–358 characters, no trend); a step-by-step re-ask gives 1.4–1.8× (284–360); `qwen/qwen4-max` passes 9/10 but thinks less (88–324 per step), at about 5× DeepSeek's cost. Per model turn, the base thinks 700–2,000 characters on its own passing traces. | Learnability gap and Mix Distillation: [Li et al., ACL Findings 2025](https://arxiv.org/abs/2502.12143). Rationalization: [STaR, Zelikman et al., 2022](https://arxiv.org/abs/2203.14465). Pilot analysis (table above). |
+| 7 | **Twins keep the parent's difficulty, not just its trap.** Same number of tools, schema length and description style (formats offered, ambiguous wording, typos), same number of calls. Only the domain, names and values change. | 21 of the 26 stably-wrong parents got an easy twin because the twin was cleaner. Difficulty lives in the distractors and the noise as much as in the trap. | twins_v0 finding ([archived README_train_set.md](../../data/archive/train/README_train_set.md)). Lion's hard-instruction generation. |
+| 8 | **Twin difficulty filter: sequential, at most 2 base samples, T 0.7** (since 2026-11-30; 3 samples on 2026-11-29, 4 before; older twins are read on their first 1-2). Sample 1 fails → targeted, no second sample. Sample 1 passes, sample 2 fails → targeted. Both pass → anchor (its passing trace is saved in full in `base_accepted.jsonl`). Nothing is dropped. A targeted twin with no teacher pass has no target (too hard). Replayed on the 135 twins of batches 1-2: targeted 73 → 87, anchors 43 → 48, dropped 19 → 0, base samples per twin 3 → 1.4. Cost: "targeted" now includes twins the base solves about half the time, and 2/2 anchors are less sure than 3/3. Batching requests on the Mac server was tried on 2026-11-30 and dropped: 4 long memory prompts at once took the server from 14 to 28 GB (system free memory 12%) and 3 of 4 batched replies came back empty. The server stays one request at a time. Run on the Mac (`src/llm/mac_server.py`). It loads the same checkpoint as `langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit` (identical files) and dequantizes each NF4 layer to fp16, which is the tensor a T4 multiplies with. Measured against the Kaggle T4 run on 83 items: 98.8% label agreement, 84.3% identical answers, output length 1.05× (`results/local/think_source_check_2026-11-28/`). | Train where the student fails but the target exists. All-pass tasks teach nothing new, and all-fail tasks without a teacher pass have no target. The filter caught all 36 easy twins_v0 tasks. | Learnability = p(1−p), highest at 50%: [LILO, Foster et al., NeurIPS 2025](https://arxiv.org/abs/2502.12272). Dropping all-correct prompts: [DAPO, 2025](https://arxiv.org/abs/2503.14476). Selection by difficulty: [s1K](https://arxiv.org/abs/2501.19393). |
+| 9 | **Allocation by the evaluation's own weights.** The targeted mass of capability c is 0.25 × (1 − p_c), with p_c the natural base accuracy, giving single-turn 15, relevance 14 (floor 10%), multi-turn 49, memory 62. Within a capability, split by the error-type shares of `train_source`. Anchors are allocated by pilot break mass p_c × b_c: single-turn 11, relevance 16, multi-turn 22, memory 11. | The headline d_c = (1 − p_c)·f_c − p_c·b_c rewards a fix in memory (weight 0.90) 4× more than one in single-turn (0.22), and a regression in relevance (0.85) most. The floor keeps every capability in training. Fixed before any row exists. | [01](01_test_set.md) rule 5. [06](06_training_data_from_failures.md) (error-mass rule). Spending more samples on hard queries: [DART-Math, Tong et al., NeurIPS 2024](https://arxiv.org/abs/2407.13690). |
+| 10 | **Teacher: Kimi K3.1 Pro, one call per twin (from 2026-11-29, [teacher search](../report/teacher_search.md)); batch-1 rows used DeepSeek V4.1 Flash ×3 (T 0.6, 0.9, 1.0), then Kimi once.** Of 7 teachers probed, Kimi thinks longest (0.9× the base on multi-turn); Gemma 4 31B is the cheap fallback. Kimi gets exactly one call per step, with no retry on errors or empty replies and no resampling (`common.chat`, `bfcl_bridge`, `teacher_proxy`). If Kimi also fails, the task counts as too hard and is dropped. The teacher runs only on twins the base passes ≤ 2/4. | DeepSeek costs $0.013 per solved item; Kimi costs $1.25, about 100× more, and recovered only 15% of DeepSeek's failures. A weaker teacher is also closer to the student. | Our teacher runs (`results/teacher/`). Smaller teachers transfer better to small students: [Li et al., 2025](https://arxiv.org/abs/2502.12143). [MiCoTA, 2025](https://arxiv.org/abs/2507.01887). |
+| 11 | **Every trajectory passes the task's checker before it becomes a row.** That means the BFCL rules, the end state for multi-turn, the planted string for memory, no invented values (`""`, placeholder URLs, unstated required values) and no dependent calls batched in one step. | Rejection sampling: an unverified teacher answer can teach the error. The pilot adapter invented `api_key=""` and batched a call with the lookup it depended on. | Rejection-sampling fine-tuning: [STaR](https://arxiv.org/abs/2203.14465), [RFT, Yuan et al., 2023](https://arxiv.org/abs/2308.01825). Multi-stage verification: [APIGen, NeurIPS 2024](https://arxiv.org/abs/2406.18518), [ToolACE, ICLR 2025](https://arxiv.org/abs/2409.00920). |
+| 12 | **Abstention twins are clear-cut.** One third off-topic, one third near miss (same domain, missing capability), one third missing required value (ask). Each near miss gets a callable contrast sibling. Do not twin BFCL's ambiguous abstention items. | On 64 of the eval set's 99 relevance failures, the base and both teachers make the same reasonable call, so the teachers cannot demonstrate BFCL's strict abstention. A clear-cut boundary with a sibling teaches the rule instead of the topic. | [When2Call, NAACL 2025](https://arxiv.org/abs/2504.18851). [Hammer, ICLR 2025](https://arxiv.org/abs/2410.04587). [Contrast sets, Gardner et al., 2020](https://arxiv.org/abs/2004.02709). [01](01_test_set.md), rule 12. |
+| 13 | **Think and call variants from the same tasks and the same accepted calls.** The teacher always answers with thinking on. The `call` row is the same trajectory with the thought removed, never a second generation. Train the `think` adapter first (the eval runs thinking on); `call` is the ablation. | The answers stay identical, so the difference measures only the reasoning text. A second teacher run without thinking would change the answers too. | Rationales help small students: [Distilling Step-by-Step, Hsieh et al., 2023](https://arxiv.org/abs/2305.02301). Thinking and non-thinking data in one model with the same format: [Qwen3, 2025](https://arxiv.org/abs/2505.09388). |
+| 14 | **Leak check of every twin against all of BFCL V4,** eval and dev items included: function names, parameter-name sets, query 8-grams, TF-IDF < 0.6. | Twins are written by reading BFCL items, so near-copies are the main contamination risk. | 13-gram overlap: [Brown et al., 2020](https://arxiv.org/abs/2005.14165). Rephrased samples evade n-grams: [Yang et al., 2023](https://arxiv.org/abs/2311.04850). `src/traingen/leakcheck.py`. |
+| 15 | **Fixed recipe and controls.** QLoRA r16, lr 1e-4, 2 epochs, batch 1 × grad-accum 8, max length 8,192, seed 3407, loss on model turns only: the same as the pilot and the placebo. Repeat one configuration with a second seed before scaling. | The comparison must change the data only. The seed repeat measures training noise beyond the placebo's. LoRA forgets less but not nothing. | [Dodge et al., 2020](https://arxiv.org/abs/2002.06305). [Biderman et al., 2024](https://arxiv.org/abs/2405.09673). Placebo: [01](01_test_set.md#the-placebo-adapter-noise-floor). |
+| 16 | **Measure the yield on a 40-twin batch before writing all 200.** Record the share of twins that become targeted and the cost per accepted row. | twins_v0 yielded 7 of 43 (16%). With rules 5 and 7 the yield is unknown, and it decides whether 140 targeted rows need about 300 or about 900 twins. Base sampling on the Mac takes ~15 min per 20 twins. | twins_v0 counts. |
 
-The 200 and 800 sets use the same quota table (800 = 4x 200 in every cell), so 200, 800 and the 1,000 union share one distribution.
+## Recipe for the first 200 rows
 
-**Changes to the mix from the pilot analysis (proposed):**
+| role | rows | single-turn | relevance | multi-turn | memory | target written by |
+|---|---:|---:|---:|---:|---:|---|
+| targeted | 140 | 15 | 14 | 49 | 62 | teacher (DeepSeek → Kimi), verified |
+| anchor | 60 | 11 | 16 | 22 | 11 | the student's own passing trace (2/2) |
+| **total** | **200** | 26 | 30 | 71 | 73 | 70% distillation / 30% self |
 
-- **[lit + pilot] Anchors must be real rehearsal, not just a count.** In `plan_v4` today a reused row fills its slot's targeted count first, then the anchor count,
-  so "anchor" rows are the same kind of rows. Anchors should be base-right-type tasks solved by the **student itself** (its own passing trajectory, see *How rows are made*).
-  That is self-synthesized rehearsal (Huang et al. 2024) and self-distillation fine-tuning (Yang et al. 2024): training on the model's own outputs closes the
-  distribution gap that drives forgetting. Set `role = anchor` by how the row was made (to-do T11).
-- **[lit + pilot] Abstention rows: three kinds, about one third each** (to-do T6):
+Parents available in `train_source` (base-wrong): single-turn 218, relevance 21, multi-turn 12, memory 76. Multi-turn has only 12 parents for 49 rows, so each parent gets about 4 twins in different domains. The most common error types there:
+- value_surface_form 70;
+- type_slip 51;
+- the three memory types 75;
+- forced_call_irrelevance 20;
+- value_wrong 19.
 
-  | kind | example | answer | source |
-  |---|---|---|---|
-  | off-topic (what exists now) | "who directed Arrival" + an Elo calculator | no call | [lit] BFCL irrelevance |
-  | **near miss**: same domain, different question | "what does purple mean in computer vision" + a colour-psychology tool | no call | [pilot]; function masking for irrelevance (Hammer, Lin et al. 2025) |
-  | **missing required value**: the tool fits, a required parameter is not given | "list files in the directory" + `list_directory_contents(dir_path)` | ask for the value, no call | [lit] When2Call (Ross et al. 2025: call / ask a follow-up / cannot answer) |
+Earlier sets are archived in `data/archive/train/` (twins_v0, train_200_v4, tasks_v4, pilot_200_v2, train_set_v0) and are not in the twin table. They are a fallback only:
+- twins_v0 has 7 targeted rows and up to 29 anchor candidates, but its parents may now be in the eval or dev set;
+- the v4 student traces could fill anchors where twins are scarce, such as memory, where the base rarely passes 3/3.
 
-  Each near miss gets a **contrastive sibling**: the same tool schema with a request it really answers, so the boundary is learned instead of the topic.
-  **[lit]** contrast sets (Gardner et al. 2020). Target: the training near-miss share close to the test's 28%, measured with the same overlap script (to-do T1).
-- **[pilot] Multi-turn gets new rows** instead of reusing all 120 (v4 has 0 new), aimed at the dev split's chain failures. Calls-per-turn mix follows the test's
-  ground truth: 1 call 64%, 2 calls 21%, 3+ calls 14% (to-do T9).
-
-## How rows are made
-
-1. **[lit] adopted. Tasks are written new** (Claude Code agent): new functions, environments and personas; only *structure* is taken from BFCL (category, number of tools and calls,
-   parameter types, failure type). This follows APIGen / ToolACE (synthetic APIs) and protects against test leakage.
-2. **[lit] adopted. Each task has a checking program**: expected call(s), "no call", end state of the executed environment (multi-turn), or the remembered answer (memory).
-   **[pilot] proposed, two more checker rules:**
-   - *No invented values* (to-do T7): every argument must come from the request or an earlier tool result. Reject `""`, placeholder URLs (`example.com`) and
-     unstated values for required parameters. The adapter produced all of these. **[lit]** This is a semantic check in the sense of APIGen's format → execution → semantic stages.
-   - *No batched dependent calls* (to-do T8): a call whose argument value first appears in a tool result of the same step fails the trajectory. Independent calls may still
-     share a step (that is what `parallel` and `parallel_multiple` test).
-3. **Who writes the trajectory.**
-   - Pilot rows: **[lit]** the teacher solves, the checker filters (rejection sampling; STaR, Zelikman et al. 2022; APIGen). DeepSeek main, Kimi fallback, teacher stored per row.
-   - **[lit + pilot] proposed: student first, teacher only where the student fails** (to-do T3, T4). For every task, sample the base student with thinking on
-     (k = 4, temperature 0.7) and keep a passing trajectory: rejection-sampling fine-tuning on the student's own samples (RFT, Yuan et al. 2023; STaR).
-     These rows are in the student's own reasoning style and length, which is what the pilot lost.
-     Tasks with no passing student sample get the teacher trajectory, either with its reasoning **uncompressed** up to the 512-token cap, or rewritten by the student
-     given the correct calls as a hint (STaR rationalization). Each row stores `thought_source = student | teacher | rationalized`, and the dataset README reports the shares,
-     because the source of the thought is now a variable.
-4. **[lit] adopted. Leak check** against all of BFCL V4 and the frozen test set (function names, parameter-name sets, query 8-grams, memory facts), plus no duplicate tasks between 200 and 800.
-5. **Reuse.** **[lit]** adopted: old verified rows (pilot_200_v2, train_800_v3) may fill a quota cell when their category (and memory slot) matches. Each row records
-   `origin = reused:<set> | new:v4`, and the dataset README has a per-cell table of reused vs. new rows.
-   **[pilot] proposed, reuse filters** (to-do T10): a reused row is rejected if it has a filler thought, batches dependent calls, or is an off-topic abstain row beyond the
-   off-topic third of its slot. For reused rows that pass, keep the task and the final calls, but take the thought from the student sample (step 3) where one passes.
-   Rough size: 150-250 of the 825 planned reused rows fail the filters; the freed cells get new rows.
-
-## Think vs. call
-
-- **[lit] adopted. Same tasks, same final calls**: the `think` row adds reasoning in Gemma's thought channel, and the `call` row has only the answer.
-  This isolates the effect of the reasoning text (Distilling Step-by-Step, Hsieh et al. 2023: rationales help small students).
-- **Thought length: a cap and a floor.**
-  - **[lit] adopted, cap ≤ 512 thought tokens per turn.** Students at or under 3B learn worse from long chain-of-thought (Li et al. 2025, "learnability gap").
-  - **[pilot] proposed, floor.** The pilot shows the other side of the same paper: thoughts far shorter than the student's own are also a distribution shift.
-    Li et al. find that small students learn best from reasoning close to their own capacity (shorter chains, smaller teachers, or a mix), not from the shortest
-    possible text. Our 25-word thoughts replaced the student's ~300-500-token reasoning and erased most of the thinking-mode gain.
-    Rule: the training median thought length per category must be within about **0.7-1.3x** of the base model's own median on the dev split (to-do T5).
-    The old note that think rows are "only ~90 tokens longer than call rows, which is good" is withdrawn. That small gap is the symptom.
-  - **[pilot] proposed, no filler thoughts.** Steps without real reasoning either get a generated thought or have their thought tokens masked out of the loss (to-do T2).
-- **[lit] adopted. Loss balance.** When reasoning tokens dominate the loss, the short call tokens get little training signal (BalanceSFT, 2025). Report the
-  thought-token share. With student-length thoughts this share goes up, so check the ratio and consider weighting the call tokens.
-- **[pilot] hypothesis, thought gate.** `render.py` opens Gemma's thought gate for every past assistant step in training, while at inference the template only
-  shows the current step's thought. Multi-turn is the only category where training contexts contain old thoughts that inference contexts never do. A cheap test is to train
-  one variant where earlier steps' thoughts are dropped from the context (only the current step thinks), matching inference (to-do T13, optional).
-- **[lit] adopted. Train and evaluate in the same mode**: a think adapter is evaluated with thinking on and a call adapter with thinking off, each against the base model
-  in the same mode. Cross-mode evals are optional extras.
-
-## Fixed training recipe (not studied)
-
-QLoRA on the 4-bit base, LoRA r16, lr 1e-4, 2 epochs, `MAX_LEN` 8,192 (no row is dropped), one T4. **[lit]** Fine-tuning results vary with seed and data order (Dodge et al. 2020),
-so train **at least one configuration twice with a different seed** to measure seed variance. Choose epochs and checkpoints on the dev split, never on the test set.
+The live table is [`data/train/twins.csv`](../../data/train/README.md) (one row per twin) with `twins.json` (everything per twin), rebuilt by `uv run python -m src.traingen.twins table`.
 
 ## Checks before a training set is published
 
-| check | threshold | source |
-|---|---|---|
-| quota per cell (200 / 800 exact, 500 nested) | exact | [lit] adopted |
-| row ≤ 8,192 tokens, thought ≤ 512 tokens per turn | all rows | [lit] adopted |
-| leak check vs. BFCL V4 + frozen test set | 0 rule hits | [lit] adopted |
-| median thought tokens per category vs. base model's own (dev split) | 0.7-1.3x | [pilot] proposed |
-| filler thoughts | 0 | [pilot] proposed |
-| near-miss share of abstain rows | ≈ 28% (test share) | [pilot] proposed |
-| missing-value (ask) rows among abstain rows | ≈ 1/3 | [lit + pilot] proposed |
-| batched dependent calls | 0 | [pilot] proposed |
-| invented / placeholder argument values | 0 | [lit + pilot] proposed |
-| `thought_source` shares reported | reported | [lit + pilot] proposed |
-
-## To-do: training data v4 after the pilot analysis
-
-Order: T1-T2 and T5-T8 can start now. T3 needs the frozen test + dev split (it must not sample test items). T12 waits for T1-T11.
-
-- [ ] **T1** `src/report/data_audit.py`: the pilot analysis as a script. Per training set: thought words (median, p90, ≤ 30-word share), filler count,
-  abstain near-miss share (≥ 30% word overlap), rows / turns with batched calls, calls-per-turn mix. Run it on pilot_200_v2, train_800_v3 and every new v4 set.
-- [ ] **T2** `src/traingen/render.py`: remove the filler thought "The request is clear; I answer directly." Steps without reasoning get a generated thought
-  (student, T3) or a loss mask on their thought tokens (`src/train/sft_qlora.py`).
-- [ ] **T3** Student sampling: a Kaggle notebook (from `kaggle/notebooks/build.py`, same `server.py` as the eval notebooks) that runs the base model with thinking on,
-  k = 4, temperature 0.7, on every v4 task (reused + new) in BFCL prompt mode. It scores each sample with the task's own checker and writes the accepted student trajectories with
-  `thought_source = student`. Uses no test or dev items.
-- [ ] **T4** Teacher fallback without compression: drop `compress_thought` (or raise its limit to the 512-token cap). Optional STaR rationalization for tasks where both student
-  and teacher pass but only the teacher's thought exists. Store `thought_source`.
-- [ ] **T5** Thought-length floor in `plan_v4` checks: per category, training median within 0.7-1.3x of the base model's median on the dev split (base output tokens from the dev-split labelling run).
-- [ ] **T6** `src/traingen/tasks_v4/`: abstain tasks of the two new kinds (near miss, missing required value → ask) and a contrastive sibling for each near miss.
-  New checker outcome `ask` (no call, the text asks for the missing parameter).
-- [ ] **T7** Checker rule *no invented values*: reject `""`, placeholder URLs and unstated required values. Apply to new and reused rows.
-- [ ] **T8** Checker rule *no batched dependent calls* (an argument that first appears in a tool result of the same step). Re-run the teacher with the rule
-  on reused multi-turn rows that fail (21 turns in v2, 46 rows in v3), or drop them.
-- [ ] **T9** `src/traingen/tasks_v4/`: new multi-turn tasks with real dependent chains (lookup → action), aimed at the dev split's chain failures. Calls-per-turn mix 64 / 21 / 14%.
-- [ ] **T10** `src/traingen/plan_v4.py`: reuse filters (filler thought, dependent batching, off-topic abstain beyond a third). Recompute the gap list and the cost
-  (expected well under $1 extra at $1.11 per 1,000 rows; hard cap $6).
-- [ ] **T11** Anchors: anchor rows = base-right-type tasks with the student's own passing trajectory (T3); `role` set by provenance, not quota order.
-- [ ] **T12** Gate: train the fixed 200-row think set + the placebo, evaluate on the **dev split** first. Go on to 500 / 1,000 and the test set only if
-  abstention (near-miss items), multi-turn and adapter thought length do not drop against the base.
-- [ ] **T13** (optional) Thought-gate test: one 200-row variant with earlier steps' thoughts dropped from the training context, matching inference.
-- [ ] Update [05_updated_design.md](05_updated_design.md) (quota/reuse table, cost) and the dataset READMEs once T10 gives the new reused/new split.
+| check | threshold |
+|---|---|
+| every parent in `train_source` | all rows |
+| twin: targeted (base fails sample 1, or 1 of 2) or anchor (2/2), teacher or student trajectory accepted by the checker | all rows |
+| quotas per role × capability | as in the recipe; shortfalls recorded and redistributed by the same weights |
+| leak check vs. all of BFCL V4 | 0 hits |
+| median thought, targeted rows, per capability | ≥ 0.5× the base's median; `thought_source` shares reported, rationalized ≤ 30% |
+| filler thoughts, compressed thoughts | 0 |
+| invented / placeholder values, batched dependent calls | 0 |
+| abstain rows: off-topic / near miss / missing value | about ⅓ each, every near miss with a contrast sibling |
+| row ≤ 8,192 tokens | all rows |
+| supervised tokens per row and in total vs. the pilot and the placebo | reported |

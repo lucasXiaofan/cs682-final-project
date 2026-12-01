@@ -55,3 +55,11 @@
 - Huang et al. *Mitigating Catastrophic Forgetting in Large Language Models with Self-Synthesized Rehearsal.* ACL 2024. https://arxiv.org/abs/2403.01244
 - Biderman et al. *LoRA Learns Less and Forgets Less.* TMLR 2024. https://arxiv.org/abs/2405.09673
 - Dodge et al. *Fine-Tuning Pretrained Language Models: Weight Initializations, Data Orders, and Early Stopping.* 2020. https://arxiv.org/abs/2002.06305
+
+**Distillation recipe (02)**
+- Gupta et al. *Selective Self-to-Supervised Fine-Tuning for Generalization in Large Language Models* (S3FT). Findings of NAACL 2025. https://aclanthology.org/2025.findings-naacl.349
+- Scialom, Chakrabarty, Muresan. *Fine-tuned Language Models are Continual Learners* (1% rehearsal). EMNLP 2022. https://aclanthology.org/2022.emnlp-main.410
+- Tong et al. *DART-Math: Difficulty-Aware Rejection Tuning for Mathematical Problem-Solving.* NeurIPS 2024. https://arxiv.org/abs/2407.13690
+- Foster, Sims, Forkel, Foerster. *LILO: Learning to Reason at the Frontier of Learnability.* NeurIPS 2025. https://arxiv.org/abs/2502.12272
+- Agarwal et al. *On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes* (GKD). ICLR 2024. https://arxiv.org/abs/2306.13649
+- Qwen Team. *Qwen3 Technical Report* (thinking-mode fusion: thinking and non-thinking SFT data in one model). 2025. https://arxiv.org/abs/2505.09388

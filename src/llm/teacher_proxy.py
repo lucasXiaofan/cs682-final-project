@@ -13,7 +13,7 @@ import json, sys, time, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from src.traingen.bfcl_bridge import to_gemma
-from src.traingen.common import COST, chat, clean_reply
+from src.traingen.common import COST, FALLBACK_MODEL, chat, clean_reply
 
 port, MODEL = int(sys.argv[1]), sys.argv[2]
 TEMP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.6
@@ -23,7 +23,7 @@ NATIVE = ("DSML", "<tool_call", "<|tool", "<｜tool", "function_calls>", "<|tool
 
 def answer(messages):
     msgs = to_gemma(messages)
-    for k in range(4):
+    for k in range(1 if MODEL == FALLBACK_MODEL else 4):   # Kimi: one call, no resample (cost rule 2026-11-29)
         r = chat(msgs, reasoning=True, temperature=min(1.0, TEMP + 0.15 * k), max_tokens=MAX_TOKENS, model=MODEL)
         content = clean_reply(r["content"])
         if not any(x in content for x in NATIVE): break

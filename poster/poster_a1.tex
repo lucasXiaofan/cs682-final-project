@@ -1,0 +1,348 @@
+% CS682 final poster, A1 portrait (594 x 841 mm). Build: cd poster && tectonic poster_a1.tex
+% Numbers (2026-12-01):
+%   eval_set_v1: results/kaggle/cs682-eval-twins280-deepseek-med-eval-set-v1 vs cs682-eval-placebo200-eval-set-v1
+%   dev_v1:      results/kaggle/cs682-eval-twins280-{deepseek-med,gemma31b}-dev-v1 vs cs682-eval-placebo200-dev-v1
+%   scored with  uv run python -m src.scripts.score_eval_run <per_case.jsonl> --set <set> --placebo <placebo per_case.jsonl>
+%   thought lengths: data/train/sft_twins280_{deepseek_med,gemma31b}/sft_think.jsonl (thought_per_turn, median)
+%   analysis: docs/report/teacher_search.md (6, 6b, 6d), docs/report/twin_analysis.md
+% Never put eval_set_v1 / dev_v1 item ids on this poster.
+\documentclass{article}
+\usepackage[paperwidth=594mm,paperheight=841mm,margin=14mm,top=0mm,bottom=6mm]{geometry}
+\usepackage[default]{sourcesanspro}
+\usepackage[scale=0.86]{sourcecodepro}
+\usepackage{xcolor,tikz,pgfplots,booktabs,array,enumitem,amsmath}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\pgfplotsset{compat=1.18}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% ---------- type scale ----------
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{25}{31}}
+\renewcommand\small{\@setfontsize\small{21}{26}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{18}{22}}
+\renewcommand\large{\@setfontsize\large{27}{33}}
+\renewcommand\Large{\@setfontsize\Large{31}{37}}
+\makeatother
+\normalsize
+
+% ---------- colours ----------
+\definecolor{ink}{HTML}{1D2733}
+\definecolor{mute}{HTML}{5B6878}
+\definecolor{band}{HTML}{0E3B43}
+\definecolor{acc}{HTML}{0F7C78}
+\definecolor{accsoft}{HTML}{E3F2F1}
+\definecolor{plac}{HTML}{9AA5B1}
+\definecolor{teach}{HTML}{D9952B}
+\definecolor{gem}{HTML}{C8553D}
+\definecolor{base}{HTML}{4A5D9B}
+\definecolor{good}{HTML}{1E8A4C}
+\definecolor{bad}{HTML}{C23B3B}
+\definecolor{note}{HTML}{FBF3E2}
+\definecolor{line}{HTML}{D5DCE3}
+\color{ink}
+
+% ---------- panels ----------
+\newcounter{sec}
+\newtcolorbox{panel}[1]{enhanced,colback=white,colframe=line,boxrule=1.2pt,arc=3mm,
+  left=5mm,right=5mm,top=3mm,bottom=3mm,
+  title={\stepcounter{sec}\thesec\quad #1},fonttitle=\bfseries\Large,coltitle=white,colbacktitle=band,
+  toptitle=1.6mm,bottomtitle=1.6mm,lefttitle=5mm,before skip=0mm,after skip=8mm}
+\newtcolorbox{keybox}{enhanced,colback=accsoft,colframe=acc,boxrule=1.5pt,arc=2mm,left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,
+  before skip=1mm,after skip=3mm}
+\newtcolorbox{notebox}{enhanced,colback=note,colframe=note,arc=2mm,left=4mm,right=4mm,top=2mm,bottom=2mm,
+  before skip=2mm,after skip=1mm,fontupper=\small}
+\newtcolorbox{subbox}[2][acc]{enhanced,colback=white,colframe=#1,boxrule=1.4pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  title={#2},fonttitle=\bfseries\large,coltitle=white,colbacktitle=#1,toptitle=1mm,bottomtitle=1mm,before skip=1mm,after skip=3mm}
+\newtcolorbox{trace}[1][accsoft]{colback=#1,colframe=#1,arc=1mm,left=2.5mm,right=2mm,top=1.5mm,bottom=1.5mm,
+  before skip=1.5mm,after skip=1.5mm,fontupper=\footnotesize\ttfamily}
+
+\setlist{leftmargin=1.1em,itemsep=0.35em,topsep=0.3em,parsep=0pt,label={\color{acc}\textbullet}}
+\newcommand{\hd}[1]{{\bfseries\color{band}#1}}
+\newcommand{\up}[1]{{\bfseries\color{good}#1}}
+\newcommand{\dn}[1]{{\bfseries\color{bad}#1}}
+\newcommand{\fcap}[1]{\par{\footnotesize\color{mute}#1\par}}
+\renewcommand{\arraystretch}{1.15}
+% big-number tile: value, label, sub, colour
+\newcommand{\tile}[4]{\begin{tcolorbox}[enhanced,width=54.5mm,colback=#4!8,colframe=#4,boxrule=1.4pt,arc=2mm,
+  halign=center,left=1mm,right=1mm,top=2mm,bottom=2mm,nobeforeafter,box align=top]
+  {\color{#4}\bfseries\fontsize{56}{60}\selectfont #1}\\[1mm]{\bfseries #2}\\{\footnotesize\color{mute}#3}\end{tcolorbox}}
+% bar charts: legend below the axis, real gaps between entries
+\pgfplotsset{barchart/.style={width=166mm,ybar=1.8mm,bar width=9mm,
+  xtick=data,xticklabel style={font=\small},yticklabel style={font=\footnotesize},typeset ticklabels with strut,
+  axis lines*=left,ymajorgrids,grid style={line,dashed},enlarge x limits=0.14,ymin=0,
+  area legend,legend style={font=\small,draw=none,fill=none,at={(0.5,1.06)},anchor=south,legend columns=-1,
+    /tikz/every even column/.append style={column sep=5mm}},
+  legend image code/.code={\fill[##1] (0mm,-2mm) rectangle (7mm,4mm);}}}
+
+\begin{document}
+% ================= title band =================
+\noindent\hspace*{-14mm}%
+\begin{tikzpicture}
+  \fill[band] (0,0) rectangle (594mm,-58mm);
+  \node[anchor=north west,text=white,font=\bfseries\fontsize{64}{70}\selectfont] at (16mm,-8mm)
+    {What Does a 2B Model Learn from a Teacher's Tool Calls?};
+  \node[anchor=north west,text=white!82!band,font=\fontsize{27}{32}\selectfont] at (16mm,-29mm)
+    {Distilling verified trajectories into Gemma 4 E2B, measured on BFCL V4 against a placebo};
+  \node[anchor=north west,text=white,font=\fontsize{23}{28}\selectfont] at (16mm,-43mm)
+    {Xiaofan Lu \quad\textbullet\quad \textit{[teammate]} \qquad {\color{white!70!band}COMPSCI 682 \textbullet{} UMass Amherst \textbullet{} Fall 2026}};
+\end{tikzpicture}\par
+\vspace{4mm}
+\newsavebox{\colA}\newsavebox{\colB}\newsavebox{\colC}
+% =====================================================================
+% COLUMN 1
+% =====================================================================
+\begin{lrbox}{\colA}\begin{minipage}[t][745mm]{180mm}\vspace{0pt}
+
+\begin{panel}{Introduction}
+Small models like \textbf{Gemma 4 E2B} run on a phone, so data stays local, but they are weak at \emph{calling
+tools}. BFCL V4 tests four skills:
+
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l r@{}}
+\toprule
+skill & what it tests & base $p$ \\
+\midrule
+single-turn & pick a function, fill arguments & 78.5\% \\
+relevance & no call when no tool fits & 84.6\% \\
+multi-turn & several steps on stateful APIs & 31.0\% \\
+memory & recall facts from past chats & \dn{9.7\%} \\
+\bottomrule
+\end{tabular*}}
+
+\hd{Approach:} a stronger \emph{teacher} solves tasks the student fails; checker-verified answers become QLoRA
+training rows.
+\begin{enumerate}[leftmargin=1.6em,label={\bfseries\color{acc}Q\arabic*}]
+\item Fix mistakes \emph{without} breaking others?
+\item Which teacher data teaches more?
+\item Why do only some skills improve?
+\end{enumerate}
+\end{panel}
+\vfill
+\begin{panel}{Measuring fixes and breaks}
+Each test item is compared with the base model's own answer:
+
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  cell/.style={draw=line,line width=1pt,minimum width=50mm,minimum height=15mm,align=center}]
+  \node[cell] (a) {stays wrong};
+  \node[cell,fill=good!14,right=0mm of a] (b) {\textbf{fixed} $\rightarrow$ rate \textbf{f}};
+  \node[cell,fill=bad!12,below=0mm of a] (c) {\textbf{broken} $\rightarrow$ rate \textbf{b}};
+  \node[cell,right=0mm of c] {stays right};
+  \node[left=2mm of a,align=right] {base wrong};
+  \node[left=2mm of c,align=right] {base right};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item \hd{Why a placebo:} each base label comes from \emph{one greedy run} (our GPU budget allowed one run per
+  item). Such labels are fragile: any fine-tune flips some of them.
+\item \hd{Placebo:} same recipe on 200 chat rows, no tool use. It fixes 16.5\% of base failures and breaks 10.4\% of
+  successes with no tool data; we credit only the \textbf{gap} to it.
+\item \hd{One score:} $d=(1-p)\,f-p\,b$, the accuracy change on BFCL's natural mix.
+\end{itemize}
+\begin{notebox}
+\textbf{Why:} our first adapter looked $-$1.1 on raw accuracy but was really \textbf{$-$6.3}: 85 fixes, 96 breaks.
+\end{notebox}
+\end{panel}
+\vfill
+\begin{panel}{Training data: twins}
+A \hd{twin} copies the \emph{trap and difficulty} of one item the base failed, with a new domain, names and values.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,node distance=8mm and 5mm,
+  box/.style={draw=#1,line width=1.4pt,rounded corners=2mm,fill=white,align=center,inner sep=2.5mm},
+  box/.default=band, arr/.style={-{Stealth[length=4mm]},line width=1.6pt,color=mute}]
+  \node[box,text width=40mm] (p) {base \textbf{fails} a BFCL item};
+  \node[box,right=of p,text width=36mm] (t) {write a \textbf{twin}};
+  \node[box,right=of t,text width=40mm] (l) {leak check vs.\ all BFCL};
+  \node[box=acc,below=9mm of t,text width=58mm] (s) {student tries it twice};
+  \node[box=teach,below left=9mm and -22mm of s,text width=64mm] (tg) {\textbf{fails} $\rightarrow$ \textbf{targeted}\\ teacher writes the row};
+  \node[box=base,below right=9mm and -22mm of s,text width=64mm] (an) {\textbf{passes} $\rightarrow$ \textbf{anchor}\\ student's own answer};
+  \draw[arr] (p) -- (t); \draw[arr] (t) -- (l); \draw[arr] (l.south) |- (s.east);
+  \draw[arr] (s) -- (tg.north); \draw[arr] (s) -- (an.north);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item \hd{Anchors} rehearse what the student already does right, in its own words, so it breaks less.
+\item Every row passes the checker; thoughts are never edited.
+\item \hd{Copy the difficulty too:} 36 of our first 43 twins were too easy, because they were cleaner than the
+  original item.
+\end{itemize}
+
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rr rr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{280 rows}} & \multicolumn{2}{c}{\textbf{512 rows}} \\
+ & targeted & anchor & targeted & anchor \\
+\midrule
+single-turn & 26 & 38 & 73 & 95 \\
+relevance   & 18 & 33 & 41 & 50 \\
+multi-turn  & 55 & 23 & 79 & 26 \\
+memory      & 80 &  7 & 139 & 9 \\
+\bottomrule
+\end{tabular*}}
+\end{panel}
+
+\end{minipage}\end{lrbox}
+% =====================================================================
+% COLUMN 2
+% =====================================================================
+\begin{lrbox}{\colB}\begin{minipage}[t][745mm]{180mm}\vspace{0pt}
+
+\begin{panel}{Result on held-out data}
+\begin{keybox}
+\textbf{Trained} Gemma 4 E2B on 280 rows (179 teacher rows + 101 anchors).
+\textbf{Tested} on 613 frozen BFCL items never used for data or choices.
+\end{keybox}
+
+\begin{center}
+\tile{+6.3}{fix gap}{[1.3, 11.6]}{acc}\hfill\tile{+0.7}{break gap}{[$-$3.5, 5.0]}{plac}\hfill\tile{+4.5}{score $d$}{placebo $-$0.4}{good}
+\end{center}
+\fcap{Gaps = model $-$ placebo, in points, with 95\% intervals. We want a positive fix gap and a break gap near zero.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=160mm,height=124mm,
+  y dir=reverse,ytick=data,symbolic y coords={all,memory,relevance,multi-turn,single-turn},
+  yticklabel style={font=\small},xticklabel style={font=\footnotesize},
+  xmin=-10,xmax=42,xlabel={\small fix gap to placebo by skill (points)},
+  axis lines*=left,xmajorgrids,grid style={line,dashed},enlarge y limits=0.14,
+  extra x ticks={0},extra x tick labels={},extra x tick style={grid style={black,solid,line width=1.2pt}}]
+\addplot[only marks,mark=*,mark size=7pt,color=acc,
+  error bars/.cd,x dir=both,x explicit,error bar style={line width=2.4pt,color=acc}]
+  coordinates {
+   (6.3,all) += (5.3,0) -= (5.0,0)
+   (21.1,memory) += (18.4,0) -= (15.8,0)
+   (11.1,relevance) += (11.0,0) -= (10.1,0)
+   (2.2,multi-turn) += (6.5,0) -= (6.5,0)
+   (0.7,single-turn) += (7.3,0) -= (7.3,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item \hd{Memory:} learned to \emph{search before saying ``I don't know''} (11 of 22 fixed; placebo 5).
+\item \hd{Relevance:} learned not to force a call (24 fixed; placebo 13).
+\item \hd{Single- and multi-turn:} no gain beyond the placebo.
+\end{itemize}
+\fcap{Dev showed +13.3; dev guided our choices, so we claim the held-out +6.3.}
+\end{panel}
+\vfill
+\begin{panel}{Which teacher?}
+Same twins and recipe; only the teacher changes: \textbf{DeepSeek V4.1 Flash} (other family) vs.\ \textbf{Gemma 4 31B}
+(the student's own family).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[barchart,height=118mm,symbolic x coords={single-turn,relevance,multi-turn,memory},
+  ymax=1750,ytick={0,500,1000,1500},ylabel={\small chars / turn}]
+\addplot[fill=base,draw=none] coordinates {(single-turn,1184) (relevance,1613) (multi-turn,963) (memory,1252)};
+\addplot[fill=gem,draw=none] coordinates {(single-turn,608) (relevance,976) (multi-turn,448) (memory,418)};
+\addplot[fill=teach,draw=none] coordinates {(single-turn,234) (relevance,676) (multi-turn,121) (memory,110)};
+\legend{student,Gemma 4 31B,DeepSeek}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\fcap{Median thought length per turn in the training rows.}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rr@{}}
+\toprule
+dev set, 280 rows & DeepSeek & Gemma 31B \\
+\midrule
+thought / turn & 139 & 467 \\
+training loss & 0.8 & 0.43 \\
+fix gap & \up{+13.3} & +3.8 \\
+single-turn break gap & +7.5 & \dn{+15.0} \\
+\bottomrule
+\end{tabular*}
+
+\begin{itemize}
+\item \hd{Longer, same-family thinking did not teach more.} Gemma's rows are easier to fit but transfer less.
+\item \hd{Never cut thoughts short:} compressed thoughts broke 35\% of items only thinking solves.
+\end{itemize}
+\end{panel}
+
+\end{minipage}\end{lrbox}
+% =====================================================================
+% COLUMN 3
+% =====================================================================
+\begin{lrbox}{\colC}\begin{minipage}[t][745mm]{180mm}\vspace{0pt}
+
+\begin{panel}{What transfers, what does not}
+\begin{subbox}[acc]{Memory: a general habit \textendash{} transfers}
+One habit works for any person and any fact: \emph{search memory before answering}. Twins teach it with new people
+and facts.
+\begin{trace}
+user: What is my first name?\\
+$\rightarrow$ archival\_memory\_key\_search("first name")\\
+$\rightarrow$ archival\_memory\_retrieve("user\_first\_name")\\
+$\rightarrow$ "Teodora"
+\end{trace}
+\end{subbox}
+
+\begin{subbox}[gem]{Multi-turn: app steps \textendash{} does not}
+Each task is an app with its own rules (sign in first, look up an id). Twins use 4 new apps of ours, never BFCL's:
+\begin{trace}[gem!8]
+{\rmfamily\bfseries test:} authenticate\_travel $\rightarrow$ book\_flight\\
+{\rmfamily\bfseries test:} message\_login $\rightarrow$ get\_user\_id\\
+{\rmfamily\bfseries ours:} shopper\_sign\_in $\rightarrow$ basket\_add(sku)\\
+{\rmfamily\bfseries ours:} room\_devices $\rightarrow$ switch\_device
+\end{trace}
+A training twin: ``put exactly what my note says into my basket''
+\begin{trace}[gem!8]
+$\rightarrow$ find\_groceries("barista")\\
+$\rightarrow$ basket\_add(sku='d214', quantity=2)
+\end{trace}
+The steps belong to each app, so steps learned on our apps do not carry over to unseen ones.
+\end{subbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[barchart,height=66mm,symbolic x coords={single-turn,relevance,multi-turn,memory},
+  ymax=105,ytick={0,25,50,75,100},ylabel={\small \%},
+  nodes near coords,every node near coord/.append style={font=\footnotesize,color=ink}]
+\addplot[fill=teach,draw=none] coordinates {(single-turn,50) (relevance,33) (multi-turn,87) (memory,74)};
+\addplot[fill=acc,draw=none] coordinates {(single-turn,40) (relevance,33) (multi-turn,8) (memory,46)};
+\addplot[fill=plac,draw=none] coordinates {(single-turn,35) (relevance,15) (multi-turn,5) (memory,21)};
+\legend{teacher solves,model fixes,placebo fixes}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\fcap{Of the base's failures: share the teacher solves; of those, share the model / placebo fixes.}
+
+\begin{itemize}
+\item \hd{Multi-turn:} the teacher solves 87\%, yet the student fixes 3 of 40. The teacher can show the steps;
+  the student does not \textbf{generalize them to new apps}.
+\item \hd{It copies the teacher's extra lookups:} 12.1 steps per task vs.\ 9.2.
+\end{itemize}
+\end{panel}
+\vfill
+\begin{panel}{Next steps}
+\begin{enumerate}[leftmargin=1.5em,label={\bfseries\color{acc}\arabic*.}]
+\item \hd{512-row adapter}: training now; then the final test.
+\item \hd{More varied multi-turn apps}: does variety help procedures generalize?
+\item \hd{Fewer loop traps}; prefer the teacher's shortest passing attempt.
+\item \hd{Ablations}: anchors, thinking, second seed.
+\end{enumerate}
+\fcap{Caveats: memory is tested on 2 scenarios; the multi-turn break gap is not significant.}
+\end{panel}
+\vfill
+\begin{tcolorbox}[enhanced,colback=band,colframe=band,arc=3mm,left=5mm,right=5mm,top=3mm,bottom=3mm,
+  coltext=white,before skip=0mm,after skip=0mm,fontupper=\small]
+{\bfseries\Large Conclusions}\par\vspace{1mm}
+\begin{enumerate}[leftmargin=1.5em,label={\bfseries\arabic*.},itemsep=0.5em]
+\item Training on verified teacher answers improves the 2B model on held-out tests (\textbf{+6.3} points over the
+  placebo) without breaking more of what it already did right.
+\item \textbf{General habits transfer}: search memory first, don't force a call. \textbf{App-specific multi-step
+  procedures do not.}
+\item With fragile single-run labels, a placebo is needed: fine-tuning alone fixes \textbf{16.5\%} of base failures.
+\end{enumerate}
+\end{tcolorbox}
+
+\end{minipage}\end{lrbox}
+\usebox{\colA}\hfill\usebox{\colB}\hfill\usebox{\colC}
+\message{COLHEIGHTS A=\the\dimexpr\ht\colA+\dp\colA\relax\space B=\the\dimexpr\ht\colB+\dp\colB\relax\space C=\the\dimexpr\ht\colC+\dp\colC\relax}
+
+\end{document}

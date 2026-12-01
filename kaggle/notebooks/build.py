@@ -161,10 +161,9 @@ import threading
 PY = "/kaggle/tmp/bfcl/bin/python"; deadline = time.time() + TIME_BUDGET_H * 3600
 SEC = {"multi_turn_base": 45, "memory_kv": 55}            # rough seconds per item on a T4 (memory includes its replay sessions)
 cost = {c: SEC.get(c, 4) * len(v) for c, v in PLAN.items() if v}
-queues, load = {g: [] for g in range(N_GPU)}, [0] * N_GPU
-for c in sorted(cost, key=cost.get, reverse=True):         # longest first onto the least-loaded GPU
-    g = load.index(min(load)); queues[g].append(c); load[g] += cost[c]
-print({g: q for g, q in queues.items()}, "estimated hours per GPU:", [round(x / 3600, 1) for x in load])
+todo, lock = sorted(cost, key=cost.get, reverse=True), threading.Lock()   # one shared queue, longest first: each GPU takes
+print("queue:", todo, "| estimated hours if split evenly:", round(sum(cost.values()) / 3600 / N_GPU, 1))  # the next category when free
+# (a fixed split from these guesses left one GPU 10 h and the other 2.3 h when an adapter wrote much longer replies, 2026-12-01)
 timing = {}
 def run(cat, port, step, timeout):
     root = f"{W}/bfcl/{cat}"; os.makedirs(root, exist_ok=True)
@@ -175,7 +174,10 @@ def run(cat, port, step, timeout):
                                    stdout=log, stderr=subprocess.STDOUT, timeout=max(60, timeout)).returncode
         except subprocess.TimeoutExpired: return "timeout"
 def worker(g):
-    for cat in queues[g]:
+    while True:
+        with lock:
+            if not todo: return
+            cat = todo.pop(0)
         t0 = time.time(); rc = run(cat, 8000 + g, "generate", deadline - time.time())
         timing[cat] = {"gpu": g, "generate_s": round(time.time() - t0), "rc": rc}; print(cat, timing[cat], flush=True)
 ts = [threading.Thread(target=worker, args=(g,)) for g in range(N_GPU)]
@@ -443,7 +445,7 @@ Inputs: `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`. GPU T4 
 # ------------------------------------------------------------- placebo adapter (noise floor, docs/methodology/01_test_set.md)
 # TRAIN with PLACEBO=True, VARIANT="think", default seed and recipe: the same QLoRA update size as a 200-row tool-use run, on
 # 200 Dolly-15k chat rows with no tool use. Evaluate it with cs682_eval_{dev_v1,eval_set_v1}_think (attach this output).
-def placebo_train():
+def placebo_train(epochs=2, lr=1e-4, tag=""):
     cells = [dict(c) for c in TRAIN]
     cells[0] = md("""
 # CS682 placebo adapter: QLoRA Gemma 4 E2B on 200 general-chat rows (no tool use), thinking variant
@@ -456,7 +458,71 @@ GPU T4 x2, Internet off. Output: `/kaggle/working/adapter/` (variation `placebo2
 """)
     src = cells[1]["source"]
     assert "PLACEBO = False" in src and "PUBLISH = True" in src and 'VARIANT = "think"' in src
-    cells[1] = code(src.replace("PLACEBO = False", "PLACEBO = True").replace("PUBLISH = True", "PUBLISH = False"))
+    src = src.replace("PLACEBO = False", "PLACEBO = True").replace("PUBLISH = True", "PUBLISH = False")
+    if (epochs, lr, tag) != (2, 1e-4, ""):   # recipe test: the placebo gets the same recipe as the run it controls
+        assert "EPOCHS, LR, RANK = 2, 1e-4, 16" in src and 'TAG = ""' in src
+        src = src.replace("EPOCHS, LR, RANK = 2, 1e-4, 16", f"EPOCHS, LR, RANK = {epochs:g}, {lr:g}, 16").replace('TAG = ""', f'TAG = "{tag}"', 1)
+        cells[0] = md(cells[0]["source"] + f"\n**Recipe test:** {epochs:g} epochs, lr {lr:g} (tag `{tag}`), the same recipe as the twin run it controls.\n")
+    cells[1] = code(src)
+    return cells
+
+
+# ------------------------------------------------- two-teacher comparison (docs/report/teacher_search.md, data/train/README.md)
+# The same recipe on data/train/sft_twins<N>_<teacher>/ (src/traingen/package_twins.py): the same twins solved by both teachers
+# + the same base anchors; only the teacher of the targeted rows differs. MAX_LEN 10,240 (rows up to 9,780 tokens; at 8,192
+# the run would drop 12 Gemma rows and 4 DeepSeek rows). Evaluate each adapter with cs682_eval_dev_v1_think.
+TWIN_TEACHERS = {"deepseek_med": "DeepSeek V4.1 Flash, reasoning effort medium", "gemma31b": "Gemma 4 31B, reasoning on"}
+
+
+def twin_train(teacher, epochs=2, lr=1e-4, tag="", manifest="sft_twins280_manifest.json", owner="langzhelu"):
+    man = json.loads((ROOT / "data/train" / manifest).read_text())
+    s = man["sets"][teacher]; slug, n = s["slug"], s["rows"]
+    both = "solved by both teachers" if len(man["teachers"]) > 1 else "solved by this teacher"
+    mix = ", ".join(f"{k} {v}" for k, v in s["by_capability_role"].items())
+    cells = [dict(c) for c in TRAIN]
+    cells[0] = md(f"""
+# CS682 {"two-teacher comparison" if len(man["teachers"]) > 1 else "twin set"}: QLoRA Gemma 4 E2B on {n} twin rows, targeted rows by {TWIN_TEACHERS[teacher]}
+Recipe: LoRA r16, **{epochs:g} epochs, lr {lr:g}**, batch 1 x grad-accum 8, seed 3407, loss on model turns only{f" (recipe test `{tag}`)" if tag else ""},
+**max length 10,240**. Data `{owner}/{slug}` (`sft_think.jsonl`): {len(man["targeted_shared"])} targeted twins
+{both} (this teacher's passing trajectory, native reasoning unedited) + {len(man["anchors"])} anchors (the base's
+own passing traces). Mix: {mix}.
+Inputs: `{owner}/{slug}`, `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`. GPU T4 x2, Internet off.
+Output: `/kaggle/working/adapter/`; evaluate with `cs682_eval_dev_v1_think` (attach this notebook's output).
+""")
+    cells[1] = code(f"""
+# ---- parameters ----
+VARIANT = "think"
+SEED = 3407
+MAX_LEN = 10240
+EPOCHS, LR, RANK = {epochs:g}, {lr:g}, 16
+PILOT_STEPS = 0         # >0: VRAM check on the longest rows only (no adapter saved)
+PUBLISH = False         # Internet is off; the adapter stays in this notebook's output
+MODEL_ID = "auto"
+MODEL_OWNER = None
+MODEL_SLUG = "cs682-gemma4-e2b-distill"
+TAG = "{tag}"
+DATA_SLUG = "{slug}"
+N_ROWS = {n}
+TYPES = "ABCD"
+VARIATION = f"twins{{N_ROWS}}-{teacher.replace('_', '')}-{{VARIANT}}-qlora-r{{RANK}}-ep{{EPOCHS:g}}" + (f"-{{TAG}}" if TAG else "")
+print("variation:", VARIATION)
+""")
+    src = cells[4]["source"]
+    assert "if PLACEBO:" in src and "n_expected = 200 if PLACEBO else TRAIN_SIZE" in src
+    cells[4] = code("""
+import glob, subprocess, json, random
+found = sorted(glob.glob(f"/kaggle/input/**/{DATA_SLUG}/**/sft_{VARIANT}.jsonl", recursive=True))
+assert len(found) == 1, f"needs the dataset {DATA_SLUG} attached (Add Input); found {found}"
+rows = [json.loads(l) for l in open(found[0]) if l.strip()]
+assert len(rows) == N_ROWS and len({r["id"] for r in rows}) == len(rows), (len(rows), N_ROWS)
+random.Random(SEED).shuffle(rows)
+print("rows by capability/role:", dict(sorted(__import__("collections").Counter(f"{r['capability']}/{r['role']}" for r in rows).items())),
+      "| teacher:", {r["teacher"] for r in rows}, "| max tokens:", max(r["n_tokens"] for r in rows))
+DATA_FILE = "/kaggle/working/train_rows.jsonl"
+with open(DATA_FILE, "w") as f:
+    for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\\n")
+print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout)
+""")
     return cells
 
 
@@ -486,6 +552,14 @@ Inputs: `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`.
 
 if __name__ == "__main__":
     save("cs682_train_placebo_think.ipynb", placebo_train())
+    save("cs682_train_placebo_think_ep3lr2e4.ipynb", placebo_train(3, 2e-4, "lr2e-4"))
+    if list((ROOT / "data/train").glob("sft_twins*_manifest.json")):
+        for t in TWIN_TEACHERS: save(f"cs682_train_twins_{t}_think.ipynb", twin_train(t))
+        # recipe test (2026-11-30): the winning teacher and the placebo at 3 epochs, lr 2e-4
+        save("cs682_train_twins_deepseek_med_think_ep3lr2e4.ipynb", twin_train("deepseek_med", 3, 2e-4, "lr2e-4"))
+    if (ROOT / "data/train/sft_twins512_deepseek_med_manifest.json").exists():   # final set (2026-12-01): all 558 twins, DeepSeek only
+        save("cs682_train_twins512_deepseek_med_think.ipynb",
+             twin_train("deepseek_med", manifest="sft_twins512_deepseek_med_manifest.json", owner="shashankbhatt"))
     for split in ("eval_set_v1", "dev_v1"):
         if (ROOT / f"data/eval/{split}.json").exists(): save(f"cs682_eval_{split}_think.ipynb", eval_split(split))
     for pool in ("candidates", "seeds"):

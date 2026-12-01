@@ -65,7 +65,8 @@ class TeacherHandler(OpenAICompletionsHandler):
     def _query_prompting(self, d):
         msgs = to_gemma(d["message"])
         t0 = time.time()
-        for k in range(4):   # teachers sometimes fall back to their native tool syntax; that is not BFCL format -> resample
+        from .common import FALLBACK_MODEL
+        for k in range(1 if self.teacher_model == FALLBACK_MODEL else 4):   # native tool syntax -> resample; Kimi: never (cost rule 2026-11-29)
             r = chat(msgs, reasoning=self.reasoning, temperature=min(1.0, self.temperature + 0.15 * k), max_tokens=self.max_tokens, model=self.teacher_model)
             content = clean_reply(r["content"])
             if not any(x in content for x in ("DSML", "<tool_call", "<|tool", "<｜tool", "function_calls>", "<|tool_calls_section")): break
