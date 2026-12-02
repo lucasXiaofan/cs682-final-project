@@ -1,0 +1,295 @@
+% CS682 final poster, A1 LANDSCAPE (841 x 594 mm). Build: cd poster && tectonic poster_a1.tex
+% Structure (poster-design guides: message first, then background -> questions -> method -> results -> conclusions):
+% title + key-finding banner; col 1 background, motivation, RQs; col 2 method (data + fair measurement);
+% col 3 results RQ1-RQ2; col 4 results RQ3 + conclusions. Earlier layouts: poster_a1_landscape_v1.tex, poster_a1_portrait.tex.
+% Numbers: docs/methodology/07_experiments_and_transfer.md, docs/experiments.md. Never put eval/dev item ids here.
+\documentclass{article}
+\usepackage[paperwidth=841mm,paperheight=594mm,margin=13mm,top=0mm,bottom=5mm]{geometry}
+\usepackage[default]{sourcesanspro}
+\usepackage[scale=0.86]{sourcecodepro}
+\usepackage{xcolor,tikz,pgfplots,booktabs,array,enumitem,amsmath,tabularx}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\pgfplotsset{compat=1.18}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+% ---------- type scale ----------
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{26.5}{32.5}}
+\renewcommand\small{\@setfontsize\small{22.5}{27.5}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{18.5}{22.5}}
+\renewcommand\large{\@setfontsize\large{25}{30}}
+\renewcommand\Large{\@setfontsize\Large{29}{34}}
+\makeatother
+\normalsize
+
+% ---------- colours ----------
+\definecolor{ink}{HTML}{1D2733}
+\definecolor{mute}{HTML}{5B6878}
+\definecolor{band}{HTML}{0E3B43}
+\definecolor{acc}{HTML}{0F7C78}
+\definecolor{accsoft}{HTML}{E3F2F1}
+\definecolor{plac}{HTML}{9AA5B1}
+\definecolor{teach}{HTML}{D9952B}
+\definecolor{gem}{HTML}{C8553D}
+\definecolor{base}{HTML}{4A5D9B}
+\definecolor{good}{HTML}{1E8A4C}
+\definecolor{bad}{HTML}{C23B3B}
+\definecolor{note}{HTML}{FBF3E2}
+\definecolor{line}{HTML}{D5DCE3}
+\definecolor{run}{HTML}{8A6D1E}
+\color{ink}
+
+% ---------- panels ----------
+\newcounter{sec}
+\newtcolorbox{panel}[1]{enhanced,colback=white,colframe=line,boxrule=1.2pt,arc=3mm,
+  left=4.5mm,right=4.5mm,top=2.5mm,bottom=2.5mm,
+  title={\stepcounter{sec}\thesec\quad #1},fonttitle=\bfseries\Large,coltitle=white,colbacktitle=band,
+  toptitle=1.3mm,bottomtitle=1.3mm,lefttitle=4.5mm,before skip=0mm,after skip=0mm}
+\newtcolorbox{keybox}{enhanced,colback=accsoft,colframe=acc,boxrule=1.5pt,arc=2mm,left=3.5mm,right=3.5mm,top=2mm,bottom=2mm,
+  before skip=1mm,after skip=2mm}
+\newtcolorbox{notebox}{enhanced,colback=note,colframe=note,arc=2mm,left=3.5mm,right=3.5mm,top=1.5mm,bottom=1.5mm,
+  before skip=1.5mm,after skip=0.5mm,fontupper=\small}
+\newtcolorbox{subbox}[2][acc]{enhanced,colback=white,colframe=#1,boxrule=1.4pt,arc=2mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,
+  title={#2},fonttitle=\bfseries\large,coltitle=white,colbacktitle=#1,toptitle=0.8mm,bottomtitle=0.8mm,before skip=1mm,after skip=2mm}
+\newtcolorbox{trace}[1][accsoft]{colback=#1,colframe=#1,arc=1mm,left=2.5mm,right=2mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.2mm,after skip=1.2mm,fontupper=\footnotesize\ttfamily\raggedright}
+
+\setlist{leftmargin=1.1em,itemsep=0.3em,topsep=0.25em,parsep=0pt,label={\color{acc}\textbullet}}
+\newcommand{\hd}[1]{{\bfseries\color{band}#1}}
+\newcommand{\up}[1]{{\bfseries\color{good}#1}}
+\newcommand{\dn}[1]{{\bfseries\color{bad}#1}}
+\newcommand{\running}{{\bfseries\color{run}running}}
+\newcommand{\fcap}[1]{\par{\footnotesize\color{mute}#1\par}}
+\renewcommand{\arraystretch}{1.12}
+% big-number tile: value, label, sub, colour
+\newcommand{\tile}[4]{\begin{tcolorbox}[enhanced,width=54.5mm,colback=#4!8,colframe=#4,boxrule=1.4pt,arc=2mm,
+  halign=center,left=1mm,right=1mm,top=1.5mm,bottom=1.5mm,nobeforeafter,box align=top]
+  {\color{#4}\bfseries\fontsize{50}{54}\selectfont #1}\\[0.5mm]{\bfseries #2}\\{\footnotesize\color{mute}#3}\end{tcolorbox}}
+% bar charts: legend above the axis, real gaps between entries
+\pgfplotsset{barchart/.style={width=149mm,ybar=1.8mm,bar width=9mm,
+  xtick=data,xticklabel style={font=\small},yticklabel style={font=\footnotesize},typeset ticklabels with strut,
+  axis lines*=left,ymajorgrids,grid style={line,dashed},enlarge x limits=0.14,ymin=0,
+  area legend,legend style={font=\small,draw=none,fill=none,at={(0.5,1.04)},anchor=south,legend columns=-1,
+    /tikz/every even column/.append style={column sep=5mm}},
+  legend image code/.code={\fill[##1] (0mm,-2mm) rectangle (7mm,4mm);}}}
+
+\newlength{\colw}\setlength{\colw}{196mm}
+\newlength{\colh}\setlength{\colh}{488mm}
+\newcommand{\step}[1]{\tikz[baseline=(n.base)]\node[circle,fill=acc,text=white,font=\bfseries\small,inner sep=1.2mm](n){#1};}
+
+\begin{document}
+% ================= title band =================
+\noindent\hspace*{-13mm}%
+\begin{tikzpicture}
+  \fill[band] (0,0) rectangle (841mm,-52mm);
+  \node[anchor=north west,text=white,font=\bfseries\fontsize{64}{70}\selectfont] at (16mm,-6mm)
+    {Which Training Data Teaches a 2B Model to Call Tools?};
+  \node[anchor=north west,text=white!82!band,font=\fontsize{27}{32}\selectfont] at (16mm,-26mm)
+    {We fine-tune Gemma 4 E2B on a stronger model's tool calls and measure which training data really helps};
+  \node[anchor=north west,text=white,font=\fontsize{23}{28}\selectfont] at (16mm,-39mm)
+    {Shashank Bhatt \quad\textbullet\quad Zavier Morales \quad\textbullet\quad Xiaofan Lu \qquad {\color{white!70!band}COMPSCI 682 \textbullet{} UMass Amherst \textbullet{} Fall 2026}};
+\end{tikzpicture}\par
+\vspace{3mm}
+% ================= key finding banner =================
+\begin{tcolorbox}[enhanced,colback=accsoft,colframe=acc,boxrule=1.6pt,arc=2.5mm,left=5mm,right=5mm,top=2mm,bottom=2mm,
+  before skip=0mm,after skip=4mm,fontupper=\large]
+\textbf{Key finding.} Training rows written for the small model's \emph{own} mistakes and answered by a stronger
+teacher make it better on unseen benchmark items (\textbf{+6.3 points} more failures fixed than a fine-tuning baseline).
+\textbf{But} the gain does not carry over to new kinds of tool tasks: the model learns \emph{what} to do, not \emph{when}.
+\end{tcolorbox}
+\newsavebox{\colA}\newsavebox{\colB}\newsavebox{\colC}\newsavebox{\colD}
+% ================= column A: background, motivation, RQs =================
+\begin{lrbox}{\colA}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
+\begin{panel}{Background}
+\begin{itemize}
+\item \hd{Small models run on your phone.} Gemma 4 E2B (2B parameters) runs locally, so private data never leaves the
+  device.
+\item \hd{But they call tools poorly.} BFCL V4, the standard tool-calling benchmark, tests four skills. Base accuracy:
+\end{itemize}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l r@{}}
+\toprule
+skill & what it tests & base \\
+\midrule
+single-turn & pick a function, fill its arguments & 78.5\% \\
+relevance & make no call when no tool fits & 84.6\% \\
+multi-turn & several steps on stateful apps & 31.0\% \\
+memory & recall facts from earlier chats & \dn{9.7\%} \\
+\bottomrule
+\end{tabular*}}
+\begin{itemize}
+\item \hd{The usual fix is distillation:} fine-tune on a stronger model's tool calls. Public tool-use sets are large
+  (60k--126k rows) and built for 7B+ models.
+\end{itemize}
+\end{panel}
+\vfill
+\begin{panel}{Motivation}
+Two things make it hard to know what distillation teaches a \emph{small} model:
+\begin{itemize}
+\item \hd{Noisy labels.} Which items the base gets right comes from one run, and any fine-tune flips some of them by
+  chance. A raw accuracy change mixes learning with luck.
+\item \hd{Benchmark-shaped data.} Data written from benchmark failures can raise the score without teaching a skill
+  that holds elsewhere.
+\end{itemize}
+\end{panel}
+\vfill
+\begin{panel}{Research questions}
+\textbf{Goal:} learn how to build training data that teaches a 2B model tool-calling \emph{skills}.
+\begin{enumerate}[leftmargin=2.3em,label={\bfseries\color{acc}RQ\arabic*},itemsep=0.4em]
+\item \textbf{Does it work?} Can it fix its failures \emph{without} breaking what it already did right?
+\item \textbf{Which data?} Does the teacher, the amount of data, or rehearsal matter?
+\item \textbf{Does it transfer?} Do the gains hold on tasks unlike the training data?
+\end{enumerate}
+\end{panel}
+\end{minipage}\end{lrbox}
+% ================= column B: method =================
+\begin{lrbox}{\colB}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
+\begin{panel}{Method: building the training data}
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=#1,line width=1.4pt,rounded corners=2mm,fill=white,align=left,inner sep=2.2mm,text width=146mm},
+  box/.default=band, num/.style={circle,fill=acc,text=white,font=\bfseries\normalsize,inner sep=1.2mm},
+  arr/.style={-{Stealth[length=3.5mm]},line width=1.5pt,color=mute}]
+  \node[box] (s1) {\textbf{Split BFCL first.} Training pool $\cdot$ dev set, 181 items, for choices $\cdot$
+    \textbf{held-out set, 613 items}, frozen, for final claims.};
+  \node[box,below=6mm of s1] (s2) {\textbf{Find failures.} Run the base model on the training pool.};
+  \node[box,below=6mm of s2] (s3) {\textbf{Write a ``twin'' per failure:} a new task with the same trap and
+    difficulty, but new tools, names and values. Checked to share no text with the benchmark.};
+  \node[box,below=6mm of s3] (s4) {\textbf{Let the base model try the twin (twice).}};
+  \node[box=teach,text width=70mm,below=6mm of s4.south west,anchor=north west] (s5a)
+    {\textbf{It fails:} the teacher (DeepSeek) answers; a checker verifies the answer.};
+  \node[box=base,text width=70mm,below=6mm of s4.south east,anchor=north east] (s5b)
+    {\textbf{It passes:} keep the base's own answer (an \emph{anchor}, so it rehearses what it knows).};
+  \node[box,below=6mm of $(s5a.south)!0.5!(s5b.south)$] (s6) {\textbf{Fine-tune} 4-bit Gemma 4 E2B with QLoRA on
+    280 or 512 rows; same settings in every run.};
+  \foreach \n/\x in {s1/1,s2/2,s3/3,s4/4,s6/6} \node[num,anchor=east] at ($(\n.west)+(-2.5mm,0)$) {\x};
+  \node[num,anchor=east] at ($(s5a.west)+(-2.5mm,0)$) {5};
+  \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (s4);
+  \draw[arr] (s4.south -| s5a) -- (s5a); \draw[arr] (s4.south -| s5b) -- (s5b);
+  \draw[arr] (s5a.south) -- (s5a.south |- s6.north); \draw[arr] (s5b.south) -- (s5b.south |- s6.north);
+\end{tikzpicture}
+\end{center}
+\end{panel}
+\vfill
+\begin{panel}{Method: measuring fairly}
+We compare each test item with the base model's own answer:
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  cell/.style={draw=line,line width=1pt,minimum width=56mm,minimum height=13mm,align=center}]
+  \node[cell] (a) {stays wrong};
+  \node[cell,fill=good!14,right=0mm of a] (b) {\textbf{fixed} (want high)};
+  \node[cell,fill=bad!12,below=0mm of a] (c) {\textbf{broken} (want low)};
+  \node[cell,right=0mm of c] {stays right};
+  \node[left=2mm of a,align=right] {base wrong};
+  \node[left=2mm of c,align=right] {base right};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \hd{A placebo baseline.} We also fine-tune on 200 ordinary chat rows with \emph{no} tool calls. It still fixes
+  \textbf{16.5\%} of failures, by chance. We credit a model only with what it does \emph{beyond} this placebo.
+\item \hd{Why it matters:} our first attempt looked like $-$1.1 points on raw accuracy, but was 85 fixes against
+  96 breaks.
+\end{itemize}
+\end{panel}
+\end{minipage}\end{lrbox}
+% ================= column C: results RQ1, RQ2 =================
+\begin{lrbox}{\colC}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
+\begin{panel}{Results: RQ1 and RQ2}
+\textbf{RQ1: does it work?} Main run (280 rows, chosen before seeing held-out results), 613 held-out items:
+\begin{center}
+\tile{+6.3}{fixes}{1.3 to 11.6}{acc}\hfill\tile{+0.7}{breaks}{$-$3.5 to 5.0}{plac}\hfill\tile{+9.9}{512 rows}{4.8 to 15.0}{good}
+\end{center}
+\fcap{Points above the placebo, with 95\% intervals. Most of the gain: memory (search before answering) and not
+calling a tool when none fits.}
+\textbf{RQ2: which data?} Every variant, accuracy change above the placebo:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=134mm,height=160mm,
+  y dir=reverse,ytick={1,...,9},ymin=0.4,ymax=9.6,
+  yticklabels={{E1 pilot 200, unfiltered},{E3a Gemma 31B, 103},{E3a DeepSeek, 103},{E3b Gemma 31B, 280},
+    {\bfseries E5 DeepSeek, 280},{E6 DeepSeek, 512},{E4 280, 3 epochs},{E7 280, no anchors},{E8 280, renamed mem.}},
+  yticklabel style={font=\small,align=right},xticklabel style={font=\footnotesize},
+  xmin=-10,xmax=27,xlabel={\small $d$ gap to placebo (points)},
+  axis lines*=left,xmajorgrids,grid style={line,dashed},
+  extra x ticks={0},extra x tick labels={},extra x tick style={grid style={black,solid,line width=1.2pt}},
+  extra y ticks={1.5,5.5},extra y tick labels={},extra y tick style={grid=major,major grid style={line,line width=1pt}},
+  legend style={font=\small,draw=none,fill=none,at={(0.5,1.02)},anchor=south,legend columns=-1,
+    /tikz/every even column/.append style={column sep=5mm}}]
+\addplot[only marks,mark=*,mark size=6pt,color=acc,
+  error bars/.cd,y dir=none,x dir=both,x explicit,error bar style={line width=2.2pt,color=acc}]
+  coordinates {
+   (-0.9,1) += (5.6,0) -= (6.2,0)
+   (5.5,2) += (7.0,0) -= (6.8,0)
+   (7.2,3) += (7.7,0) -= (6.9,0)
+   (4.1,4) += (5.9,0) -= (6.2,0)
+   (17.6,5) += (8.3,0) -= (9.0,0)
+   (11.9,6) += (7.5,0) -= (7.1,0)
+   (11.5,7) += (7.6,0) -= (7.8,0)
+   (10.5,8) += (8.9,0) -= (8.9,0)
+   (8.3,9) += (7.6,0) -= (7.1,0)};
+\addplot[only marks,mark=diamond*,mark size=8pt,color=teach,
+  error bars/.cd,y dir=none,x dir=both,x explicit,error bar style={line width=2.2pt,color=teach}]
+  coordinates {
+   (4.9,5.3) += (5.1,0) -= (5.1,0)
+   (8.9,6.3) += (5.1,0) -= (5.2,0)};
+\legend{dev,held-out}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \hd{Data source matters most:} rows from \emph{this} model's own failures beat rows picked without checking
+  what it gets wrong (E1 $\approx$ placebo).
+\item \hd{Teacher:} tie at 103 rows; at 280, DeepSeek (short reasoning) \up{+17.6} vs.\ Gemma 31B +4.1.
+\item \hd{Amount:} 103 rows too few; 512 beat 280 on held-out. \hd{Anchors} help (E7 lower).
+\end{itemize}
+\end{panel}
+\end{minipage}\end{lrbox}
+% ================= column D: results RQ3, conclusions =================
+\begin{lrbox}{\colD}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
+\begin{panel}{Results: RQ3}
+{\raggedright\textbf{Does it transfer?} 260 benchmark items unlike the training data (512-row model, points vs.\ the placebo):\par}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rr@{}}
+\toprule
+new kind of task & fixes & breaks \\
+\midrule
+memory, other storage & \dn{$-$40.9} & +14.3 \\
+Java \;/\; JavaScript & 0.0 \;/\; 0.0 & +1.6 \;/\; +12.1 \\
+ask when info is missing & +2.2 & \dn{+46.7} \\
+\textbf{all} & \dn{$-$9.7} & \dn{+18.7} \\
+\bottomrule
+\end{tabular*}}
+\begin{itemize}
+\item \hd{It learns the action, not when to use it.} Where the facts are already on screen, it still searches memory
+  on 30--40 of 50 questions (base: 1), re-saves notes and loses facts.
+\item \hd{Multi-turn apps are not learned at all:} the teacher solves 87\% of these failures, the student 3--7 of 46.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[barchart,width=168mm,height=70mm,symbolic x coords={single-turn,relevance,multi-turn,memory},
+  ymax=105,ytick={0,25,50,75,100},ylabel={\small \%},
+  nodes near coords,every node near coord/.append style={font=\footnotesize,color=ink}]
+\addplot[fill=teach,draw=none] coordinates {(single-turn,50) (relevance,33) (multi-turn,87) (memory,74)};
+\addplot[fill=acc,draw=none] coordinates {(single-turn,40) (relevance,33) (multi-turn,8) (memory,46)};
+\addplot[fill=plac,draw=none] coordinates {(single-turn,35) (relevance,15) (multi-turn,5) (memory,21)};
+\legend{teacher solves,model fixes,placebo fixes}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\fcap{Of the base's failures: share the teacher solves, and the share the trained model / placebo fixes.}
+\end{panel}
+\vfill
+\begin{tcolorbox}[enhanced,colback=band,colframe=band,arc=3mm,left=4.5mm,right=4.5mm,top=2.5mm,bottom=2.5mm,
+  coltext=white,before skip=0mm,after skip=0mm]
+{\bfseries\Large Conclusions}\par\vspace{0.5mm}
+\begin{enumerate}[leftmargin=1.6em,label={\bfseries\arabic*.},itemsep=0.3em]
+\item \textbf{It works on the benchmark:} +6.3 points of fixes beyond the placebo, with no extra breaks.
+\item \textbf{Build data from the model's own failures,} answered by a short-reasoning teacher, with anchors.
+\item \textbf{The gain stays on familiar ground:} new task types break about twice as often.
+\end{enumerate}
+\textbf{Next (running):} can a 2B model learn multi-turn apps at all, or only the apps it trained on?
+\end{tcolorbox}
+\end{minipage}\end{lrbox}
+\usebox{\colA}\hfill\usebox{\colB}\hfill\usebox{\colC}\hfill\usebox{\colD}
+\end{document}

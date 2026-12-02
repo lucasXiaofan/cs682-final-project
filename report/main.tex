@@ -14,14 +14,11 @@
 \def\confName{COMPSCI682@UMass}
 \def\confYear{2026}
 
-\title{What Does a 2B Model Learn from a Teacher's Tool Calls?\\
-Placebo-Controlled Distillation of Function Calling into Gemma~4 E2B}
+\title{Improving a 2B Model's Tool Calling: Which Training Data Helps?\\
+Fine-Tuning Gemma~4 E2B on a Stronger Model's Tool Calls}
 
-\author{Xiaofan Lu\\
-{\tt\small \TODO{email}}
-\and
-\TODO{Teammate}\\
-{\tt\small \TODO{email}}
+\author{Xiaofan Lu \qquad Shashank Bhatt \qquad Zavier Morales\\
+University of Massachusetts Amherst
 }
 
 \begin{document}
@@ -50,63 +47,152 @@ describe an ongoing app-split experiment that separates learnability from transf
 \section{Introduction}
 \label{sec:intro}
 
-Models like Gemma~4 E2B~\cite{gemma4} run on a laptop or phone, so user data never leaves the device. They are
-weak at calling tools, though. On BFCL~V4~\cite{patil2025bfcl} in prompt mode with thinking on, our base model
-answers 78.5\% of single-turn calls and 84.6\% of relevance items (no tool fits) correctly, but only 31.0\% of
-multi-turn tasks on stateful apps and 9.7\% of memory questions.
+Small models like Gemma~4 E2B~\cite{gemma4} run on-device, so user data stays local, but they are weak tool users.
+On BFCL~V4~\cite{patil2025bfcl} (prompt mode, thinking on), our base model gets 78.5\% of single-turn calls and
+84.6\% of relevance items right, but only 31.0\% of multi-turn tasks and 9.7\% of memory questions.
 
-A common remedy is to distil a stronger model's trajectories into the small one~\cite{hinton2015distilling,
-chen2023fireact,zeng2024agenttuning,liu2024apigen,liu2025toolace}. Two problems make the result hard to read for a
-weak student. First, a base model's labels (which items it gets right) come from one sampled run and are fragile:
-any fine-tune flips some of them, so a raw accuracy change mixes real learning with regression to the
-mean~\cite{barnett2005rtm}. Second, data written from benchmark failures can raise the benchmark score without
-teaching a skill that holds elsewhere.
+Distilling a stronger model's trajectories is the usual remedy~\cite{hinton2015distilling,
+chen2023fireact,zeng2024agenttuning,liu2024apigen,liu2025toolace}, but for a weak student the result is hard to
+read. Base labels come from one sampled run, so any fine-tune flips some of them, and a raw accuracy change mixes
+learning with regression to the mean~\cite{barnett2005rtm}. Data written from benchmark failures can also raise the
+score without teaching a skill that holds elsewhere.
 
-\paragraph{Main question.} \emph{How should SFT data be built from a teacher so that a weak small student becomes a
-better tool user, and not only a higher scorer on one benchmark?} We break it into choices a data builder makes:
-which problems to target, which teacher answers, how many rows, what to mix in, whether tool names matter, and
-whether the result transfers. Each choice is tested by one run that changes only that choice.
+\paragraph{Question.} \emph{How should SFT data be built from a teacher so that a weak student becomes a better tool
+user, not just a higher scorer on one benchmark?}
+\begin{itemize}
+\item \textbf{RQ1, data:} which failures to target, which teacher, how many rows, how to verify, and whether to mix
+  in the model's own correct answers (anchors). Does the result beat a placebo?
+\item \textbf{RQ2, transfer:} do the gains hold on tasks unlike the training data?
+\end{itemize}
+Each choice is tested by one run that changes only that choice.
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item An evaluation design for weak students: splits fixed before any training, fix rate $f$ and break rate $b$
-  against the base model's own answers, and gaps to a tool-free \emph{placebo} adapter (\cref{sec:eval}). The placebo
-  fixes 16.5\% of base failures on its own.
-\item A failure-driven data pipeline (\emph{twins} with teacher rows and self \emph{anchors}), and ablations of the
-  teacher, data size, anchors and tool names (\cref{sec:data,sec:exp}).
-\item A held-out result: +6.3 (280 rows) and +9.9 (512 rows) fix-rate points over the placebo on 613 frozen items.
-\item A transfer test that finds the main limit: the learned action carries over without its condition, so
+\item An evaluation design for weak students: frozen splits, fix rate $f$ and break rate $b$ against the base
+  model's answers, and gaps to a tool-free \emph{placebo} adapter, which alone fixes 16.5\% of base failures
+  (\cref{sec:eval}).
+\item A failure-driven data pipeline (teacher \emph{twins} plus self \emph{anchors}), with ablations of teacher,
+  size, anchors and tool names (\cref{sec:data,sec:exp}). On 613 frozen items it beats the placebo by +6.3 (280
+  rows) and +9.9 (512 rows) fix-rate points.
+\item A transfer test that finds the main limit: the action carries over without its condition, so
   off-distribution breaks double (\cref{sec:transfer}).
-\item An analysis of multi-turn, where the teacher solves 87\% of the failures and the student learns almost none,
-  and an ongoing experiment to tell learnability from transfer (\cref{sec:ongoing}).
+\item A multi-turn analysis: the teacher solves 87\% of failures and the student learns almost none. An ongoing
+  experiment separates learnability from transfer (\cref{sec:ongoing}).
 \end{itemize}
 
 %-------------------------------------------------------------------------
-\section{Related work}
+\section{Background and related work}
 \label{sec:related}
 
-\paragraph{Tool-use data.} APIGen~\cite{liu2024apigen} and ToolACE~\cite{liu2025toolace} synthesise large verified
-function-calling sets. Hammer~\cite{lin2025hammer} shows that models overfit to tool naming styles and masks names
-during training. Agent tuning work~\cite{chen2023fireact,zeng2024agenttuning} fine-tunes on teacher trajectories.
-We work at a much smaller scale (hundreds of rows) and ask what the rows teach a weak student.
+\subsection{How tool-use training data is built}
+Most open tool-use models are trained on large synthetic sets built by a pipeline with four stages:
+\begin{enumerate}
+\item collect or synthesise APIs;
+\item have a strong LLM write user requests for them;
+\item have a strong LLM write the solution trajectory;
+\item filter the trajectories with checks.
+\end{enumerate}
+The pipelines differ mainly in stages 1 and 4 (\cref{tab:sizes}).
 
-\paragraph{When to act.} When2Call~\cite{ross2025when2call} tests whether a model should call a tool, ask a
-follow-up question or decline. It finds preference optimisation helps more than SFT. Work on tool
-overuse~\cite{qian2025smart} shows models call tools they do not need. Our transfer result is one such case
-produced by SFT.
+\begin{itemize}
+\item \textbf{ToolLLM / ToolBench~\cite{qin2024toolllm}.}
+  \begin{itemize}
+  \item \emph{APIs:} 16,464 real REST APIs from RapidAPI.
+  \item \emph{Requests and solutions:} ChatGPT writes instructions that use one or several of them. It then
+    searches for a solution path with a depth-first decision tree (DFSDT), which backtracks when a call fails.
+  \item \emph{Result:} 126,486 instruction--solution pairs, used to fine-tune a 7B model.
+  \end{itemize}
+\item \textbf{APIGen~\cite{liu2024apigen}.}
+  \begin{itemize}
+  \item \emph{APIs:} 3,673 executable APIs in 21 categories.
+  \item \emph{Generation:} an LLM writes query--call pairs from seed examples.
+  \item \emph{Checks, three stages:} a format checker (valid JSON, required fields), an execution checker that runs
+    the calls, and a semantic checker in which another LLM judges whether the results answer the query.
+  \item \emph{Result:} 60,000 verified examples (released as xLAM-function-calling-60k). 7B models trained on them
+    reach the top of BFCL.
+  \end{itemize}
+\item \textbf{ToolACE~\cite{liu2025toolace}.}
+  \begin{itemize}
+  \item \emph{APIs:} a pool of 26,507 APIs, synthesised by a self-evolving process.
+  \item \emph{Dialogues:} several LLM agents play the user, the assistant and the tool, at controlled complexity.
+  \item \emph{Checks, two layers:} rule checks for syntax and structure, then model checks for hallucination and
+    consistency.
+  \item \emph{Result:} tens of thousands of dialogues; the 8B model trained on them is competitive on BFCL.
+  \end{itemize}
+\item \textbf{Hammer~\cite{lin2025hammer}.}
+  \begin{itemize}
+  \item \emph{Data:} the 60k APIGen set, plus 7,500 irrelevance examples in which the correct function is removed
+    and the target becomes an empty call list. The authors found that training on function selection weakens the
+    ability to say ``no tool fits''.
+  \item \emph{Function masking:} tool and parameter names are randomly masked during training, so the model must
+    read the descriptions.
+  \item \emph{Result:} a 1.5B on-device model that generalises across benchmarks with different naming styles.
+  \end{itemize}
+\item \textbf{FireAct~\cite{chen2023fireact} and AgentTuning~\cite{zeng2024agenttuning}.} These fine-tune on teacher
+  agent trajectories. FireAct shows that as few as 500 GPT-4 trajectories raise a LoRA-tuned 7B model on HotpotQA
+  from 14.8 to 26.2 exact match.
+\end{itemize}
 
-\paragraph{Failure-driven data.} Targeted data generation~\cite{he2023tdg}, LLM2LLM~\cite{lee2024llm2llm} and
-LoopTool~\cite{looptool2025} turn a model's failures into new training data that is similar in structure. Twins
-are the same idea for function calling. These works report gains against the base model. We add a placebo and a
-transfer tier, which show where such gains come from and where their cost lands.
+Our pipeline (\cref{sec:data}) shares stages 3 and 4: a teacher writes the solution, and BFCL's own checker
+verifies it. It differs in stages 1--2. Tasks are not sampled broadly; each one is written for a specific failure
+of \emph{this} student (a \emph{twin}). The student's own correct answers are mixed in as anchors. This makes our
+data small and targeted rather than large and broad. \Cref{sec:size} discusses what that costs.
 
-\paragraph{Students, regressions and noise.} Small models can struggle to learn from much stronger
-reasoners~\cite{li2025small}. Training on a model's own answers reduces forgetting~\cite{yang2024sdft}, and LoRA
-forgets less than full fine-tuning~\cite{biderman2024lora}. Model updates cause \emph{negative flips}, items that
-were right and become wrong~\cite{yan2021pct,xie2021regression}. Our break rate measures exactly these. Reusing a
-held-out set for many choices overfits it~\cite{dwork2015reusable}, so we keep a separate dev set and count every
-look at the eval set. ToolRL~\cite{qian2025toolrl} argues that RL generalises better than SFT for tool use. We stay
-with SFT and measure its transfer directly.
+\subsection{Small students for tool use}
+\begin{itemize}
+\item \textbf{Small models can call tools.}
+  \begin{itemize}
+  \item Hammer reaches strong BFCL scores at 1.5B~\cite{lin2025hammer}.
+  \item TinyAgent~\cite{erdogan2024tinyagent} fine-tunes 1.1B and 7B models on a curated function-calling set for one
+    application (a local assistant on a laptop). With tool retrieval and quantisation, it matches GPT-4-Turbo on
+    that task while running on the device.
+  \item Both reach this with large or task-specific data.
+  \end{itemize}
+\item \textbf{Small models are weak at the whole agent loop.}
+  \begin{itemize}
+  \item ``Small LLMs are weak tool learners''~\cite{shen2024smallllms} argues that one small model struggles to
+    plan, call and summarise at once.
+  \item It splits the job across three fine-tuned copies of a 7B model: a planner, a caller and a summariser. Each
+    is trained on its own role's data, and together they beat a single model.
+  \item Our multi-turn result (the student learns almost none of the app procedures the teacher solves) is
+    consistent with this.
+  \end{itemize}
+\item \textbf{Small models learn best from teachers close to them.}
+  \begin{itemize}
+  \item Li et al.~\cite{li2025small} find a \emph{learnability gap}: models of 3B or fewer do not reliably improve
+    from long chain-of-thought or from much larger teachers. They learn more from shorter reasoning, or from
+    smaller teachers.
+  \item Our teacher comparison agrees only in part. DeepSeek, whose thoughts were the shortest, taught our 2B
+    student the most, which fits the short-reasoning half. But Gemma~31B, from the student's own family, taught
+    less, so ``closer'' did not help here (\cref{sec:exp}). Both teachers' thoughts were much shorter than the
+    student's own.
+  \end{itemize}
+\item \textbf{Small models break things.} LoRA forgets less than full fine-tuning~\cite{biderman2024lora}, and
+  training on the model's own answers reduces forgetting~\cite{yang2024sdft}. This is why we use QLoRA and anchors.
+\end{itemize}
+
+\subsection{When to act, failure-driven data, and evaluation}
+\begin{itemize}
+\item \textbf{When to act.}
+  \begin{itemize}
+  \item When2Call~\cite{ross2025when2call} tests whether a model should call a tool, ask a follow-up question or
+    decline. It finds preference optimisation helps more than SFT.
+  \item Work on tool overuse~\cite{qian2025smart} shows that models call tools they do not need. Our transfer result
+    is one such case produced by SFT.
+  \end{itemize}
+\item \textbf{Failure-driven data.} Targeted data generation~\cite{he2023tdg}, LLM2LLM~\cite{lee2024llm2llm} and
+  LoopTool~\cite{looptool2025} turn a model's failures into new, structurally similar training data, as our twins
+  do. They report gains against the base model; we add a placebo and a transfer tier.
+\item \textbf{Evaluation.}
+  \begin{itemize}
+  \item Model updates cause \emph{negative flips}: items that were right and become wrong~\cite{yan2021pct,
+    xie2021regression}. Our break rate measures exactly these.
+  \item Reusing a held-out set for many choices overfits it~\cite{dwork2015reusable}, so we keep a separate dev set
+    and count every look at the eval set.
+  \item ToolRL~\cite{qian2025toolrl} argues that RL generalises better than SFT for tool use. We stay with SFT and
+    measure its transfer directly.
+  \end{itemize}
+\end{itemize}
 
 %-------------------------------------------------------------------------
 \section{Evaluation design}
@@ -285,6 +371,76 @@ lost. The twins taught the \emph{action} (search memory) in contexts where it wa
 context where it was wrong. The student kept the action and dropped the \emph{condition}. The same holds outside
 memory: no block gains, and every block breaks more. Each memory scenario is built once per run, so the memory
 interval is optimistic. The direction is the same in every block, though.
+
+%-------------------------------------------------------------------------
+\section{Training-set size: why hundreds of rows, not tens of thousands}
+\label{sec:size}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r l@{}}
+\toprule
+data & rows & model \\
+\midrule
+ToolBench~\cite{qin2024toolllm} & 126,486 & 7B \\
+APIGen / xLAM~\cite{liu2024apigen} & 60,000 & 1--7B \\
+Hammer~\cite{lin2025hammer} & 67,500 & 1.5B \\
+ToolACE~\cite{liu2025toolace} & 10k--100k & 8B \\
+LIMA~\cite{zhou2023lima} (general) & 1,000 & 65B \\
+FireAct~\cite{chen2023fireact} & 500 & 7B \\
+\midrule
+\textbf{ours} (E5 / E6) & \textbf{280 / 512} & \textbf{2B} \\
+\bottomrule
+\end{tabular}
+\caption{Training-set sizes. Ours is 100--200$\times$ smaller than the tool-use sets that built strong small models.}
+\label{tab:sizes}
+\end{table}
+
+\paragraph{Why we planned about 1,000 rows.} Our first plan used up to 1,000 trajectories, with a size ablation at
+250, 500 and 1,000. The reasons:
+\begin{itemize}
+\item \textbf{Small curated sets can work.} LIMA~\cite{zhou2023lima} aligned a 65B model with 1,000 curated examples,
+  and FireAct~\cite{chen2023fireact} moved a 7B agent with 500 trajectories. Both argue that fine-tuning mostly teaches
+  format and habits that pretraining already makes possible.
+\item \textbf{Many of our failures are of that kind.} About half of the base model's single-turn failures were format
+  errors.
+\item \textbf{Budget.} Every run had to train and evaluate on free Kaggle T4 GPUs (about 30 GPU hours a week per
+  account), and we wanted many one-change runs rather than one large run.
+\end{itemize}
+
+\paragraph{Why we ended at 280 and 512.} Two limits set the actual size:
+\begin{itemize}
+\item \textbf{Parents.} Twins can only be written from base failures in the training split. That split has 327
+  base-wrong items, which gave 558 twins.
+\item \textbf{Teacher.} DeepSeek solved 512 of the 558 twins, so 512 is the largest set this design produces. Going
+  further would mean more twins per parent, which raises near-duplicate risk, or a broad synthetic source like
+  those above.
+\end{itemize}
+
+\paragraph{Implications.} A set this small sits in the ``LIMA regime''. It can teach habits that appear in many
+rows, but not broad coverage. Our results fit that picture:
+\begin{itemize}
+\item \textbf{Habits shared by many rows are learned:} search memory before answering, and do not force a call. App
+  procedures that each appear in few rows are not.
+\item \textbf{Gains stay in distribution.} Our 512 rows cover 4 small apps of our own and a few hundred invented
+  tools, so the gains stay close to the training distribution (\cref{sec:transfer}).
+\item \textbf{Results are noisy.} Two runs on identical data disagree on about 10\% of dev items.
+\end{itemize}
+
+\paragraph{Do we need more data?} The evidence splits into two parts.
+\begin{itemize}
+\item \textbf{In distribution, yes.} Size helps: 103 rows did not beat the placebo, 280 did, and 512 beat 280 on
+  held-out items (+8.9 vs +4.9 accuracy points over the placebo). The curve is not flat at 512, so more twins
+  would likely raise the BFCL score further.
+\item \textbf{For transfer, more of the same is not enough.} On the transfer suite, E6 (512 rows) is no better than
+  E5 (280); both break about twice as much as the placebo. So doubling the twin data did not change what the model
+  learns, only how much of the same.
+\end{itemize}
+For our question, the bottleneck is what the data covers, not how many rows it has. We therefore do not scale the
+twin set to 1,000 for this project. The open question is multi-turn: whether its failure is a size problem or a
+learnability problem. The ongoing experiment (\cref{sec:ongoing}) tests that directly at about 100 rows. If it
+shows gains on trained apps, a size sweep on multi-turn alone (100 vs.\ 300 rows) is the natural next step.
 
 %-------------------------------------------------------------------------
 \section{Multi-turn: learnability or transfer? (ongoing)}

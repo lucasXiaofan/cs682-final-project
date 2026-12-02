@@ -474,7 +474,7 @@ GPU T4 x2, Internet off. Output: `/kaggle/working/adapter/` (variation `placebo2
 TWIN_TEACHERS = {"deepseek_med": "DeepSeek V4.1 Flash, reasoning effort medium", "gemma31b": "Gemma 4 31B, reasoning on"}
 
 
-def twin_train(teacher, epochs=2, lr=1e-4, tag="", manifest="sft_twins280_manifest.json", owner="langzhelu"):
+def twin_train(teacher, epochs=2, lr=1e-4, tag="", manifest="sft_twins280_manifest.json", owner="langzhelu", data="twins"):
     man = json.loads((ROOT / "data/train" / manifest).read_text())
     s = man["sets"][teacher]; slug, n = s["slug"], s["rows"]
     both = "solved by both teachers" if len(man["teachers"]) > 1 else "solved by this teacher"
@@ -504,7 +504,7 @@ TAG = "{tag}"
 DATA_SLUG = "{slug}"
 N_ROWS = {n}
 TYPES = "ABCD"
-VARIATION = f"twins{{N_ROWS}}-{teacher.replace('_', '')}-{{VARIANT}}-qlora-r{{RANK}}-ep{{EPOCHS:g}}" + (f"-{{TAG}}" if TAG else "")
+VARIATION = f"{data}{{N_ROWS}}-{teacher.replace('_', '')}-{{VARIANT}}-qlora-r{{RANK}}-ep{{EPOCHS:g}}" + (f"-{{TAG}}" if TAG else "")
 print("variation:", VARIATION)
 """)
     src = cells[4]["source"]
@@ -532,7 +532,7 @@ print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdou
 def eval_split(split):
     S = json.loads((ROOT / f"data/eval/{split}.json").read_text())
     ids = json.dumps({"name": S["name"], "frozen": S["frozen"], "ids": S["ids"]})
-    hours = {"eval_set_v1": "3-4 h", "dev_v1": "about 1 h", "transfer_v1": "about 2 h"}[split]
+    hours = {"eval_set_v1": "3-4 h", "dev_v1": "about 1 h", "transfer_v1": "about 2 h", "mt_apps_v1": "about 2.5 h"}[split]
     cells = [dict(c) for c in EVAL]
     cells[0] = md(f"""
 # CS682 eval on `{split}` ({S["n"]} BFCL V4 items, {S["frozen"]}): Gemma 4 E2B bnb-4bit + optional LoRA, thinking **ON**
@@ -550,6 +550,9 @@ Inputs: `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`.
     if split == "transfer_v1":   # T0: cap GPU time; the suite needs about 2 h on 2x T4
         assert 'TIME_BUDGET_H = 10.5' in cells[1]["source"]
         cells[1] = code(cells[1]["source"].replace('TIME_BUDGET_H = 10.5', 'TIME_BUDGET_H = 3.0'))
+    if split == "mt_apps_v1":    # E9: 82 multi-turn items, about 2.5 h on 2x T4
+        assert 'TIME_BUDGET_H = 10.5' in cells[1]["source"]
+        cells[1] = code(cells[1]["source"].replace('TIME_BUDGET_H = 10.5', 'TIME_BUDGET_H = 3.5'))
     return cells[:2] + [writefile("/kaggle/working/test_ids.json", ids)] + cells[2:]
 
 
@@ -571,7 +574,11 @@ if __name__ == "__main__":
     if (ROOT / "data/train/sft_twins179_deepseek_med_noanchor_manifest.json").exists():
         save("cs682_train_twins179_deepseek_med_noanchor_think.ipynb",
              twin_train("deepseek_med", manifest="sft_twins179_deepseek_med_noanchor_manifest.json", owner="shashankbhatt"))
-    for split in ("eval_set_v1", "dev_v1", "transfer_v1"):   # transfer_v1: T0 suite (src/scripts/make_transfer_suite.py)
+    # E9 multi-turn app split (2026-12-02): multi-turn-only adapter on renamed BFCL apps (src/traingen/mtapps.py)
+    for m in sorted((ROOT / "data/train").glob("sft_mtapps*_deepseek_med_manifest.json")):
+        save("cs682_train_mtapps_think.ipynb", twin_train("deepseek_med", manifest=m.name, owner="zavcodes", data="mtapps"))
+    # transfer_v1: T0 suite (src/scripts/make_transfer_suite.py); mt_apps_v1: E9 suite (src/traingen/mtapps.py suite)
+    for split in ("eval_set_v1", "dev_v1", "transfer_v1", "mt_apps_v1"):
         if (ROOT / f"data/eval/{split}.json").exists(): save(f"cs682_eval_{split}_think.ipynb", eval_split(split))
     for pool in ("candidates", "seeds"):
         if (ROOT / f"data/eval_sets/label_think_{pool}.json").exists(): save(f"cs682_label_think_{pool}.ipynb", label_think(pool))

@@ -1,6 +1,6 @@
 # Methodology: distilling tool use into Gemma 4 E2B
 
-The poster (`poster/poster_a1.tex`) is the high-level story. These files hold the details behind it, and an agent improving the poster or report should read them in this order.
+The poster (`poster/poster_a1.tex`, A1 landscape; the portrait version is `poster_a1_portrait.tex`) and the report (`report/main.tex`) are the high-level story. These files hold the details behind it, and an agent improving the poster or report should read them in this order.
 
 | poster panel / report section | detail file |
 |---|---|
@@ -13,6 +13,7 @@ The poster (`poster/poster_a1.tex`) is the high-level story. These files hold th
 | What transfers, what does not; the transfer test | [07 §4](07_experiments_and_transfer.md) |
 | Which teacher (E3) | [07 §2](07_experiments_and_transfer.md); full search in `docs/report/teacher_search.md` |
 | Multi-turn: learnability or transfer (E9, running) | [07 §5](07_experiments_and_transfer.md); execution plan `docs/plan/2026-12-02_multiturn_app_split_plan.md` |
+| How much data? (training-set size vs prior pipelines), background on prior pipelines, small students | `report/main.tex` §2 and §6 ("Training-set size") |
 | Limitations, related work | [07 §6–7](07_experiments_and_transfer.md), [references](references.md) |
 
 **Current files**

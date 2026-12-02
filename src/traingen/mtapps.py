@@ -10,7 +10,7 @@ Every row is a teacher row (no base check, no anchors) in this fast version. Par
 items that use only trained apps; their failure types steer which traps the writer is asked for. Nothing is written from an
 eval, dev or unassigned item. Append-only jsonl in data/train/mtapps_v1/, so every step resumes.
 """
-import argparse, collections, copy, json, random, sys, time
+import argparse, collections, copy, functools, json, random, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -59,25 +59,61 @@ Requirements:
 - The gold path must be the shortest correct sequence and every call must succeed on the state (no error results).
 - Each turn's request must determine the gold calls exactly (exact values, no 'some' or 'a few').
 - At least two turns must CHANGE state. Use realistic, specific, NEW values (names, amounts, dates); theme: {theme}.
+- Every name, id, symbol or code a gold call uses must exist in the initial state you write, or be created by an earlier gold call.
+- Use each parameter's exact type from the docs (an integer id is written without quotes). Actions that need a sign-in fail
+  unless the state starts signed in or an earlier gold call signs in.
+- TripDeskAPI flights: use ONLY a route from the TripDeskAPI route list below (direction matters); others error.
 - Gold calls are Python call strings with keyword arguments, e.g. "post_message(recipient_id='USR003', text='Running late')".
+- Some returned values are random and cannot be known in advance (an access token, a new message or booking id). Where a gold
+  call needs one, write <<key>> in place of the value, e.g. "reserve_flight(token=<<access_token>>, ...)": it is filled with the
+  most recent value of that key returned by an earlier call. The assistant will read the real value from the tool result.
 Return JSON: {{"initial_config": {{<ClassName>: <state>}}, "turns": [<user text>, ...], "gold": [[<call>, ...], ...]}}"""
 
 
 def tool_listing(classes):
+    """Same docs the teacher sees, compacted: param types, nested dict keys, short param notes, returned keys (for <<key>>)."""
+    def ptype(v):
+        t = v.get("type", "?")
+        if t == "dict" and v.get("properties"): t += "{" + ", ".join(v["properties"]) + "}"
+        if t == "array" and v.get("items", {}).get("type"): t += f"[{v['items']['type']}]"
+        return t
     out = []
     for c in classes:
         for d in R.docs(c):
             req = d["parameters"].get("required", [])
-            ps = ", ".join(k + ("" if k in req else "=" + json.dumps(v.get("default"))) for k, v in d["parameters"]["properties"].items())
-            out.append(f"- {d['name']}({ps}): {d['description'].split('Tool description: ')[-1][:400]}")
+            props = d["parameters"]["properties"]
+            ps = ", ".join(f"{k}: {ptype(v)}" + ("" if k in req else "=" + json.dumps(v.get("default"))) for k, v in props.items())
+            notes = "; ".join(f"{k}: {v['description'][:90]}" for k, v in props.items() if v.get("description"))
+            rets = ", ".join(d.get("response", {}).get("properties", {}))
+            out.append(f"- {d['name']}({ps}): {d['description'].split('Tool description: ')[-1][:300]}"
+                       + (f" | params: {notes}" if notes else "") + (f" | returns: {rets}" if rets else ""))
     return "\n".join(out)
+
+
+HIDDEN = {"ChatLinkAPI": ("generated_ids",)}     # set-typed internal state: never shown to or set by the writer
+
+
+@functools.lru_cache(None)
+def routes():
+    """TravelAPI only prices the routes in its fixed table; anything else errors, so the writer must see them."""
+    from bfcl_eval.eval_checker.multi_turn_eval.func_source_code.travel_booking import TravelAPI
+    t = TravelAPI(); t._load_scenario({}); ap = t.list_all_airports(); out = []
+    for a in ap:
+        for b in ap:
+            try: t.get_flight_cost(a, b, "2026-01-01", "economy"); out.append(f"{a}->{b}")
+            except Exception: pass
+    return ", ".join(out)
 
 
 def formats(classes):
     pool = json.loads((ROOT / "data/eval/pool_v0.json").read_text())["items"]
     out = []
     for c in classes:
-        s = f"{c} default: {json.dumps(R.default_state(c), default=list)}"
+        st = {k: v for k, v in R.default_state(c).items() if k not in HIDDEN.get(c, ())}
+        s = f"{c} default: {json.dumps(st, default=list)}"
+        if c == "TripDeskAPI":
+            s += (f"\nTripDeskAPI flights exist ONLY on these routes (origin->destination): {routes()}. "
+                  "Airport codes are only these; nearest_airport by city knows only a few cities.")
         pid, orig = EXAMPLE_PARENT[c]
         if pid: s += f"\n{c} example of a non-default start state: {json.dumps(pool[pid]['entry']['initial_config'][orig])[:1500]}"
         out.append(s)
@@ -96,16 +132,51 @@ def gold_ok(task):
         i = getattr(R, c)(); i._load_scenario(copy.deepcopy(task["initial_config"].get(c, {}))); fresh[c] = i
     prev = snap(fresh)
     if not all(task["gold"]): return False, "empty gold turn"
+    # every (key, value) known so far, oldest first: the start state, then each result; gold with <<key>> filled in
+    returned, resolved = list(_items(copy.deepcopy(task["initial_config"]))), []
     for t, calls in enumerate(task["gold"]):
-        res, inst = execute_multi_turn_func_call(calls, task["initial_config"], task["classes"], "valgold", tid)
-        bad = [r for r in res if r.startswith("Error during execution") or '"error"' in r[:40]]
-        if bad: return False, f"turn {t}: {bad[0][:160]}"
+        resolved.append([])
+        for call in calls:
+            call = fill_refs(call, returned)
+            res, inst = execute_multi_turn_func_call([call], task["initial_config"], task["classes"], "valgold", tid)
+            bad = [r for r in res if r.startswith("Error during execution") or '"error"' in r[:40]]
+            if bad: return False, f"turn {t}: {bad[0][:160]}"
+            resolved[-1].append(call); returned += list(_items(_parse(res[0])))
         s = snap(inst)
         changed += s != prev; prev = s
+    task["gold_raw"], task["gold"] = task["gold"], resolved
     if changed < 2: return False, f"only {changed} turns change state"
     e = entry_of(task, "chk")
     with quiet(): r = multi_turn_checker([[g] for g in task["gold"]], task["gold"], e, "multi_turn_base", MODEL_NAME + "_self")
     return bool(r["valid"]), "" if r["valid"] else f"self-check: {r.get('error_type')}"
+
+
+def _parse(r):
+    try: return json.loads(r)
+    except Exception:
+        try:
+            import ast; return ast.literal_eval(r)
+        except Exception: return r
+
+
+def _items(x):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            yield k, v
+            yield from _items(v)
+    elif isinstance(x, list):
+        for v in x: yield from _items(v)
+
+
+def fill_refs(call, returned):
+    """Replace <<key>> (quoted or not) with repr of the most recent returned value of key; KeyError if none was returned."""
+    def sub(m):
+        k = m.group(1) or m.group(2) or m.group(3)
+        alias = {new: old for spec in R.APPS.values() for _, pm in spec[4].values() for old, new in pm.items()}
+        vals = [v for kk, v in returned if kk == k] or [v for kk, v in returned if kk == alias.get(k)]
+        if not vals: raise KeyError(f"<<{k}>> before any call returned it")
+        return repr(vals[-1])
+    return re.sub(r"'<<(\w+)>>'|\"<<(\w+)>>\"|<<(\w+)>>", sub, call)
 
 
 def entry_of(task, attempt):
@@ -116,15 +187,17 @@ def entry_of(task, attempt):
             "function": prep_functions(docs, "multi_turn_base")}
 
 
-def write_one(idx, seed):
+def write_one(idx, seed, combos=COMBOS):
     rng = random.Random(seed)
-    classes = rng.choice(COMBOS); n_turns = rng.choice([3, 3, 4, 4]); t1, t2 = rng.sample(TRAPS, 2)
+    classes = rng.choice(combos); n_turns = rng.choice([3, 3, 4, 4]); t1, t2 = rng.sample(TRAPS, 2)
     parent = rng.choice([p for p in PARENTS])
     prompt = WRITER.format(tools=tool_listing(classes), formats=formats(classes), n_turns=n_turns, trap1=t1, trap2=t2,
                            theme=rng.choice(THEMES))
     r = chat([{"role": "user", "content": prompt}], reasoning=False, temperature=0.9, max_tokens=6000, json_mode=True)
     spec = extract_json(r["content"])
     assert set(spec["initial_config"]) <= set(classes) and len(spec["turns"]) == len(spec["gold"]), "bad shape"
+    for c, keys in HIDDEN.items():
+        for k in keys: spec["initial_config"].get(c, {}).pop(k, None)
     return {"task_id": f"multi_turn_base_ma{idx}", "type": "C", "category": "multi_turn_base", "classes": classes,
             "initial_config": spec["initial_config"], "turns": spec["turns"], "gold": spec["gold"],
             "twin_of": [parent], "parent_failure": PARENTS[parent], "traps": [t1, t2]}
@@ -133,14 +206,16 @@ def write_one(idx, seed):
 def cmd_write(a):
     from .leakcheck import check
     DIR.mkdir(parents=True, exist_ok=True); out = DIR / "tasks.jsonl"
-    have = read_jsonl(out); ok_now = sum(x["valid"] for x in have); start = len(have)
+    have = read_jsonl(out); start = len(have)
+    # --classes: rebalance one app combination (TripDesk pairs exceed the 10,240-token row limit, so TripDesk needs solo tasks)
+    ok_now = sum(x["valid"] and (not a.classes or x["classes"] == a.classes.split(",")) for x in have)
     need = max(0, a.n - ok_now)
     print(f"[mtapps:write] {ok_now} valid so far; writing about {need} more (attempts budget {int(need * 1.6) + 2})", file=sys.stderr)
 
     def one(i):
         t0 = time.time()
         try:
-            t = write_one(i, 682_000 + i)
+            t = write_one(i, 682_000 + i, [a.classes.split(",")] if a.classes else COMBOS)
             ok, why = gold_ok(t)
             if ok:
                 clean, reasons, sim = check([], " ".join(t["turns"]))
@@ -213,8 +288,8 @@ def cmd_package(a):
     sol = {}
     for x in read_jsonl(DIR / "teach.jsonl"):
         if x["valid"] and x["task_id"] not in sol and x["task_id"] in T: sol[x["task_id"]] = x
-    new = {"call": [], "think": []}; too_long = {}
-    for tid in sorted(sol):
+    new = {"call": [], "think": []}; too_long = {}; over_cap = []
+    for tid in sorted(sol, key=lambda i: int(i.rsplit("ma", 1)[1])):     # write order
         x = sol[tid]; t = T[tid]
         call, think = rows_for({"id": tid, "type": "C", "category": "multi_turn_base", "conversation": x["conversation"]}, filler=False)
         n = len(tok(think["text"])["input_ids"]) + 1
@@ -222,6 +297,12 @@ def cmd_package(a):
         meta = {"capability": "multi_turn", "role": "targeted", "teacher": "deepseek_med", "thought_source": "deepseek_med",
                 "thought_per_turn": x["thought_per_turn"], "n_tokens": n, "apps": t["classes"], "twin_of": t["twin_of"]}
         new["call"].append({**call, **meta}); new["think"].append({**think, **meta})
+    # cap: until max_rows remain, drop the row whose least-covered app is best covered (latest first on ties), so per-app
+    # coverage evens out (TripDesk pairs are all too long, so TripDesk rows are the scarce ones)
+    while a.max_rows and len(new["think"]) > a.max_rows:
+        per_app = collections.Counter(c for r in new["think"] for c in r["apps"])
+        k = max(range(len(new["think"])), key=lambda i: (min(per_app[c] for c in new["think"][i]["apps"]), i))
+        over_cap.append(new["think"][k]["id"]); del new["think"][k]; del new["call"][k]
     n = len(new["think"]); name = f"sft_mtapps{n}_deepseek_med"; d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
     for v, rows in new.items(): (d / f"sft_{v}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
@@ -235,6 +316,7 @@ def cmd_package(a):
     c = collections.Counter(f"{r['capability']}/{r['role']}" for r in new["think"])
     man = {"targeted_shared": sorted(r["id"] for r in new["think"]), "anchors": [], "teachers": ["deepseek_med"],
            "max_tokens": MAX_TOKENS, "left_out_too_long": too_long, "left_out_unsolved": sorted(set(T) - set(sol)),
+           "left_out_over_cap": over_cap, "max_rows": a.max_rows,
            "apps_trained": TRAINED, "apps_held_out": list(R.HELD_OUT),
            "sets": {"deepseek_med": {"dir": str(d.relative_to(ROOT)), "slug": slug, "rows": n,
                                      "by_capability_role": dict(sorted(c.items())), "max_tokens": max(r["n_tokens"] for r in new["think"])}}}
@@ -272,6 +354,8 @@ def main():
     ap.add_argument("--n", type=int, default=140)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--kaggle-user", default="zavcodes")
+    ap.add_argument("--max-rows", type=int, default=105, help="package: cap rows (105 = E6's multi-turn block); 0 = no cap")
+    ap.add_argument("--classes", default="", help="write: only this app combination, e.g. TripDeskAPI")
     ap.add_argument("--ids", default="", help="teach: only these task ids (comma-separated), for a smoke test")
     a = ap.parse_args()
     {"write": cmd_write, "teach": cmd_teach, "package": cmd_package, "suite": cmd_suite}[a.cmd](a)

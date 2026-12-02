@@ -1,0 +1,322 @@
+% CS682 final poster, A1 LANDSCAPE (841 x 594 mm). Build: cd poster && tectonic poster_a1.tex
+% Portrait version kept as poster_a1_portrait.tex. Numbers: docs/methodology/07_experiments_and_transfer.md, docs/experiments.md.
+% Never put eval_set_v1 / dev_v1 item ids on this poster.
+\documentclass{article}
+\usepackage[paperwidth=841mm,paperheight=594mm,margin=13mm,top=0mm,bottom=5mm]{geometry}
+\usepackage[default]{sourcesanspro}
+\usepackage[scale=0.86]{sourcecodepro}
+\usepackage{xcolor,tikz,pgfplots,booktabs,array,enumitem,amsmath,tabularx}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\pgfplotsset{compat=1.18}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+% ---------- type scale ----------
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{26.5}{32.5}}
+\renewcommand\small{\@setfontsize\small{22.5}{27.5}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{18.5}{22.5}}
+\renewcommand\large{\@setfontsize\large{25}{30}}
+\renewcommand\Large{\@setfontsize\Large{29}{34}}
+\makeatother
+\normalsize
+
+% ---------- colours ----------
+\definecolor{ink}{HTML}{1D2733}
+\definecolor{mute}{HTML}{5B6878}
+\definecolor{band}{HTML}{0E3B43}
+\definecolor{acc}{HTML}{0F7C78}
+\definecolor{accsoft}{HTML}{E3F2F1}
+\definecolor{plac}{HTML}{9AA5B1}
+\definecolor{teach}{HTML}{D9952B}
+\definecolor{gem}{HTML}{C8553D}
+\definecolor{base}{HTML}{4A5D9B}
+\definecolor{good}{HTML}{1E8A4C}
+\definecolor{bad}{HTML}{C23B3B}
+\definecolor{note}{HTML}{FBF3E2}
+\definecolor{line}{HTML}{D5DCE3}
+\definecolor{run}{HTML}{8A6D1E}
+\color{ink}
+
+% ---------- panels ----------
+\newcounter{sec}
+\newtcolorbox{panel}[1]{enhanced,colback=white,colframe=line,boxrule=1.2pt,arc=3mm,
+  left=4.5mm,right=4.5mm,top=2.5mm,bottom=2.5mm,
+  title={\stepcounter{sec}\thesec\quad #1},fonttitle=\bfseries\Large,coltitle=white,colbacktitle=band,
+  toptitle=1.3mm,bottomtitle=1.3mm,lefttitle=4.5mm,before skip=0mm,after skip=0mm}
+\newtcolorbox{keybox}{enhanced,colback=accsoft,colframe=acc,boxrule=1.5pt,arc=2mm,left=3.5mm,right=3.5mm,top=2mm,bottom=2mm,
+  before skip=1mm,after skip=2mm}
+\newtcolorbox{notebox}{enhanced,colback=note,colframe=note,arc=2mm,left=3.5mm,right=3.5mm,top=1.5mm,bottom=1.5mm,
+  before skip=1.5mm,after skip=0.5mm,fontupper=\small}
+\newtcolorbox{subbox}[2][acc]{enhanced,colback=white,colframe=#1,boxrule=1.4pt,arc=2mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,
+  title={#2},fonttitle=\bfseries\large,coltitle=white,colbacktitle=#1,toptitle=0.8mm,bottomtitle=0.8mm,before skip=1mm,after skip=2mm}
+\newtcolorbox{trace}[1][accsoft]{colback=#1,colframe=#1,arc=1mm,left=2.5mm,right=2mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.2mm,after skip=1.2mm,fontupper=\footnotesize\ttfamily\raggedright}
+
+\setlist{leftmargin=1.1em,itemsep=0.3em,topsep=0.25em,parsep=0pt,label={\color{acc}\textbullet}}
+\newcommand{\hd}[1]{{\bfseries\color{band}#1}}
+\newcommand{\up}[1]{{\bfseries\color{good}#1}}
+\newcommand{\dn}[1]{{\bfseries\color{bad}#1}}
+\newcommand{\running}{{\bfseries\color{run}running}}
+\newcommand{\fcap}[1]{\par{\footnotesize\color{mute}#1\par}}
+\renewcommand{\arraystretch}{1.12}
+% big-number tile: value, label, sub, colour
+\newcommand{\tile}[4]{\begin{tcolorbox}[enhanced,width=54.5mm,colback=#4!8,colframe=#4,boxrule=1.4pt,arc=2mm,
+  halign=center,left=1mm,right=1mm,top=1.5mm,bottom=1.5mm,nobeforeafter,box align=top]
+  {\color{#4}\bfseries\fontsize{50}{54}\selectfont #1}\\[0.5mm]{\bfseries #2}\\{\footnotesize\color{mute}#3}\end{tcolorbox}}
+% bar charts: legend above the axis, real gaps between entries
+\pgfplotsset{barchart/.style={width=149mm,ybar=1.8mm,bar width=9mm,
+  xtick=data,xticklabel style={font=\small},yticklabel style={font=\footnotesize},typeset ticklabels with strut,
+  axis lines*=left,ymajorgrids,grid style={line,dashed},enlarge x limits=0.14,ymin=0,
+  area legend,legend style={font=\small,draw=none,fill=none,at={(0.5,1.04)},anchor=south,legend columns=-1,
+    /tikz/every even column/.append style={column sep=5mm}},
+  legend image code/.code={\fill[##1] (0mm,-2mm) rectangle (7mm,4mm);}}}
+
+\newlength{\colw}\setlength{\colw}{196mm}
+\newlength{\colh}\setlength{\colh}{508mm}
+
+\begin{document}
+% ================= title band =================
+\noindent\hspace*{-13mm}%
+\begin{tikzpicture}
+  \fill[band] (0,0) rectangle (841mm,-56mm);
+  \node[anchor=north west,text=white,font=\bfseries\fontsize{66}{72}\selectfont] at (16mm,-7mm)
+    {Which Training Data Teaches a 2B Model to Call Tools?};
+  \node[anchor=north west,text=white!82!band,font=\fontsize{28}{33}\selectfont] at (16mm,-28mm)
+    {Placebo-controlled distillation of verified teacher tool calls into Gemma 4 E2B, tested on BFCL V4};
+  \node[anchor=north west,text=white,font=\fontsize{24}{29}\selectfont] at (16mm,-42mm)
+    {Xiaofan Lu  \quad\textbullet\quad Zavier Morales \quad\textbullet\quad Shashank Bhatt \qquad {\color{white!70!band}COMPSCI 682 \textbullet{} UMass Amherst \textbullet{} Fall 2026}};
+\end{tikzpicture}\par
+\vspace{4mm}
+\newsavebox{\colA}\newsavebox{\colB}\newsavebox{\colC}\newsavebox{\colD}
+% ================= column A =================
+\begin{lrbox}{\colA}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
+\begin{panel}{Question}
+Small models like \textbf{Gemma 4 E2B} run on a phone, so data stays local, but they call tools poorly:
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r l r@{}}
+\toprule
+single-turn & 78.5\% & multi-turn & 31.0\% \\
+relevance (no tool fits) & 84.6\% & memory & \dn{9.7\%} \\
+\bottomrule
+\end{tabular*}}
+\begin{keybox}
+\textbf{One direction:} how should a teacher's tool calls be turned into training data so that a 2B model gains
+tool-calling \emph{skill}, not just benchmark score?
+\end{keybox}
+\begin{enumerate}[leftmargin=2.2em,label={\bfseries\color{acc}RQ\arabic*},itemsep=0.3em]
+\item \textbf{Does it work?} Fix failures \emph{without} breaking what it did right.
+\item \textbf{Which data?} Teacher, size, anchors.
+\item \textbf{Does it last?} Transfer to tests unlike the training data.
+\end{enumerate}
+\end{panel}
+\vfill
+\begin{panel}{Pipeline}
+\begin{center}
+\begin{tikzpicture}[font=\small,node distance=6mm and 4mm,
+  box/.style={draw=#1,line width=1.4pt,rounded corners=2mm,fill=white,align=center,inner sep=2mm},
+  box/.default=band, arr/.style={-{Stealth[length=3.5mm]},line width=1.5pt,color=mute},
+  lab/.style={font=\footnotesize,color=mute,fill=white,inner sep=0.8mm}]
+  % split
+  \node[box,fill=band!6,text width=162mm] (pool) {\textbf{BFCL V4}, split \emph{before} any training};
+  \node[box=acc,below=5mm of pool.south west,anchor=north west,text width=46mm] (tr) {\textbf{train\_source}\\{\footnotesize parents for training data}};
+  \node[box=base,right=4mm of tr,text width=44mm] (dev) {\textbf{dev}, 181\\{\footnotesize guides choices}};
+  \node[box=gem,right=4mm of dev,text width=52mm] (ev) {\textbf{eval}, 613\\{\footnotesize frozen, final claim}};
+  % twins
+  \node[box,below=7mm of tr.south west,anchor=north west,text width=74mm] (fail) {base \textbf{fails} an item\\{\footnotesize one greedy run per item}};
+  \node[box,right=6mm of fail,text width=74mm] (tw) {write a \textbf{twin}: same trap, new names\\{\footnotesize leak check vs.\ all of BFCL}};
+  \node[box=acc,below=7mm of $(fail.south)!0.5!(tw.south)$,text width=100mm] (try) {the base tries the twin \textbf{twice}};
+  \node[box=teach,anchor=north,text width=74mm] (tg) at ($(try.south)+(-41mm,-7mm)$)
+    {fails $\rightarrow$ \textbf{targeted}\\{\footnotesize teacher solves it; a checker verifies}};
+  \node[box=base,anchor=north,text width=74mm] (an) at ($(try.south)+(41mm,-7mm)$) {passes $\rightarrow$ \textbf{anchor}\\{\footnotesize the base's own answer}};
+  % training + eval
+  \node[box=band,fill=band!6,below=7mm of $(tg.south)!0.5!(an.south)$,text width=162mm] (ql)
+    {\textbf{QLoRA} on 4-bit Gemma 4 E2B: r16, lr $10^{-4}$, 2 epochs, thoughts kept unedited};
+  \node[box=plac,anchor=north,text width=74mm] (pl) at ($(ql.south)+(-41mm,-6mm)$) {\textbf{placebo}: same recipe,\\200 chat rows, no tools};
+  \node[box=gem,anchor=north,text width=74mm] (sc) at ($(ql.south)+(41mm,-6mm)$) {score \textbf{f}, \textbf{b}, \textbf{d}\\as gaps to the placebo};
+  \draw[arr] (pool.south -| tr) -- (tr); \draw[arr] (pool.south -| dev) -- (dev); \draw[arr] (pool.south -| ev) -- (ev);
+  \draw[arr] (tr) -- (tr.south |- fail.north); \draw[arr] (fail) -- (tw);
+  \draw[arr] (tw.south) -- (tw.south |- try.north);
+  \draw[arr] (try.south -| tg) -- (tg); \draw[arr] (try.south -| an) -- (an);
+  \draw[arr] (tg.south) -- (tg.south |- ql.north); \draw[arr] (an.south) -- (an.south |- ql.north);
+  \draw[arr] (ql.south -| sc) -- (sc);
+  \draw[arr,dashed] (pl) -- (sc);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \hd{Twin:} a new task with the \emph{trap and difficulty} of an item the base failed, new names.
+\item \hd{Anchor:} the base's own correct answer, so it rehearses what it already does right.
+\end{itemize}
+\end{panel}
+\end{minipage}\end{lrbox}
+% ================= column B =================
+\begin{lrbox}{\colB}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
+\begin{panel}{Measuring fixes and breaks}
+Each test item is compared with the base model's own answer:
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  cell/.style={draw=line,line width=1pt,minimum width=54mm,minimum height=13mm,align=center}]
+  \node[cell] (a) {stays wrong};
+  \node[cell,fill=good!14,right=0mm of a] (b) {\textbf{fixed} $\rightarrow$ rate \textbf{f}};
+  \node[cell,fill=bad!12,below=0mm of a] (c) {\textbf{broken} $\rightarrow$ rate \textbf{b}};
+  \node[cell,right=0mm of c] {stays right};
+  \node[left=2mm of a,align=right] {base wrong};
+  \node[left=2mm of c,align=right] {base right};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \hd{Placebo:} same recipe on 200 tool-free chat rows. It still fixes \textbf{16.5\%} of base failures
+  (labels come from one greedy run), so we credit only the \textbf{gap} to it.
+\item \hd{One score:} $d=(1-p)f-pb$, the accuracy change on BFCL's natural mix.
+\end{itemize}
+\begin{notebox}
+\textbf{Why:} our first adapter looked $-$1.1 on raw accuracy but was really $d=-$\textbf{6.3}: 85 fixes, 96 breaks.
+\end{notebox}
+\end{panel}
+\vfill
+\begin{panel}{How much data?}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r l@{}}
+\toprule
+pipeline (how rows are made) & rows & model \\
+\midrule
+ToolBench: real APIs, tree search & 126k & 7B \\
+APIGen: 3-stage verified calls & 60k & 1--7B \\
+Hammer: APIGen + masked names & 67.5k & 1.5B \\
+FireAct: GPT-4 agent runs & 500 & 7B \\
+\textbf{ours: twins of own failures} & \textbf{280 / 512} & \textbf{2B} \\
+\bottomrule
+\end{tabular*}}
+\begin{itemize}
+\item \hd{100$\times$ smaller, on purpose:} few rows can teach habits (LIMA, FireAct), and the free GPU budget
+  favoured many one-change runs. 512 is all our design yields (327 parents).
+\item \hd{More of the same helps in-distribution} (512 $>$ 280) \hd{but not transfer:} both fail T0 equally.
+\end{itemize}
+\end{panel}
+\vfill
+\begin{panel}{Experiments}
+One change per run, same recipe.
+
+{\small\setlength{\tabcolsep}{1.6mm}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{acc}}l X r@{}}
+\toprule
+ & what changes & result \\
+\midrule
+E1 & pilot: 200 rows, no difficulty check & $\approx$ placebo \\
+E2 & placebo: 200 chat rows, no tools & the control \\
+E3 & teacher: DeepSeek vs.\ Gemma 31B & DeepSeek \\
+E4 & recipe: 3 epochs, lr $2{\cdot}10^{-4}$ & no better \\
+E5 & \textbf{main}: 280 rows, declared first & \up{+6.3} \\
+E6 & size: 512 rows & \up{+9.9} \\
+E7 & no anchors & worse \\
+E8 & renamed memory tools & holds \\
+T0 & BFCL sets no training touched & \dn{$-$9.7} \\
+\bottomrule
+\end{tabularx}}
+\fcap{Held-out fix gap to the placebo (points); E1 on dev.}
+\end{panel}
+\end{minipage}\end{lrbox}
+% ================= column C =================
+\begin{lrbox}{\colC}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
+\begin{panel}{Results: every training variant}
+\begin{keybox}
+\textbf{Main run E5} (named before we saw held-out data): fixes \textbf{6.3 points} more held-out failures than
+the placebo (95\% range 1.3--11.6) and breaks about the same (+0.7).
+\end{keybox}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=134mm,height=205mm,
+  y dir=reverse,ytick={1,...,9},ymin=0.4,ymax=9.6,
+  yticklabels={{E1 pilot 200, unfiltered},{E3a Gemma 31B, 103},{E3a DeepSeek, 103},{E3b Gemma 31B, 280},
+    {\bfseries E5 DeepSeek, 280},{E6 DeepSeek, 512},{E4 280, 3 epochs},{E7 280, no anchors},{E8 280, renamed mem.}},
+  yticklabel style={font=\small,align=right},xticklabel style={font=\footnotesize},
+  xmin=-10,xmax=27,xlabel={\small $d$ gap to placebo (points)},
+  axis lines*=left,xmajorgrids,grid style={line,dashed},
+  extra x ticks={0},extra x tick labels={},extra x tick style={grid style={black,solid,line width=1.2pt}},
+  extra y ticks={1.5,5.5},extra y tick labels={},extra y tick style={grid=major,major grid style={line,line width=1pt}},
+  legend style={font=\small,draw=none,fill=none,at={(0.5,1.02)},anchor=south,legend columns=-1,
+    /tikz/every even column/.append style={column sep=5mm}}]
+\addplot[only marks,mark=*,mark size=6pt,color=acc,
+  error bars/.cd,y dir=none,x dir=both,x explicit,error bar style={line width=2.2pt,color=acc}]
+  coordinates {
+   (-0.9,1) += (5.6,0) -= (6.2,0)
+   (5.5,2) += (7.0,0) -= (6.8,0)
+   (7.2,3) += (7.7,0) -= (6.9,0)
+   (4.1,4) += (5.9,0) -= (6.2,0)
+   (17.6,5) += (8.3,0) -= (9.0,0)
+   (11.9,6) += (7.5,0) -= (7.1,0)
+   (11.5,7) += (7.6,0) -= (7.8,0)
+   (10.5,8) += (8.9,0) -= (8.9,0)
+   (8.3,9) += (7.6,0) -= (7.1,0)};
+\addplot[only marks,mark=diamond*,mark size=8pt,color=teach,
+  error bars/.cd,y dir=none,x dir=both,x explicit,error bar style={line width=2.2pt,color=teach}]
+  coordinates {
+   (4.9,5.3) += (5.1,0) -= (5.1,0)
+   (8.9,6.3) += (5.1,0) -= (5.2,0)};
+\legend{dev,held-out}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\fcap{$d$ minus the placebo's on the same items, 95\% intervals. Dev noise $\approx$ 9 points.}
+\begin{itemize}
+\item \hd{Data source:} rows built from \emph{this} model's own failures beat the pilot (picked from another
+  quantized model's failures, no difficulty check).
+\item \hd{Teacher:} tie at 103 rows; at 280, short-thinking DeepSeek \up{+17.6} vs.\ Gemma 31B +4.1.
+\item \hd{Size:} 103 too few; held-out 512 (\up{+8.9}) $>$ 280 (+4.9).
+\item \hd{Anchors:} dropping them costs $\sim$7 points on dev. \hd{Per skill:} memory \up{+21.1}, relevance +11.1.
+\end{itemize}
+\end{panel}
+\end{minipage}\end{lrbox}
+% ================= column D =================
+\begin{lrbox}{\colD}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
+\begin{panel}{Does it last? Transfer and multi-turn}
+\hd{Transfer suite (T0):} 260 BFCL items no training touched. Gaps to placebo, E6 (512 rows):
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rr@{}}
+\toprule
+block & fix gap & break gap \\
+\midrule
+memory, another backend & \dn{$-$40.9} & +14.3 \\
+Java \;/\; JavaScript & 0.0 \;/\; 0.0 & +1.6 \;/\; +12.1 \\
+ask when info is missing & +2.2 & \dn{+46.7} \\
+\textbf{all} & \dn{$-$9.7} & \dn{+18.7} \\
+\bottomrule
+\end{tabular*}}
+\fcap{E5: all $-$8.2 / +19.3. Fixes at the placebo's level, breaks about double; intervals exclude zero.}
+\begin{itemize}
+\item \hd{Action without its condition:} on a memory backend that already shows the facts, E5/E6 still search
+  memory on 40 / 30 of 50 questions (base: 1), re-save notes and lose facts.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[barchart,width=168mm,height=70mm,symbolic x coords={single-turn,relevance,multi-turn,memory},
+  ymax=105,ytick={0,25,50,75,100},ylabel={\small \%},
+  nodes near coords,every node near coord/.append style={font=\footnotesize,color=ink}]
+\addplot[fill=teach,draw=none] coordinates {(single-turn,50) (relevance,33) (multi-turn,87) (memory,74)};
+\addplot[fill=acc,draw=none] coordinates {(single-turn,40) (relevance,33) (multi-turn,8) (memory,46)};
+\addplot[fill=plac,draw=none] coordinates {(single-turn,35) (relevance,15) (multi-turn,5) (memory,21)};
+\legend{teacher solves,model fixes,placebo fixes}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\fcap{Of the base's failures: share the teacher solves; of those, share the model / placebo fixes.}
+\begin{itemize}
+\item \hd{Multi-turn:} the teacher solves 87\%, the student fixes 3--7 of 46.
+\end{itemize}
+\end{panel}
+\vfill
+\begin{tcolorbox}[enhanced,colback=band,colframe=band,arc=3mm,left=4.5mm,right=4.5mm,top=2.5mm,bottom=2.5mm,
+  coltext=white,before skip=0mm,after skip=0mm]
+{\bfseries\Large Conclusions}\par\vspace{0.5mm}
+\begin{enumerate}[leftmargin=1.5em,label={\bfseries RQ\arabic*},itemsep=0.35em]
+\item \textbf{Yes, within BFCL:} +6.3 fix points over the placebo on held-out items, no extra breaks.
+\item \textbf{Data from the student's own failures}, solved by a short-thinking teacher from another family, with
+  anchors and $\geq$280 rows.
+\item \textbf{Not beyond it:} the student learns the \emph{action}, not \emph{when} it applies; off-distribution
+  breaks double.
+\end{enumerate}
+{\bfseries Next (running):} is multi-turn \emph{unlearnable} at 2B, or learned only \emph{per app}? Train on 4
+renamed BFCL apps, test on~all~8.
+\end{tcolorbox}
+\end{minipage}\end{lrbox}
+\usebox{\colA}\hfill\usebox{\colB}\hfill\usebox{\colC}\hfill\usebox{\colD}
+\end{document}

@@ -104,7 +104,8 @@ Kaggle accounts (token names in `.env`):
 
 Quotas reset 2026-12-05. In zsh, never `source .env`; export the one token you need before calling `kaggle/run.sh` (it only reads `.env` when `KAGGLE_API_TOKEN` is unset):
 ```bash
-export KAGGLE_API_TOKEN=$(grep '^KAGGLE_API_TOKEN_3=' .env | cut -d= -f2- | tr -d " \"'")
+export KAGGLE_API_TOKEN=$(sed -n 's/^KAGGLE_API_TOKEN_3[[:space:]]*=[[:space:]]*//p' .env | tr -d " \"'") PATH="$PWD/.venv/bin:$PATH"
+# (.env keys have a space before '=', so a plain grep '^KAGGLE_API_TOKEN_3=' matches nothing and run.sh falls back to token 1)
 ```
 The Kaggle CLI is `.venv/bin/kaggle`.
 
@@ -254,6 +255,26 @@ The checker error types come from the eval run's `bfcl/multi_turn_base/score/...
   - Run base, placebo, E6 and M4 on them: about 3 GPU h each, about 12 h in all, after the 12-05 reset.
   - That gives about 70 trained-app and 70 held-out-app items in total.
 - **Crossover.** Train a second adapter on the other 4 apps (wrap GorillaFileSystem, MathAPI, TwitterAPI and VehicleControlAPI the same way). Each group is then trained for one adapter and held-out for the other, which removes group difficulty as a confound.
+
+## Run log (2026-12-02)
+
+- **Step 1.** Suite frozen: 82 = trained 33 / held-out 29 / mixed 20. E9 row and decision rule added to `docs/experiments.md` before any result.
+- **Step 2, writer fixes** (smoke tests at 0/6 and 2/11 valid). None of these relax a check:
+  - ChatLink's `generated_ids` is a Python `set` and BFCL breaks on a list, so it is hidden from the writer and stripped (`HIDDEN`).
+  - TravelAPI prices only a fixed route table, so the writer now sees the real routes (`routes()`).
+  - Tokens and some ids are random draws. Gold calls may now write `<<key>>`. `gold_ok` runs the gold one call at a time and fills each placeholder from the latest returned value (or from the start state), and the concrete gold is stored (`gold`; the writer's version is `gold_raw`). BFCL's checker replays the same seeded calls, so the values match.
+  - The tool listing now shows parameter types, nested dict keys, short parameter notes and returned keys (the teacher always saw the full docs).
+  - Valid rate after the fixes: about 67%.
+- **Step 3.** Teacher pass rate within 3 tries is about 58%. Failures are real ambiguity (e.g. "check the price before booking" → the teacher shows the price and waits), and they stay rejected.
+- **Step 4, length and balance.**
+  - 29 solved rows exceed the fixed 10,240-token limit. All of them pair TripDesk with another app, because the two tool listings together are long.
+  - TripDesk (TravelAPI, which is in 18 of the 33 trained-app test items) was down to 11 rows, so 43 extra TripDesk-only tasks were written (`write --classes TripDeskAPI`).
+  - `package --max-rows 105` (E6's multi-turn block size) then drops the rows whose least-covered app is best covered.
+  - Result: 105 rows, apps 32–36 each, combos TripDesk 32, Brokerage 20, ChatLink+Helpdesk 15, ChatLink 12, Helpdesk 11, Helpdesk+Brokerage 10, ChatLink+Brokerage 5. No TripDesk pair survives the length limit.
+  - Totals: 258 valid tasks, 149 solved, about $1.1 (teacher $0.82, writer about $0.25).
+- **Step 5.** `build.py` adds a `data=` prefix to `twin_train`, so the adapter variation is `mtapps105-deepseekmed-think-qlora-r16-ep2`.
+- **Step 6.** The `.env` token grep in §3 was wrong (keys have a space before `=`); it is fixed above.
+- **Step 7.** Pushed with the pinned image: `zavcodes/cs682-train-mtapps105-deepseek-med-think`.
 
 ## 6. Guardrails
 

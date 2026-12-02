@@ -1,0 +1,11 @@
+{
+ "title": "cs682-train-mtapps105-deepseek-med",
+ "id": "zavcodes/cs682-train-mtapps105-deepseek-med",
+ "licenses": [
+  {
+   "name": "CC-BY-SA-4.0"
+  }
+ ],
+ "subtitle": "105 multi-turn rows on renamed copies of 4 BFCL apps",
+ "description": "CS682 app-split experiment. Multi-turn tasks on renamed copies of BFCL's MessageAPI, TicketAPI, TradingBot and TravelAPI (same behaviour, new tool and parameter names), solved by DeepSeek V4.1 Flash (medium). sft_think.jsonl / sft_call.jsonl, Gemma 4 chat template. Train with --types ABCD."
+}

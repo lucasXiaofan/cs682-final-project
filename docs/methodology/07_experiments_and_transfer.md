@@ -60,6 +60,30 @@ Multi-turn is the odd one: the teacher solves 40 of 46 base failures, yet the st
 | E7 | no anchors (179 targeted) | d +7.6 vs +14.7; relevance fixes 7 → 1, memory 13 → 9; breaks 7 vs 6 | anchors teach, not only protect |
 | E8 | memory rows re-solved on a renamed API (`src/traingen/memory_renamed.py`) | memory f gap +41.7 [20.8, 62.5] vs +45.8; 12 vs 13 of 24 fixed, 8 shared | the habit transfers; tool names do not matter |
 
+### All variants on one scale (poster section 5)
+
+The y-axis is d (accuracy change on BFCL's natural mix) minus the placebo's d on the same items, with a 95% family bootstrap. `score_eval_run.py` prints it as `d gap` (added 2026-12-02).
+
+| variant | dev d gap (181) | held-out d gap (613) |
+|---|---|---|
+| pilot 200, unfiltered (E1) | −0.9 [−7.1, 4.7] (full dev run 2026-12-02; f gap −1.0, b gap +2.6) | – (only 241 shared items: −1.7 [−8.7, 5.3], b gap +13.2) |
+| Gemma 31B, 103 (E3a) | +5.5 [−1.3, 12.5] | – |
+| DeepSeek, 103 (E3a) | +7.2 [0.3, 14.9] | – |
+| Gemma 31B, 280 (E3b) | +4.1 [−2.1, 10.0] | – |
+| **DeepSeek, 280 (E3b / E5)** | **+17.6 [8.6, 25.9]** | **+4.9 [−0.2, 10.0]** |
+| DeepSeek, 512 (E6) | +11.9 [4.8, 19.4] | +8.9 [3.7, 14.0] |
+| 280, 3 epochs, lr 2e-4 (E4) | +11.5 [3.7, 19.1] (vs main placebo; +13.9 vs its own) | – |
+| 280, no anchors (E7) | +10.5 [1.6, 19.4] | – |
+| 280, renamed memory API (E8) | +8.3 [1.2, 15.9] | – |
+
+\* The pilot was evaluated on the earlier w70 test set, so it is scored with `--partial` on the dev and held-out items it shares. A full dev_v1 run of the pilot adapter would remove the asterisk.
+
+Reading (dev noise is about 9 points):
+- **The data source matters most.** Generic tool rows score about the placebo's level; twins of the student's own failures, solved by DeepSeek, score highest.
+- **Teacher.** At 103 rows the two teachers tie (+5.5 vs +7.2, intervals overlap). At 280 rows DeepSeek leads, +17.6 vs +4.1.
+- **Size.** 103 rows are too few. On held-out data, 512 rows beat 280.
+- **Anchors and recipe.** Dropping anchors or training harder lowers the dev gap, by amounts within dev noise.
+
 ## 3. Self-check: skills or the test? (published page: https://claude.ai/artifact/GkP4MNk2xQgzZ3uP7fHLhe)
 
 **No test item in training.**
@@ -152,9 +176,10 @@ uv run python -m src.scripts.score_transfer --base results/kaggle/cs682-eval-tra
 - **Upper bound.** The trained-app group trains on the test apps' behaviour under new names, so it is an upper bound and is labelled that way. The claim rests on the held-out group.
 
 **Status (2026-12-02):**
-- the wrappers are done;
-- `mtapps.py` is written but not yet run;
-- training and evaluation are next.
+- Data: 105 DeepSeek-solved rows (`data/train/sft_mtapps105_deepseek_med`), 32–36 per app.
+  - TripDesk rows are single-app only: every TripDesk pair exceeded the fixed 10,240-token row limit.
+  - Details are in the plan's run log.
+- M4 training is pushed (`zavcodes/cs682-train-mtapps105-deepseek-med-think`); the eval on the 82 items is next.
 
 ## 6. Limitations
 

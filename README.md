@@ -1,19 +1,57 @@
-# Local Terminal Agents (CS682 Final Project)
+# Improving a 2B Model's Tool Calling: Which Training Data Helps?
 
-**Base-model run + 70/30 test set — acceptance status: [`docs/base_model_acceptance.html`](docs/base_model_acceptance.html)** (rebuild: `python3 -m src.report.acceptance_page`; task/acceptance template: [`docs/agent_task_template.md`](docs/agent_task_template.md)).
+*A study of building training data for small-model tool calling.*
+Xiaofan Lu, Shashank Bhatt, Zavier Morales · CS682, UMass Amherst, Fall 2026 ·
+[poster](poster/poster_a1.pdf) · [report](report/main.pdf)
 
-**What the base model gets wrong → training strategies: [`docs/failure_taxonomy_and_strategies.html`](docs/failure_taxonomy_and_strategies.html)** (all 761 wrong cases by failure type, 702 in the test set, strategy map for the 1,000 rows; rebuild: `uv run python src/report/failure_taxonomy.py`).
+Small models like **Gemma 4 E2B** (2B) can run on a phone, but they are weak at tool calling. On the BFCL V4
+benchmark the model gets most single function calls right (about 80%), but only 31% of multi-step app tasks and 10%
+of questions that need facts from earlier chats.
 
-**Pilot training set v2 (200 hand-written tasks × call/think, in the ratio of the 702 wrong cases; DeepSeek trajectories, Kimi on failures): [`docs/2026-11-22_pilot_v2_training_set.html`](docs/2026-11-22_pilot_v2_training_set.html)** (tasks in `data/train/tasks_v2/`, rows in `data/train/pilot_200_v2/`; run: `uv run python -m src.traingen.run_v2 --help`). The first, teacher-written pilot (`data/train/pilot_200/`) is superseded. All published pages: [`docs/visualization_index.md`](docs/visualization_index.md).
+We fine-tune it on a stronger model's (DeepSeek's) verified tool calls and test which training data helps:
+- **What works:** data written for the model's *own* mistakes fixes 6.3 points more held-out failures than a
+  fine-tuning baseline trained on ordinary chat (the "placebo"), without breaking extra answers.
+- **What doesn't:** the gain does not carry over to new kinds of tasks.
 
-Distill judge-filtered trajectories from cheap frontier models (GPT-5.6 Luna, DeepSeek-V4-Flash)
-into Gemma 4 E2B (`unsloth/gemma-4-E2B-it`) with LoRA, so terminal agents can run on a laptop.
+## Notebooks (Kaggle, run on free T4 GPUs)
 
-- `proposal/`: project proposal (LaTeX, course CVPR template). Build with `cd proposal && tectonic main.tex`.
-- `CS682_2026_project_report_template/`: original course template.
+```text
+kaggle/notebooks/cs682_train_twins_deepseek_med_think.ipynb   # fine-tune Gemma 4 E2B (QLoRA) on the main 280-row set
+kaggle/notebooks/cs682_train_twins512_deepseek_med_think.ipynb # same, on the 512-row set
+kaggle/notebooks/cs682_train_placebo_think.ipynb              # the placebo: same recipe on 200 chat rows, no tool calls
+kaggle/notebooks/cs682_eval_dev_v1_think.ipynb                # evaluate any adapter on the 181-item dev set (~1 h)
+kaggle/notebooks/cs682_eval_eval_set_v1_think.ipynb           # evaluate on the frozen 613-item held-out set (3-4 h)
+kaggle/notebooks/cs682_eval_transfer_v1_think.ipynb           # transfer test: BFCL sets no training touched (~2 h)
+```
 
-Benchmark: [TerminalWorld](https://github.com/EuniAI/TerminalWorld). The Verified-200 split is held out for evaluation.
+- **Running on Kaggle:** open a notebook, attach the training dataset, the `langzhelu/cs682-offline-packages`
+  dataset and the `langzhelu/gemma-4-e2b-it-unsloth-bnb-4bit` model, then run all.
+- **Links:** every Kaggle dataset and run we used is listed in
+  [docs/experiments.md → Datasets and notebooks](docs/experiments.md#datasets-and-notebooks).
+- **Training sets in this repo:** `data/train/sft_twins280_deepseek_med/` and `data/train/sft_twins512_deepseek_med/`.
 
-## Repository layout
-- `data/`: all datasets and ground truth (`data/README.md`); `configs/`: model registry; `src/`: code (`src/README.md`);
-  `tutorial/`: teaching notebooks; `kaggle/`: Kaggle GPU runs (`run.sh`, experiment notebooks, README); `docs/`: paper and progress notes; `results/` (gitignored): experiment folders; `video/`: explainer video.
+## Build your own training data
+
+The idea: for each benchmark item the model gets wrong, write a *twin* (a new task with the same trap and new
+names). The model tries the twin twice:
+- if it fails, the teacher's checked answer becomes the training row;
+- if it passes, its own answer is kept as an *anchor*, so it does not forget what it already does right.
+
+```bash
+uv sync                                                          # Python 3.11; put OPENROUTER_API_KEY in .env
+uv run python -m src.traingen.twins parents --capability memory  # which training items the model fails
+#   write twins as Python files in src/traingen/twins_v1/ (guide: docs/methodology/twin_writer_brief.md), then:
+uv run python -m src.traingen.twins check --module <file name>   # schema, gold answer, leak check against BFCL
+uv run python -m src.traingen.twins pipeline                     # model tries each twin, teacher answers the misses
+uv run python -m src.traingen.package_twins --teachers deepseek_med --kaggle-user <you>   # SFT rows + Kaggle dataset
+uv run python -m src.scripts.score_eval_run <per_case.jsonl> --set eval_set_v1 --placebo <placebo per_case.jsonl>
+```
+
+- **Base check:** it needs the local copy of the model running: `.venv-bnb/bin/python src/llm/mac_server.py 8202 none 10240 1`.
+- **Rules:** see [CLAUDE.md](CLAUDE.md). Training tasks come only from the training split, the held-out set is never
+  used for choices, and every twin passes a leak check.
+
+## More detail
+
+- [docs/methodology/](docs/methodology/README.md): how and why the data and the evaluation are built.
+- [docs/experiments.md](docs/experiments.md): every run, with its result.

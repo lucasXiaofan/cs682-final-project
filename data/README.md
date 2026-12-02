@@ -20,6 +20,8 @@
 |---|---|---|
 | `eval/` | **latest** | final eval set v1, dev set v1, the labelled pool v0, the split assignment; `runs/` = id lists of the teacher runs |
 | `train/twins.*`, `train/twins_v1/` | **latest** | the twin table and the run files behind it |
+| `train/mtapps_v1/`, `train/sft_mtapps105_deepseek_med*` | E9 diagnostic | multi-turn tasks on renamed copies of 4 BFCL apps (`src/traingen/mtapps.py`): `tasks.jsonl` (written, `valid`/`why`), `teach.jsonl` (DeepSeek solves), `costs.jsonl`; the packaged 105-row set + manifest. Not part of the twin table |
+| `eval/mt_apps_v1.json` | E9 suite | the 82 eval_set_v1 + dev_v1 multi_turn_base ids, grouped trained / held-out / mixed apps |
 | `train/placebo_200/` | **latest**, control | 200 rows unrelated to tool calling, for the placebo adapter |
 | `bfcl_v4/` | source | BFCL V4 questions + ground truth (copy of the bfcl-eval package data) |
 | `kaggle_test_candidates/` | source | the public Kaggle candidate pool the eval set is labelled from (`build.py` → `out/`) |

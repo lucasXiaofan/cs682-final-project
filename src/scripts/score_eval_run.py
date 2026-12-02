@@ -97,8 +97,10 @@ def main():
         for c in CAPS + ["all"]:
             gf = point[0][c]["f"] - point[1][c]["f"]; gb = point[0][c]["b"] - point[1][c]["b"]
             cf = ci(lambda b: b[0][c]["f"] - b[1][c]["f"]); cb = ci(lambda b: b[0][c]["b"] - b[1][c]["b"])
-            print(f"{c:12s} f gap {pct(gf)} [{pct(cf[0])},{pct(cf[1])}]   b gap {pct(gb)} [{pct(cb[0])},{pct(cb[1])}]")
-            res.setdefault("gap", {})[c] = {"f": gf, "f_ci": cf, "b": gb, "b_ci": cb}
+            gd = point[0][c]["d"] - point[1][c]["d"]; cdd = ci(lambda b: b[0][c]["d"] - b[1][c]["d"])
+            print(f"{c:12s} f gap {pct(gf)} [{pct(cf[0])},{pct(cf[1])}]   b gap {pct(gb)} [{pct(cb[0])},{pct(cb[1])}]"
+                  f"   d gap {pct(gd)} [{pct(cdd[0])},{pct(cdd[1])}]")
+            res.setdefault("gap", {})[c] = {"f": gf, "f_ci": cf, "b": gb, "b_ci": cb, "d": gd, "d_ci": cdd}
     sl = {i: teacher_slice(S["items"][i]) for c, st, i in items if st == "wrong"}
     print("\nfix rate by teacher outcome (base-wrong items):")
     for k, nm in enumerate(names):

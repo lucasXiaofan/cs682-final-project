@@ -1,15 +1,11 @@
-% CS682 final poster, A1 portrait (594 x 841 mm). Build: cd poster && tectonic poster_a1.tex
-% Numbers (2026-12-01):
-%   eval_set_v1: results/kaggle/cs682-eval-twins280-deepseek-med-eval-set-v1 vs cs682-eval-placebo200-eval-set-v1
-%   dev_v1:      results/kaggle/cs682-eval-twins{280,512}-deepseek-med-dev-v1, cs682-eval-twins280-gemma31b-dev-v1
-%                vs cs682-eval-placebo200-dev-v1
-%   scored with  uv run python -m src.scripts.score_eval_run <per_case.jsonl> --set <set> --placebo <placebo per_case.jsonl>
-%   thought lengths: data/train/sft_twins280_{deepseek_med,gemma31b}/sft_think.jsonl (thought_per_turn, median)
-%   analysis: docs/report/teacher_search.md (6, 6b, 6d, 6e), docs/report/twin_analysis.md; experiment list: docs/experiments.md
-% Never put eval_set_v1 / dev_v1 item ids on this poster.
+% CS682 final poster, A1 LANDSCAPE (841 x 594 mm), 3 columns. Build: cd poster && tectonic poster_a1.tex
+% Left: introduction + comparison with prior work. Middle (wide): method + results RQ1-RQ2. Right: RQ3 + conclusions.
+% Earlier layouts: poster_a1_landscape_v2.tex (4 col), poster_a1_landscape_v1.tex, poster_a1_portrait.tex.
+% Numbers: docs/methodology/07_experiments_and_transfer.md, docs/experiments.md. Never put eval/dev item ids here.
 \documentclass{article}
-\usepackage[paperwidth=594mm,paperheight=841mm,margin=14mm,top=0mm,bottom=6mm]{geometry}
+\usepackage[paperwidth=841mm,paperheight=594mm,margin=13mm,top=0mm,bottom=5mm]{geometry}
 \usepackage[default]{sourcesanspro}
+\usepackage{qrcode}
 \usepackage[scale=0.86]{sourcecodepro}
 \usepackage{xcolor,tikz,pgfplots,booktabs,array,enumitem,amsmath,tabularx}
 \usepackage[most]{tcolorbox}
@@ -21,9 +17,9 @@
 
 % ---------- type scale ----------
 \makeatletter
-\renewcommand\normalsize{\@setfontsize\normalsize{24}{29.5}}
-\renewcommand\small{\@setfontsize\small{20.5}{25}}
-\renewcommand\footnotesize{\@setfontsize\footnotesize{17}{21}}
+\renewcommand\normalsize{\@setfontsize\normalsize{26.5}{32.5}}
+\renewcommand\small{\@setfontsize\small{22.5}{27.5}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{18.5}{22.5}}
 \renewcommand\large{\@setfontsize\large{25}{30}}
 \renewcommand\Large{\@setfontsize\Large{29}{34}}
 \makeatother
@@ -80,231 +76,209 @@
     /tikz/every even column/.append style={column sep=5mm}},
   legend image code/.code={\fill[##1] (0mm,-2mm) rectangle (7mm,4mm);}}}
 
-\newlength{\colw}\setlength{\colw}{180mm}
-\newlength{\colh}\setlength{\colh}{745mm}
+\newlength{\colw}\setlength{\colw}{214mm}
+\newlength{\colm}\setlength{\colm}{365mm}
+\newlength{\colh}\setlength{\colh}{502mm}
 
 \begin{document}
 % ================= title band =================
-\noindent\hspace*{-14mm}%
+\noindent\hspace*{-13mm}%
 \begin{tikzpicture}
-  \fill[band] (0,0) rectangle (594mm,-58mm);
-  \node[anchor=north west,text=white,font=\bfseries\fontsize{64}{70}\selectfont] at (16mm,-8mm)
-    {What Does a 2B Model Learn from a Teacher's Tool Calls?};
-  \node[anchor=north west,text=white!82!band,font=\fontsize{27}{32}\selectfont] at (16mm,-29mm)
-    {Distilling verified trajectories into Gemma 4 E2B, measured on BFCL V4 against a placebo};
-  \node[anchor=north west,text=white,font=\fontsize{23}{28}\selectfont] at (16mm,-43mm)
-    {Xiaofan Lu \quad\textbullet\quad \textit{[teammate]} \qquad {\color{white!70!band}COMPSCI 682 \textbullet{} UMass Amherst \textbullet{} Fall 2026}};
+  \fill[band] (0,0) rectangle (841mm,-52mm);
+  \node[anchor=north west,text=white,font=\bfseries\fontsize{64}{70}\selectfont] at (16mm,-6mm)
+    {Improving a 2B Model's Tool Calling: Which Training Data Helps?};
+  \node[anchor=north west,text=white!82!band,font=\fontsize{27}{32}\selectfont] at (16mm,-26mm)
+    {A study of building training data for small-model tool calling (Gemma 4 E2B, BFCL V4)};
+  \node[anchor=north west,text=white,font=\fontsize{23}{28}\selectfont] at (16mm,-39mm)
+    {Xiaofan Lu \quad\textbullet\quad Shashank Bhatt \quad\textbullet\quad Zavier Morales \qquad {\color{white!70!band}COMPSCI 682 \textbullet{} UMass Amherst \textbullet{} Fall 2026}};
+  \node[anchor=north east,fill=white,inner sep=1.5mm,rounded corners=1mm] (qr) at (825mm,-4mm)
+    {\qrcode[height=36mm]{https://github.com/lucasXiaofan/cs682-final-project}};
+  \node[anchor=east,text=white!85!band,font=\fontsize{19}{23}\selectfont,align=right] at ($(qr.west)+(-3mm,0)$)
+    {code, data\\and notebooks};
 \end{tikzpicture}\par
-\vspace{4mm}
+\vspace{3mm}
+\begin{tcolorbox}[enhanced,colback=accsoft,colframe=acc,boxrule=1.6pt,arc=2.5mm,left=5mm,right=5mm,top=2mm,bottom=2mm,
+  before skip=0mm,after skip=4mm,fontupper=\large]
+\textbf{Key finding:} training data built from the model's \emph{own} mistakes helps on the benchmark
+(\textbf{+6.3 points}), but the gain does not transfer to new kinds of tasks.
+\end{tcolorbox}
 \newsavebox{\colA}\newsavebox{\colB}\newsavebox{\colC}
+% ================= LEFT: introduction + prior work =================
 \begin{lrbox}{\colA}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
-
 \begin{panel}{Introduction}
-Small models like \textbf{Gemma 4 E2B} run on a phone, so data stays local, but they are weak at \emph{calling
-tools}. BFCL V4 tests four skills; the base model's accuracy $p$:
-
-{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l r@{}}
-\toprule
-skill & what it tests & base $p$ \\
-\midrule
-single-turn & pick a function, fill its arguments & 78.5\% \\
-relevance & make no call when no tool fits & 84.6\% \\
-multi-turn & several steps on stateful apps & 31.0\% \\
-memory & recall facts from earlier chats & \dn{9.7\%} \\
-\bottomrule
-\end{tabular*}}
-
-\hd{Research questions}
-\begin{enumerate}[leftmargin=2.2em,label={\bfseries\color{acc}RQ\arabic*},itemsep=0.35em]
-\item Can a 2B model learn from a teacher's \emph{verified} tool calls: fix its failures \emph{without}
-  breaking what it already does right?
-\item What makes the training data teach: \emph{which teacher}, how much data, and do \emph{anchors} prevent breaks?
-\item Which skills \emph{transfer} to unseen tests: general habits, or app-specific procedures?
+{\raggedright \textbf{Gemma 4 E2B} (2B) runs on a phone, but on \textbf{BFCL V4} it is weak at
+\textbf{multi-step app tasks (31\%)} and \textbf{recalling earlier chats (10\%)}. We fine-tune it on a stronger
+model's tool calls.\par}
+\vspace{2mm}
+\textbf{Goal:} learn how to build fine-tuning data that teaches a 2B model tool-calling \emph{skills}.
+\begin{enumerate}[leftmargin=2.3em,label={\bfseries\color{acc}RQ\arabic*},itemsep=0.3em]
+\item \textbf{How should the training data be built?} Which failures, which teacher, how much data, how verified,
+  and whether to mix in the model's own correct answers.
+\item \textbf{Does it transfer?} Do the gains hold on tasks unlike the training data?
 \end{enumerate}
 \end{panel}
 \vfill
-\begin{panel}{Framework}
-\begin{center}
-\begin{tikzpicture}[font=\small,node distance=6mm and 4mm,
-  box/.style={draw=#1,line width=1.4pt,rounded corners=2mm,fill=white,align=center,inner sep=2mm},
-  box/.default=band, arr/.style={-{Stealth[length=3.5mm]},line width=1.5pt,color=mute},
-  lab/.style={font=\footnotesize,color=mute,fill=white,inner sep=0.8mm}]
-  % split
-  \node[box,fill=band!6,text width=162mm] (pool) {\textbf{BFCL V4}, split \emph{before} any training};
-  \node[box=acc,below=5mm of pool.south west,anchor=north west,text width=46mm] (tr) {\textbf{train\_source}\\{\footnotesize parents for training data}};
-  \node[box=base,right=4mm of tr,text width=44mm] (dev) {\textbf{dev}, 181\\{\footnotesize guides choices}};
-  \node[box=gem,right=4mm of dev,text width=52mm] (ev) {\textbf{eval}, 613\\{\footnotesize frozen, final claim}};
-  % twins
-  \node[box,below=7mm of tr.south west,anchor=north west,text width=74mm] (fail) {base \textbf{fails} an item\\{\footnotesize one greedy run per item}};
-  \node[box,right=6mm of fail,text width=74mm] (tw) {write a \textbf{twin}: same trap, new names\\{\footnotesize leak check vs.\ all of BFCL}};
-  \node[box=acc,below=7mm of $(fail.south)!0.5!(tw.south)$,text width=100mm] (try) {the base tries the twin \textbf{twice}};
-  \node[box=teach,anchor=north,text width=74mm] (tg) at ($(try.south)+(-41mm,-7mm)$)
-    {fails $\rightarrow$ \textbf{targeted}\\{\footnotesize teacher solves it; a checker verifies}};
-  \node[box=base,anchor=north,text width=74mm] (an) at ($(try.south)+(41mm,-7mm)$) {passes $\rightarrow$ \textbf{anchor}\\{\footnotesize the base's own answer}};
-  % training + eval
-  \node[box=band,fill=band!6,below=7mm of $(tg.south)!0.5!(an.south)$,text width=162mm] (ql)
-    {\textbf{QLoRA} on 4-bit Gemma 4 E2B: r16, lr $10^{-4}$, 2 epochs, thoughts kept unedited};
-  \node[box=plac,anchor=north,text width=74mm] (pl) at ($(ql.south)+(-41mm,-6mm)$) {\textbf{placebo}: same recipe,\\200 chat rows, no tools};
-  \node[box=gem,anchor=north,text width=74mm] (sc) at ($(ql.south)+(41mm,-6mm)$) {score \textbf{f}, \textbf{b}, \textbf{d}\\as gaps to the placebo};
-  \draw[arr] (pool.south -| tr) -- (tr); \draw[arr] (pool.south -| dev) -- (dev); \draw[arr] (pool.south -| ev) -- (ev);
-  \draw[arr] (tr) -- (tr.south |- fail.north); \draw[arr] (fail) -- (tw);
-  \draw[arr] (tw.south) -- (tw.south |- try.north);
-  \draw[arr] (try.south -| tg) -- (tg); \draw[arr] (try.south -| an) -- (an);
-  \draw[arr] (tg.south) -- (tg.south |- ql.north); \draw[arr] (an.south) -- (an.south |- ql.north);
-  \draw[arr] (ql.south -| sc) -- (sc);
-  \draw[arr,dashed] (pl) -- (sc);
-\end{tikzpicture}
-\end{center}
+\begin{panel}{Compared with prior work}
 \begin{itemize}
-\item \hd{Twins} copy the \emph{trap and difficulty} of a failed item. Copying only the topic made 36 of our first 43
-  twins too easy.
-\item \hd{Anchors} rehearse what the base already does right, in its own words.
+\item \hd{Prior pipelines} (ToolBench, APIGen, ToolACE, Hammer) generate 60k--126k rows over many APIs for
+  1.5B--8B models, and report accuracy against the base model.
+\item \hd{We} use only 280--512 rows, each written for one failure of \emph{this} 2B model, and mix in the model's
+  own correct answers.
+\item \hd{We also measure} the gain beyond a placebo, and whether it transfers.
+\item \hd{Partly matches} the ``learnability gap'': the shortest-reasoning teacher taught most, but the
+  same-family one did not.
 \end{itemize}
-{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rr rr@{}}
-\toprule
-rows: targeted / anchor & \multicolumn{2}{c}{\textbf{280-row set}} & \multicolumn{2}{c}{\textbf{512-row set}} \\
-\midrule
-single-turn \;/\; relevance & 26\,/\,38 & 18\,/\,33 & 73\,/\,95 & 41\,/\,50 \\
-multi-turn \;/\; memory    & 55\,/\,23 & 80\,/\,7 & 79\,/\,26 & 139\,/\,9 \\
-\bottomrule
-\end{tabular*}}
 \end{panel}
 \vfill
-\begin{panel}{Measuring fixes and breaks}
-Each test item is compared with the base model's own answer:
+\begin{panel}{Measuring fairly}
+Each test item, before and after fine-tuning:
 \begin{center}
 \begin{tikzpicture}[font=\small,
-  cell/.style={draw=line,line width=1pt,minimum width=54mm,minimum height=13mm,align=center}]
-  \node[cell] (a) {stays wrong};
-  \node[cell,fill=good!14,right=0mm of a] (b) {\textbf{fixed} $\rightarrow$ rate \textbf{f}};
-  \node[cell,fill=bad!12,below=0mm of a] (c) {\textbf{broken} $\rightarrow$ rate \textbf{b}};
-  \node[cell,right=0mm of c] {stays right};
-  \node[left=2mm of a,align=right] {base wrong};
-  \node[left=2mm of c,align=right] {base right};
+  cell/.style={draw=line,line width=1.2pt,text width=50mm,minimum height=21mm,inner sep=1mm,align=center},
+  head/.style={font=\small\bfseries,color=band,align=center}]
+  \node[cell] (ww) {still wrong};
+  \node[cell,fill=good!16,right=0mm of ww] (wr) {\textbf{fixed}\\{\footnotesize rate $f$, want high}};
+  \node[cell,fill=bad!13,below=0mm of ww] (rw) {\textbf{broken}\\{\footnotesize rate $b$, want low}};
+  \node[cell,right=0mm of rw] (rr) {still right};
+  \node[head,above=0.8mm of ww] {now wrong};
+  \node[head,above=0.8mm of wr] {now right};
+  \node[head,left=1.5mm of ww] {base\\wrong};
+  \node[head,left=1.5mm of rw] {base\\right};
 \end{tikzpicture}
 \end{center}
-\begin{itemize}
-\item \hd{Why a placebo:} each base label comes from \emph{one greedy run} (our GPU budget allowed one run per item).
-  Such labels are fragile: any fine-tune flips some of them.
-\item \hd{Placebo:} same recipe on 200 chat rows. With no tool data it still fixes 16.5\% of base failures and
-  breaks 10.4\% of successes, so we credit only the \textbf{gap} to it.
-\item \hd{One score:} $d=(1-p)\,f-p\,b$, the accuracy change on BFCL's natural mix.
-\end{itemize}
-\begin{notebox}
-\textbf{Why:} our first adapter looked $-$1.1 on raw accuracy but was really \textbf{$-$6.3}: 85 fixes, 96 breaks.
-\end{notebox}
+\hd{Placebo baseline:} the same fine-tuning on 200 ordinary chat rows with \emph{no} tool calls. It still fixes
+\textbf{16.5\%} of failures by chance, so we credit a model only with what it does \emph{beyond} the placebo.
 \end{panel}
-
 \end{minipage}\end{lrbox}
-\begin{lrbox}{\colB}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
-
-\begin{panel}{Experiments}
-Every run changes \emph{one} thing; all use the same recipe and are scored against the placebo.
-
-{\small\setlength{\tabcolsep}{1.6mm}
-\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{acc}}l X c >{\raggedright\arraybackslash}p{58mm}@{}}
-\toprule
- & what changes & RQ & result (fix gap) \\
-\midrule
-E1 & pilot: 200 generic rows & 1 & raw $-$1.1; $d$ \dn{$-$6.3} \\
-E2 & placebo: 200 chat rows & -- & the control \\
-E3 & DeepSeek vs.\ Gemma 31B & 2 & dev \up{+13.3} vs.\ +3.8 \\
-E4 & 3 epochs, lr $2{\cdot}10^{-4}$ & 2 & fewer fixes; overfits \\
-E5 & \textbf{main}: DeepSeek, 280 rows & 1 & held-out \up{+6.3}; breaks +0.7 \\
-E6 & more data: 512 rows & 2 & held-out \up{+9.9} \\
-E7 & no anchors: 179 rows & 2 & dev $d$ halves \\
-E8 & renamed memory API & 3 & memory holds \\
-\bottomrule
-\end{tabularx}}
-\fcap{Dev guides choices (E3, E4, E6); the frozen 613-item eval set is used only for final claims (E5, E6).}
-
-\begin{itemize}
-\item \hd{Self-check:} twins come only from training-split items; test families are closed.
-\item \hd{Skills, not grader taste:} behaviour and argument failures are fixed at 2$\times$ the placebo's rate; BFCL's answer-string conventions are not.
-\item \hd{Transfer test fails:} on 260 BFCL items no training touched (new memory backend, Java/JS, ask-when-missing), E5/E6 fix no more than the placebo and break $\sim$2$\times$ as much. Gains are within-BFCL; most of $d$ is memory.
-\end{itemize}
+% ================= MIDDLE: method + results =================
+\begin{lrbox}{\colB}\begin{minipage}[t][\colh]{\colm}\vspace{0pt}
+\begin{panel}{Method}
+\textbf{1. Split the benchmark before training.}
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  seg/.style={draw=white,line width=1.5pt,minimum height=14mm,align=center,text=white,font=\bfseries\small}]
+  \node[seg,fill=acc,minimum width=196mm,anchor=west] (tr) at (0,0) {training pool \,(2,058 items)};
+  \node[seg,fill=base,minimum width=66mm,anchor=west] (dv) at (tr.east) {dev (181)};
+  \node[seg,fill=gem,minimum width=82mm,anchor=west] (ho) at (dv.east) {held-out (613)};
+  \node[below=0.5mm of tr,font=\footnotesize,color=mute] {the only source of training data};
+  \node[below=0.5mm of dv,font=\footnotesize,color=mute] {picks settings};
+  \node[below=0.5mm of ho,font=\footnotesize,color=mute] {frozen: final test only};
+\end{tikzpicture}
+\end{center}
+\textbf{2. Turn each failure into training rows.}
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=#1,line width=1.4pt,rounded corners=2mm,fill=white,align=center,inner sep=2mm,text width=52mm,minimum height=24mm},
+  box/.default=band, num/.style={circle,fill=acc,text=white,font=\bfseries\small,inner sep=1mm},
+  arr/.style={-{Stealth[length=3.5mm]},line width=1.5pt,color=mute}]
+  \node[box,text width=50mm] (s1) {base model\\\textbf{fails an item}};
+  \node[box,right=6mm of s1] (s2) {write a \textbf{twin}:\\same trap, new names};
+  \node[box,right=6mm of s2] (s3) {base model\\\textbf{tries the twin}};
+  \node[box=teach,right=6mm of s3,yshift=13mm,minimum height=18mm,text width=90mm] (s4a) {fails: \textbf{teacher answers}\\(checked by the grader)};
+  \node[box=base,below=4mm of s4a,minimum height=18mm,text width=90mm] (s4b) {passes: \textbf{own answer}\\(kept as an ``anchor'')};
+  \node[box,right=6mm of $(s4a.east)!0.5!(s4b.east)$,text width=38mm] (s5) {\textbf{fine-tune}\\(QLoRA)};
+  \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3.east) -- (s4a.west); \draw[arr] (s3.east) -- (s4b.west);
+  \draw[arr] (s4a.east) -- (s5.west); \draw[arr] (s4b.east) -- (s5.west);
+\end{tikzpicture}
+\end{center}
+\textbf{Example} of a twin (from a training item the base model failed):\par\vspace{1mm}
+\begin{minipage}[t]{0.485\linewidth}
+\begin{trace}[plac!12]
+\small\ttfamily{\rmfamily\bfseries parent:} Find the fastest route from San Francisco to Los Angeles with toll roads avoided.\\
+$\rightarrow$ map\_routing.fastest\_route(\ldots, avoid\_tolls=True)
+\end{trace}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{trace}
+\small\ttfamily{\rmfamily\bfseries twin:} Find the cheapest crossing from Dover to Calais with night sailings avoided.\\
+$\rightarrow$ ferry\_routing.cheapest\_crossing(\ldots, avoid\_night=True)
+\end{trace}
+\end{minipage}
+\fcap{Same trap (a true/false argument), new tool and names. Anchors keep the model from forgetting what it does right.}
 \end{panel}
 \vfill
-\begin{panel}{Result on held-out data (E5)}
-\begin{keybox}
-\textbf{Trained} Gemma 4 E2B on 280 rows (179 teacher rows + 101 anchors).
-\textbf{Tested} on 613 frozen BFCL items never used for data or choices.
-\end{keybox}
+\begin{panel}{Results RQ1: how should the data be built?}
+\begin{minipage}[t]{0.47\linewidth}\vspace{0pt}
+\textbf{Does it work?} Main run (280 rows, fixed in advance), 613 held-out items, vs.\ placebo:
 \begin{center}
-\tile{+6.3}{fix gap}{[1.3, 11.6]}{acc}\hfill\tile{+0.7}{break gap}{[$-$3.5, 5.0]}{plac}\hfill\tile{+4.5}{score $d$}{placebo $-$0.4}{good}
+\tile{+6.3}{fixes}{1.3 to 11.6}{acc}\hfill\tile{+0.7}{breaks}{$-$3.5 to 5.0}{plac}\hfill\tile{+9.9}{512 rows}{4.8 to 15.0}{good}
 \end{center}
-\fcap{Gaps = model $-$ placebo, in points, with 95\% intervals. We want a positive fix gap and a break gap near zero.}
+\fcap{95\% intervals. Most of the gain: memory (searching before answering) and not calling a tool when none fits.}
+\vspace{2mm}
+\textbf{Which choices matter?} (variants, right)
+\begin{itemize}
+\item \hd{Data source matters most:} rows from \emph{this} model's own failures help; unchecked rows (E1)
+  do not.
+\item \hd{Teacher:} tie at 103 rows; at 280, DeepSeek with short reasoning \up{+17.6} vs.\ Gemma 31B +4.1.
+\item \hd{Amount:} 103 rows too few; 512 beat 280 on held-out. \hd{Anchors} help (E7).
+\item \hd{Tool names don't matter:} with renamed memory tools (E8), memory fixes stay 12 vs.\ 13 of 24. Its lower
+  dot is \emph{run-to-run noise}: two runs on identical rows disagree on $\sim$10\% of dev items.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[width=143mm,height=150mm,
-  y dir=reverse,ytick=data,symbolic y coords={all,memory,relevance,multi-turn,single-turn},
-  yticklabel style={font=\small},xticklabel style={font=\footnotesize},
-  xmin=-10,xmax=42,xlabel={\small fix gap to placebo by skill (points)},
-  axis lines*=left,xmajorgrids,grid style={line,dashed},enlarge y limits=0.14,
-  extra x ticks={0},extra x tick labels={},extra x tick style={grid style={black,solid,line width=1.2pt}}]
-\addplot[only marks,mark=*,mark size=6.5pt,color=acc,
-  error bars/.cd,x dir=both,x explicit,error bar style={line width=2.4pt,color=acc}]
+\begin{axis}[width=118mm,height=205mm,
+  y dir=reverse,ytick={1,...,9},ymin=0.4,ymax=9.6,
+  yticklabels={{E1 pilot 200, unfiltered},{E3a Gemma 31B, 103},{E3a DeepSeek, 103},{E3b Gemma 31B, 280},
+    {\bfseries E5 DeepSeek, 280},{E6 DeepSeek, 512},{E4 280, 3 epochs},{E7 280, no anchors},{E8 280, renamed mem.}},
+  yticklabel style={font=\small,align=right},xticklabel style={font=\footnotesize},
+  xmin=-10,xmax=27,xlabel={\small $d$ gap to placebo (points)},
+  axis lines*=left,xmajorgrids,grid style={line,dashed},
+  extra x ticks={0},extra x tick labels={},extra x tick style={grid style={black,solid,line width=1.2pt}},
+  extra y ticks={1.5,5.5},extra y tick labels={},extra y tick style={grid=major,major grid style={line,line width=1pt}},
+  legend style={font=\small,draw=none,fill=none,at={(0.5,1.02)},anchor=south,legend columns=-1,
+    /tikz/every even column/.append style={column sep=5mm}}]
+\addplot[only marks,mark=*,mark size=6pt,color=acc,
+  error bars/.cd,y dir=none,x dir=both,x explicit,error bar style={line width=2.2pt,color=acc}]
   coordinates {
-   (6.3,all) += (5.3,0) -= (5.0,0)
-   (21.1,memory) += (18.4,0) -= (15.8,0)
-   (11.1,relevance) += (11.0,0) -= (10.1,0)
-   (2.2,multi-turn) += (6.5,0) -= (6.5,0)
-   (0.7,single-turn) += (7.3,0) -= (7.3,0)};
+   (-0.9,1) += (5.6,0) -= (6.2,0)
+   (5.5,2) += (7.0,0) -= (6.8,0)
+   (7.2,3) += (7.7,0) -= (6.9,0)
+   (4.1,4) += (5.9,0) -= (6.2,0)
+   (17.6,5) += (8.3,0) -= (9.0,0)
+   (11.9,6) += (7.5,0) -= (7.1,0)
+   (11.5,7) += (7.6,0) -= (7.8,0)
+   (10.5,8) += (8.9,0) -= (8.9,0)
+   (8.3,9) += (7.6,0) -= (7.1,0)};
+\addplot[only marks,mark=diamond*,mark size=8pt,color=teach,
+  error bars/.cd,y dir=none,x dir=both,x explicit,error bar style={line width=2.2pt,color=teach}]
+  coordinates {
+   (4.9,5.3) += (5.1,0) -= (5.1,0)
+   (8.9,6.3) += (5.1,0) -= (5.2,0)};
+\legend{dev,held-out}
 \end{axis}
 \end{tikzpicture}
 \end{center}
-\begin{itemize}
-\item \hd{Memory:} learned to \emph{search before saying ``I don't know''} (11 of 22 fixed; placebo 5).
-\item \hd{Relevance:} learned not to force a call (24 fixed; placebo 13).
-\item \hd{Single- and multi-turn:} no gain beyond the placebo.
-\item \hd{Why $d$ is only +4.5:} it averages the skills: memory \up{+30.4}, single $-$1.8, relevance $-$1.3,
-  multi-turn \dn{$-$9.4}.
-\end{itemize}
-\fcap{Dev showed +13.3; dev guided our choices, so we claim the held-out +6.3.}
-
-\hd{Where the 288 wrong held-out answers are}\par
-{\small\setlength{\tabcolsep}{1.2mm}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rrrr r@{}}
+\fcap{Accuracy change above the placebo, 95\% intervals. Dev (181 items) guides choices; held-out (613) only for
+final claims. Dev noise $\approx$ 9 points.}
+\end{minipage}
+\end{panel}
+\end{minipage}\end{lrbox}
+% ================= RIGHT: RQ3 + conclusions =================
+\begin{lrbox}{\colC}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
+\begin{panel}{Results RQ2: does it transfer?}
+{\raggedright 260 benchmark items unlike the training data. 512-row model, points vs.\ the placebo:\par}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rr@{}}
 \toprule
-wrong answers & single & relev. & multi & mem. & all \\
+new kind of task & fixes & breaks \\
 \midrule
-no teacher solves & 70 & 53 & 6 & 9 & 138 \\
-a teacher solves & 45 & 22 & \textbf{37} & 15 & 119 \\
-newly broken & 13 & 6 & 9 & 3 & 31 \\
+memory, other storage & \dn{$-$40.9} & +14.3 \\
+Java \;/\; JavaScript & 0.0 \;/\; 0.0 & +1.6 \;/\; +12.1 \\
+ask when info is missing & +2.2 & \dn{+46.7} \\
+\textbf{all} & \dn{$-$9.7} & \dn{+18.7} \\
 \bottomrule
 \end{tabular*}}
-\fcap{The set is half base failures by design (base 45.7\%, model 53.0\%). Nearly half the misses no teacher
-solves; the placebo also breaks 29.}
-\end{panel}
-
-
-\end{minipage}\end{lrbox}
-\begin{lrbox}{\colC}\begin{minipage}[t][\colh]{\colw}\vspace{0pt}
-
-\begin{panel}{What transfers, what does not}
-\begin{subbox}[acc]{Memory: the read habit \textendash{} transfers within BFCL}
-One habit works for any person and any fact: \emph{search memory before answering}.
-\begin{trace}
-user: What is my first name?\\
-$\rightarrow$ archival\_memory\_key\_search("first name")\\
-$\rightarrow$ archival\_memory\_retrieve("user\_first\_name")\\
-$\rightarrow$ "Teodora"
-\end{trace}
-{\small Twins reuse BFCL's 15 memory tools: they are the agent's own memory system, shared by every memory item,
-while the people and facts are new.}
-\end{subbox}
-
-\begin{subbox}[gem]{Multi-turn: app procedures \textendash{} do not}
-Each task is an app with its own rules (sign in first, look up an id). Those rules \emph{are} the test, so twins
-must use 4 new apps of ours, never BFCL's:
-\begin{trace}[gem!8]
-{\rmfamily\bfseries test:} authenticate\_travel $\rightarrow$ book\_flight\\
-{\rmfamily\bfseries ours:} find\_groceries("barista")\\ \hspace*{3.2em}$\rightarrow$ basket\_add(sku='d214')
-\end{trace}
-\end{subbox}
-
+\begin{itemize}
+\item \hd{It learns the action, not when to use it.} Where the facts are already on screen, it still searches memory
+  on 30--40 of 50 questions (base: 1), re-saves notes and loses facts.
+\item \hd{More of the same data does not help here:} the 280- and 512-row models fail this test equally.
+\item \hd{Multi-turn apps are not learned:} the teacher solves 87\% of these failures; the student fixes 3--7 of 46.
+\end{itemize}
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[barchart,height=50mm,symbolic x coords={single-turn,relevance,multi-turn,memory},
+\begin{axis}[barchart,width=180mm,height=108mm,symbolic x coords={single-turn,relevance,multi-turn,memory},
   ymax=105,ytick={0,25,50,75,100},ylabel={\small \%},
   nodes near coords,every node near coord/.append style={font=\footnotesize,color=ink}]
 \addplot[fill=teach,draw=none] coordinates {(single-turn,50) (relevance,33) (multi-turn,87) (memory,74)};
@@ -314,60 +288,19 @@ must use 4 new apps of ours, never BFCL's:
 \end{axis}
 \end{tikzpicture}
 \end{center}
-\fcap{Of the base's failures: share the teacher solves; of those, share the model / placebo fixes.}
-\begin{itemize}
-\item \hd{Multi-turn:} the teacher solves 87\%, yet the student fixes 3 of 46 failures (7 with 512 rows, E6).
-\item \hd{Not the tool names:} with memory twins on a renamed API (E8), the dev memory fix gap holds
-  (+41.7 vs +45.8), so memory transfers as a habit, and tool names alone do not explain multi-turn's gap.
-\end{itemize}
+\fcap{Of the base's failures: share the teacher solves, and the share the trained model / placebo fixes.}
 \end{panel}
 \vfill
-\begin{panel}{Which teacher? (E3)}
-Same twins and recipe; only the teacher changes: \textbf{DeepSeek V4.1 Flash} (other family) vs.\ \textbf{Gemma 4 31B}
-(the student's own family).
-\begin{center}
-\begin{tikzpicture}
-\begin{axis}[barchart,height=50mm,symbolic x coords={single-turn,relevance,multi-turn,memory},
-  ymax=1750,ytick={0,500,1000,1500},ylabel={\small chars / turn}]
-\addplot[fill=base,draw=none] coordinates {(single-turn,1184) (relevance,1613) (multi-turn,963) (memory,1252)};
-\addplot[fill=gem,draw=none] coordinates {(single-turn,608) (relevance,976) (multi-turn,448) (memory,418)};
-\addplot[fill=teach,draw=none] coordinates {(single-turn,234) (relevance,676) (multi-turn,121) (memory,110)};
-\legend{student,Gemma 4 31B,DeepSeek}
-\end{axis}
-\end{tikzpicture}
-\end{center}
-\fcap{Median thought length per turn in the training rows.}
-{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rr@{}}
-\toprule
-dev set, 280 rows & DeepSeek & Gemma 31B \\
-\midrule
-thought / turn \;\textbullet\; training loss & 139 \;\textbullet\; 0.8 & 467 \;\textbullet\; 0.43 \\
-fix gap & \up{+13.3} & +3.8 \\
-single-turn break gap & +7.5 & \dn{+15.0} \\
-\bottomrule
-\end{tabular*}}
+\begin{panel}{Conclusions}
 \begin{itemize}
-\item \hd{Longer, same-family thinking did not teach more.} Gemma's rows are easier to fit but transfer less.
+\item \hd{RQ1, how to build the data:} from the model's \textbf{own failures}, answered by a short-reasoning
+  teacher, checked, with anchors and $\geq$280 rows: \up{+6.3} points beyond the placebo, no extra breaks.
+\item \hd{RQ2, does it transfer:} \textbf{no}. On new kinds of tasks it fixes no more than the placebo and
+  breaks about twice as often.
+\item \hd{Next (running):} does multi-turn skill transfer to apps the model never trained on? We train on 4 of
+  BFCL's 8 apps and test on the other 4.
 \end{itemize}
 \end{panel}
-\vfill
-\begin{tcolorbox}[enhanced,colback=band,colframe=band,arc=3mm,left=4.5mm,right=4.5mm,top=2.5mm,bottom=2.5mm,
-  coltext=white,before skip=0mm,after skip=0mm,fontupper=\small]
-{\bfseries\Large Conclusions}\par\vspace{0.5mm}
-\begin{enumerate}[leftmargin=1.5em,label={\bfseries\arabic*.},itemsep=0.35em]
-\item \textbf{RQ1:} training on verified teacher answers improves the 2B model on held-out tests (\textbf{+6.3}
-  points over the placebo) without breaking more of what it already did right.
-\item \textbf{RQ2:} a short-thinking teacher from another family taught more than the student's own family;
-  512 rows beat 280 on held-out (+9.9 vs +6.3), though dev could not tell them apart.
-\item \textbf{RQ3:} habits transfer to unseen BFCL items and new tool names, but not off-distribution: on untouched
-  BFCL sets they break more than they fix (the search-memory reflex carries over without its condition).
-\item With fragile single-run labels, a placebo is needed: fine-tuning alone fixes \textbf{16.5\%} of failures.
-\end{enumerate}
-{\bfseries Next (running):} multi-turn \emph{unlearnable} at 2B, or learned only \emph{per app}? Train on 4 renamed BFCL apps, test on~all~8.
-\end{tcolorbox}
-
 \end{minipage}\end{lrbox}
 \usebox{\colA}\hfill\usebox{\colB}\hfill\usebox{\colC}
-\message{COLHEIGHTS A=\the\dimexpr\ht\colA+\dp\colA\relax\space B=\the\dimexpr\ht\colB+\dp\colB\relax\space C=\the\dimexpr\ht\colC+\dp\colC\relax}
-
 \end{document}
