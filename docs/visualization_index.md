@@ -1,7 +1,48 @@
 # Visualization index
 
 Published artifacts for the CS682 Gemma 4 E2B / BFCL V4 project, newest first. All are private claude.ai pages; share one from its Share menu.
-Each has a local HTML copy in `docs/` and a command that rebuilds it from the repo.
+Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11-30 and later pages are hand-built; their source is listed with each entry.
+
+| date | artifact | what it is about |
+|---|---|---|
+| 2026-12-01 | [Skills or the Test?](https://claude.ai/artifact/GkP4MNk2xQgzZ3uP7fHLhe) | self-check of the design: no test items in training, what a twin is (parent vs twin), skills vs BFCL conventions, the transfer ladder, eval weak spots, and the rethink (transfer suite, skill-first data). 2026-12-02: T0 result added (transfer test fails: fixes at the placebo level, breaks about double) |
+| 2026-12-01 | [E5 vs E8 Training Data](https://claude.ai/artifact/4xz64nj5a4zBT6KotGHZod) | the main run's 280 rows vs the renamed-memory-API set (E8): which rows differ, the two memory APIs, and every memory twin side by side |
+| 2026-12-01 | [Where the Twins Transfer](https://claude.ai/artifact/WoYsYYNiEtGm2RksRmvo5D) | all four skills after E5, plus E6 (512 rows, held-out) and E7 (no anchors, dev) results: which transfer, failure types per skill with twins and examples, why d is only +4.5, what a fix is worth, and the next-step plan (P1–P5) |
+| 2026-11-30 | [CS682 Poster Plan](https://claude.ai/artifact/KimgGpq2j9rx1NiYSef76Y) | poster layout and content plan |
+| 2026-11-28 | [BFCL Error Types](https://claude.ai/artifact/WGywSzB4QJDX5AEdU9D9F2) | the base model's 26 error types, with examples and the twins written for them |
+| 2026-11-28 | [Pilot-200 v2 Regression](https://claude.ai/artifact/AbMGFvxZdUw8vEAKbWGNio) | why the first pilot adapter broke as much as it fixed (motivated f/b/d and the placebo) |
+| 2026-11-23 | [CS682 training brief](https://claude.ai/artifact/P4FdhiU4bJE6Tj4KFvm7T1) | editable doc: the training plan for distilling tool use into Gemma 4 E2B |
+| 2026-11-22 | [Pilot-200 v2 Training Set](https://claude.ai/artifact/9scDa3zN3qSev3XF8rR25q) | the 200 hand-written pilot tasks and their teacher trajectories |
+| 2026-11-22 | [Pilot-200 Training Set](https://claude.ai/artifact/R7isQkez3gcN55hE8KZCw1) | superseded: the first pilot set, with teacher-written tasks |
+| 2026-11-18 | [BFCL Case Atlas](https://claude.ai/artifact/HdLAySq1CGgCo5XHEEtvcr) | one right and one wrong base case per BFCL category, and how each checker grades |
+| 2026-11-16 | [Test Set Walkthrough](https://claude.ai/artifact/GCJNmhPZXzXhxbvRmHrDJd) | how the test set was labelled with the 4-bit base model |
+
+## 2026-12-01 · E5 vs E8 Training Data
+**Link:** https://claude.ai/artifact/4xz64nj5a4zBT6KotGHZod
+**Source:** hand-built page plus `data.json` from `sft_twins280_deepseek_med` and `sft_twins277_deepseek_med_memrenamed` (`sft_think.jsonl`). Experiments: E5 and E8 in `experiments.md`.
+
+- **Difference.** All 193 non-memory rows are byte-identical. All 84 memory rows in E8 were solved again on the renamed API (`src/traingen/memory_renamed.py`); 3 twins have no checked trajectory there and are left out (280 → 277).
+- **Interface.** BFCL's 15 memory tools next to the renamed ones, the prompt wording ("Core/Archival Memory" vs "Pinned Notes/Notebook") and the result fields (`ranked_results`/`value` vs `matches`/`text`).
+- **Behaviour.** Same median calls and steps per row, and the same first action (search 64/62, write 23/22).
+- **Browser.** Any of the 87 memory twins as E5 | E8 lanes (thoughts, calls, tool results, answer), plus every non-memory row shown once.
+
+## 2026-12-01 · Where the Twins Transfer (was "Memory Twins and Fixes")
+**Link:** https://claude.ai/artifact/WoYsYYNiEtGm2RksRmvo5D
+**Source:** hand-built page. E5 and placebo eval_set_v1 runs (per-type aggregates only), `data/train/sft_twins280_deepseek_med`, `data/train/twins.json`, `data/eval/pool_v0.json` + `assignment_v1.json`.
+
+- **Latest results (v7).** E6 vs E5 vs placebo on eval_set_v1 per skill (E6: single-turn f gap +9.3, multi-turn d −0.4 vs −9.4, all d +8.5 vs +4.5) and E7 vs E5 on dev (anchors removed: relevance fixes 7 → 1, d +7.6 vs +14.7).
+- **Outcomes.** f gap to placebo: memory +21.1, relevance +11.1 (invented tools only), single-turn +0.7, multi-turn +2.2 with breaks 9/20 vs 6/20.
+- **Same-API question.** Relevance transfers with no BFCL tool names, so habit transfer does not need the same API. Multi-turn (our own apps) does not transfer. E8 (dev): renamed memory API keeps the memory f gap (+41.7 vs +45.8).
+- **Per skill.** Failure types with wrong / teacher-solves / model vs placebo fixed / training rows / train_source parents, plus one twin example per skill (base failure → teacher row). Memory keeps its three failure → twin → row chains.
+- **What a fix is worth.** One multi-turn fix = +0.38 d points, memory +0.59, single-turn and relevance +0.04. Reachable: multi-turn +13.9, memory +8.9.
+- **Case studies (dev_v1).** Every dev item (181) in full: system prompt, hidden app state and gold, then base / E5 / placebo side by side (calls, tool results, app state after each turn, checker diff). Five annotated multi-turn walkthroughs (131, 197 fixed; 195, 8, 104 still wrong), and all 78 multi-turn training twins with teacher thoughts. Data: `cases.json`, built by `uv run python src/report/where_twins_transfer_cases.py <outdir>` from `results/kaggle/cs682-eval-{base-think,twins280-deepseek-med-dev-v1,placebo200-dev-v1}/bfcl/*/{result,score}`.
+- **Plan.** P1 multi-turn twins on BFCL's own apps (needs a leak-check exemption), P2 habit twins on our apps (control), P3 memory tie-breaking twins, P4 fewer breaks (anchors, on-policy anchors, contrastive relevance pairs), P5 DPO on the stored base failures. Guardrails against test leakage. Full text: `docs/plan/2026-12-01_next_plan.md`.
+
+## 2026-11-30 · CS682 Poster Plan
+**Link:** https://claude.ai/artifact/KimgGpq2j9rx1NiYSef76Y
+**Local:** `docs/2026-11-30_poster_plan.html`
+
+- Layout and content plan for the A1 poster (`poster/poster_a1.tex`).
 
 ## 2026-11-28 · BFCL Error Types
 **Link:** https://claude.ai/artifact/WGywSzB4QJDX5AEdU9D9F2

@@ -1,5 +1,15 @@
 # 01. Evaluation data: the final eval set and the quick dev set
 
+> **Status 2026-12-02.**
+> - **The sets and scoring below are current.**
+> - **eval_set_v1 looks:** placebo, E5 (declared main) and E6; E9 adds a fourth, multi-turn only, on `data/eval/mt_apps_v1.json`.
+> - **Transfer tier added:** `data/eval/transfer_v1.json` (T0), for BFCL sets no training or choice used ([07 §4](07_experiments_and_transfer.md)).
+> - **Reporting rules added after the self-check:**
+>   - report memory per scenario;
+>   - its interval is too narrow when clustered per item;
+>   - report d with and without memory;
+>   - do not rank variants on dev below its noise (about 9 d points).
+
 **Goal.** Measure what the base model is bad at, then check two things after fine-tuning:
 - did it get better at those things?
 - did it regress on what it was already good at?

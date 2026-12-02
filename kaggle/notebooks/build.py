@@ -159,7 +159,7 @@ writefile("/kaggle/working/bfcl_run.py", read("kaggle/src/bfcl_run.py")),
 code("""
 import threading
 PY = "/kaggle/tmp/bfcl/bin/python"; deadline = time.time() + TIME_BUDGET_H * 3600
-SEC = {"multi_turn_base": 45, "memory_kv": 55}            # rough seconds per item on a T4 (memory includes its replay sessions)
+SEC = {"multi_turn_base": 45, "memory_kv": 55, "memory_vector": 55, "memory_rec_sum": 55, "multi_turn_miss_param": 45, "multi_turn_miss_func": 45}            # rough seconds per item on a T4 (memory includes its replay sessions)
 cost = {c: SEC.get(c, 4) * len(v) for c, v in PLAN.items() if v}
 todo, lock = sorted(cost, key=cost.get, reverse=True), threading.Lock()   # one shared queue, longest first: each GPU takes
 print("queue:", todo, "| estimated hours if split evenly:", round(sum(cost.values()) / 3600 / N_GPU, 1))  # the next category when free
@@ -532,7 +532,7 @@ print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdou
 def eval_split(split):
     S = json.loads((ROOT / f"data/eval/{split}.json").read_text())
     ids = json.dumps({"name": S["name"], "frozen": S["frozen"], "ids": S["ids"]})
-    hours = {"eval_set_v1": "3-4 h", "dev_v1": "about 1 h"}[split]
+    hours = {"eval_set_v1": "3-4 h", "dev_v1": "about 1 h", "transfer_v1": "about 2 h"}[split]
     cells = [dict(c) for c in EVAL]
     cells[0] = md(f"""
 # CS682 eval on `{split}` ({S["n"]} BFCL V4 items, {S["frozen"]}): Gemma 4 E2B bnb-4bit + optional LoRA, thinking **ON**
@@ -547,6 +547,9 @@ Inputs: `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`.
     assert 'THINKING = False' in src and 'TEST_FILE = "eval_ids_v4_1003_w70.json"' in src
     cells[1] = code(src.replace('THINKING = False', 'THINKING = True').replace(
         'TEST_FILE = "eval_ids_v4_1003_w70.json"', 'TEST_FILE = "/kaggle/working/test_ids.json"'))
+    if split == "transfer_v1":   # T0: cap GPU time; the suite needs about 2 h on 2x T4
+        assert 'TIME_BUDGET_H = 10.5' in cells[1]["source"]
+        cells[1] = code(cells[1]["source"].replace('TIME_BUDGET_H = 10.5', 'TIME_BUDGET_H = 3.0'))
     return cells[:2] + [writefile("/kaggle/working/test_ids.json", ids)] + cells[2:]
 
 
@@ -560,7 +563,15 @@ if __name__ == "__main__":
     if (ROOT / "data/train/sft_twins512_deepseek_med_manifest.json").exists():   # final set (2026-12-01): all 558 twins, DeepSeek only
         save("cs682_train_twins512_deepseek_med_think.ipynb",
              twin_train("deepseek_med", manifest="sft_twins512_deepseek_med_manifest.json", owner="shashankbhatt"))
-    for split in ("eval_set_v1", "dev_v1"):
+    # renamed-memory-API ablation (2026-12-01): the 280 set with memory rows re-solved on src/traingen/memory_renamed.py
+    if (ROOT / "data/train/sft_twins277_deepseek_med_memrenamed_manifest.json").exists():
+        save("cs682_train_twins277_memrenamed_think.ipynb",
+             twin_train("deepseek_med", manifest="sft_twins277_deepseek_med_memrenamed_manifest.json", owner="shashankbhatt"))
+    # anchor ablation (2026-12-01): the 280-row DeepSeek set without its 101 anchors (src/traingen/subset_twins.py)
+    if (ROOT / "data/train/sft_twins179_deepseek_med_noanchor_manifest.json").exists():
+        save("cs682_train_twins179_deepseek_med_noanchor_think.ipynb",
+             twin_train("deepseek_med", manifest="sft_twins179_deepseek_med_noanchor_manifest.json", owner="shashankbhatt"))
+    for split in ("eval_set_v1", "dev_v1", "transfer_v1"):   # transfer_v1: T0 suite (src/scripts/make_transfer_suite.py)
         if (ROOT / f"data/eval/{split}.json").exists(): save(f"cs682_eval_{split}_think.ipynb", eval_split(split))
     for pool in ("candidates", "seeds"):
         if (ROOT / f"data/eval_sets/label_think_{pool}.json").exists(): save(f"cs682_label_think_{pool}.ipynb", label_think(pool))

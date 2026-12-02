@@ -24,7 +24,7 @@ almost nothing on single-turn or multi-turn. Why, and should the training twins 
 - **Multi-turn** twins should be improved: it is the capability with the most room left.
 - **Single-turn and relevance** twins should not get more effort.
 - **Memory** works; only trim its mix.
-- Wait for the 512-row dev result first (running now), because it already changes the mix.
+- The 512-row dev result (§8) suggested more rows of the same kind do not help multi-turn. On held-out (`teacher_search.md` §6g), 512 rows fix 7 of 46 multi-turn failures vs 3, and add single-turn fixes; dev was too small to show it.
 
 ## 1. The metric explains part of it
 
@@ -143,8 +143,12 @@ The eval_set_v1 run took 10.2 h. This was **not** mainly the adapter.
 
 ## 8. Recommendations
 
-**First:** read the 512-row dev result, which is running now. It has 24 more targeted multi-turn rows, 73 single-turn
-and 41 relevance.
+**512-row dev result (2026-12-01, `teacher_search.md` §6e):** no better than 280. The fix gap is +10.5 vs. +13.3, and d is
++9.0 vs. +14.7; the difference is 3 fixes and 3 breaks. The 24 extra multi-turn rows did not move multi-turn (1 of 11 fixed).
+More rows of the same kind do not help, which supports changing *what* the multi-turn twins teach (priorities 1–3) rather than
+adding more of them.
+
+**512-row held-out result (2026-12-01, `teacher_search.md` §6g):** better than 280: f gap +9.9 vs +6.3, d +8.5 vs +4.5. Single-turn gains significantly (paired f +8.7, b −4.7 vs 280); multi-turn fixes 7 of 46 vs 3. More rows do help, but slowly: the multi-turn fix rate is still 15%, against 87% the teacher solves.
 
 | priority | change | why |
 |---|---|---|

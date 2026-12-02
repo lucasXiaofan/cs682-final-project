@@ -263,6 +263,86 @@ Fix rate on base-wrong items the teachers solved: model 32.4%, placebo 22.2%.
   - Details: [twin_analysis.md](twin_analysis.md) §7.
 - This is the second look at eval_set_v1, after the placebo. The final 512-row adapter is the third. No choice is tuned on these numbers.
 
+### 6e. DeepSeek-512 on dev_v1 (2026-12-01)
+
+**Run.** 512 rows: 332 DeepSeek targeted rows and 180 anchors, same default recipe (r16, lr 1e-4, 2 epochs). It was trained and
+evaluated on the teammate's Kaggle account. Output: `results/kaggle/cs682-eval-twins512-deepseek-med-dev-v1/`.
+
+| capability | 512: f / b / d | 280: f / b / d | placebo: f / b / d | 512 f gap to placebo |
+|---|---|---|---|---|
+| single-turn | 25.0 / 12.5 / −4.4 | 30.0 / 12.5 / −3.4 | 25.0 / 5.0 / +1.5 | 0.0 [−12.8, 11.9] |
+| relevance | 20.0 / 6.7 / −2.5 | 23.3 / 3.3 / +0.8 | 23.3 / 10.0 / −4.9 | −3.3 [−23.3, 16.7] |
+| multi-turn | 9.1 / 20.0 / +0.1 | 18.2 / 0.0 / +12.5 | 9.1 / 40.0 / −6.1 | 0.0 [−27.3, 27.3] |
+| memory | 58.3 / 100 / +43.0 | 54.2 / 0.0 / +48.9 | 8.3 / 100 / −2.2 | **+50.0 [29.2, 70.8]** |
+| all | 29.5 / 11.8 / **+9.0** | 32.4 / 7.9 / **+14.7** | 19.0 / 10.5 / −2.9 | **+10.5 [1.8, 18.9]** |
+
+512 vs. 280 directly (paired): fix −2.9 [−11.5, 5.7], break +3.9 [1.3, 7.9].
+
+**Reading.**
+- **512 rows are not better than 280 on dev.** The fix gap is +10.5 (280: +13.3) and d is +9.0 (280: +14.7).
+- The whole difference is 3 fewer fixes and 3 more breaks out of 181 items. The fix difference is within noise.
+- The 3 extra breaks are 1 relevance, 1 multi-turn and dev's **single** base-right memory item. That one item alone costs
+  about 10 points of memory d (p = 0.097, b goes 0 → 100).
+- **Memory still carries the gain:** fix gap +50, the largest yet.
+- **The 24 extra multi-turn rows did not help multi-turn:** 1 of 11 fixed (280: 2), 1 of 5 broken (280: 0). This fits
+  [twin_analysis.md](twin_analysis.md) §4: more rows on our own apps do not teach BFCL's app procedures.
+- Single-turn breaks are unchanged (12.5% for both), above the placebo's 5%.
+- No choice should be tuned on a 3-item difference. The 280-row adapter remains the one measured on eval_set_v1.
+
+### 6f. Anchor ablation: 179 targeted rows, no anchors (E7, dev_v1, 2026-12-01)
+
+Same recipe; training data = E3b's 179 targeted rows with its 101 anchors removed (`src/traingen/subset_twins.py`). Kernels `shashankbhatt/cs682-train-twins179-noanchor-think` → `shashankbhatt/cs682-eval-twins179-noanchor-dev-v1`.
+
+| skill | fixed: no anchors / 280 / placebo | broken: no anchors / 280 / placebo |
+|---|---|---|
+| single-turn (40 / 40) | 15 / 12 / 10 | 2 / 5 / 2 |
+| relevance (30 / 30) | **1** / 7 / 7 | 3 / 1 / 3 |
+| multi-turn (11 / 5) | 2 / 2 / 1 | **2** / 0 / 2 |
+| memory (24 / 1) | 9 / 13 / 2 | 0 / 0 / 1 |
+| all (105 / 76) | 27 / 34 / 20 | 7 / 6 / 8 |
+
+- Overall: f gap +6.7 [−1.9, 15.2] (280: +13.3), d +7.6 (280: +14.7), break rate 9.2% (280: 7.9%, placebo 10.5%).
+- Without anchors, total breaks barely change (7 vs 6). Multi-turn breaks go 0 → 2 and relevance 1 → 3, but single-turn breaks go 5 → 2. On dev's small counts, anchors do not show a clear break-protecting effect.
+- Removing anchors costs fixes instead: relevance falls from 7 to 1 (f gap −20.0 [−36.7, −6.7]), memory from 13 to 9. 33 of the 51 relevance rows are anchors (the base's own correct abstentions), so they are also positive examples of the skill.
+- Caveat: 179 rows also means about 36% fewer optimizer steps, which is mixed into the comparison.
+- Reading: keep anchors. They act as part of the teaching signal more than as a guard against breaks, so P4 should not rely on more anchors alone to cut breaks.
+
+### 6g. DeepSeek-512 on eval_set_v1 (E6, 2026-12-01)
+
+Kernel `zavcodes/cs682-eval-twins512-deepseek-med-eval-set-v1`. Pushed before any of its results were seen; it is the third look at eval_set_v1.
+
+| skill | f / b (512) | f / b (280, E5) | f / b (placebo) | f gap vs placebo (512) | 512 − 280 paired f gap | 512 − 280 paired b gap |
+|---|---|---|---|---|---|---|
+| single-turn | 32.0 / 4.0 | 23.3 / 8.7 | 22.7 / 8.0 | +9.3 [1.4, 17.2] | **+8.7 [3.0, 14.5]** | **−4.7 [−9.1, −0.6]** |
+| relevance | 18.2 / 6.0 | 24.2 / 6.0 | 13.1 / 3.0 | +5.1 [−3.3, 14.3] | −6.1 [−14.9, 2.9] | 0.0 |
+| multi-turn | 15.2 / 35.0 | 6.5 / 45.0 | 4.3 / 30.0 | +10.9 [0.0, 21.7] | +8.7 [−2.2, 19.6] | −10.0 [−30, 10] |
+| memory | 39.5 / 30.0 | 36.8 / 30.0 | 15.8 / 80.0 | +23.7 [7.9, 42.1] | +2.6 | 0.0 |
+| all | 26.4 / 7.9 | 22.8 / 11.1 | 16.5 / 10.4 | **+9.9 [4.8, 15.0]** | +3.6 [−0.9, 8.2] | −3.2 [−6.6, 0.0] |
+
+- d +8.5 [4.3, 12.9] (280: +4.5, placebo −0.4). 346 of 613 right (280: 325).
+- On held-out, 512 beats 280: significantly more single-turn fixes and fewer single-turn breaks, and multi-turn fixes rise from 3 to 7 of 46 (interval touches 0). Relevance is weaker (−6.1, not significant).
+- Dev said the opposite (§6e: +10.5 vs +13.3). Dev has 40 single-turn and 11 multi-turn failures; the held-out set has 150 and 46, so dev could not resolve a gain of this size.
+- Reporting: E5 was declared the main run before either result was seen. Report both E5 and E6, and say that dev did not separate them. Switching the headline to E6 after seeing its result would be a choice made on eval_set_v1.
+
+### 6h. Renamed memory API on dev_v1 (E8, 2026-12-01)
+
+**Run.** E3b's 280-row set with every memory twin solved again by DeepSeek on a renamed memory API (`src/traingen/memory_renamed.py`: new tool names and fields, same behaviour). 84 of 87 memory twins got a checked trajectory, so the set has 277 rows; the 193 non-memory rows are byte-identical. No training row calls a BFCL tool name. Tested on BFCL's real memory tools. Kernel `shashankbhatt/cs682-eval-twins277-memrenamed-dev-v1`.
+
+| skill | E8: f / b / d | E3b: f / b / d | placebo: f / b / d | E8 f gap to placebo |
+|---|---|---|---|---|
+| memory | 50.0 / 100 / +35.5 | 54.2 / 0 / +48.9 | 8.3 / 100 / −2.2 | **+41.7 [20.8, 62.5]** (E3b +45.8 [16.7, 70.8]) |
+| single-turn | 32.5 / 10.0 / −0.9 | 30.0 / 12.5 / −3.4 | 25.0 / 5.0 / +1.5 | +7.5 [−5.3, 20.0] |
+| relevance | 10.0 / 10.0 / −6.9 | 23.3 / 3.3 / +0.8 | 23.3 / 10.0 / −4.9 | −13.3 [−30.0, 3.3] |
+| multi-turn | 9.1 / 40.0 / −6.1 | 18.2 / 0 / +12.5 | 9.1 / 40.0 / −6.1 | 0.0 |
+| all | 27.6 / 13.2 / +5.4 | 32.4 / 7.9 / +14.7 | 19.0 / 10.5 / −2.9 | +8.6 [0.0, 17.5] |
+
+Memory has 24 base-wrong items and 1 base-right item on dev.
+
+- **The memory gain holds without BFCL's tool names.** 12 of 24 fixed vs 13 (placebo 2); 8 of the fixes are shared. The student learned to search memory before answering, not BFCL's API. So memory is not good only because its twins used BFCL's own tools (the question raised after E5).
+- **The all-skill drop is noise, not the rename.** Relevance (fixes 3 vs 7) and multi-turn (breaks 2 vs 0 of 5) come from rows identical to E3b. The memory d falls because the single base-right memory item breaks (worth 9.7 memory points, 2.4 overall).
+- **Dev run-to-run spread.** E8 and E3b disagree on 15 of 156 non-memory dev items with identical non-memory data; E6 (232 more rows) disagrees with E3b on 12, and E7 (no anchors) on 24. Per-skill dev differences of a few items between runs are within this spread, which is why dev did not rank E5 and E6 correctly (§6g).
+- **Caveat.** The renamed API keeps the same structure (search by key, then read), so E8 tests names, not a different memory design.
+
 ## 7. Reproduce
 
 ```

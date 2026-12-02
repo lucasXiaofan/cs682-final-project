@@ -1,5 +1,15 @@
 # 02. Training data for distillation
 
+> **Status 2026-12-02.**
+> - **The pipeline below is current.** Roles follow `src/traingen/twins.py`: the base is sampled at most 2×, a failure on the first try or a pass then a failure → targeted, two passes → anchor.
+> - **The teacher is DeepSeek V4.1 Flash, medium effort**, chosen in E3b. Kimi was not needed.
+> - **The final sets are 558 twins** (190 A, 97 B, 120 C, 151 D):
+>   - 280 rows: 179 targeted + 101 anchors (E5, the main run);
+>   - 512 rows: every DeepSeek-solved twin (E6).
+> - **"Recipe for the first 200 rows" below is history.**
+> - **Results and transfer:** [07](07_experiments_and_transfer.md).
+> - **One exception, for E9 only:** multi-turn rows on renamed copies of 4 BFCL apps (`src/traingen/bfcl_apps_renamed.py`, `src/traingen/mtapps.py`). This is a labelled diagnostic and does not change the type C rule.
+
 **Goal.** Teach the Gemma 4 E2B student (bnb-4bit, thinking on) to fix the failure types it has on BFCL, using verified trajectories from a stronger teacher, without breaking what it already does well. Most rows are **distillation**, with targets written by the teacher. A smaller share is **self-distillation rehearsal**: the student's own correct traces, which keep its original thinking.
 
 Measured by [01](01_test_set.md): fix rate f on base-wrong items and break rate b on base-right items, both against the placebo, on `dev_v1` and then once on `eval_set_v1`.

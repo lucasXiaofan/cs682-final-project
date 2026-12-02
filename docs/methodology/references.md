@@ -63,3 +63,14 @@
 - Foster, Sims, Forkel, Foerster. *LILO: Learning to Reason at the Frontier of Learnability.* NeurIPS 2025. https://arxiv.org/abs/2502.12272
 - Agarwal et al. *On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes* (GKD). ICLR 2024. https://arxiv.org/abs/2306.13649
 - Qwen Team. *Qwen3 Technical Report* (thinking-mode fusion: thinking and non-thinking SFT data in one model). 2025. https://arxiv.org/abs/2505.09388
+
+**Found for the contrastive-skill plan (2026-12-02, quick search; see `docs/plan/2026-12-02_contrastive_skill_plan.md` §7)**
+- Qian et al. *SMART: Self-Aware Agent for Tool Overuse Mitigation.* Findings of ACL 2025. https://arxiv.org/abs/2502.11435
+- *Alignment for Efficient Tool Calling of Large Language Models.* EMNLP 2025. https://aclanthology.org/anthology-files/pdf/emnlp/2025.emnlp-main.898.pdf
+- *RADAR / SMARTER* (redundant teacher calls distilled into students). IJCAI 2026. https://www.ijcai.org/proceedings/2026/0670.pdf
+- *LoopTool: Closing the Data–Training Loop for Robust LLM Tool Calls* (error-driven data expansion). ACL 2026. https://arxiv.org/pdf/2511.09148
+- *FUSE* (failure-driven SFT data for function calling). REALM 2026. https://aclanthology.org/2026.realm-1.13/
+- *PaDA-Agent* (failure-pattern data augmentation for small models). https://ar5iv.labs.arxiv.org/html/2510.18143
+- *STAR: Similarity-guided Teacher-Assisted Refinement for Super-Tiny Function Calling Models.* ICLR 2026. https://arxiv.org/pdf/2602.03022
+- Qian et al. *ToolRL: Reward is All Tool Learning Needs.* 2025. https://arxiv.org/html/2504.13958
+- *SFT or RL for Tool-Calling Agents? A Controlled Study Across Data, Method, and Scale.* NeurIPS 2026. https://arxiv.org/pdf/2609.17848

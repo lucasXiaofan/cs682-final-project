@@ -1,0 +1,11 @@
+{
+ "title": "cs682-train-twins179-deepseek-med-noanchor",
+ "id": "shashankbhatt/cs682-train-twins179-deepseek-med-noanchor",
+ "licenses": [
+  {
+   "name": "CC-BY-SA-4.0"
+  }
+ ],
+ "subtitle": "179 BFCL-style twin rows: targeted only, cut from sft_twins280_deepseek_med",
+ "description": "CS682 ablation. The targeted rows of sft_twins280_deepseek_med, copied unchanged (179 twins). sft_think.jsonl / sft_call.jsonl, Gemma 4 chat template. Train with --types ABCD."
+}

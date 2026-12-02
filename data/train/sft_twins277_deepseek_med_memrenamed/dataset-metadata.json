@@ -1,0 +1,11 @@
+{
+ "title": "cs682-train-twins277-deepseek-med-memrenamed",
+ "id": "shashankbhatt/cs682-train-twins277-deepseek-med-memrenamed",
+ "licenses": [
+  {
+   "name": "CC-BY-SA-4.0"
+  }
+ ],
+ "subtitle": "277 twin rows; memory rows re-solved on a renamed memory API",
+ "description": "CS682 ablation. sft_twins280_deepseek_med with every memory row re-solved on a renamed memory API (same behaviour as BFCL's MemoryAPI_kv, new tool names, parameters, result fields and prompt wording). Non-memory rows unchanged. sft_think.jsonl / sft_call.jsonl, Gemma 4 chat template. Train with --types ABCD."
+}
