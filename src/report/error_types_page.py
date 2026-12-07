@@ -1,7 +1,7 @@
 """Error-type atlas: every failure type of the base model on BFCL, ranked, with real BFCL examples (base answer vs expected
 answer, teacher result) and the training twins written for that type.
 
-  uv run python -m src.report.error_types_page        # -> docs/2026-11-28_error_types.html
+  uv run python -m src.report.error_types_page        # -> docs/pages/2026-11-28_error_types.html
 
 Reads data/eval/pool_v0.{json,csv} (src/scripts/build_eval_table.py) and data/train/twins_v0/ (src/traingen/twins.py).
 Explanations of each type are written here (MEANING); the detection rules come from src/report/failure_taxonomy.py.
@@ -12,7 +12,7 @@ from src.report import failure_taxonomy_bnb  # noqa: F401  (adds the three think
 from src.report.failure_taxonomy import TYPES
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-OUT = ROOT / "docs/2026-11-28_error_types.html"
+OUT = ROOT / "docs/pages/2026-11-28_error_types.html"
 TW = ROOT / "data/train/twins_v0"
 jl = lambda p: [json.loads(l) for l in open(p) if l.strip()] if pathlib.Path(p).exists() else []
 esc = lambda s: html.escape(str(s), quote=True)

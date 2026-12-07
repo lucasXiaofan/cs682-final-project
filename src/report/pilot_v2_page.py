@@ -1,4 +1,4 @@
-"""docs/2026-11-22_pilot_v2_training_set.html from data/train/pilot_200_v2/ + data/train/tasks_v2/.
+"""docs/pages/2026-11-22_pilot_v2_training_set.html from data/train/pilot_200_v2/ + data/train/tasks_v2/.
 
   uv run python -m src.traingen.run_v2 render && uv run python -c "from src.traingen.report import report; import pathlib; report(200, pathlib.Path('data/train/pilot_200_v2'))" \
     && uv run python src/report/pilot_v2_page.py
@@ -133,7 +133,7 @@ def build():
     tpl = (ROOT / "src/report/pilot_v2_page_template.html").read_text()
     for k, v in vals.items(): tpl = tpl.replace("{{" + k + "}}", v)
     assert "{{" not in tpl, tpl[tpl.index("{{"):tpl.index("{{") + 40]
-    out = ROOT / "docs/2026-11-22_pilot_v2_training_set.html"; out.write_text(tpl); print(out, f"{len(tpl) / 1e6:.2f} MB")
+    out = ROOT / "docs/pages/2026-11-22_pilot_v2_training_set.html"; out.write_text(tpl); print(out, f"{len(tpl) / 1e6:.2f} MB")
 
 
 if __name__ == "__main__":

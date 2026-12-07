@@ -1,4 +1,4 @@
-"""Stable acceptance entry for the base-model run: docs/base_model_acceptance.html (+ .json with the same numbers).
+"""Stable acceptance entry for the base-model run: docs/pages/base_model_acceptance.html (+ .json with the same numbers).
 
     python3 -m src.report.acceptance_page            # defaults below; stdlib only, no model server needed
 
@@ -89,7 +89,7 @@ th{{font-weight:600}}td.n,th.n{{text-align:right;font-variant-numeric:tabular-nu
 <li>原始逐题输出（每类一个文件）：<a href="{raw_dir}/result/{acc.BFCL_NAME}/">{E(str((run / 'raw/result').relative_to(ROOT)))}/</a></li>
 <li>官方 checker 判分（每类错题清单 + 准确率表头）：<a href="{raw_dir}/score/{acc.BFCL_NAME}/">{E(str((run / 'raw/score').relative_to(ROOT)))}/</a></li>
 <li>逐题标签：<a href="{rel(run / 'labels.jsonl', od)}">labels.jsonl</a>，运行配置：<a href="{rel(run / 'run_config.json', od)}">run_config.json</a>，运行日志：<a href="{rel(run / 'progress.log', od)}">progress.log</a></li>
-<li>任务/验收模板（以后给 agent 派活用）：<a href="agent_task_template.md">agent_task_template.md</a></li>
+<li>任务/验收模板（以后给 agent 派活用）：<a href="../notes/agent_task_template.md">agent_task_template.md</a></li>
 <li>详细报告（耗时、每类示例、训练数据计划）：<a href="2026-11-16_test_set_walkthrough.html">2026-11-16_test_set_walkthrough.html</a>（注意：其中的 1,003 题集是旧规则，见下文）</li>
 </ul>
 <p class="muted"><code>results/</code> 在 .gitignore 里，原始输出只在这台机器上。</p>
@@ -135,6 +135,6 @@ th{{font-weight:600}}td.n,th.n{{text-align:right;font-variant-numeric:tabular-nu
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", default="results/testset_labels_e2b_q4"); ap.add_argument("--data", default="data/kaggle_test_candidates/out")
-    ap.add_argument("--ids", default="data/eval_sets/eval_ids_v4_1003_w70.json"); ap.add_argument("--out", default="docs/base_model_acceptance.html")
+    ap.add_argument("--ids", default="data/eval_sets/eval_ids_v4_1003_w70.json"); ap.add_argument("--out", default="docs/pages/base_model_acceptance.html")
     a = ap.parse_args()
     raise SystemExit(0 if build(a.run, a.data, a.ids, a.out) else 1)

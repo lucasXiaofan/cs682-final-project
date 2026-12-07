@@ -1,7 +1,7 @@
 """Build the test-set walkthrough page from a labelling run.
 
     uv run python -m src.report.testset_page --run results/testset_labels_e2b_q4 \
-        --ids data/eval_sets/eval_ids_v4_<N>.json --out docs/2026-11-16_test_set_walkthrough.html
+        --ids data/eval_sets/eval_ids_v4_<N>.json --out docs/pages/2026-11-16_test_set_walkthrough.html
 
 Reads run_config.json, labels.jsonl, labels_raw.jsonl, progress.log, examples.json (from build_test_set examples)
 and the frozen id file; writes one self-contained HTML page (no external assets).

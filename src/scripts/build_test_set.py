@@ -392,7 +392,7 @@ def project(out, data):
 
 
 def cmd_select(a):
-    """Selection rule (docs/2026-11-15_test_data.html): per single-turn category take min(round(wrong_frac*N), #wrong)
+    """Selection rule (docs/pages/2026-11-15_test_data.html): per single-turn category take min(round(wrong_frac*N), #wrong)
     base-wrong items, fill up to N with base-right, top up with wrong if right runs out. Seed 0. Fixed ids unchanged."""
     out = pathlib.Path(a.out).resolve(); data = dataset_dir(a.download)
     rows = [json.loads(l) for l in open(out / "labels.jsonl")]

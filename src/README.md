@@ -24,8 +24,8 @@ src/
   scripts/build_test_set.py    # label test candidates (+ seed pool) with the base model, ETA + memory watchdog; select/freeze; examples
   report/testset_page.py       # walkthrough HTML (labels, one example per category, next step for training data)
   bench/acceptance.py          # audit a labelling run from raw BFCL files; 70/30 selection + checks (stdlib only)
-  report/acceptance_page.py    # docs/base_model_acceptance.html|json: the one acceptance entry
-  report/failure_taxonomy.py   # 761 wrong cases -> failure types + strategy map -> failure_taxonomy.json + docs/failure_taxonomy_and_strategies.html
+  report/acceptance_page.py    # docs/pages/base_model_acceptance.html|json: the one acceptance entry
+  report/failure_taxonomy.py   # 761 wrong cases -> failure types + strategy map -> failure_taxonomy.json + docs/pages/failure_taxonomy_and_strategies.html
   traingen/                    # training-data factory: python -m src.traingen {plan,build,render,report} (v1, teacher-written tasks)
   traingen/tasks_v2/           # v2: the 200 hand-written pilot tasks (A/B schemas+gold, C env tasks, D personas)
   traingen/validate_tasks.py   # v2 offline gate: schema, gold self-check, env gold paths, memory findability, leak check
@@ -37,8 +37,8 @@ src/
     leakcheck.py report.py     #   overlap vs ALL BFCL V4 (name/params/8-gram/TF-IDF/answer) + relevance + Gemma token stats
     render.py                  #   Gemma 4 rows: call (thinking off) + think (thought per step), official template in configs/
   train/sft_qlora.py           # Unsloth QLoRA SFT, standalone (Kaggle T4 or RunPod); kaggle/notebooks/gemma4_e2b_sft_pilot.ipynb
-  report/pilot_page.py         # docs/2026-11-22_pilot_training_set.html from data/train/pilot_<n>/report.json (v1)
-  report/pilot_v2_page.py      # docs/2026-11-22_pilot_v2_training_set.html from data/train/pilot_200_v2/ + tasks_v2
+  report/pilot_page.py         # docs/pages/2026-11-22_pilot_training_set.html from data/train/pilot_<n>/report.json (v1)
+  report/pilot_v2_page.py      # docs/pages/2026-11-22_pilot_v2_training_set.html from data/train/pilot_200_v2/ + tasks_v2
 tutorial/                      # teaching notebooks (+ build_nb.py that regenerates the tutorial one)
 kaggle/                        # Kaggle GPU runs: run.sh (push/wait/download), notebooks/ (experiment notebooks), README.md
 results/                       # gitignored; ONE FOLDER PER EXPERIMENT: <timestamp>_<model>_<tag>/
@@ -67,7 +67,7 @@ uv run python -m src.scripts.build_test_set probe     # ~3 items per category ->
 uv run python -m src.scripts.build_test_set run       # all candidates + fixed ids; progress/ETA in results/testset_labels_e2b_q4/status.json
 uv run python -m src.scripts.build_test_set select    # OLD rule -> data/eval_sets/eval_ids_v4_<N>.json (refuses to overwrite)
 python3 -m src.scripts.build_test_set select-ratio    # CURRENT: 702 wrong + 301 right -> eval_ids_v4_1003_w70.json (refuses to overwrite)
-python3 -m src.report.acceptance_page                 # recompute from raw files, check the set -> docs/base_model_acceptance.html
+python3 -m src.report.acceptance_page                 # recompute from raw files, check the set -> docs/pages/base_model_acceptance.html
 
 # compare a fine-tuned model: add it to configs/models.json (e.g. lmstudio-finetuned), rerun the same commands
 ```

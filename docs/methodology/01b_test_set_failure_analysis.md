@@ -1,6 +1,6 @@
 # 01b. What the base model gets wrong, and what breaks: failure analysis for the test set
 
-**Visual version:** every error type ranked, with two BFCL examples each (base answer vs expected answer, teacher result) and its training twins: [BFCL Error Types](https://claude.ai/artifact/WGywSzB4QJDX5AEdU9D9F2) (local copy `docs/2026-11-28_error_types.html`, rebuild `uv run python -m src.report.error_types_page`).
+**Visual version:** every error type ranked, with two BFCL examples each (base answer vs expected answer, teacher result) and its training twins: [BFCL Error Types](https://claude.ai/artifact/WGywSzB4QJDX5AEdU9D9F2) (local copy `docs/pages/2026-11-28_error_types.html`, rebuild `uv run python -m src.report.error_types_page`).
 
 Data:
 - base model `unsloth/gemma-4-E2B-it-unsloth-bnb-4bit`, BFCL prompt mode, greedy, thinking on (the current label model);

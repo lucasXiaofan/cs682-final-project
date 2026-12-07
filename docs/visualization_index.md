@@ -40,13 +40,13 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-11-30 · CS682 Poster Plan
 **Link:** https://claude.ai/artifact/KimgGpq2j9rx1NiYSef76Y
-**Local:** `docs/2026-11-30_poster_plan.html`
+**Local:** `docs/pages/2026-11-30_poster_plan.html`
 
 - Layout and content plan for the A1 poster (`poster/poster_a1.tex`).
 
 ## 2026-11-28 · BFCL Error Types
 **Link:** https://claude.ai/artifact/WGywSzB4QJDX5AEdU9D9F2
-**Local:** `docs/2026-11-28_error_types.html` · **Rebuild:** `uv run python -m src.scripts.build_eval_table && uv run python -m src.traingen.twins table && uv run python -m src.report.error_types_page` (data: `data/eval/pool_v0.json`, `data/train/twins_v0/`; analysis: [01b](methodology/01b_test_set_failure_analysis.md))
+**Local:** `docs/pages/2026-11-28_error_types.html` · **Rebuild:** `uv run python -m src.scripts.build_eval_table && uv run python -m src.traingen.twins table && uv run python -m src.report.error_types_page` (data: `data/eval/pool_v0.json`, `data/train/twins_v0/`; analysis: [01b](methodology/01b_test_set_failure_analysis.md))
 
 - **Rank.** All 26 error types of the base model (bnb-4bit, thinking on, greedy) over the 530 wrong items of 2,123 labelled, most frequent first. Each bar is split by teacher outcome: DeepSeek solves, Kimi solves, both fail, pending.
 - **Per type.**
@@ -59,7 +59,7 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-11-28 · Pilot-200 v2 Regression
 **Link:** https://claude.ai/artifact/AbMGFvxZdUw8vEAKbWGNio
-**Local:** `docs/2026-11-28_pilot200v2_regression.html` · **Rebuild:** hand-written page. Numbers come from `results/kaggle/cs682-eval-{base-think,base-nothink,pilot200v2-think}/`, the raw BFCL results of `cs682-eval-base-think` (`kaggle kernels output langzhelu/cs682-eval-base-think`), `data/train/pilot_200_v2/`, `data/train/train_800_v3/` and `data/train/composition_v4.json`
+**Local:** `docs/pages/2026-11-28_pilot200v2_regression.html` · **Rebuild:** hand-written page. Numbers come from `results/kaggle/cs682-eval-{base-think,base-nothink,pilot200v2-think}/`, the raw BFCL results of `cs682-eval-base-think` (`kaggle kernels output langzhelu/cs682-eval-base-think`), `data/train/pilot_200_v2/`, `data/train/train_800_v3/` and `data/train/composition_v4.json`
 
 - **Problem.** `pilot200v2-think` scores 55.0% vs the base's 56.1% with thinking on (natural 71.2 vs 73.6): 85 fixes and 96 breaks, McNemar p = 0.46. Three shifts are significant on their own: multi-turn 4 fixes / 18 breaks (31% → 17%, p = 0.004), abstention (`irrelevance` + `live_irrelevance`) 8 / 25 (p = 0.005), `parallel_multiple` 21 / 5 (+16, p = 0.003). The adapter breaks 35% of items that only thinking solves, against 9% of items both modes solve.
 - **Cause A: thinking collapse.** The training thoughts have a median of 25 words (compressed to ≤ 90 words; 51 filler steps "The request is clear; I answer directly."). Adapter output tokens fell to 0.25–0.33x the base's on most single-turn categories (e.g. irrelevance 448 → 116).
@@ -70,7 +70,7 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-11-22 · Pilot-200 v2 Training Set (current)
 **Link:** https://claude.ai/artifact/9scDa3zN3qSev3XF8rR25q
-**Local:** `docs/2026-11-22_pilot_v2_training_set.html` · **Rebuild:** `uv run python -m src.traingen.run_v2 render && uv run python -c "from src.traingen.report import report; import pathlib; report(200, pathlib.Path('data/train/pilot_200_v2'))" && uv run python src/report/pilot_v2_page.py`
+**Local:** `docs/pages/2026-11-22_pilot_v2_training_set.html` · **Rebuild:** `uv run python -m src.traingen.run_v2 render && uv run python -c "from src.traingen.report import report; import pathlib; report(200, pathlib.Path('data/train/pilot_200_v2'))" && uv run python src/report/pilot_v2_page.py`
 
 - **Who does what.** Claude Code wrote all 200 tasks and their gold answers by hand (`src/traingen/tasks_v2/`, exported to `data/train/tasks_v2/*.json`). DeepSeek V4.1 Flash produced the trajectories inside BFCL's prompt-mode harness, with up to 3 tries per task. Kimi K3.1 Pro took over on tasks DeepSeek failed. Code grades everything with BFCL's checkers plus stricter rules. No model wrote or changed a task.
 - **Result.** 200/200 tasks have a passing trajectory: 197 from DeepSeek, 3 from Kimi (lm11, pm24 and pa12, where DeepSeek wrote lowercase `true`/`false`). The set keeps the same ratio as the 702 wrong cases (A 84 · B 51 · C 25 · D 40), giving 400 rows (`sft_call.jsonl`, `sft_think.jsonl`). Teacher cost was $0.38.
@@ -80,7 +80,7 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-11-22 · Pilot-200 Training Set (superseded: teacher-written tasks)
 **Link:** https://claude.ai/artifact/R7isQkez3gcN55hE8KZCw1
-**Local:** `docs/2026-11-22_pilot_training_set.html` · **Rebuild:** `uv run python -m src.traingen report --n 200 && uv run python src/report/pilot_page.py 200`
+**Local:** `docs/pages/2026-11-22_pilot_training_set.html` · **Rebuild:** `uv run python -m src.traingen report --n 200 && uv run python src/report/pilot_page.py 200`
 
 - **Ratio.** The 702 base-wrong test cases by task type: A call is the answer 292 (41.6%), B no call 179 (25.5%), C multi-turn 89 (12.7%), D memory 142 (20.2%). The 1,000-row plan now follows that ratio (A 416 · B 255 · C 127 · D 202), replacing the 11-18 mix (480 / 120 / 250 / 150).
 - **Pilot.** 200 tasks in the same ratio (A 84 · B 51 · C 25 · D 40), each turned into two rows with identical calls: `sft_call.jsonl` (thinking off) and `sft_think.jsonl` (teacher thought before each step).
@@ -90,7 +90,7 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-11-18 · BFCL Case Atlas
 **Link:** https://claude.ai/artifact/HdLAySq1CGgCo5XHEEtvcr
-**Local:** `docs/2026-11-18_bfcl_case_atlas.html` · **Rebuild:** `python src/report/case_atlas_page.py .` · notes: `docs/2026-11-18_case-atlas-and-training-factory.md`
+**Local:** `docs/pages/2026-11-18_bfcl_case_atlas.html` · **Rebuild:** `python src/report/case_atlas_page.py .` · notes: `docs/notes/2026-11-18_case-atlas-and-training-factory.md`
 
 - One real right case and one real wrong case per category (13 categories) from the base-model labelling run. Each shows the input, the tools, the response, the ground truth and a step-by-step checker verdict.
 - How BFCL grades each checker family (AST, relevance, multi-turn state, memory answer), and where the training verifiers are stricter.
@@ -98,6 +98,6 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-11-16 · Test Set Walkthrough
 **Link:** https://claude.ai/artifact/GCJNmhPZXzXhxbvRmHrDJd
-**Local:** `docs/2026-11-16_test_set_walkthrough.html` · **Rebuild:** `uv run python -m src.report.testset_page`
+**Local:** `docs/pages/2026-11-16_test_set_walkthrough.html` · **Rebuild:** `uv run python -m src.report.testset_page`
 
 - How the test set was labelled with the 4-bit base model, one example per category, and the next step towards training data.

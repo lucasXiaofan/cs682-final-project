@@ -4,7 +4,7 @@ Historical design for the outcome-enriched evaluation. See [the current test and
 
 This is how the experiment looks after adopting the "must" and "should" changes of [04](04_recommended_changes.md), plus the nested 500-row point.
 Numbers marked *provisional* come from the 1,003 items labelled so far. They are recomputed when the thinking-on labelling run finishes
-(status: [todo-2026-11-28.md](../todo-2026-11-28.md)).
+(status: [todo-2026-11-28.md](../notes/todo-2026-11-28.md)).
 
 ## 1. Test set and dev split
 

@@ -43,7 +43,7 @@ def main():
     ap.add_argument("--full", action="store_true", help="print long strings in full")
     a = ap.parse_args()
     n = None if a.full else 800
-    acc = json.load(open(ROOT / "docs/base_model_acceptance.json"))["per_category"]
+    acc = json.load(open(ROOT / "docs/pages/base_model_acceptance.json"))["per_category"]
     cat = next((c for c in sorted(acc, key=len, reverse=True) if a.id.startswith(c + "_")), None)
     if not cat: raise SystemExit(f"unknown category for id {a.id}")
     bid = a.id.replace("memory_kv_", "memory_") if cat == "memory_kv" else a.id

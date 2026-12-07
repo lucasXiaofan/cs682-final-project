@@ -1,4 +1,4 @@
-"""Build docs/2026-11-18_bfcl_case_atlas.html.
+"""Build docs/pages/2026-11-18_bfcl_case_atlas.html.
 Usage: python src/report/case_atlas_page.py .   (repo root)
 Pick one base-right and one base-wrong real test case per category from the frozen w70 test set,
 with input, model output, ground truth and checker verdict. Writes cases.json next to this script."""
@@ -8,11 +8,11 @@ ROOT = pathlib.Path(sys.argv[1])
 R = ROOT / "results/testset_labels_e2b_q4/raw"
 D = ROOT / "data/bfcl_v4"
 OUT = ROOT / "results/testset_labels_e2b_q4/case_atlas_cases.json"
-PAGE = ROOT / "docs/2026-11-18_bfcl_case_atlas.html"
+PAGE = ROOT / "docs/pages/2026-11-18_bfcl_case_atlas.html"
 TEMPLATE = pathlib.Path(__file__).with_name("case_atlas_template.html")
 
 ids = json.load(open(ROOT / "data/eval_sets/eval_ids_v4_1003_w70.json"))
-acc = json.load(open(ROOT / "docs/base_model_acceptance.json"))
+acc = json.load(open(ROOT / "docs/pages/base_model_acceptance.json"))
 
 def jl(p): return [json.loads(l) for l in open(p) if l.strip()]
 def one(pat): return glob.glob(str(R / pat), recursive=True)[0]

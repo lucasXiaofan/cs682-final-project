@@ -1,0 +1,239 @@
+{
+ "name": "mt_apps_v1_rest",
+ "frozen": "2026-12-02",
+ "n": 36,
+ "use": "E9 resume: the mt_apps_v1 items M4's first eval did not reach before its 3.5 h budget (greedy, so the two runs merge). Same items, labels and groups as mt_apps_v1; not a new look.",
+ "per_capability_stratum": {
+  "multi_turn_base": 36
+ },
+ "groups": {
+  "mixed": 9,
+  "trained": 27
+ },
+ "apps_trained": [
+  "MessageAPI",
+  "TicketAPI",
+  "TradingBot",
+  "TravelAPI"
+ ],
+ "ids": {
+  "multi_turn_base": [
+   {
+    "bfcl_id": "multi_turn_base_112",
+    "label": "right",
+    "group": "mixed",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_116",
+    "label": "right",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_119",
+    "label": "right",
+    "group": "trained",
+    "split": "dev_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_127",
+    "label": "right",
+    "group": "trained",
+    "split": "dev_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_128",
+    "label": "right",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_131",
+    "label": "wrong",
+    "group": "trained",
+    "split": "dev_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_132",
+    "label": "wrong",
+    "group": "trained",
+    "split": "dev_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_133",
+    "label": "right",
+    "group": "trained",
+    "split": "dev_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_139",
+    "label": "right",
+    "group": "mixed",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_142",
+    "label": "right",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_144",
+    "label": "right",
+    "group": "mixed",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_148",
+    "label": "right",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_150",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_152",
+    "label": "right",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_153",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_159",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_160",
+    "label": "right",
+    "group": "trained",
+    "split": "dev_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_161",
+    "label": "right",
+    "group": "mixed",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_162",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_168",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_172",
+    "label": "right",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_174",
+    "label": "wrong",
+    "group": "mixed",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_177",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_180",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_181",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_183",
+    "label": "wrong",
+    "group": "mixed",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_185",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_188",
+    "label": "wrong",
+    "group": "mixed",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_189",
+    "label": "wrong",
+    "group": "mixed",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_191",
+    "label": "right",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_192",
+    "label": "right",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_193",
+    "label": "right",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_194",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_195",
+    "label": "wrong",
+    "group": "mixed",
+    "split": "dev_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_197",
+    "label": "wrong",
+    "group": "trained",
+    "split": "dev_v1"
+   },
+   {
+    "bfcl_id": "multi_turn_base_199",
+    "label": "wrong",
+    "group": "trained",
+    "split": "eval_set_v1"
+   }
+  ]
+ }
+}

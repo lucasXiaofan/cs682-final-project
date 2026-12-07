@@ -2,7 +2,7 @@
 
 Stdlib only (no bfcl_eval import), so it runs with any Python 3.
 
-Contract (docs/agent_task_template.md has the reusable version):
+Contract (docs/notes/agent_task_template.md has the reusable version):
   * model      : the model in <run>/run_config.json (unsloth/gemma-4-E2B-it-qat-GGUF, UD-Q4_K_XL, greedy, thinking off)
   * candidates : every id in data/kaggle_test_candidates/out (1,868 single-turn + 100 multi_turn_base + 155 memory_kv
                  = 2,123). The 37 memory prerequisite sessions are replayed but are NOT questions and are not counted.

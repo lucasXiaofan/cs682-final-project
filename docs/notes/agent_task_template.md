@@ -29,7 +29,7 @@
 | 6 | 所有数字由脚本从原始逐题记录重算（不是抄旧报告） | 命令 |
 
 ## 5. 交付入口
-- 一个固定路径的页面（本项目：`docs/base_model_acceptance.html` + 同名 `.json`），首屏只放第 4 节的表；耗时、讨论放后面。
+- 一个固定路径的页面（本项目：`docs/pages/base_model_acceptance.html` + 同名 `.json`），首屏只放第 4 节的表；耗时、讨论放后面。
 - 页面由源码生成（本项目：`python3 -m src.report.acceptance_page`），不手改 HTML。
 - 最终回复里直接写出第 4 节的数字，再附入口路径。
 

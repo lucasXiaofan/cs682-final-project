@@ -158,7 +158,7 @@ uv run python -m src.scripts.score_transfer --base results/kaggle/cs682-eval-tra
 
 **Pre-declared rule.** In the self-check plan, transfer counted only if the transfer-suite gap to the placebo is above zero. E5 and E6 fail it.
 
-## 5. Multi-turn app split (E9, running)
+## 5. Multi-turn app split (E9)
 
 **Plan and commands:** `docs/plan/2026-12-02_multiturn_app_split_plan.md`; ticket #136.
 
@@ -175,11 +175,30 @@ uv run python -m src.scripts.score_transfer --base results/kaggle/cs682-eval-tra
 - **Compare.** Gaps to the placebo per group, with E6 (105 multi-turn rows on our own apps, 7 of 46 fixed) as the same-size reference.
 - **Upper bound.** The trained-app group trains on the test apps' behaviour under new names, so it is an upper bound and is labelled that way. The claim rests on the held-out group.
 
-**Status (2026-12-02):**
-- Data: 105 DeepSeek-solved rows (`data/train/sft_mtapps105_deepseek_med`), 32–36 per app.
-  - TripDesk rows are single-app only: every TripDesk pair exceeded the fixed 10,240-token row limit.
-  - Details are in the plan's run log.
-- M4 training is pushed (`zavcodes/cs682-train-mtapps105-deepseek-med-think`); the eval on the 82 items is next.
+**Result (2026-12-02): learnability.** M4 fixes no more than the placebo even on the apps it was trained on.
+
+| group | base-wrong / base-right | M4 fix | placebo fix | M4 break | placebo break | f gap (95% CI) | b gap (95% CI) |
+|---|---|---|---|---|---|---|---|
+| trained (upper bound) | 15 / 18 | 1/15 | 1/15 | 10/18 | 5/18 | 0.0 [0.0, 0.0] | **+27.8 [7.1, 47.4]** |
+| held-out | 27 / 2 | 0/27 | 1/27 | 0/2 | 0/2 | −3.7 [−11.5, 0.0] | 0.0 |
+| mixed | 15 / 5 | 0/15 | 1/15 | 3/5 | 3/5 | −6.7 [−21.4, 0.0] | 0.0 [−66.7, 66.7] |
+| all | 57 / 25 | 1/57 | 3/57 | 13/25 | 8/25 | −3.5 [−9.3, 0.0] | +20.0 [0.0, 40.0] |
+
+- **Decision rule** (declared in the E9 row before any result): trained-app gap ≈ 0 → **learnability**. About 100 verified multi-turn rows do not teach a 2B model BFCL-style app procedures, even for the same apps under new names.
+- **Breaks.** On the trained apps M4 breaks twice as many base-right items as the placebo. Its extra failures are mostly `execution_response_mismatch` (9 vs 2): it runs the right app but different calls.
+- **Thinking cap.** M4 hits the 2,048-token thinking cap with an empty reply on 14.5% of its steps on these items (placebo 2.6%, E6 0.8%). BFCL reads the empty reply as the end of the turn, so the turn's remaining calls never happen.
+- **Diagnosis** (`src/scripts/diagnose_mt_apps.py`, aggregates only). The learnability verdict is confounded by this breakdown:
+  - 9 of M4's 10 broken trained-app items had a capped empty step (placebo 1 of 5, E6 1 of 6). M4 fails in the first turn on 13 of 33 trained-app items (placebo 5) and passes 43% of turns before its first failure (placebo 61%, E6 62%).
+  - At the failing turn M4 mostly leaves out a needed call (11 of 24 failures) or makes none (9); wrong arguments are 1. The calls it leaves out are well covered in training (22–36 calls each).
+  - The training rows check out: 96% of the trained-group gold calls use a function seen in training (80% seen 5+ times); no renamed function leaks into the eval (0 of 545 calls); structure is close (median 3 turns and 8 calls per row vs 4 and 5 per test item); teacher thoughts are short (median 152 characters per calling step, 3 of 367 closing thoughts over 4,000). Thin spots: `list_all_airports` 0, `cancel_booking` 1, `verify_traveler_information` 1 training calls.
+  - The cap is not copied from long thoughts. It tracks **teacher-only training**: E1 pilot 12.5%, E7 (no anchors) 8.8%, M4 14.5%, against 1–3% for every anchored adapter (E5 2.6% is E7's anchored parent). Teacher-only adapters also end training with higher loss (M4 1.44, E7 1.54, E1 1.55 vs 0.90–1.17).
+  - The apps are not too hard: the base solves 18 of 33 trained-app items (held-out 2 of 29), and DeepSeek solved 149 of 258 written tasks.
+  - **Next test:** M4 with anchors (the base's own passing traces on the renamed tasks). If the cap rate falls to 1–3% and the trained-app fix gap stays 0, learnability stands.
+- **Memory vs multi-turn.** E6's memory fix gap is +23.7 (one habit, 1 turn, graded on the answer) against +10.9 [0.0, 21.7] for multi-turn (3–4 turns, every turn's state must match). Per-turn skill compounds: the placebo passes 61% of trained-app turns but 42% of the items.
+  - The first eval stopped at its 3.5 h budget after 46 of 82 items. The other 36 were rerun (`data/eval/mt_apps_v1_rest.json`, greedy, merged); every item was generated in the end.
+- **References.** E5 fixes 4/15 on the trained-app group and E6 5/27 on the held-out group, but both intervals touch 0.
+- **Caveats.** The groups are small (15 base-wrong trained items). TripDesk rows are single-app only (TripDesk pairs exceeded the 10,240-token row limit), while 18 of the 33 trained-app items involve TravelAPI. The mixed group is reported but carries no claim.
+- **Data:** 105 DeepSeek-solved rows (`data/train/sft_mtapps105_deepseek_med`), 32–36 per app; details in the plan's run log. Kernels: `zavcodes/cs682-train-mtapps105-deepseek-med-think`, `zavcodes/cs682-eval-mtapps-m4-mt-apps-v1` (+ `-rest`). Score: `uv run python -m src.scripts.score_mt_apps --model m4=<first>/per_case.jsonl,<rest>/per_case.jsonl`.
 
 ## 6. Limitations
 

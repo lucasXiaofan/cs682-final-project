@@ -28,4 +28,5 @@ The poster (`poster/poster_a1.tex`, A1 landscape; the portrait version is `poste
 **Other analysis:**
 - `docs/report/twin_analysis.md`: why memory improved and multi-turn and single-turn did not.
 - `docs/report/teacher_search.md`: teacher choice and every dev run, §6–6h.
+- `docs/report/poster_elevator_pitch.md`: 1-minute poster pitch, Q&A, the accuracy vs fix/break table, the main arguments and their sources.
 - Published pages: `docs/visualization_index.md`.

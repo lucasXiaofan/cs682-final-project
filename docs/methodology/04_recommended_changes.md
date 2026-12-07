@@ -2,10 +2,10 @@
 
 Historical design for the outcome-enriched evaluation. See [the current test and scoring protocol](01_test_set.md) and [the current training recipe](06_training_data_from_failures.md).
 
-The current plan is `docs/2026-11-28_bnb_relabel_test_and_train_v4_plan.md`. The labelling run already started
+The current plan is `docs/plan/2026-11-28_bnb_relabel_test_and_train_v4_plan.md`. The labelling run already started
 (https://www.kaggle.com/code/langzhelu/cs682-label-think-candidates) is needed under every option below.
 
-**Adopted 2026-11-28:** #1, #2, #3, #4, #6, #7 (must + should) and #8 (nested 500). #5 waits for the placebo result. Resulting design: [05_updated_design.md](05_updated_design.md); progress: [todo-2026-11-28.md](../todo-2026-11-28.md).
+**Adopted 2026-11-28:** #1, #2, #3, #4, #6, #7 (must + should) and #8 (nested 500). #5 waits for the placebo result. Resulting design: [05_updated_design.md](05_updated_design.md); progress: [todo-2026-11-28.md](../notes/todo-2026-11-28.md).
 
 | # | current | recommended | why | cost | priority |
 |---|---|---|---|---|---|

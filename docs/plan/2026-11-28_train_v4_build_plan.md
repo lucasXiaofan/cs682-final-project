@@ -4,7 +4,7 @@
 **Bar.** 74% of the natural score is base-right items, so fixes must be **≥ 2.9 x breaks** (fix rate f, break rate b). Target f ≥ 20%, b ≤ 5% (about +1.4 natural points).
 The pilot reached f 19%, b 17%.
 **Sources.** [lit] = paper in [references](../methodology/references.md); [pilot] = the pilot-200 v2 regression analysis
-(`docs/2026-11-28_pilot200v2_regression.html`, summary in [02](../methodology/02_training_data.md)); [data] = the 2,123 thinking-on labels (530 wrong / 1,593 right).
+(`docs/pages/2026-11-28_pilot200v2_regression.html`, summary in [02](../methodology/02_training_data.md)); [data] = the 2,123 thinking-on labels (530 wrong / 1,593 right).
 
 ## 1. What the 200 rows look like
 

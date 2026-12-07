@@ -4,7 +4,7 @@
 (2) a 200-row and (3) an 800-row training set with the same distribution, reusing old rows where they fit;
 (4) one Kaggle training notebook that covers all 4 fine-tunes: {200, 1000} x {think, call}.
 
-**Update (later on 2026-11-28):** the methodology changes were adopted (dev split, 70% targeted / 30% anchor rows, nested 200/500/1000, placebo, natural accuracy, seed repeat). Where this file differs, [methodology/05_updated_design.md](methodology/05_updated_design.md) wins.
+**Update (later on 2026-11-28):** the methodology changes were adopted (dev split, 70% targeted / 30% anchor rows, nested 200/500/1000, placebo, natural accuracy, seed repeat). Where this file differs, [methodology/05_updated_design.md](../methodology/05_updated_design.md) wins.
 
 **Decisions (user, 2026-11-28):**
 - Labels come from **thinking-on** runs only: *right* = right with thinking on, *wrong* = wrong with thinking on (thinking scores higher, so it is the harder baseline).
@@ -60,7 +60,7 @@ That is below 700, so the seed pool will most likely be needed. At the same rate
   (ii) Determinism: re-run 100 random frozen items (50 wrong, 50 right) with thinking on; ≥ 98% agree with the stored label.
   (iii) For reference only, also report the thinking-off accuracy on the frozen set (from `cs682-eval-base-nothink` plus a
   thinking-off run on the new items). It will be below 30%.
-  (iv) Update `docs/base_model_acceptance.html` (`src.report.acceptance_page`) with a "QAT vs bnb" note.
+  (iv) Update `docs/pages/base_model_acceptance.html` (`src.report.acceptance_page`) with a "QAT vs bnb" note.
 - **1f. Publish.** New version of `langzhelu/cs682-bfcl-v4-test-w70-1003` with `eval_ids_v4_bnb_w70.json`. Keep the old file
   in the version, because the 2026-11-25/27 runs refer to it. If the total is not 1,003, publish `cs682-bfcl-v4-test-bnb-w70` instead.
 - **1g. Failure taxonomy** of the new wrong items with `src/report/failure_taxonomy.py` (thinking-on outputs). It gives the memory W/R/U split
@@ -129,7 +129,7 @@ VARIANT    = "think"    # "think" (thought channel, train + eval with thinking o
 - **3c. Eval:** `TEST_FILE` parameter (added 2026-11-28, default still `eval_ids_v4_1003_w70.json`) switches to `eval_ids_v4_bnb_w70.json` once frozen.
   `THINKING=True` for think adapters, `False` for call adapters. Base reference: 30% with thinking on.
 - **3d. Time on one T4:** 200 rows took 35 min (peak 11.8 GB). 1,000 rows ≈ 3 h.
-- **3e. Kaggle caveat:** keep the title `cs682-train-pilot200v2-think` so the shared URL keeps working. Update the Discord message in `docs/todo-2026-11-23.md`.
+- **3e. Kaggle caveat:** keep the title `cs682-train-pilot200v2-think` so the shared URL keeps working. Update the Discord message in `docs/notes/todo-2026-11-23.md`.
 
 ## Order and time
 

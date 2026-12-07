@@ -1,4 +1,4 @@
-"""docs/2026-11-22_pilot_training_set.html from data/train/pilot_<n>/{report.json, sft_call.jsonl, sft_think.jsonl} + composition.
+"""docs/pages/2026-11-22_pilot_training_set.html from data/train/pilot_<n>/{report.json, sft_call.jsonl, sft_think.jsonl} + composition.
 
   uv run python -m src.traingen report --n 200 && uv run python src/report/pilot_page.py 200
 """
@@ -145,7 +145,7 @@ def build(n):
     }
     for k, v in vals.items(): tpl = tpl.replace("{{" + k + "}}", v)
     assert "{{" not in tpl, tpl[tpl.index("{{"):tpl.index("{{") + 40]
-    out = ROOT / "docs/2026-11-22_pilot_training_set.html"; out.write_text(tpl); print(out)
+    out = ROOT / "docs/pages/2026-11-22_pilot_training_set.html"; out.write_text(tpl); print(out)
 
 
 if __name__ == "__main__":

@@ -274,7 +274,12 @@ The checker error types come from the eval run's `bfcl/multi_turn_base/score/...
   - Totals: 258 valid tasks, 149 solved, about $1.1 (teacher $0.82, writer about $0.25).
 - **Step 5.** `build.py` adds a `data=` prefix to `twin_train`, so the adapter variation is `mtapps105-deepseekmed-think-qlora-r16-ep2`.
 - **Step 6.** The `.env` token grep in §3 was wrong (keys have a space before `=`); it is fixed above.
-- **Step 7.** Pushed with the pinned image: `zavcodes/cs682-train-mtapps105-deepseek-med-think`.
+- **Step 7.** Pushed with the pinned image: `zavcodes/cs682-train-mtapps105-deepseek-med-think`. Done: 105 rows, 0 dropped, 73.5 min, peak VRAM 13.2 GB, train loss 1.44.
+- **Step 8.** Eval pushed with the pinned image: `zavcodes/cs682-eval-mtapps-m4-mt-apps-v1` (training kernel attached as the adapter).
+  - It hit the 3.5 h budget at 46/82 items. The single category runs on one GPU, and M4 hits the 2,048-token thinking cap with an empty reply on 17% of calls (E6 1%, placebo 2%), at 80–100 s each.
+  - Held-out finished (29/29); 27 trained and 9 mixed items were not reached.
+  - Resume: `data/eval/mt_apps_v1_rest.json` (the 36 missing items) → `cs682_eval_mt_apps_v1_rest_think.ipynb` (budget 8 h) → `zavcodes/cs682-eval-mtapps-m4-mt-apps-v1-rest`. Greedy decoding, same adapter and image, so the two runs merge: `--model m4=<first>/per_case.jsonl,<rest>/per_case.jsonl` (later files override).
+- **Step 9.** Resume run complete (36/36, 2.3 h). Merged: all 82 generated. Trained f 1/15 vs placebo 1/15 (gap 0.0), held-out 0/27 vs 1/27, trained breaks 10/18 vs 5/18 (b gap +27.8 [7.1, 47.4]). Decision rule → **learnability**. Thinking cap with empty reply on 113/784 calls (14%).
 
 ## 6. Guardrails
 

@@ -11,10 +11,10 @@ Reads only:
   results/testset_labels_e2b_q4/raw/result/**/*_result.json       (multi-turn steps, memory final session)
   .../agentic/memory/kv/memory_snapshot/<scenario>_final.json      (what memory the final question sees)
   data/eval_sets/eval_ids_v4_1003_w70.json                        (frozen 70/30 test set, read-only)
-  docs/base_model_acceptance.json                                 (per-category totals, cross-check)
+  docs/pages/base_model_acceptance.json                                 (per-category totals, cross-check)
 Writes:
   results/testset_labels_e2b_q4/failure_taxonomy.json
-  docs/failure_taxonomy_and_strategies.html
+  docs/pages/failure_taxonomy_and_strategies.html
 
 Every wrong case gets exactly ONE failure type, decided by the first matching rule in RULES order
 (the rule text is stored in the JSON). Cases that match no rule go to 'other'.
@@ -27,9 +27,9 @@ SCORE = RUN / "raw/score/cs682-e2b-q4-prompt"
 RESULT = RUN / "raw/result/cs682-e2b-q4-prompt"
 MEM = RESULT / "agentic/memory/kv"
 OUT_JSON = RUN / "failure_taxonomy.json"
-OUT_HTML = ROOT / "docs/failure_taxonomy_and_strategies.html"
+OUT_HTML = ROOT / "docs/pages/failure_taxonomy_and_strategies.html"
 TESTSET = ROOT / "data/eval_sets/eval_ids_v4_1003_w70.json"
-ACC = ROOT / "docs/base_model_acceptance.json"
+ACC = ROOT / "docs/pages/base_model_acceptance.json"
 
 CATS = ["simple_python", "multiple", "parallel", "parallel_multiple", "irrelevance", "live_simple",
         "live_multiple", "live_parallel", "live_parallel_multiple", "live_irrelevance", "live_relevance",
@@ -322,7 +322,7 @@ def result_index(cat):
 
 
 # ---------------------------------------------------------------- strategy map
-# Linked to docs/2026-11-18_case-atlas-and-training-factory.md (twins, verifier, ladder, call/think rows)
+# Linked to docs/notes/2026-11-18_case-atlas-and-training-factory.md (twins, verifier, ladder, call/think rows)
 # and the 11-15 family quotas (simple 80, multiple 100, parallel 150, parallel_multiple 150,
 # irrelevance 120, multi-turn 250, memory 150 = 1,000).
 STRATEGIES = [
@@ -590,7 +590,7 @@ def page(o):
              "Data: <code>results/testset_labels_e2b_q4/failure_taxonomy.json</code> (each case with id, failure type, evidence, "
              "score-file line and a <code>show_case.py</code> command). Related: "
              "<a href='base_model_acceptance.html'>acceptance</a> · <a href='2026-11-18_bfcl_case_atlas.html'>case atlas</a> · "
-             "<code>docs/2026-11-18_case-atlas-and-training-factory.md</code>.</p>")
+             "<code>docs/notes/2026-11-18_case-atlas-and-training-factory.md</code>.</p>")
     h.append("<div class=tiles>"
              f"<div class=tile><span class=muted>done</span><b>{H['done']}</b></div>"
              f"<div class='tile good'><span class=muted>right</span><b>{H['right']}</b></div>"
@@ -653,7 +653,7 @@ def page(o):
     h.append("<h2>2. Category × failure type</h2>")
     h.append(xtable(o["per_category"], "All 761 wrong cases (base run, 2,123 items)"))
     h.append(xtable(o["testset_per_category"], "702 base-wrong items of the frozen 70/30 test set"))
-    h.append("<p class=muted>Per-category totals equal <code>docs/base_model_acceptance.json</code> (wrong) and "
+    h.append("<p class=muted>Per-category totals equal <code>docs/pages/base_model_acceptance.json</code> (wrong) and "
              "<code>eval_ids_v4_1003_w70.json</code> composition (test_wrong); the script asserts both.</p>")
 
     # strategy map

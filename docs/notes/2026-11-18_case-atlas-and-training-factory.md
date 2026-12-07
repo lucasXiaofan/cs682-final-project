@@ -1,13 +1,13 @@
 # 2026-11-18: BFCL case atlas and training-data plan
 
 **Artifact:** https://claude.ai/artifact/HdLAySq1CGgCo5XHEEtvcr (private; share it from the page's Share menu)
-**Local copy:** `docs/2026-11-18_bfcl_case_atlas.html`
+**Local copy:** `docs/pages/2026-11-18_bfcl_case_atlas.html`
 **Rebuild:** `python src/report/case_atlas_page.py .` (run from the repo root; it rereads the labelling run and rewrites the page)
 **Sanity check one case:** `python src/report/show_case.py <case_id>` (add `--full` for untruncated strings). It prints the test item, ground truth, model result with `inference_log`, and checker verdict, each with its file path and line number. For memory cases it also prints the earlier sessions and the memory snapshot. Every case card on the page lists the same paths.
 
 ## What we did today
 
-1. **Base-model acceptance finished** (`docs/base_model_acceptance.html`). Unsloth Gemma 4 E2B Q4 GGUF, prompt mode, greedy, thinking off: **1,362 / 2,123 = 64.2%**, with 0 inference errors. The test set is frozen as `data/eval_sets/eval_ids_v4_1003_w70.json`: 1,003 items, 702 base-wrong and 301 base-right. multi_turn_base and memory_kv are kept whole.
+1. **Base-model acceptance finished** (`docs/pages/base_model_acceptance.html`). Unsloth Gemma 4 E2B Q4 GGUF, prompt mode, greedy, thinking off: **1,362 / 2,123 = 64.2%**, with 0 inference errors. The test set is frozen as `data/eval_sets/eval_ids_v4_1003_w70.json`: 1,003 items, 702 base-wrong and 301 base-right. multi_turn_base and memory_kv are kept whole.
 2. **Case atlas built.** For each of the 13 categories it shows one real right case and one real wrong case. Each case has the user input, the tools given, the agent response, the ground truth and a step-by-step checker verdict. The wrong case uses the most common failure type in that category.
    - Builder: `src/report/case_atlas_page.py` + `src/report/case_atlas_template.html`
    - Extracted cases: `results/testset_labels_e2b_q4/case_atlas_cases.json`
