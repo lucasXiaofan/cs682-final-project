@@ -7,7 +7,7 @@ user text. Greedy decoding. THINK=1 renders the prompt with enable_thinking=True
 (`<|channel>thought ... <channel|>`) from the reply, so BFCL only sees the answer. An unfinished thought = empty answer.
 Embedded into the Kaggle eval notebook by kaggle/notebooks/build.py; do not import from the repo.
 """
-import json, sys, time, threading, traceback
+import json, re, sys, time, threading, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unsloth import FastModel
 import torch
@@ -43,15 +43,21 @@ def split_thought(gen):
     return "", tok.decode(gen, skip_special_tokens=True).strip()
 
 
-def generate(messages, max_new):
+def generate(messages, max_new, temperature=0.0, seed=None, prefix=None):
+    """temperature 0 (what BFCL sends) = greedy; > 0 = sampling, for student-written training rows (2026-12-08, as mac_server)."""
     text = tok.apply_chat_template(to_gemma(messages), tokenize=False, add_generation_prompt=True, enable_thinking=think)
+    if prefix and think: text += "<|channel>thought\n" + prefix.strip() + "\n"   # E12: the thought opens with the hint
     ids = tok(text, return_tensors="pt", add_special_tokens=False).to("cuda")
     n = ids["input_ids"].shape[-1]
     if n + 16 > max_seq: return "", "", n, 0
     with lock, torch.no_grad():
-        out = model.generate(**ids, max_new_tokens=min(max_new, max_seq - n), do_sample=False)
+        if temperature and seed is not None: torch.manual_seed(int(seed))
+        sample = {"do_sample": True, "temperature": float(temperature), "top_p": 1.0, "top_k": 0} if temperature else {"do_sample": False}
+        out = model.generate(**ids, max_new_tokens=min(max_new, max_seq - n), **sample)
     gen = out[0][n:].tolist()
+    if prefix and think: gen = [START] + gen   # the prefilled channel opener: no END = unfinished thought, no answer
     thought, answer = split_thought(gen)
+    if prefix and think: thought = "thought\n" + prefix.strip() + "\n" + re.sub(r"^\s*thought\s*", "", thought, count=1)
     return thought, answer, n, len(gen)
 
 
@@ -67,13 +73,14 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         t0 = time.time()
-        try: thought, text, n_in, n_out = generate(req["messages"], req.get("max_tokens") or 1024)
+        try: thought, text, n_in, n_out = generate(req["messages"], req.get("max_tokens") or 1024, req.get("temperature") or 0.0, req.get("seed"),
+                                                   req.get("thought_prefix"))
         except Exception:
             traceback.print_exc(); torch.cuda.empty_cache(); thought, text, n_in, n_out = "", "", 0, 0
         print(json.dumps({"t": round(time.time() - t0, 2), "in": n_in, "out": n_out, "thought_chars": len(thought),
                           "text": text[:300]}), flush=True)
         self._send({"id": "x", "object": "chat.completion", "created": int(t0), "model": "local",
-                    "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": text}}],
+                    "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": text, "reasoning_content": thought}}],
                     "usage": {"prompt_tokens": n_in, "completion_tokens": n_out, "total_tokens": n_in + n_out}})
 
 

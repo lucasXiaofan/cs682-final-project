@@ -471,6 +471,7 @@ GPU T4 x2, Internet off. Output: `/kaggle/working/adapter/` (variation `placebo2
 # The same recipe on data/train/sft_twins<N>_<teacher>/ (src/traingen/package_twins.py): the same twins solved by both teachers
 # + the same base anchors; only the teacher of the targeted rows differs. MAX_LEN 10,240 (rows up to 9,780 tokens; at 8,192
 # the run would drop 12 Gemma rows and 4 DeepSeek rows). Evaluate each adapter with cs682_eval_dev_v1_think.
+HINT_ARMS = {a: f"the base student itself, solving with a hint written by {w} (hint removed from the row)" for a, w in (("deepseek", "DeepSeek"), ("claude", "Claude Code"))}
 TWIN_TEACHERS = {"deepseek_med": "DeepSeek V4.1 Flash, reasoning effort medium", "gemma31b": "Gemma 4 31B, reasoning on"}
 
 
@@ -481,7 +482,7 @@ def twin_train(teacher, epochs=2, lr=1e-4, tag="", manifest="sft_twins280_manife
     mix = ", ".join(f"{k} {v}" for k, v in s["by_capability_role"].items())
     cells = [dict(c) for c in TRAIN]
     cells[0] = md(f"""
-# CS682 {"two-teacher comparison" if len(man["teachers"]) > 1 else "twin set"}: QLoRA Gemma 4 E2B on {n} twin rows, targeted rows by {TWIN_TEACHERS[teacher]}
+# CS682 {"two-teacher comparison" if len(man["teachers"]) > 1 else "twin set"}: QLoRA Gemma 4 E2B on {n} twin rows, targeted rows by {TWIN_TEACHERS.get(teacher, HINT_ARMS.get(teacher, "the base student itself, its own thinking toward teacher-verified calls"))}
 Recipe: LoRA r16, **{epochs:g} epochs, lr {lr:g}**, batch 1 x grad-accum 8, seed 3407, loss on model turns only{f" (recipe test `{tag}`)" if tag else ""},
 **max length 10,240**. Data `{owner}/{slug}` (`sft_think.jsonl`): {len(man["targeted_shared"])} targeted twins
 {both} (this teacher's passing trajectory, native reasoning unedited) + {len(man["anchors"])} anchors (the base's
@@ -556,10 +557,127 @@ Inputs: `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`.
     if split == "mt_apps_v1_rest":   # E9 resume: M4 hit its thinking cap on 17% of calls and reached 46/82 in 3.5 h on one GPU
         assert 'TIME_BUDGET_H = 10.5' in cells[1]["source"]
         cells[1] = code(cells[1]["source"].replace('TIME_BUDGET_H = 10.5', 'TIME_BUDGET_H = 8.0'))
+    if split.startswith("mt_apps_v1"):   # E10/E11 (2026-12-08): one category, so split its items over both GPUs; optional sampling
+        cells[1] = code(cells[1]["source"].replace('TIME_BUDGET_H = 3.5 ', 'TIME_BUDGET_H = 8.0 ') + "\nCHUNKS = 2            # split one category's items over the GPUs"
+                        "\nTEMPERATURE = 0.0     # 0 = greedy (BFCL default); > 0 = sampling (decoding test)")
+        g = cells[6]["source"]; assert "PLAN = {c: [x[\"bfcl_id\"] for x in v] for c, v in TEST[\"ids\"].items()}" in g
+        cells[6] = code(g.replace("PLAN = {c: [x[\"bfcl_id\"] for x in v] for c, v in TEST[\"ids\"].items()}",
+            "PLAN = {c: [x[\"bfcl_id\"] for x in v] for c, v in TEST[\"ids\"].items()}\n"
+            "if len(PLAN) == 1 and CHUNKS > 1:   # key 'multi_turn_base__k' = chunk k; the BFCL category is the part before '__'\n"
+            "    (c, v), = PLAN.items(); PLAN = {f\"{c}__{k}\": v[k::CHUNKS] for k in range(CHUNKS)}"))
+        g = cells[12]["source"]
+        for x, y in [('SEC.get(c, 4)', 'SEC.get(c.split("__")[0], 4)'),
+                     ('MAX_NEW_TOKENS=str(MAX_NEW_TOKENS), PYTHONPATH=W)', 'MAX_NEW_TOKENS=str(MAX_NEW_TOKENS), PYTHONPATH=W, TEMPERATURE=str(TEMPERATURE))'),
+                     ('[PY, f"{W}/bfcl_run.py", step, cat, f"{root}/want.json", str(port)]', '[PY, f"{W}/bfcl_run.py", step, cat.split("__")[0], f"{root}/want.json", str(port)]')]:
+            assert g.count(x) == 1, x; g = g.replace(x, y)
+        cells[12] = code(g)
+        g = cells[14]["source"]
+        for x, y in [('sf = next(root.glob(f"score/**/*{cat}_score.json"), None)', 'sf = next(root.glob(f"score/**/*{cat.split(\'__\')[0]}_score.json"), None)'),
+                     ('"mode": "BFCL prompt mode, greedy"', '"mode": f"BFCL prompt mode, temperature {TEMPERATURE}"')]:
+            assert g.count(x) == 1, x; g = g.replace(x, y)
+        cells[14] = code(g)
     return cells[:2] + [writefile("/kaggle/working/test_ids.json", ids)] + cells[2:]
 
 
+# ----------------------------------------------------- E10/E11 student rollouts on the renamed BFCL apps (2026-12-08)
+# The base student (no adapter, thinking on, T 0.7) solves mtapps tasks: unaided passes become anchor rows, hinted passes
+# own-voice rows (src/traingen/mtapps.py `student`). Same server as the evals; sampling only because these requests ask for it.
+def student_rollouts():
+    cells = [md(f"""
+# CS682 E10/E11: the base student's own trajectories on the renamed BFCL apps (no adapter, thinking on, T 0.7)
+Runs `python -m src.traingen.mtapps student` (code + tasks from the `cs682-mtapps-code` dataset) against one server per T4.
+Jobs share a queue: `base` = unaided (a pass is an anchor row), `hint` = the gold calls as a hidden reference in each user turn
+(a pass is an own-voice row). Output: `/kaggle/working/student_*.jsonl`, merged into `data/train/mtapps_v1/student.jsonl`.
+Inputs: `langzhelu/cs682-mtapps-code`, `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`. GPU T4 x2, Internet off.
+"""), code("""
+# ---- parameters ----
+MODEL_ID = "auto"
+THINKING = True
+MAX_NEW_TOKENS = 2048
+MAX_SEQ_LEN = 32768
+TIME_BUDGET_H = 5.0
+TRIES = 3                # attempts per (task, mode) counting earlier runs packed in repo.tgz; attempt k samples with seed 500+k
+# round 1 (2026-12-08): ("base","rest","1/2"), ("hint","teacher105","0/2"|"1/2"), ("base","teacher105","0/2"|"1/2")
+# round 2 (2026-12-09): hinted retries on the teacher tasks with no usable student pass yet
+JOBS = [("hint", "uncovered", "0/2"), ("hint", "uncovered", "1/2")]
+W = "/kaggle/working"; ADAPTER_LOAD = None
+""")]
+    cells += [dict(c) for c in EVAL[2:5]] + [EVAL[7], EVAL[8], EVAL[9]]
+    cells += [md("## 4. Rollouts: each GPU takes the next job from the queue"), code("""
+import threading
+tgz = sorted(glob.glob("/kaggle/input/**/repo.tgz", recursive=True))
+REPO = f"{W}/repo"; os.makedirs(REPO, exist_ok=True)
+if tgz: assert sh(f"tar -xzf {tgz[0]} -C {REPO}").returncode == 0
+else: sh(f"cp -r {sorted(glob.glob('/kaggle/input/**/src/traingen/..', recursive=True))[0]}/.. {REPO}")
+assert os.path.exists(f"{REPO}/src/traingen/mtapps.py"), "attach langzhelu/cs682-mtapps-code"
+PY = "/kaggle/tmp/bfcl/bin/python"; deadline = time.time() + TIME_BUDGET_H * 3600
+todo, lock = list(JOBS), threading.Lock()
+def worker(g):
+    while time.time() < deadline - 300:
+        with lock:
+            if not todo: return
+            mode, sset, shard = todo.pop(0)
+        out = f"{W}/student_{mode}_{sset}_{shard.replace('/', 'of')}.jsonl"
+        env = dict(os.environ, STUDENT_URL=f"http://127.0.0.1:{8000 + g}/v1", PYTHONPATH=REPO)
+        t0 = time.time()
+        with open(f"{W}/logs/student_{mode}_{sset}_{shard.replace('/', 'of')}.log", "w") as log:
+            try: rc = subprocess.run([PY, "-m", "src.traingen.mtapps", "student", "--mode", mode, "--set", sset, "--shard", shard, "--tries", str(TRIES), "--out", out],
+                                     cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=max(60, deadline - time.time())).returncode
+            except subprocess.TimeoutExpired: rc = "timeout"
+        print(g, mode, sset, shard, rc, round((time.time() - t0) / 60), "min", flush=True)
+ts = [threading.Thread(target=worker, args=(g,)) for g in range(N_GPU)]
+[t.start() for t in ts]; [t.join() for t in ts]
+for p in sorted(glob.glob(f"{W}/student_*.jsonl")):
+    rows = [json.loads(l) for l in open(p)]
+    print(os.path.basename(p), len(rows), "rows,", sum(r["valid"] for r in rows), "pass")
+[s.terminate() for s in servers]
+""")]
+    return cells
+
+
+def twinhint_rollouts(part, parts=3, shards_per_part=2, budget_h=8.0, tries=3):
+    """E12 (2026-12-09): hinted rollouts on the twin tasks. Kernel `part` of `parts` takes shards part*S .. part*S+S-1 of
+    parts*S for BOTH arms; jobs alternate arms, so a timeout leaves the two arms evenly covered."""
+    n = parts * shards_per_part
+    jobs = [(arm, f"{part * shards_per_part + j}/{n}") for j in range(shards_per_part) for arm in ("deepseek", "claude")]
+    cells = student_rollouts()
+    cells[0] = md(f"""
+# CS682 E12: the base student solves Claude-written twin tasks with a hint (DeepSeek or Claude), part {part + 1} of {parts}
+Runs `python -m src.traingen.twinhints student` (code + tasks from the `cs682-twinhints-code` dataset) against one server per T4.
+The hint is appended to each user turn while the base generates; a pass, with the hint removed and no thought naming it, is a
+training row in the student's own voice. Output: `/kaggle/working/student_*.jsonl`, copied into `data/train/twinhints_v1/`.
+Inputs: `langzhelu/cs682-twinhints-code`, `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`. GPU T4 x2, Internet off.
+""")
+    cells[1] = code(f"""
+# ---- parameters ----
+MODEL_ID = "auto"
+THINKING = True
+MAX_NEW_TOKENS = 2048
+MAX_SEQ_LEN = 32768
+TIME_BUDGET_H = {budget_h}
+TRIES = {tries}                # attempts per (task, arm), counting earlier runs packed in repo.tgz; attempt k samples with seed 600+k
+JOBS = {jobs!r}
+W = "/kaggle/working"; ADAPTER_LOAD = None
+""")
+    src = cells[-1]["source"]
+    for a, b in [('assert os.path.exists(f"{REPO}/src/traingen/mtapps.py"), "attach langzhelu/cs682-mtapps-code"',
+                  'assert os.path.exists(f"{REPO}/src/traingen/twinhints.py"), "attach langzhelu/cs682-twinhints-code"'),
+                 ("mode, sset, shard = todo.pop(0)", "arm, shard = todo.pop(0)"),
+                 ('out = f"{W}/student_{mode}_{sset}_{shard.replace(\'/\', \'of\')}.jsonl"', 'out = f"{W}/student_{arm}_{shard.replace(\'/\', \'of\')}.jsonl"'),
+                 ('with open(f"{W}/logs/student_{mode}_{sset}_{shard.replace(\'/\', \'of\')}.log", "w") as log:',
+                  'with open(f"{W}/logs/student_{arm}_{shard.replace(\'/\', \'of\')}.log", "w") as log:'),
+                 ('[PY, "-m", "src.traingen.mtapps", "student", "--mode", mode, "--set", sset, "--shard", shard, "--tries", str(TRIES), "--out", out]',
+                  '[PY, "-m", "src.traingen.twinhints", "student", "--arm", arm, "--shard", shard, "--tries", str(TRIES), "--out", out]'),
+                 ("print(g, mode, sset, shard, rc,", "print(g, arm, shard, rc,")]:
+        assert a in src, a
+        src = src.replace(a, b)
+    cells[-1] = code(src)
+    return cells
+
+
 if __name__ == "__main__":
+    for k in range(3): save(f"cs682_twinhint_rollouts_p{k}.ipynb", twinhint_rollouts(k))
+    save("cs682_mtapps_student_rollouts.ipynb", student_rollouts())
     save("cs682_train_placebo_think.ipynb", placebo_train())
     save("cs682_train_placebo_think_ep3lr2e4.ipynb", placebo_train(3, 2e-4, "lr2e-4"))
     if list((ROOT / "data/train").glob("sft_twins*_manifest.json")):
@@ -580,6 +698,15 @@ if __name__ == "__main__":
     # E9 multi-turn app split (2026-12-02): multi-turn-only adapter on renamed BFCL apps (src/traingen/mtapps.py)
     for m in sorted((ROOT / "data/train").glob("sft_mtapps*_deepseek_med_manifest.json")):
         save("cs682_train_mtapps_think.ipynb", twin_train("deepseek_med", manifest=m.name, owner="zavcodes", data="mtapps"))
+    # E10/E11 (2026-12-08): E9 + same-app anchors; the same tasks in the student's own voice + anchors (mtapps.py package-student)
+    for m in sorted((ROOT / "data/train").glob("sft_mtapps*_anchors_manifest.json")):
+        save("cs682_train_mtapps_anchors_think.ipynb", twin_train("deepseek_med", manifest=m.name, owner="langzhelu", data="mtappsanc"))
+    for m in sorted((ROOT / "data/train").glob("sft_mtapps*_ownvoice_manifest.json")):
+        save("cs682_train_mtapps_ownvoice_think.ipynb", twin_train("own_voice", manifest=m.name, owner="langzhelu", data="mtappsown"))
+    # E12 (2026-12-09): the base's own trajectories on the twins, hint by DeepSeek or by Claude (src/traingen/twinhints.py)
+    for arm, owner in (("deepseek", "langzhelu"), ("claude", "shashankbhatt")):
+        for m in sorted((ROOT / "data/train").glob(f"sft_twinhint*_{arm}_manifest.json")):
+            save(f"cs682_train_twinhint_{arm}_think.ipynb", twin_train(arm, manifest=m.name, owner=owner, data="twinhint"))
     # transfer_v1: T0 suite (src/scripts/make_transfer_suite.py); mt_apps_v1: E9 suite (src/traingen/mtapps.py suite)
     for split in ("eval_set_v1", "dev_v1", "transfer_v1", "mt_apps_v1", "mt_apps_v1_rest"):
         if (ROOT / f"data/eval/{split}.json").exists(): save(f"cs682_eval_{split}_think.ipynb", eval_split(split))

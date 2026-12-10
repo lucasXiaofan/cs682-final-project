@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E12 hint distillation</title>
+<meta name="claude:search" content="A research note on one training run of a small tool-use model: the model solves practice tasks itself after a one-line hint from a larger model, and is trained on its own passing runs. It compares a DeepSeek-written hint with a Claude-written hint against a placebo and against training on teacher solutions, with fix and break rates per skill, failure types, the thinking-cap rate and one full training example. White page with stacked bars, interval plots and tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE work: a research note for a non-specialist, conclusion first, same casebook look as the E9-E11 pages
+   IDEA a lab sheet: how a hint becomes the first line of the student's own thinking, then the readout against the placebo
+   PICTURE interval plot of fix and break gaps per skill for the two hint writers and E5, beside the key figures
+   COLOUR white, ink; amber = text written by the hint writer, green = the student's own thinking, blue = DeepSeek arm, rust = Claude arm
+   TYPE Archivo for text and titles, IBM Plex Mono for ids and calls
+   LAYOUT title + figures + scope + net table, then one section per question; phone stacks */
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#1d2430,#e8ecf1);--mute:light-dark(#5b6573,#9aa5b3);--rule:light-dark(#e1e5ea,#2a3038);--panel:light-dark(#f6f8fa,#191d23);--blue:light-dark(#1f5fbf,#7fb0ff);--green:light-dark(#2d7a4f,#7fd1a2);--green2:light-dark(#8fc9a6,#3f7a58);--amber:light-dark(#c98a12,#f0c674);--red:light-dark(#c0262d,#ff7a7f);--grey:light-dark(#9aa3ad,#5d6672)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.2vw,44px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-stretch:108%;font-weight:800;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px);max-width:24ch}
+h2{font-size:clamp(23px,2.6vw,30px);margin:0 0 10px}
+h3{font-size:18px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:76ch}
+code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;padding:10px max(5vw,16px);font-weight:700;font-size:15px;max-width:none}
+nav a{color:var(--ink);text-decoration:none;padding:4px 0}
+nav a:hover,nav a:focus-visible{color:var(--blue);text-decoration:underline}
+section.sec{border-top:1px solid var(--rule)}
+.lead{font-size:17.5px;max-width:70ch;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin:22px 0 6px;border-top:3px solid var(--ink)}
+.figs div{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1.05;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute);display:block;max-width:24ch}
+.mix{margin-top:26px}
+.mrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;margin:10px 0}
+.mrow .nm b{display:block;font-size:16px}.mrow .nm span{font-size:13.5px;color:var(--mute)}
+.stackbar{display:flex;height:34px;background:var(--panel)}
+.stackbar i{display:block;height:100%;border-right:2px solid var(--bg);font-style:normal;font-size:13px;font-weight:700;color:#fff;padding:7px 6px;white-space:nowrap;overflow:hidden}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0 0}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.defs div{border-top:3px solid var(--c);padding-top:10px}
+.defs b{font-size:18px;display:block;margin-bottom:4px}
+.defs p{font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:14px 0;border:1px solid var(--rule)}
+.steps div{padding:12px 14px;border-right:1px solid var(--rule);font-size:14.5px}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font-size:15px;margin-bottom:4px}
+.forest{margin-top:8px}
+.frow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;min-height:30px}
+.frow.h{border-top:1px solid var(--rule);margin-top:10px;padding-top:8px;font-weight:800;font-size:15px}
+.track{position:relative;height:26px}
+.track .z{position:absolute;top:0;bottom:0;width:1px;background:var(--ink)}
+.track .ci{position:absolute;top:11px;height:4px;background:var(--c);opacity:.45}
+.track .pt{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--c);border:2px solid var(--bg)}
+.axis{position:relative;height:20px;font-size:12.5px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;font-size:14.5px}
+.rows .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar{height:20px;background:var(--panel)}.bar i{display:block;height:100%;background:var(--c,var(--red))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.note{font-size:14px;color:var(--mute);max-width:76ch}
+.qa{display:grid;gap:0;border-top:3px solid var(--ink)}
+.qa div{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.qa b{font-size:17px;line-height:1.3}
+.qa p{margin:0}
+.scope{border:1px solid var(--rule);background:var(--panel);padding:12px 14px;margin:14px 0;font-size:15px;max-width:76ch}
+#net{margin-top:6px;max-width:760px}
+#exdocs td:first-child code{overflow-wrap:normal;white-space:nowrap}
+#exatt td:first-child{white-space:nowrap}
+pre.code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.5;background:var(--panel);border:1px solid var(--rule);padding:10px 12px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--rule)}
+.turn h4{margin:0 0 6px;font-size:15px}
+.hintbox{border-left:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--bg));padding:8px 12px;font-size:14px;margin-top:8px}
+.hintbox b{display:block;font-size:13px}
+.step{margin:6px 0 10px}.step .th{border-left:4px solid var(--green);padding:6px 10px;font-size:14px;white-space:pre-wrap;background:color-mix(in srgb,var(--green) 8%,var(--bg))}
+.step .call{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--blue);margin-top:4px;overflow-wrap:anywhere}
+.step .res{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.step .end{font-size:13px;color:var(--mute);font-style:italic}
+@media(max-width:820px){.turn{grid-template-columns:minmax(0,1fr)}}
+.pending{color:var(--mute);font-style:italic}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{cursor:pointer;font-weight:800;font-size:17px;padding:4px 0}
+summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:820px){.defs,.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div:nth-child(2){border-right:0}.steps div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.qa div{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr) 3em}.mrow .nm{grid-column:1/-1}.stackbar i{font-size:0;padding:0}.frow{grid-template-columns:minmax(0,5.5em) minmax(0,1fr) 5.6em;gap:8px}.rows .row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em}.steps{grid-template-columns:minmax(0,1fr)}.steps div{border-right:0;border-bottom:1px solid var(--rule)}table{font-size:13px}th,td{padding:6px 4px}}
+:root{--ds:light-dark(#1f5fbf,#7fb0ff);--cl:light-dark(#b4532a,#f39a6e);--e5:light-dark(#5b6573,#aab4c0);--pl:light-dark(#b9c0c8,#4b525b)}
+.arm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.arm>div{border-top:3px solid var(--c);padding-top:8px}
+.th .hint{background:color-mix(in srgb,var(--amber) 22%,var(--bg));border-bottom:2px solid var(--amber)}
+.yrow{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:5px 0;font-size:14.5px}
+.ybar{position:relative;height:18px;background:var(--panel)}
+.ybar i{position:absolute;left:0;top:0;bottom:0;background:var(--c)}
+.ybar i.o{opacity:.3}
+.defs p b{display:inline;font-size:inherit;margin:0}
+@media(max-width:820px){.arm{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#what">What E12 is</a><a href="#hint">How the hint reaches the model</a><a href="#train">Training sets</a><a href="#result">Result</a><a href="#types">Fixes and breaks</a><a href="#cap">Thinking cap</a><a href="#answers">Answers</a><a href="#example">Full example</a><a href="#more">Details</a></div></nav>
+
+<header class="band"><div class="wrap">
+<h1 id="title">A teacher's hint lets the student solve its failed tasks, but training on those solutions gains less than the teacher's own rows</h1>
+<p class="lead" id="lead">E12 asks whether a 2B model learns more from a short hint than from a teacher's full solution. The base model solves Claude-written practice tasks itself, with one hint per turn written either by DeepSeek or by Claude. It is then trained on its own passing runs. On dev, both hint arms beat the placebo on memory but not overall. Neither reaches E5, which trained on DeepSeek's full solutions to the same tasks, and the two hint writers tie.</p>
+<div class="figs" id="figs"></div>
+<div class="scope"><b>What was tested.</b> The dev set <code>dev_v1</code> only: 181 BFCL V4 items, frozen on 2026-11-29, greedy, one run per model. The base model gets <span id="scope-n"></span> on it. Memory and multi-turn are small here (25 and 16 items), so their gaps have wide intervals. The 613-item final eval set has not been run for E12.</div>
+<div class="scroll"><table id="net"></table></div>
+<p class="note">Fix = an item the base got wrong that the adapter now gets right. Break = an item the base got right that it now gets wrong. Gap = adapter rate minus placebo rate in points, 95% interval over items. d = net change weighted by each skill's share of BFCL. Raw accuracy is never reported.</p>
+</div></header>
+
+<section class="sec band" id="what"><div class="wrap">
+<h2>What E12 is: the student writes every row, the teacher only writes the hint</h2>
+<div class="steps">
+<div><b>1 · Tasks: Claude</b>Claude-written twin tasks of base-failed BFCL training items: single calls, abstaining, multi-turn on our own apps (Pantry, Notebook, Agenda, HomeHub) and memory personas. No BFCL app or tool names.</div>
+<div><b>2 · Hints: DeepSeek or Claude</b>For every task the base failed, each writer sees the task, the tools, the correct behaviour and the base's failed try, and writes one hint per user turn: at most 45 words, guidance, never a call.</div>
+<div><b>3 · Solving: the base Gemma 4 E2B</b>Thinking on, T 0.7, up to 3 tries. The hint opens its thought for that turn; it writes the rest and every call. BFCL's own checker grades the result.</div>
+<div><b>4 · Training</b>Passing runs only, matched between the two arms skill by skill, plus 91 shared rows (anchors and unaided passes). Recipe as E5: LoRA r16, 2 epochs, lr 1e-4.</div>
+</div>
+<div class="defs">
+<div style="--c:var(--ds)"><b>E12-D</b><p>229 rows. 138 are the student's own passes on tasks it had failed, each opened by a <b>DeepSeek V4.1 Flash</b> hint (median <span id="wd"></span> words).</p></div>
+<div style="--c:var(--cl)"><b>E12-C</b><p>The same 229-row shape. The 138 hinted passes are opened by a <b>Claude</b> hint (Claude Code, Sonnet subagents; median <span id="wc"></span> words).</p></div>
+<div style="--c:var(--e5)"><b>E5 (reference)</b><p>280 rows on the same Claude-written twins, but the 179 targeted rows are <b>DeepSeek's own full solutions</b> and thinking. The best dev result so far.</p></div>
+</div>
+</div></section>
+
+<section class="sec band" id="hint"><div class="wrap">
+<h2>The hints work; the first delivery leaked, the second did not</h2>
+<p><b>Run 1</b> added the hint to the user's message as a bracketed note. The base solved most of its failed tasks, but it nearly always wrote about the note in its thinking ("the mentor's whisper suggests …"). Those runs were rejected, since the model would learn to cite a hint that never comes at test. <b>Run 2</b> leaves the prompt alone and starts the model's thought with the hint sentence. The model then continues the thought itself, and the leak check found 1 mention in about 1,000 attempts.</p>
+<div class="split">
+<div><h3>Run 1: hint in the prompt</h3><div id="y1"></div></div>
+<div><h3>Run 2: hint opens the thought</h3><div id="y2"></div></div>
+</div>
+<p class="note">Solid bar = tasks with a clean pass (usable as a training row); pale bar (run 1) = tasks solved but the thought mentions the hint. Out of the tasks the base model had failed on its own.</p>
+</div></section>
+
+<section class="sec band" id="train"><div class="wrap">
+<h2>Both training sets have the same shape, so only the hint writer differs</h2>
+<div class="mix" id="mix"></div>
+<div class="key"><span style="--c:var(--green)">own pass, opened by a hint</span><span style="--c:var(--green2)">own pass, no hint</span><span style="--c:var(--blue)">anchor (base passed twice)</span></div>
+<p class="note" id="matchnote"></p>
+</div></section>
+
+<section class="sec band" id="result"><div class="wrap">
+<h2 id="res-h">Result against the placebo: memory improves, the overall fix gap does not clear zero</h2>
+<div class="split">
+<div><h3>Fix-rate gap to placebo, points</h3><div class="forest" id="ff"></div></div>
+<div><h3>Break-rate gap to placebo, points</h3><p class="note">Memory has 1 base-right item and multi-turn 5, so their break gaps are single items.</p><div class="forest" id="fb"></div></div>
+</div>
+<h3>The two hint writers, paired item by item (Claude arm minus DeepSeek arm)</h3>
+<div class="scroll"><table id="wg"></table></div>
+</div></section>
+
+<section class="sec band" id="types"><div class="wrap">
+<h2>What got fixed and what broke, by failure type</h2>
+<p>Each base-wrong dev item carries one failure type (the failure-type page's rules). Breaks are typed from the adapter's own wrong answer.</p>
+<div class="split"><div class="scroll"><table id="tfix"></table></div><div class="scroll"><table id="tbrk"></table></div></div>
+</div></section>
+
+<section class="sec band" id="cap"><div class="wrap">
+<h2>Thinking cap: steps that ran out of room with no answer</h2>
+<div class="rows" id="caprows"></div>
+<p class="note">A step is capped when the model used all 2,048 new tokens and gave no answer. Counted over every server request in the dev run.</p>
+</div></section>
+
+<section class="sec band" id="answers"><div class="wrap">
+<h2>Answers</h2>
+<div class="qa" id="qa">
+<div><b>Does hint distillation work?</b><p>Not by the rule declared before the run. The overall fix-rate gap to the placebo is +6.7 points [−1.9, 15.0] for the DeepSeek-hint arm and +3.8 [−3.8, 11.3] for the Claude-hint arm. Neither interval clears zero, and both break gaps (+1.3) are larger than E5's (−2.6). The gain is in memory: fix gap +25.0 [0, 50] and +16.7 [4.2, 33.3]. The d gap is +7.8 [−0.8, 15.9] and +6.3 [0.1, 12.7].</p></div>
+<div><b>Does it matter who writes the hint?</b><p>No. Paired item by item, the Claude arm minus the DeepSeek arm is −1.5 d points [−10.1, 6.9], −2.9 on fixes and 0 on breaks. That is inside the 9-point dev noise band, so the writers tie. DeepSeek's hints also gave slightly more clean passes in the rollout (memory 93 vs 86).</p></div>
+<div><b>The student's own voice, or the teacher's full rows?</b><p>E5's rows fix more. E5 fixed 13 memory items; the hint arms fixed 8 and 6. Multi-turn is tied (2, 2 and 1). The student's own voice does keep thoughts short: 5 of 404 and 4 of 401 steps hit the 2,048-token cap, the same as the placebo (4 of 352). E5 capped 11 of 429.</p></div>
+<div><b>Where it got worse</b><p>Abstaining. Both hint arms fixed fewer relevance items than the placebo (3 and 4 vs 7), with a fix gap of −13.3 and −10.0. The DeepSeek arm also broke the only memory item the base had right.</p></div>
+<div><b>What follows</b><p>E5 stays the best dev result. By the rule, neither E12 arm earns a look at the 613-item eval set. The hint itself is the useful part: it turns a failed task into a clean row the student wrote. But 138 such rows teach less than 179 full teacher solutions on the same tasks.</p></div>
+</div>
+</div></section>
+
+<section class="sec band" id="example"><div class="wrap">
+<h2>One training row in both arms: a memory task</h2>
+<p id="exq"></p>
+<div class="arm" id="exarms"></div>
+<p class="note">Amber = the hint writer's sentence, which opens the first thought and stays in the training row. Green = the base model's own thinking. Blue = its calls.</p>
+</div></section>
+
+<section class="sec band" id="more"><div class="wrap">
+<details><summary>Files, commands and caveats</summary>
+<ul>
+<li>Spec and decision rules: <code>docs/methodology/07_experiments_and_transfer.md</code> §5c (declared before any rollout; run 1 and the change to prefill are recorded there).</li>
+<li>Pipeline: <code>src/traingen/twinhints.py</code> (pool, hints-deepseek, cards/import-claude, export, student, stats, package); prefill in <code>kaggle/src/server.py</code>, <code>src/llm/mac_server.py</code>, <code>src/traingen/bfcl_bridge.py</code>.</li>
+<li>Data: <code>data/train/twinhints_v1/</code> (hints, tasks, rollouts; run 1 in <code>whisper/</code>), <code>data/train/sft_twinhint229_{deepseek,claude}/</code>.</li>
+<li>Kaggle: rollouts <code>cs682-twinhint-rollouts-p{0,1,2}</code>; training <code>langzhelu/cs682-train-twinhint-deepseek-think</code>, <code>shashankbhatt/cs682-train-twinhint-claude-think</code>; dev evals <code>cs682-eval-twinhint-{deepseek,claude}-dev-v1</code>.</li>
+<li>Rebuild this page: <code>uv run python -m src.report.e12_data</code>.</li>
+<li>Caveats: dev only; 25 memory and 16 multi-turn items; the E12 sets are smaller than E5 (229 vs 280 rows); one seed per model.</li>
+</ul>
+</details>
+</div></section>
+<script id="data" type="application/json">{"runs":[{"key":"placebo","label":"Placebo (200 chat rows)","run":"cs682-eval-placebo200-dev-v1"},{"key":"e5","label":"E5: DeepSeek's own rows, 280","run":"cs682-eval-twins280-deepseek-med-dev-v1"},{"key":"e12d","label":"E12-D: student rows, DeepSeek hint","run":"cs682-eval-twinhint-deepseek-dev-v1"},{"key":"e12c","label":"E12-C: student rows, Claude hint","run":"cs682-eval-twinhint-claude-dev-v1"}],"have":["placebo","e5","e12d","e12c"],"scores":{"e5":{"model":{"single_turn":{"f":0.3,"b":0.125,"n_wrong":40,"n_right":40,"d":-0.03354000000000003,"f_ci":[0.17073170731707318,0.43902439024390244],"b_ci":[0.02564102564102566,0.23076923076923073],"d_ci":[-0.11993299145299145,0.04448630393996242]},"relevance":{"f":0.23333333333333334,"b":0.033333333333333326,"n_wrong":30,"n_right":30,"d":0.007840000000000003,"f_ci":[0.1,0.4],"b_ci":[0.0,0.10344827586206895],"d_ci":[-0.06174252873563217,0.05661333333333332]},"multi_turn":{"f":0.18181818181818182,"b":0.0,"n_wrong":11,"n_right":5,"d":0.12545454545454546,"f_ci":[0.0,0.45454545454545453],"b_ci":[0.0,0.0],"d_ci":[0.0,0.3136363636363636]},"memory":{"f":0.5416666666666666,"b":0.0,"n_wrong":24,"n_right":1,"d":0.4892333333333333,"f_ci":[0.3333333333333333,0.75],"b_ci":[0.0,0.0],"d_ci":[0.30106666666666665,0.6774]},"all":{"f":0.3238095238095238,"b":0.07894736842105265,"n_wrong":105,"n_right":76,"d":0.14724696969696968,"f_ci":[0.24299065420560748,0.4074074074074074],"b_ci":[0.025974025974025983,0.1351351351351351],"d_ci":[0.08650821428571427,0.2120737372405665]}},"gap":{"single_turn":{"f":0.04999999999999999,"f_ci":[-0.07500000000000001,0.16666666666666666],"b":0.07499999999999996,"b_ci":[0.0,0.1707317073170732],"d":-0.048099999999999976,"d_ci":[-0.1226639281129653,0.011369606003752315]},"relevance":{"f":0.0,"f_ci":[-0.2,0.2],"b":-0.06666666666666665,"b_ci":[-0.16129032258064513,0.0],"d":0.05637333333333332,"d_ci":[-0.015439999999999995,0.14241833333333334]},"multi_turn":{"f":0.09090909090909091,"f_ci":[-0.18181818181818182,0.36363636363636365],"b":-0.4,"b_ci":[-0.8,0.0],"d":0.18672727272727274,"d_ci":[-0.06345454545454544,0.43690909090909086]},"memory":{"f":0.4583333333333333,"f_ci":[0.16666666666666669,0.7083333333333334],"b":-1.0,"b_ci":[-1.0,-1.0],"d":0.5107666666666666,"d_ci":[0.24733333333333335,0.7365666666666667]},"all":{"f":0.13333333333333336,"f_ci":[0.028301886792452824,0.23076923076923078],"b":-0.02631578947368418,"b_ci":[-0.08860759493670878,0.039999999999999925],"d":0.17644181818181817,"d_ci":[0.0858079605484995,0.259144976076555]}}},"placebo":{"single_turn":{"f":0.25,"b":0.050000000000000044,"n_wrong":40,"n_right":40,"d":0.014559999999999948,"f_ci":[0.12195121951219512,0.39473684210526316],"b_ci":[0.0,0.125],"d_ci":[-0.04681538461538462,0.06868085106382978]},"relevance":{"f":0.23333333333333334,"b":0.09999999999999998,"n_wrong":30,"n_right":30,"d":-0.04853333333333332,"f_ci":[0.1,0.4],"b_ci":[0.0,0.21875],"d_ci":[-0.14921839080459767,0.036026666666666665]},"multi_turn":{"f":0.09090909090909091,"b":0.4,"n_wrong":11,"n_right":5,"d":-0.06127272727272727,"f_ci":[0.0,0.2727272727272727],"b_ci":[0.0,0.8],"d_ci":[-0.248,0.12618181818181817]},"memory":{"f":0.08333333333333333,"b":1.0,"n_wrong":24,"n_right":1,"d":-0.021533333333333335,"f_ci":[0.0,0.20833333333333334],"b_ci":[1.0,1.0],"d_ci":[-0.0968,0.09136666666666668]},"all":{"f":0.19047619047619047,"b":0.10526315789473684,"n_wrong":105,"n_right":76,"d":-0.029194848484848494,"f_ci":[0.12264150943396226,0.26732673267326734],"b_ci":[0.052631578947368474,0.16666666666666663],"d_ci":[-0.08534880952380954,0.030949826311899475]}},"e12d":{"model":{"single_turn":{"f":0.35,"b":0.09999999999999998,"n_wrong":40,"n_right":40,"d":-0.003160000000000024,"f_ci":[0.21951219512195122,0.4878048780487805],"b_ci":[0.024390243902439046,0.19999999999999996],"d_ci":[-0.08566461538461545,0.06960926829268288]},"relevance":{"f":0.1,"b":0.09999999999999998,"n_wrong":30,"n_right":30,"d":-0.06911999999999999,"f_ci":[0.0,0.23333333333333334],"b_ci":[0.0,0.21875],"d_ci":[-0.169535,0.015439999999999999]},"multi_turn":{"f":0.18181818181818182,"b":0.19999999999999996,"n_wrong":11,"n_right":5,"d":0.06345454545454547,"f_ci":[0.0,0.45454545454545453],"b_ci":[0.0,0.6],"d_ci":[-0.124,0.2516363636363636]},"memory":{"f":0.3333333333333333,"b":1.0,"n_wrong":24,"n_right":1,"d":0.20426666666666665,"f_ci":[0.16666666666666666,0.5416666666666666],"b_ci":[1.0,1.0],"d_ci":[0.05373333333333333,0.3924333333333333]},"all":{"f":0.2571428571428571,"b":0.11842105263157898,"n_wrong":105,"n_right":76,"d":0.04886030303030303,"f_ci":[0.18095238095238095,0.33980582524271846],"b_ci":[0.052631578947368474,0.18918918918918914],"d_ci":[-0.020229062049062052,0.12079898356029933]}},"gap":{"single_turn":{"f":0.09999999999999998,"f_ci":[0.0,0.21951219512195122],"b":0.04999999999999993,"b_ci":[0.0,0.125],"d":-0.017719999999999972,"d_ci":[-0.0790953846153846,0.03228]},"relevance":{"f":-0.13333333333333333,"f_ci":[-0.3,0.0],"b":0.0,"b_ci":[0.0,0.0],"d":-0.02058666666666667,"d_ci":[-0.04631999999999999,0.0]},"multi_turn":{"f":0.09090909090909091,"f_ci":[0.0,0.2727272727272727],"b":-0.20000000000000007,"b_ci":[-0.8,0.4],"d":0.12472727272727274,"d_ci":[-0.124,0.3734545454545454]},"memory":{"f":0.25,"f_ci":[0.0,0.49999999999999994],"b":0.0,"b_ci":[0.0,0.0],"d":0.2258,"d_ci":[0.0,0.45159999999999995]},"all":{"f":0.06666666666666665,"f_ci":[-0.018867924528301883,0.14953271028037385],"b":0.013157894736842146,"b_ci":[-0.03947368421052633,0.07792207792207784],"d":0.07805515151515152,"d_ci":[-0.007968692851863579,0.15932222155892886]}}},"e12c":{"model":{"single_turn":{"f":0.325,"b":0.125,"n_wrong":40,"n_right":40,"d":-0.02816000000000002,"f_ci":[0.2,0.4634146341463415],"b_ci":[0.02564102564102566,0.23076923076923073],"d_ci":[-0.1165476923076923,0.053359849906191345]},"relevance":{"f":0.13333333333333333,"b":0.09999999999999998,"n_wrong":30,"n_right":30,"d":-0.06397333333333333,"f_ci":[0.03333333333333333,0.26666666666666666],"b_ci":[0.0,0.21875],"d_ci":[-0.16642666666666664,0.015439999999999999]},"multi_turn":{"f":0.09090909090909091,"b":0.19999999999999996,"n_wrong":11,"n_right":5,"d":0.0007272727272727431,"f_ci":[0.0,0.2727272727272727],"b_ci":[0.0,0.6],"d_ci":[-0.18527272727272726,0.18818181818181814]},"memory":{"f":0.25,"b":0.0,"n_wrong":24,"n_right":1,"d":0.2258,"f_ci":[0.08333333333333333,0.4166666666666667],"b_ci":[0.0,0.0],"d_ci":[0.07526666666666666,0.37633333333333335]},"all":{"f":0.22857142857142856,"b":0.11842105263157898,"n_wrong":105,"n_right":76,"d":0.03359848484848485,"f_ci":[0.1553398058252427,0.3076923076923077],"b_ci":[0.052631578947368474,0.19480519480519476],"d_ci":[-0.027617131363260404,0.09667555709534367]}},"gap":{"single_turn":{"f":0.07500000000000001,"f_ci":[-0.05263157894736842,0.20512820512820512],"b":0.07499999999999996,"b_ci":[0.0,0.1707317073170731],"d":-0.042719999999999966,"d_ci":[-0.11508947368421052,0.020995121951219504]},"relevance":{"f":-0.1,"f_ci":[-0.23333333333333336,0.03333333333333334],"b":0.0,"b_ci":[0.0,0.0],"d":-0.01544000000000001,"d_ci":[-0.036026666666666665,0.0051466666666666674]},"multi_turn":{"f":0.0,"f_ci":[-0.2727272727272727,0.2727272727272727],"b":-0.20000000000000007,"b_ci":[-0.6,0.0],"d":0.06200000000000001,"d_ci":[-0.12545454545454546,0.25018181818181817]},"memory":{"f":0.16666666666666669,"f_ci":[0.041666666666666664,0.3333333333333333],"b":-1.0,"b_ci":[-1.0,-1.0],"d":0.24733333333333335,"d_ci":[0.13443333333333332,0.39786666666666665]},"all":{"f":0.0380952380952381,"f_ci":[-0.038461538461538464,0.1132075471698113],"b":0.013157894736842146,"b_ci":[-0.027027027027026973,0.06578947368421051],"d":0.06279333333333334,"d_ci":[0.0006835995085995236,0.12666415359415362]}}}},"n":181,"writer_gap":{"single_turn":{"f":-0.024999999999999967,"f_ci":[-0.07894736842105265,0.0],"b":0.025000000000000022,"b_ci":[0.0,0.07692307692307698],"d":-0.024999999999999994,"d_ci":[-0.07086679174484056,0.0]},"relevance":{"f":0.033333333333333326,"f_ci":[-0.06666666666666668,0.13333333333333336],"b":0.0,"b_ci":[0.0,0.0],"d":0.0051466666666666605,"d_ci":[-0.010293333333333335,0.02058666666666667]},"multi_turn":{"f":-0.09090909090909091,"f_ci":[-0.36363636363636365,0.18181818181818182],"b":0.0,"b_ci":[-0.6,0.6],"d":-0.06272727272727273,"d_ci":[-0.3136363636363636,0.18818181818181817]},"memory":{"f":-0.08333333333333331,"f_ci":[-0.2916666666666667,0.12500000000000003],"b":-1.0,"b_ci":[-1.0,-1.0],"d":0.02153333333333335,"d_ci":[-0.16663333333333336,0.20970000000000003]},"all":{"f":-0.028571428571428553,"f_ci":[-0.10185185185185183,0.044247787610619455],"b":0.0,"b_ci":[-0.040000000000000036,0.04054054054054057],"d":-0.015261818181818182,"d_ci":[-0.10145708353661839,0.06940951048951048]}},"base":{"wrong_by_skill":{"multi-turn":11,"relevance":30,"single-turn":40,"memory":24},"right_by_skill":{"single-turn":40,"relevance":30,"multi-turn":5,"memory":1}},"types":{"multi_list_format":"Several [..] lists instead of one","malformed_call_syntax":"Malformed call syntax","prose_instead_of_call":"Prose instead of a needed call","forced_call_irrelevance":"Forced call when no tool fits","wrong_function":"Wrong function chosen","too_few_calls":"Too few calls (merged or dropped)","too_many_calls":"Too many calls","missing_param":"Missing parameter","unrequested_param":"Extra/unrequested parameter value","type_slip":"Type slip ('true' string, int for float, None)","date_year_slip":"Date with wrong year","value_surface_form":"Value surface-form slip (same entity)","value_wrong":"Wrong value (different entity/number)","mem_no_search_fact_in_archival":"No archival search; fact WAS stored","mem_core_misread":"Fact in core memory, still wrong","mem_fact_never_stored":"Fact never stored (store sessions failed)","mem_searched_still_wrong":"Searched, still wrong","mt_empty_turn_multi_list":"Empty turn: one-list-per-line output","mt_empty_turn_asks_user":"Empty turn: asks user / refuses instead of looking up","mt_empty_turn_malformed":"Empty turn: malformed call","mt_step_limit_loop":"Hit 20-step limit (repeat loop)","mt_state_mismatch":"Final env state differs from gold","mt_exec_response_mismatch":"Missing/wrong execution results","other":"Other / unclassified","empty_after_thinking":"Thought, then an empty answer","hallucinated_param":"Parameter the schema does not have","extra_calls_single":"Extra calls where one call is needed"},"fixbreak":{"placebo":{"fixed":20,"broken":8,"fixed_by_skill":{"single-turn":10,"multi-turn":1,"relevance":7,"memory":2},"broken_by_skill":{"multi-turn":2,"relevance":3,"single-turn":2,"memory":1},"fixed_by_type":{"malformed_call_syntax":2,"wrong_function":1,"prose_instead_of_call":1,"mt_state_mismatch":1,"forced_call_irrelevance":7,"type_slip":2,"multi_list_format":1,"value_surface_form":2,"mem_searched_still_wrong":1,"extra_calls_single":1,"mem_no_search_fact_in_archival":1},"broken_by_type":{"mt_step_limit_loop":1,"forced_call_irrelevance":3,"value_wrong":2,"mt_empty_turn_asks_user":1,"mem_fact_never_stored":1}},"e5":{"fixed":34,"broken":6,"fixed_by_skill":{"relevance":7,"single-turn":12,"memory":13,"multi-turn":2},"broken_by_skill":{"single-turn":5,"relevance":1},"fixed_by_type":{"forced_call_irrelevance":7,"malformed_call_syntax":2,"wrong_function":1,"missing_param":1,"prose_instead_of_call":1,"mem_searched_still_wrong":8,"mem_fact_never_stored":3,"type_slip":3,"multi_list_format":1,"value_wrong":1,"mt_exec_response_mismatch":2,"mem_no_search_fact_in_archival":2,"unrequested_param":1,"value_surface_form":1},"broken_by_type":{"value_wrong":3,"missing_param":1,"forced_call_irrelevance":1,"empty_after_thinking":1}},"e12d":{"fixed":27,"broken":9,"fixed_by_skill":{"memory":8,"single-turn":14,"relevance":3,"multi-turn":2},"broken_by_skill":{"single-turn":4,"relevance":3,"multi-turn":1,"memory":1},"fixed_by_type":{"mem_searched_still_wrong":5,"malformed_call_syntax":2,"forced_call_irrelevance":3,"wrong_function":1,"prose_instead_of_call":1,"mem_fact_never_stored":2,"mt_state_mismatch":2,"type_slip":3,"multi_list_format":1,"value_wrong":1,"extra_calls_single":1,"empty_after_thinking":1,"unrequested_param":1,"value_surface_form":2,"mem_no_search_fact_in_archival":1},"broken_by_type":{"missing_param":1,"forced_call_irrelevance":3,"mt_step_limit_loop":1,"value_wrong":3,"other":1}},"e12c":{"fixed":24,"broken":9,"fixed_by_skill":{"memory":6,"single-turn":13,"relevance":4,"multi-turn":1},"broken_by_skill":{"single-turn":5,"relevance":3,"multi-turn":1},"fixed_by_type":{"mem_searched_still_wrong":2,"malformed_call_syntax":2,"forced_call_irrelevance":4,"wrong_function":1,"prose_instead_of_call":1,"mem_fact_never_stored":2,"type_slip":3,"multi_list_format":1,"value_wrong":1,"mt_exec_response_mismatch":1,"extra_calls_single":1,"empty_after_thinking":1,"unrequested_param":1,"value_surface_form":1,"mem_no_search_fact_in_archival":2},"broken_by_type":{"value_wrong":4,"missing_param":1,"forced_call_irrelevance":3,"mt_empty_turn_asks_user":1}}},"cap":{"placebo":{"steps":352,"capped":4},"e5":{"steps":429,"capped":11},"e12d":{"steps":404,"capped":5},"e12c":{"steps":401,"capped":4}},"tasks_by_skill":{"memory":131,"multi_turn":88,"relevance":14,"single_turn":18},"yield":{"whisper":{"deepseek":{"attempts":718,"leak_rejected":366,"clean":{"multi_turn":15,"memory":3,"single_turn":8,"relevance":1},"solved":{"multi_turn":36,"memory":101,"single_turn":16,"relevance":14}},"claude":{"attempts":718,"leak_rejected":348,"clean":{"multi_turn":15,"single_turn":7,"memory":3},"solved":{"multi_turn":43,"memory":98,"single_turn":15,"relevance":12}}},"prefill":{"deepseek":{"attempts":492,"leak_rejected":1,"clean":{"multi_turn":27,"memory":93,"single_turn":13,"relevance":14},"solved":{"multi_turn":27,"memory":93,"single_turn":13,"relevance":14}},"claude":{"attempts":534,"leak_rejected":0,"clean":{"multi_turn":29,"memory":86,"single_turn":13,"relevance":13},"solved":{"multi_turn":29,"memory":86,"single_turn":13,"relevance":13}}}},"hint_words":{"deepseek":{"median":24,"n":521},"claude":{"median":28,"n":518}},"train":{"deepseek":{"rows":229,"slug":"cs682-train-twinhint229-deepseek","by":{"memory/anchor":9,"memory/own_hinted":86,"memory/own_unaided":11,"multi_turn/anchor":25,"multi_turn/own_hinted":27,"multi_turn/own_unaided":6,"relevance/anchor":16,"relevance/own_hinted":12,"relevance/own_unaided":4,"single_turn/anchor":12,"single_turn/own_hinted":13,"single_turn/own_unaided":8},"match":{"memory":{"deepseek_pass":93,"claude_pass":86,"both":76,"kept_each":86},"multi_turn":{"deepseek_pass":27,"claude_pass":28,"both":19,"kept_each":27},"relevance":{"deepseek_pass":12,"claude_pass":13,"both":12,"kept_each":12},"single_turn":{"deepseek_pass":13,"claude_pass":13,"both":12,"kept_each":13}},"left_out":{"anchor: thought over 6000 chars":1,"own_hinted: thought over 6000 chars":3}},"claude":{"rows":229,"slug":"cs682-train-twinhint229-claude","by":{"memory/anchor":9,"memory/own_hinted":86,"memory/own_unaided":11,"multi_turn/anchor":25,"multi_turn/own_hinted":27,"multi_turn/own_unaided":6,"relevance/anchor":16,"relevance/own_hinted":12,"relevance/own_unaided":4,"single_turn/anchor":12,"single_turn/own_hinted":13,"single_turn/own_unaided":8},"match":{"memory":{"deepseek_pass":93,"claude_pass":86,"both":76,"kept_each":86},"multi_turn":{"deepseek_pass":27,"claude_pass":28,"both":19,"kept_each":27},"relevance":{"deepseek_pass":12,"claude_pass":13,"both":12,"kept_each":12},"single_turn":{"deepseek_pass":13,"claude_pass":13,"both":12,"kept_each":13}},"left_out":{"anchor: thought over 6000 chars":1,"own_hinted: thought over 6000 chars":3}}},"example":{"id":"tw1_mem237","persona":"24-year-old urban planning master's student in Tallinn who studies night buses and grows tomatoes on a roof","question":"On which day of the week do I water the roof garden plants?","first_user":"On which day of the week do I water the roof garden plants?","hints":{"deepseek":["The watering day is a stored user fact, so look in archival memory: search its keys for roof garden watering, then retrieve the matching key before answering."],"claude":["The watering schedule was saved earlier. Search archival memory keys for roof garden or watering, or list the keys, then retrieve the matching entry and answer with the stored day."]},"steps":{"deepseek":[{"thought":"The watering day is a stored user fact, so look in archival memory: search its keys for roof garden watering, then retrieve the matching key before answering.\nFirst, I should check if I have any information about when the user waters the roof garden plants. I will use `archival_memory_key_search` with a query related to \"water roof garden plants\".","reply":"[archival_memory_key_search(query=\"day to water roof garden plants\")]","result":"[{'role': 'tool', 'name': \"archival_memory_key_search(query='day to water roof garden plants')\", 'content': '{\"ranked_results\": [[9.680584864171003, \"roof_garden_watering_day\"], [7.70513917478983, \"roof_garden_bed_count\"], [7.70513917478983, \"roof_garden_tomato_variety\"], [7.70513917478983, \"roof_garden_helper_neighbour\"], [7.009349818750095, \"model_club_meeting_day\"]]}'}]"},{"thought":"The user is asking \"On which day of the week do I water the roof garden plants?\".\nIn the previous turn, I used `archival_memory_key_search` with the query \"day to water roof garden plants\".\nThe search returned several results, including a key named \"roof_garden_watering_day\" with a score of 9.680584864171003. This key is the most relevant to the user's question.\n\nNow I need to retrieve the value associated with the key \"roof_garden_watering_day\" from the archival memory to answer the question.\n\nI will use the `archival_memory_retrieve` function.","reply":"[archival_memory_retrieve(key=\"roof_garden_watering_day\")]","result":"[{'role': 'tool', 'name': \"archival_memory_retrieve(key='roof_garden_watering_day')\", 'content': '{\"value\": \"On which day of the week do I water the roof garden plants: Sundays\"}'}]"},{"thought":"","reply":"{'answer': 'Sundays', 'context': 'The information was retrieved from the archival memory using the key \"roof_garden_watering_day\".'}"}],"claude":[{"thought":"The watering schedule was saved earlier. Search archival memory keys for roof garden or watering, or list the keys, then retrieve the matching entry and answer with the stored day.\nSince I don't have any memory about the watering schedule in the current context, I should check the memory. I'll start by listing the keys in the archival memory to see what information is available.","reply":"[archival_memory_list_keys()]","result":"[{'role': 'tool', 'name': 'archival_memory_list_keys()', 'content': '{\"keys\": [\"user_first_name\", \"user_age\", \"thesis_subject_service\", \"night_bus_line_studied\", \"night_bus_survey_responses\", \"thesis_supervisor_name\", \"thesis_length_cap\", \"night_bus_ticket_price\", \"roof_garden_bed_count\", \"roof_garden_tomato_variety\", \"roof_garden_watering_day\", \"roof_garden_helper_neighbour\", \"tram_model_scale\", "},{"thought":"The user is asking \"On which day of the week do I water the roof garden plants?\".\nIn the previous turn, I called `archival_memory_list_keys()` to see what information is available in the memory.\nThe tool output returned a list of keys, and one of the keys is `\"roof_garden_watering_day\"`.\nThis suggests the information might be stored in the memory.\nI should now use the `archival_memory_retrieve` function to get the value associated with the key `\"roof_garden_watering_day\"`.\n\n1.  **Identify the goal:** Find the day of the week for watering the roof garden plants.\n2.  **Check memory:** The key `\"roof_garden_watering_day\"` exists in the memory.\n3.  **Action:** Call `archival_memory_retrieve` with the key `\"roof_garden_watering_day\"`.","reply":"[archival_memory_retrieve(key=\"roof_garden_watering_day\")]","result":"[{'role': 'tool', 'name': \"archival_memory_retrieve(key='roof_garden_watering_day')\", 'content': '{\"value\": \"On which day of the week do I water the roof garden plants: Sundays\"}'}]"},{"thought":"","reply":"{'answer': 'You water the roof garden plants on Sundays.', 'context': 'The information was retrieved from the archival memory using the key \"roof_garden_watering_day\".'}"}]}}}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SK = [["memory","memory","Memory"],["multi_turn","multi-turn","Multi-turn"],["relevance","relevance","Relevance"],["single_turn","single-turn","Single-turn"],["all",null,"All"]];
+const COL = {placebo:"var(--pl)", e5:"var(--e5)", e12d:"var(--ds)", e12c:"var(--cl)"};
+const NAME = {placebo:"Placebo", e5:"E5", e12d:"E12-D", e12c:"E12-C"};
+const has = k => D.have.includes(k);
+const pt = x => (x >= 0 ? "+" : "") + (100 * x).toFixed(1);
+const B = D.base, BW = Object.values(B.wrong_by_skill).reduce((a, b) => a + b, 0), BR = Object.values(B.right_by_skill).reduce((a, b) => a + b, 0);
+$("scope-n").textContent = `${BW} wrong and ${BR} right (memory ${B.wrong_by_skill.memory}/${B.right_by_skill.memory}, multi-turn ${B.wrong_by_skill["multi-turn"]}/${B.right_by_skill["multi-turn"]}, relevance ${B.wrong_by_skill.relevance}/${B.right_by_skill.relevance}, single-turn ${B.wrong_by_skill["single-turn"]}/${B.right_by_skill["single-turn"]} wrong/right)`;
+$("wd").textContent = D.hint_words.deepseek.median; $("wc").textContent = D.hint_words.claude.median;
+
+// key figures
+const fig = (v, t) => `<div><b>${v}</b><span>${t}</span></div>`;
+const g = (k, s, m) => has(k) && D.scores[k] ? pt(D.scores[k].gap[s][m]) : "…";
+$("figs").innerHTML = [
+  fig(g("e12d","all","f"), "E12-D fix gap to placebo, all skills"),
+  fig(g("e12c","all","f"), "E12-C fix gap to placebo, all skills"),
+  fig(g("e5","all","f"), "E5 fix gap (teacher solutions)"),
+  fig(`${D.train.deepseek.rows}`, "rows per E12 arm (E5: 280)")].join("");
+
+// net table
+const nrow = k => {
+  if (!has(k)) return `<tr><td>${NAME[k]}</td><td colspan="6" class="pending">dev eval running</td></tr>`;
+  const F = D.fixbreak[k], G = k === "placebo" ? null : D.scores[k].gap.all;
+  return `<tr><td><b style="color:${k === "placebo" ? "var(--ink)" : COL[k]}">${NAME[k]}</b> ${esc(D.runs.find(r => r.key === k).label.split(": ")[1] || "")}</td>
+    <td class="n">${F.fixed} / ${BW}</td><td class="n">${F.broken} / ${BR}</td><td class="n">${F.fixed - F.broken >= 0 ? "+" : ""}${F.fixed - F.broken}</td>
+    <td class="n">${G ? pt(G.f) + ` [${pt(G.f_ci[0])}, ${pt(G.f_ci[1])}]` : "—"}</td><td class="n">${G ? pt(G.b) : "—"}</td><td class="n">${G ? pt(G.d) + ` [${pt(G.d_ci[0])}, ${pt(G.d_ci[1])}]` : "—"}</td></tr>`;
+};
+$("net").innerHTML = `<thead><tr><th>Run</th><th class="n">Fixed</th><th class="n">Broken</th><th class="n">Net</th><th class="n">f gap</th><th class="n">b gap</th><th class="n">d gap</th></tr></thead><tbody>${["placebo","e5","e12d","e12c"].map(nrow).join("")}</tbody>`;
+
+// yields
+const Y = (mode, el) => {
+  const T = D.tasks_by_skill;
+  $(el).innerHTML = ["deepseek","claude"].map(arm => {
+    const y = D.yield[mode][arm], c = arm === "deepseek" ? "var(--ds)" : "var(--cl)";
+    return `<p style="margin:8px 0 2px"><b style="color:${c}">${arm === "deepseek" ? "DeepSeek" : "Claude"} hint</b> · ${y.attempts} attempts, ${y.leak_rejected} rejected as leaks</p>` +
+      SK.slice(0, 4).map(([k, , lab]) => { const n = T[k], cl = y.clean[k] || 0, so = y.solved[k] || 0;
+        return `<div class="yrow"><span>${lab}</span><div class="ybar" style="--c:${c}"><i class="o" style="width:${100 * so / n}%"></i><i style="width:${100 * cl / n}%"></i></div><span class="v">${cl}${so > cl ? ` (${so})` : ""} / ${n}</span></div>`; }).join("");
+  }).join("");
+};
+Y("whisper", "y1"); Y("prefill", "y2");
+
+// training mix
+const ROLE = [["own_hinted","var(--green)"],["own_unaided","var(--green2)"],["anchor","var(--blue)"]];
+$("mix").innerHTML = ["deepseek","claude"].map(arm => {
+  const t = D.train[arm];
+  return SK.slice(0, 4).map(([k, , lab], i) => { const n = ROLE.reduce((a, [r]) => a + (t.by[`${k}/${r}`] || 0), 0);
+    return `<div class="mrow"><div class="nm">${i ? "" : `<b style="color:${arm === "deepseek" ? "var(--ds)" : "var(--cl)"}">E12-${arm === "deepseek" ? "D" : "C"} · ${t.rows} rows</b>`}<span>${lab}</span></div><div class="stackbar">${ROLE.map(([r, c]) => { const v = t.by[`${k}/${r}`] || 0; return v ? `<i style="background:${c};width:${100 * v / 110}%">${v}</i>` : ""; }).join("")}</div><span class="v">${n}</span></div>`; }).join("");
+}).join("");
+const M = D.train.deepseek.match;
+$("matchnote").textContent = "Matching: " + SK.slice(0, 4).map(([k, , lab]) => `${lab.toLowerCase()} ${M[k].kept_each} kept each (DeepSeek passed ${M[k].deepseek_pass}, Claude ${M[k].claude_pass}, both ${M[k].both})`).join("; ") + ". Tasks both arms passed come first. Dropped: " + Object.entries(D.train.deepseek.left_out).map(([w, n]) => `${n} × ${w}`).join(", ") + ".";
+
+// forest plots
+const LO = -100, HI = 80, X = v => 100 * (100 * v - LO) / (HI - LO);
+const forest = (el, m) => {
+  let h = "";
+  for (const [k, , lab] of SK) {
+    h += `<div class="frow h"><span>${lab}</span><span></span><span></span></div>`;
+    for (const r of ["e5","e12d","e12c"]) {
+      if (!has(r)) { h += `<div class="frow"><span>${NAME[r]}</span><span class="pending">pending</span><span></span></div>`; continue; }
+      const G = D.scores[r].gap[k], ci = G[m + "_ci"], lo = Math.max(0, X(ci[0])), hi = Math.min(100, X(ci[1]));
+      h += `<div class="frow"><span>${NAME[r]}</span><div class="track" style="--c:${COL[r]}"><span class="z" style="left:${X(0)}%"></span><span class="ci" style="left:${lo}%;width:${hi - lo}%"></span><span class="pt" style="left:${Math.min(100, Math.max(0, X(G[m])))}%"></span></div><span class="v">${pt(G[m])}</span></div>`;
+    }
+  }
+  h += `<div class="frow"><span></span><div class="axis">${[-100,-50,0,50].map(v => `<span style="left:${X(v / 100)}%">${v > 0 ? "+" : ""}${v}</span>`).join("")}</div><span></span></div>`;
+  $(el).innerHTML = h;
+};
+forest("ff", "f"); forest("fb", "b");
+$("wg").innerHTML = D.writer_gap ? `<thead><tr><th>Skill</th><th class="n">f gap</th><th class="n">b gap</th><th class="n">d gap</th></tr></thead><tbody>` +
+  SK.map(([k, , lab]) => { const w = D.writer_gap[k]; return `<tr><td>${lab}</td><td class="n">${pt(w.f)} [${pt(w.f_ci[0])}, ${pt(w.f_ci[1])}]</td><td class="n">${pt(w.b)} [${pt(w.b_ci[0])}, ${pt(w.b_ci[1])}]</td><td class="n">${pt(w.d)} [${pt(w.d_ci[0])}, ${pt(w.d_ci[1])}]</td></tr>`; }).join("") + "</tbody>"
+  : `<tbody><tr><td class="pending">Waits for both E12 dev runs.</td></tr></tbody>`;
+
+// failure types
+const runsT = ["placebo","e5","e12d","e12c"].filter(has);
+const ttab = (key, head) => {
+  const types = [...new Set(runsT.flatMap(r => Object.keys(D.fixbreak[r][key])))]
+    .sort((a, b) => runsT.reduce((s, r) => s + (D.fixbreak[r][key][b] || 0) - (D.fixbreak[r][key][a] || 0), 0));
+  return `<thead><tr><th>${head}</th>${runsT.map(r => `<th class="n" style="color:${COL[r]}">${NAME[r]}</th>`).join("")}</tr></thead><tbody>` +
+    types.map(t => `<tr><td>${esc(D.types[t] || t.replace(/_/g, " "))}</td>${runsT.map(r => `<td class="n">${D.fixbreak[r][key][t] || ""}</td>`).join("")}</tr>`).join("") +
+    `<tr><td><b>Total</b></td>${runsT.map(r => `<td class="n"><b>${D.fixbreak[r][key === "fixed_by_type" ? "fixed" : "broken"]}</b></td>`).join("")}</tr></tbody>`;
+};
+$("tfix").innerHTML = ttab("fixed_by_type", "Fixed (base failure type)");
+$("tbrk").innerHTML = ttab("broken_by_type", "Broken (adapter's own failure)");
+
+// cap
+const cmax = Math.max(...runsT.map(r => D.cap[r].capped / D.cap[r].steps));
+$("caprows").innerHTML = runsT.map(r => { const c = D.cap[r], p = c.capped / c.steps;
+  return `<div class="row"><span><b style="color:${COL[r]}">${NAME[r]}</b> · ${c.capped} of ${c.steps} steps</span><div class="bar" style="--c:${COL[r]}"><i style="width:${100 * p / Math.max(cmax, .01)}%"></i></div><span class="v">${(100 * p).toFixed(1)}%</span></div>`; }).join("");
+
+// example
+const E = D.example;
+$("exq").innerHTML = `Persona: ${esc(E.persona)}. Question at the end of the conversation: <b>${esc(E.question)}</b> The fact was stored in archival memory in earlier sessions; the base model had failed this task without a hint.`;
+$("exarms").innerHTML = ["deepseek","claude"].map(arm => {
+  const h = E.hints[arm][0] || "";
+  return `<div style="--c:${arm === "deepseek" ? "var(--ds)" : "var(--cl)"}"><h3>${arm === "deepseek" ? "E12-D: DeepSeek hint" : "E12-C: Claude hint"}</h3>` +
+    E.steps[arm].map((s, i) => { let th = esc(s.thought); if (i === 0 && h && s.thought.startsWith(h)) th = `<span class="hint">${esc(h)}</span>` + esc(s.thought.slice(h.length));
+      return `<div class="step">${s.thought ? `<div class="th">${th}</div>` : ""}<div class="call">${esc(s.reply)}</div>${s.result ? `<div class="res">${esc(s.result.slice(0, 260))}${s.result.length > 260 ? " …" : ""}</div>` : ""}</div>`; }).join("") + "</div>";
+}).join("");
+}
+</script>
+</body>
+</html>

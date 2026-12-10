@@ -73,6 +73,12 @@ cd proposal && tectonic main.tex
 - Run outputs (`attempts.jsonl`, `accepted.jsonl`, `costs.jsonl`) are append-only and make runs resumable.
 - Superseded data goes to `data/archive/`, and code that still reads it looks there. `data/README.md` describes the current files. The twin table `data/train/twins.{csv,json}` has replaced `train_set_v0`.
 
+### Check the experiment spec before running
+
+For a new or changed training-data experiment, record the research question, task and gold-answer author, source of training traces, exact train and eval APIs, and applicable data checks in the run plan. Include one synthetic example that shows the train and eval tool names and arguments.
+
+If an existing rule or check would change the requested design, show the rule and its scope, the exact change it would force, and the effect on what the run can answer. Ask the user to resolve that design choice before bulk generation or training. For example, reusing an original BFCL schema for fresh tasks and reusing a held-out task are distinct choices. The twins checker can reject the former when supplied with function schemas. Renaming the API adds transfer across tool names to an app-learning experiment. See Ticket Relay #167.
+
 ## Kaggle
 
 - GPU notebooks run with internet off. The offline-packages dataset and the base model are attached as inputs. Use T4 GPUs, because the CUDA 13 image dropped the P100.

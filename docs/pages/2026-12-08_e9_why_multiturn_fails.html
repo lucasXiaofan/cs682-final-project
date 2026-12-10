@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E9 multi-turn diagnosis</title>
+<meta name="claude:search" content="A plain-language research explainer on why a small tool-use model fails multi-step function-calling conversations and why training on a larger model's solutions did not fix it. It opens with a conclusion: where the failures come from, why the training data misses them, why the model runs out of thinking room, and what anchors do. Long transcripts, app manuals and per-model trajectories are folded away below. Light page with colour-coded examples, bar rows and tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE work: a research note for a non-specialist, conclusion first, every long detail folded but kept
+   IDEA a casebook with a findings sheet on top: four findings, each with one short example and its evidence
+   PICTURE bar rows of where the failures come from, beside three tiny worked examples; tables for the evidence
+   COLOUR white, ink, blue for calls, green for results, amber for thinking, red for failures
+   TYPE Archivo for text and titles, IBM Plex Mono for calls
+   LAYOUT findings sheet, then one section per finding, then folded casebooks; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#1d2430,#e8ecf1);--mute:light-dark(#5b6573,#9aa5b3);--rule:light-dark(#e1e5ea,#2a3038);--panel:light-dark(#f6f8fa,#191d23);--blue:light-dark(#1f5fbf,#7fb0ff);--blueb:light-dark(#eaf1fc,#16243a);--green:light-dark(#2d7a4f,#7fd1a2);--greenb:light-dark(#eef7f1,#14261c);--amber:light-dark(#8a5a00,#f0c674);--amberb:light-dark(#fff8e6,#2a2312);--red:light-dark(#c0262d,#ff7a7f);--redb:light-dark(#fdecec,#2c1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.2vw,44px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,h4{font-stretch:108%;font-weight:800;letter-spacing:-.015em;line-height:1.14;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px);max-width:26ch}
+h2{font-size:clamp(23px,2.6vw,30px);margin:0 0 10px}
+h3{font-size:19px;margin:26px 0 8px}
+h4{font-size:16px;margin:14px 0 6px}
+p{margin:0 0 12px;max-width:76ch}
+code,pre{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px}
+code{overflow-wrap:anywhere}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;padding:10px max(5vw,16px);font-weight:700;font-size:15px;max-width:none}
+nav a{color:var(--ink);text-decoration:none;padding:4px 0}
+nav a:hover,nav a:focus-visible{color:var(--blue);text-decoration:underline}
+.sheet{counter-reset:f;display:grid;gap:0;margin-top:20px;border-top:3px solid var(--ink)}
+.sheet>div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.sheet>div::before{counter-increment:f;content:counter(f);font-stretch:112%;font-weight:800;font-size:26px;line-height:1;color:var(--red)}
+.sheet b{display:block;font-size:18px;line-height:1.3;margin-bottom:3px}
+.sheet a{color:var(--blue);font-weight:700;font-size:14px}
+section.sec{border-top:1px solid var(--rule)}
+.lead{font-size:17px}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.rows .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar{height:20px;background:var(--rule)}.bar i{display:block;height:100%;background:var(--red)}.bar.k i{background:var(--ink)}
+.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.mini{border:1px solid var(--rule);padding:10px 14px;margin:0 0 10px}
+.mini h4{margin:0 0 6px;font-size:15px}
+.mini .l{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;font-size:14.5px}
+.mini .l span:nth-child(odd){color:var(--mute);font-weight:700;font-size:13px;padding-top:2px}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.note{font-size:14px;color:var(--mute);max-width:76ch}
+.callout{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:16px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.u{background:var(--panel);border-left:4px solid var(--mute);padding:10px 14px;margin:8px 0}
+.lab{font-size:12.5px;font-weight:700;color:var(--mute);display:block;margin-bottom:2px}
+.n{background:var(--amberb);border-left:4px solid var(--amber);padding:8px 12px;margin:6px 0;font-size:14.5px;line-height:1.5}
+.n .lab{color:var(--amber)}
+.n pre{font-family:Archivo,system-ui,sans-serif;font-size:14px;max-height:260px;overflow:auto}
+.c{background:var(--blueb);border-left:4px solid var(--blue);padding:7px 12px;margin:6px 0}
+.c .lab{color:var(--blue)}
+.t{background:var(--greenb);border-left:4px solid var(--green);padding:6px 12px;margin:4px 0 6px 14px}
+.t .lab{color:var(--green)}
+.t pre{max-height:140px;overflow:auto}
+.t.err{background:var(--redb);border-color:var(--red)}.t.err .lab{color:var(--red)}
+.x{background:var(--bg);border:1px solid var(--rule);padding:8px 12px;margin:6px 0;font-size:14.5px;white-space:pre-wrap}
+.cap{background:var(--redb);border:2px solid var(--red);color:var(--red);padding:8px 12px;margin:6px 0;font-weight:700;font-size:14px}
+.end{color:var(--mute);font-size:13px;margin:4px 0;font-style:italic}
+.gold{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.gold code{background:var(--blueb);border:1px dashed var(--blue);padding:4px 8px;color:var(--ink)}
+.req{border:1px solid var(--rule);margin:14px 0;padding:12px 14px}
+.req>.lab{font-size:14px;color:var(--ink)}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px;margin-top:8px}
+.col{border-top:3px solid var(--ink);padding-top:6px}
+.col h4{margin:0 0 4px;font-size:15px}
+.verdict{font-weight:700;padding:6px 10px;margin-top:8px;font-size:14px}
+.verdict.okb{background:var(--greenb);color:var(--green)}
+.verdict.badb{background:var(--redb);color:var(--red)}
+.verdict small{display:block;font-weight:400;color:var(--ink);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.fnwrap{max-height:440px;overflow:auto;border:1px solid var(--rule)}
+.fnwrap th{position:sticky;top:0;z-index:1}
+td code{font-size:12.5px}
+td .p{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.ren{color:var(--blue);font-weight:600}
+details{margin:10px 0}
+details>summary{cursor:pointer;font-weight:700;min-height:40px;padding:8px 0;color:var(--blue)}
+details.big{border:1px solid var(--rule);padding:4px 16px 8px;margin:14px 0}
+details.big>summary{font-size:18px;color:var(--ink)}
+details.state pre{background:var(--panel);padding:10px;max-height:320px;overflow:auto}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-top:10px}
+.exp div{background:var(--panel);padding:14px 16px}
+.exp b{display:block;margin-bottom:4px}
+.src{font-size:13.5px;color:var(--mute)}
+@media(max-width:860px){.split,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rows .row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;font-size:14px}.mini .l{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 5px}.cols{grid-auto-columns:minmax(240px,86%)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#top">Conclusion</a><a href="#where">Where it fails</a><a href="#twins">Why the twins miss</a><a href="#stuck">Thinking too long</a><a href="#anchors">Why anchors help</a><a href="#next">Next experiment</a><a href="#details">Full details</a></div></nav>
+
+<section class="band" id="top"><div class="wrap">
+<h1>Multi-turn: where it goes wrong, and why our training data did not fix it</h1>
+<div class="sheet">
+<div><span><b>Most multi-turn failures are about one app's own rules, not about language.</b>Of the base model's 23 multi-turn failures on training and practice problems, 14 are app knowledge: a hidden step the app requires (6), or the exact value or format the app accepts (8). Another 7 are the model stopping or asking the user when it could have acted. <a href="#where">Examples ↓</a></span></div>
+<div><span><b>Our twins practise wording traps on our own apps, and those apps do not have the rules that fail.</b>The twins drill "the remaining doors", "the one just created", spoken dates. Our 4 apps have no fixed-choice (enum) parameters, no list parameters and almost no "do X first" rules, so the twins cannot practise the two biggest failure types. Only the "don't ask, look it up" habit can carry over, and that is the one small gain we see. <a href="#twins">Evidence ↓</a></span></div>
+<div><span><b>Training on BFCL's own apps (E9) failed for a different reason: the model cannot stop thinking.</b>Training on teacher examples only makes the student run out of thinking room, on every problem type, not just multi-turn. Removing anchors from the same data (E5 → E7) is enough to cause it, and E7 gets stuck on the same step as E9. The teacher's thinking is short, so this is not copying long thinking. Greedy decoding is the other half: sampled at temperature 0.7, the E9 model answered that step correctly 5 times out of 5. <a href="#stuck">Evidence ↓</a></span></div>
+<div><span><b>Anchors keep the student's own way of finishing a thought.</b>An anchor is a problem the student already solved, kept in its own words. Its thinking is longer (about 1,100 characters against the teacher's 150) and ends with a clear decision, then the answer. Why that prevents the loop is our best reading, not yet proven; the next experiment tests it. <a href="#anchors">What an anchor looks like ↓</a></span></div>
+</div>
+<p class="note" style="margin-top:12px">Words used here: <b>thinking</b> is the reasoning the model writes before each reply (never graded; up to 2,048 tokens, after which the reply is empty). <b>Teacher</b> = DeepSeek, whose solutions we train on. <b>Twin</b> = a new training problem on one of our own apps, written to practise the trap of one BFCL training problem the base failed. <b>Anchor</b> = a problem the student solved by itself, kept in its own words. <b>E9 model</b> (called M4 in the notes) = the student trained on 105 teacher solutions on renamed copies of 4 BFCL apps, with no anchors.</p>
+</div></section>
+
+<section class="band sec" id="where"><div class="wrap">
+<h2>1. Where multi-turn fails</h2>
+<p class="lead">For each base-model failure we took the first request that went wrong and asked what was missing. Hand-sorted; training and practice problems only.</p>
+<div class="split">
+<div><div class="rows" id="buckets"></div><p class="note">23 failures of the base model on multi-turn training (train_source) and practice (dev_v1) problems. BFCL itself only reports "state does not match" or "a response is missing", which hides the cause.</p></div>
+<div>
+<div class="mini"><h4>Misses a step the app requires</h4><div class="l"><span>User</span><span>Move 'temp_notes.txt' into 'archives' and then rename it to 'notes_2024.txt'.</span><span>Correct</span><span><code>mv(→ archives)</code>, <code>cd('archives')</code>, <code>mv(→ notes_2024.txt)</code></span><span>Base did</span><span><code>mv(destination='archives/notes_2024.txt')</code>. <span class="bad">This file system takes names, not paths: you must cd into the folder first.</span></span></div></div>
+<div class="mini"><h4>Wrong exact value the app accepts</h4><div class="l"><span>User</span><span>Fly from Rivermist to Los Angeles on 2026-11-15, business class…</span><span>Correct</span><span><code>get_flight_cost(travel_from='RMS', travel_to='LAX', …)</code></span><span>Base did</span><span><code>travel_from='Rivermist', travel_to='Los Angeles'</code> → <span class="bad">"No available route". The app wants airport codes.</span></span></div></div>
+<div class="mini"><h4>Stops or asks instead of acting</h4><div class="l"><span>User</span><span>Buy 150 shares of the first stock symbol from that list.</span><span>Correct</span><span><code>get_stock_info('AAPL')</code>, <code>place_order(Buy, AAPL, 227.16, 150)</code></span><span>Base did</span><span><span class="bad">"Please specify which stock symbol you would like to purchase."</span> The list was in the previous reply.</span></div></div>
+</div>
+</div>
+<details><summary>All 23 failures, one line each</summary><div class="scroll"><table id="alltab"></table></div></details>
+</div></section>
+
+<section class="band sec" id="twins"><div class="wrap">
+<h2>2. Why the training data that targets these failures does not fix them</h2>
+<p class="lead">A twin keeps the <i>trap</i> of the failed BFCL problem but moves it to our own app, so no test content leaks in. The app's rules do not move with it.</p>
+<div class="scroll"><table>
+<thead><tr><th>Failure type</th><th>What fixing it needs</th><th>Do the 120 twins practise it?</th><th>Can our apps teach it?</th><th class="n">Fixed on practice set</th></tr></thead>
+<tbody>
+<tr><td><b>Step the app requires</b> (6)</td><td>Knowing this app's hidden rules: cd before working in a folder, press the brake before starting, check the price before booking</td><td>13 practise "sign in first" and about 12 practise "move, then rename in the new folder". None practise the brake or a price check.</td><td><span class="bad">No.</span> Our notebook takes the folder as an argument on every call, so there is no "enter the folder first" (cd) step to learn. Our apps mostly refuse with "not found" or "out of range"; HomeHub has no "do X first" rule.</td><td class="n">0 of 3</td></tr>
+<tr><td><b>Exact value or format</b> (8)</td><td>Knowing the values this app accepts: airport codes, a separate list of tags, door names, 2-decimal gallons, exact text</td><td>19 practise "exact text", on free text only. None practise picking an allowed value.</td><td><span class="bad">No.</span> Our 4 apps have 0 fixed-choice parameters and 0 list parameters (see below).</td><td class="n">2 of 4, each by a different model (the placebo also fixed one)</td></tr>
+<tr><td><b>Stops or asks</b> (7)</td><td>A general habit: use what you were told or look it up, don't ask</td><td>Yes: 32 practise "look it up first", 12 "call tools, never ask".</td><td><span class="ok">Yes.</span> This habit does not depend on the app.</td><td class="n">1 of 3 (E7)</td></tr>
+</tbody></table></div>
+<p class="note">"Fixed on practice set": the dev_v1 problems of each type that any trained model (E5, E6, E7) got right where the base failed. The scattered fixes on exact values are at the placebo's level, so we read them as noise.</p>
+<h3>The car app and its twin app side by side</h3>
+<div class="split">
+<div class="scroll"><table id="apptab"></table><p class="note" style="margin-top:6px">Counted from each app's function list and source code. Fixed-choice = a parameter with an [Enum] list of allowed values. "Ways to refuse" = error branches in the code.</p></div>
+<div>
+<div class="mini"><h4>Car app (BFCL): rules live in the code</h4><div class="l"><span>Fixed choices</span><span><code>startEngine(ignitionMode)</code> START/STOP · <code>displayCarStatus(option)</code> fuel, battery, doors, climate… · <code>lockDoors(door)</code> list of driver, passenger, rear_left, rear_right</span><span>Do X first</span><span>startEngine fails unless all doors are locked and the brake is fully pressed; cruise control fails unless the engine runs</span></div></div>
+<div class="mini"><h4>Smart-home twin app (ours)</h4><div class="l"><span>Fixed choices</span><span>none (ids are free text, <code>bolt(locked=True)</code>)</span><span>Do X first</span><span>none: any device can be switched at any time</span></div></div>
+<p class="note">So "lock the remaining doors" was practised, but "lock the doors <i>because</i> the engine will refuse otherwise" could not be.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band sec" id="stuck"><div class="wrap">
+<h2>3. Why the E9 model, trained on BFCL's own apps, still failed: it cannot stop thinking</h2>
+<p class="lead">E9 trained on renamed copies of the test's own apps, so app knowledge was in the data. It still fixed nothing (1 of 15, the same as the placebo), because on 14% of steps it thinks until the limit and replies with nothing.</p>
+<div class="split">
+<div>
+<h3 style="margin-top:0">Is it only multi-turn? No</h3>
+<div class="scroll"><table id="heat"></table></div>
+<p class="note" style="margin-top:6px">Share of steps that hit the thinking limit with an empty reply, practice set. The base row uses its whole labelling run. The cleanest comparison is E5 vs E7: the same targeted examples, and E7 only removes the anchors.</p>
+</div>
+<div>
+<h3 style="margin-top:0">One stuck step, replayed on every model</h3>
+<p class="note">The step from the trading example: the symbol is "ZETA"; the right next call is <code>get_stock_info</code>. Each model answers the same prompt, with no randomness.</p>
+<div class="scroll"><table id="adtab"></table></div>
+<p class="note" style="margin-top:6px" id="adnote"></p>
+</div>
+</div>
+<div class="callout" id="greedy"></div>
+<p>The E9 model already wrote the right call ("I will call get_stock_info(symbol="ZETA")"), then looped: "I should also check if I need to call get_stock_info… I will call get_stock_info…" 42 times. Knowledge was not the problem; stopping was.</p>
+</div></section>
+
+<section class="band sec" id="anchors"><div class="wrap">
+<h2>4. Why anchors help: they keep the student's own way of finishing a thought</h2>
+<p class="lead">The same moment in three kinds of training text: the student has what it needs and must decide.</p>
+<div class="three">
+<div><h4>Anchor (student's own words)</h4><div class="n"><span class="lab" id="anchorLab"></span><pre id="anchorTh"></pre></div><div class="c"><span class="lab">reply</span><code id="anchorCall"></code></div><p class="note">Numbered, a bit long, but it ends with a decision, then stops.</p></div>
+<div><h4>Teacher (what E9 trained on)</h4><div class="n"><span class="lab" id="teachLab"></span><pre id="teachTh"></pre></div><div class="c"><span class="lab">reply</span><code id="teachCall"></code></div><p class="note">Usually this short. When it does reason, it second-guesses in fragments: "Can call in parallel? Need login first before account? … We could call login then after result next turn. But… However might want also…". 1 in 3 teacher thoughts argue with themselves like this, against 1 in 6 of the student's own.</p></div>
+<div><h4>E9 model on the test</h4><div class="n"><span class="lab">thinking, never ends (2,048 tokens)</span><pre>I should use `get_stock_info` with the symbol "ZETA".
+I should also check if I need to call `get_stock_info` for the symbol "ZETA" to get the details.
+I will call `get_stock_info(symbol="ZETA")`.
+I should also check if I need to call `get_stock_info` for the symbol "ZETA" to get the details.
+I will call `get_stock_info(symbol="ZETA")`.
+… 42 times</pre></div><div class="cap">reply: empty</div><p class="note">The teacher's short second-guessing, without the teacher's judgement of when to stop.</p></div>
+</div>
+<div class="callout"><b>Our reading (a hypothesis).</b> E7's loop is written in the teacher's voice ("We need to get the stock information… We can also use get_stock_info… We can also use…"), not the student's numbered style. A 2B student cannot really fit the teacher's thinking: teacher-only models end training with a higher loss (1.44–1.55 against 0.90–1.17). Anchors are text the student <i>can</i> fit, in its own style, and each ends the same way: decide, close the thinking, answer. With anchors in the mix, the student keeps thinking in its own style and keeps that ending. Without them, training pushes it toward the teacher's short, fragmentary style, which it reproduces badly, and it can drift into a two-line loop it never leaves. The evidence: 3 teacher-only models get stuck far more often, E5 vs E7 isolates the anchors, and on the replayed step the two models trained on targeted problems without anchors (E7, E9) get stuck, while the base, placebo, E1 and both anchored models answer. Experiments A and B below test it directly.</div>
+</div></section>
+
+<section class="band sec" id="next"><div class="wrap">
+<h2>5. Next experiments</h2>
+<div class="exp">
+<div><b>0. Decoding fixes (no training, this Mac)</b>Rerun the E9 model on the 16 practice multi-turn problems three ways: sampling at temperature 0.7, a repetition penalty, and a forced end of thinking at 1,024 tokens. If fixes appear, the model knows the calls and only the loop is broken; this also says how much of E9's failure the loop explains.</div>
+<div><b>A. E9 + anchors</b>Same 105 tasks plus the base's own passing solutions. If stuck steps fall to 1–3% and trained-app fixes rise, "could not stop" was the problem.</div>
+<div><b>B. Student's own thinking, teacher's calls</b>Show the student the teacher's correct call as a hint, let it write its own thinking toward it, keep it if it lands there, train without the hint. Tests whether the teacher's thinking style is the cause.</div>
+<div><b>C. Twins with app rules</b>Give our apps fixed-choice parameters, list parameters and "do X first" rules (an engine that needs the brake, a folder you must enter first), then write twins that hit them. Tests whether app-like rules make twins carry over.</div>
+</div>
+</div></section>
+
+<section class="band sec" id="details"><div class="wrap">
+<h2>Full details</h2>
+<p class="note">Everything behind the conclusion: app manuals, the problems, the teacher's complete training conversations and every model's attempt, request by request.</p>
+<details class="big"><summary>Q1 casebook: the trading app (trained on in E9)</summary><div id="q1body"><p class="note">Loading…</p></div></details>
+<details class="big"><summary>Q2 casebook: the car app and its smart-home twin</summary><div id="q2body"></div></details>
+<details class="big"><summary>Every model's thinking on the stuck step (greedy replay)</summary><div id="adthoughts"></div></details>
+<p class="src" style="margin-top:16px">Built by <code>uv run python -m src.report.e9_app_features &lt;dir&gt;</code>, <code>uv run python -m src.report.e9_base_mt_failures &lt;dir&gt;</code> and <code>uv run python -m src.report.e9_explainer_data &lt;dir&gt;</code> (the dir also holds the local replays). Runs: <code>results/kaggle/</code>; training data: <code>data/train/sft_mtapps105_deepseek_med</code>, <code>data/train/sft_twins512_deepseek_med</code>, <code>data/train/twins.json</code>. Replays run locally in fp16 with the adapter merged; the Kaggle runs logged only thinking length, and the same step hit the limit there too. Only training and practice (dev_v1) problems are shown; no final-test problem was opened. Background: <code>docs/methodology/07_experiments_and_transfer.md</code> §5.</p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const fmt=n=>Number(n).toLocaleString("en-US");
+const NAMES={base:"Base model",placebo:"Placebo",e1:"E1 pilot",e5:"E5",e6:"E6",e7:"E7",e9:"E9 model (M4)"};
+const KIND={base:"none",placebo:"chat rows",e1:"teacher only",e7:"teacher only",e9:"teacher only",e5:"with anchors",e6:"with anchors"};
+const BUCKET={10:"step",11:"step",24:"step",35:"step",70:"step",155:"step",8:"value",15:"value",74:"value",76:"value",111:"value",137:"value",195:"value",197:"value",0:"stop",36:"stop",95:"stop",104:"stop",121:"stop",132:"stop",158:"stop",21:"loop",131:"fn"};
+const BN={step:"Misses a step the app requires",value:"Wrong exact value or format",stop:"Stops or asks instead of acting",loop:"Loops until the step limit",fn:"Picks the wrong function"};
+const isErr=t=>/"error"|Error/.test(t);
+const lab=s=>`<span class="lab">${esc(s)}</span>`;
+const pretty=o=>esc(JSON.stringify(o,null,1));
+function fnTable(fns,ren){
+  const r=ren?Object.fromEntries(ren.map(x=>[x.old,x])):null;
+  const rows=fns.map(f=>{const m=r&&r[f.name];
+    const ps=f.params.map(p=>`<code>${esc(p.name)}</code>${m&&m.params&&m.params[p.name]?` → <code class="ren">${esc(m.params[p.name])}</code>`:""}<span class="p">${esc(p.type)}${p.req?", required":""}${p.desc?": "+esc(p.desc.trim()):""}</span>`).join("")||'<span class="p">none</span>';
+    return `<tr><td><code>${esc(f.name)}</code></td>${r?`<td><code class="ren">${esc(m?m.new:"(not in training)")}</code></td>`:""}<td>${esc(f.desc)}</td><td>${ps}</td></tr>`}).join("");
+  return `<div class="fnwrap"><table><thead><tr><th>${r?"Function in the test (BFCL)":"Function"}</th>${r?"<th>Name in training</th>":""}<th>What it does</th><th>Parameters</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+const state=(o,t)=>`<details class="state"><summary>${esc(t||"Starting state of the app (hidden from the model)")}</summary><pre>${pretty(o)}</pre></details>`;
+const goldRow=g=>`<span class="lab">Correct calls</span><div class="gold">${g.length?g.map(x=>`<code>${esc(x)}</code>`).join(""):'<span class="end">no call needed</span>'}</div>`;
+const problem=d=>state(d.state)+d.turns.map((t,i)=>`<div class="req">${lab("Request "+(i+1))}<div class="u">${esc(t.user)}</div>${goldRow(t.gold)}</div>`).join("");
+function tstep(s){
+  const th=s.thought?`<div class="n">${lab("Thinking ("+fmt(s.thought.length)+" characters, not graded)")}<pre>${esc(s.thought)}</pre></div>`:"";
+  const body=s.out.trim().startsWith("[")?`<div class="c">${lab("Call")}<code>${esc(s.out)}</code></div>`+s.tools.map(x=>`<div class="t${isErr(x)?" err":""}">${lab(isErr(x)?"Error from the app":"App's reply")}<pre>${esc(x)}</pre></div>`).join(""):`<div class="x">${lab("Answer to the user")}${esc(s.out)}</div>`;
+  return th+body;
+}
+const teacher=(row,st)=>(st?state(st,"Starting state of the training app"):"")+row.turns.map((t,i)=>`<div class="req">${lab("Request "+(i+1))}<div class="u">${esc(t.user)}</div>${t.steps.map(tstep).join("")}</div>`).join("");
+function step(s,extra){
+  if(!s.out.trim()) return s.tokens>=2048?`<div class="cap">Ran out of thinking room (${fmt(s.tokens)} tokens). Reply: empty, so the request ends here.</div>${extra||""}`:`<div class="end">Empty reply: the request ends here.</div>`;
+  if(s.out.trim().startsWith("[")) return `<div class="c">${lab("Call")}<code>${esc(s.out)}</code></div>`+s.tools.map(x=>`<div class="t${isErr(x)?" err":""}">${lab(isErr(x)?"Error from the app":"App's reply")}<pre>${esc(x)}</pre></div>`).join("");
+  return `<div class="x">${lab("Answer to the user")}${esc(s.out)}</div>`;
+}
+const RN={base:"Base model",placebo:"Placebo",e6:"E6 (twins on our own apps)",e9:"E9 model (M4)"};
+function compare(dev,runs,order,extra){
+  const reqs=dev.turns.map((t,i)=>`<div class="req">${lab("Request "+(i+1))}<div class="u">${esc(t.user)}</div>${goldRow(t.gold)}<div class="cols">${order.map(n=>{const steps=(runs[n]&&runs[n].turns[i])||[];return `<div class="col"><h4>${esc(RN[n])}</h4>${steps.length?steps.map((s,j)=>step(s,extra&&extra(n,i,j))).join(""):'<div class="end">Not reached.</div>'}</div>`}).join("")}</div></div>`).join("");
+  return reqs+`<h4>Result</h4><div class="cols">${order.map(n=>{const r=runs[n],e=r.error;const miss=e&&e.missing?" Missing: "+e.missing.join(" "):"";return `<div class="verdict ${r.correct?"okb":"badb"}">${esc(RN[n])}: ${r.correct?"passes":"fails"}${e&&e.message?`<small>${esc(e.message)}${esc(miss.slice(0,320))}</small>`:""}</div>`}).join("")}</div>`;
+}
+function render(D){
+  // 1. where it fails
+  const F=D.base_mt_failures||[];const cnt={};F.forEach(x=>{const b=BUCKET[+x.id.split("_").pop()]||"fn";cnt[b]=(cnt[b]||0)+1});
+  const mx=Math.max(...Object.values(cnt));
+  $("#buckets").innerHTML=["value","stop","step","loop","fn"].filter(b=>cnt[b]).map(b=>`<div class="row"><span>${esc(BN[b])}</span><div class="bar${b==="stop"?" k":""}"><i style="width:${100*cnt[b]/mx}%"></i></div><span class="v">${cnt[b]}</span></div>`).join("");
+  $("#alltab").innerHTML=`<thead><tr><th>Problem</th><th>Type</th><th>Request that went wrong</th><th>Correct calls</th><th>Base model did</th></tr></thead><tbody>${F.map(x=>`<tr><td><code>${esc(x.id.replace("multi_turn_base_","#"))}</code><span class="note" style="display:block">${esc(x.split)}<br>${esc(x.apps.join(", "))}</span></td><td>${esc(BN[BUCKET[+x.id.split("_").pop()]])}</td><td>${esc(x.user.slice(0,220))}${x.user.length>220?"…":""}</td><td>${x.gold.map(g=>`<code>${esc(g)}</code>`).join("<br>")}</td><td>${x.model.length?x.model.slice(0,6).map(g=>`<code>${esc(g.slice(0,140))}</code>`).join("<br>"):"<i>no call</i>"}${x.texts.length?`<br><i>"${esc(x.texts[0].slice(0,140))}"</i>`:""}</td></tr>`).join("")}</tbody>`;
+  // app table
+  const A=D.apps||[],pick=["VehicleControlAPI","HomeHubAPI","GorillaFileSystem","NotebookAPI","TravelAPI","AgendaAPI"];
+  const row=a=>`<tr><td><b>${esc(a.app)}</b><span class="note" style="display:block">${a.kind==="BFCL"?"BFCL app":"our twin app"}</span></td><td class="n">${a.functions}</td><td class="n">${a.enum_params}</td><td class="n">${a.list_params}</td><td class="n">${a.refusals}</td></tr>`;
+  const sum=k=>{const xs=A.filter(a=>a.kind===k);return {app:k==="BFCL"?"All 8 BFCL apps":"All 4 of our apps",kind:k,functions:xs.reduce((s,a)=>s+a.functions,0),enum_params:xs.reduce((s,a)=>s+a.enum_params,0),list_params:xs.reduce((s,a)=>s+a.list_params,0),refusals:xs.reduce((s,a)=>s+a.refusals,0)}};
+  $("#apptab").innerHTML=`<thead><tr><th>App</th><th class="n">Functions</th><th class="n">Fixed-choice params</th><th class="n">List params</th><th class="n">Ways to refuse</th></tr></thead><tbody>${pick.map(p=>A.find(a=>a.app===p)).filter(Boolean).map(row).join("")}${A.length?row(sum("BFCL"))+row(sum("ours")):""}</tbody>`;
+  // 3. heat table
+  const T=["single_turn","relevance","multi_turn","memory"],TN={single_turn:"single call",relevance:"say no / ask",multi_turn:"multi-step",memory:"memory"};
+  $("#heat").innerHTML=`<thead><tr><th>Model</th><th>Training</th>${T.map(t=>`<th class="n">${TN[t]}</th>`).join("")}</tr></thead><tbody>${D.cap_rates.map(m=>`<tr><td style="${m.kind==="teacher only"?"color:var(--red);font-weight:700":""}">${esc(m.name)}</td><td>${esc(m.kind)}</td>${T.map(t=>{const v=m.by[t];if(!v)return '<td class="n" style="color:var(--mute)">–</td>';const p=100*v[0]/v[1];return `<td class="n" style="font-weight:700;background:color-mix(in srgb,var(--red) ${Math.min(55,p*2.5).toFixed(0)}%,transparent)" title="${v[0]} of ${v[1]} steps">${p.toFixed(1)}%</td>`}).join("")}</tr>`).join("")}</tbody>`;
+  // adapters on the stuck step
+  const AD=D.q1.adapters||[];
+  $("#adtab").innerHTML=`<thead><tr><th>Model</th><th>Training</th><th>Gets stuck?</th><th class="n">Thinking</th><th class="n">Chance to stop on E9's loop text</th></tr></thead><tbody>${AD.map(a=>`<tr><td style="${KIND[a.tag]==="teacher only"?"color:var(--red);font-weight:700":""}">${esc(NAMES[a.tag])}</td><td>${esc(KIND[a.tag])}</td><td>${a.greedy.stuck?'<span class="bad">yes, empty reply</span>':`<span class="ok">no</span>: <code>${esc(a.greedy.answer.slice(0,40))}</code>`}</td><td class="n">${fmt(a.greedy.thought_chars)} chars</td><td class="n">${a.p_stop.map(p=>Math.round(100*p)+"%").join(" → ")}</td></tr>`).join("")}</tbody>`;
+  $("#adnote").textContent="Last column: each model reads the E9 model's looping thinking and we measure how likely it is to stop right after the 1st, 2nd and 3rd \"I will call get_stock_info…\". Only the base model is confident; every trained model, even the placebo, is unsure on this text. So this number does not explain who gets stuck. What separates the models is whether they enter the loop at all (the 'Gets stuck?' column).";
+  const e9=AD.find(a=>a.tag==="e9");
+  if(e9&&e9.samples){const k=e9.samples.filter(s=>s.stuck).length,ok=e9.samples.filter(s=>/get_stock_info/.test(s.answer)).length;
+    $("#greedy").innerHTML=`<b>Is it greedy decoding? Partly, yes.</b> Greedy decoding always takes the single most likely next word, so once a loop starts it repeats forever. When the E9 model samples at temperature 0.7 instead, it got stuck in ${k} of ${e9.samples.length} tries on this step and answered <code>get_stock_info(symbol="ZETA")</code> in ${ok} (thinking ${e9.samples.map(s=>fmt(s.thought_chars)).join(", ")} characters). But greedy is not the whole cause: the base model and the anchored models use the same greedy decoding and do not loop. Training without anchors makes the loop the most likely path; greedy decoding then never leaves it. BFCL scoring and all our runs use greedy decoding, so this costs real points. One step and 5 samples; experiment 0 below measures it on whole problems.`;}
+  $("#adthoughts").innerHTML=AD.map(a=>`<h4>${esc(NAMES[a.tag])} (${esc(KIND[a.tag])}): ${a.greedy.stuck?"stuck":"answers"} after ${fmt(a.greedy.tokens)} tokens</h4><div class="n"><pre>${esc(a.greedy.thought)}${a.greedy.thought.length>=4000?"\n… (cut at 4,000 characters)":""}</pre></div>${a.greedy.answer?`<div class="c">${lab("Reply")}<code>${esc(a.greedy.answer)}</code></div>`:'<div class="cap">Reply: empty</div>'}`).join("");
+  // 4. anchors
+  const an=D.anchor,st=an.turns[0].steps[0];
+  $("#anchorTh").textContent=st.thought;$("#anchorCall").textContent=st.out;
+  const ts=D.q1.row.turns[0].steps[1];$("#teachTh").textContent=ts.thought;$("#teachCall").textContent=ts.out;
+  $("#anchorLab").textContent=`thinking, ${fmt(st.thought.length)} characters (typical anchor: about 1,100)`;$("#teachLab").textContent=`thinking, ${fmt(ts.thought.length)} characters (typical teacher step: about 150)`;
+  // details: casebooks
+  const q=D.q1,rp=q.replay;
+  const stuck=(n,i,j)=>n==="e9"&&rp&&i===rp.turn&&j===rp.step?`<details><summary>Read its thinking for this step (local replay, ${fmt(rp.e9.thought.length)} characters)</summary><div class="n"><pre>${esc(rp.e9.thought)}</pre></div></details>`:"";
+  $("#q1body").innerHTML=`<h3>The app: TradingBot in the test, BrokerageAPI in training</h3><p>Same behaviour, only the names changed (blue = training names).</p>${fnTable(q.test_app.functions,q.rename)}
+<details class="state"><summary>The instruction every model sees before the function list</summary><pre>${esc(D.instruction)}</pre></details>
+<h3>The test problem (practice set, stock trading)</h3><p>The base model and the placebo pass it; the E9 model fails at request 1.</p>${problem(q.dev)}
+<h3>A training example: the teacher's full solution on BrokerageAPI</h3><p>${esc(q.row.id)}, ${fmt(q.row.n_tokens)} tokens. Practises: ${q.row.task?q.row.task.traps.map(esc).join("; "):""}.</p>${teacher(q.row,q.row.task&&q.row.task.initial_config)}
+<h3>The models' attempts</h3>${compare(q.dev,q.runs,["base","placebo","e9"],stuck)}`;
+  const r=D.q2,tk=r.row.task;
+  $("#q2body").innerHTML=`<h3>The original app: VehicleControlAPI (with MathAPI)</h3>${fnTable(r.test_app.functions)}
+<h3>The BFCL training problem the twin was written from</h3><p>Base failure type: ${esc(r.parent.error_type)}. Its correct calls include <code>pressBrakePedal</code>, which the user never asks for.</p>${problem(r.parent)}
+<details class="state"><summary>How the base model answered it</summary>${r.parent.base.turns.map((t,i)=>`<div class="req">${lab("Request "+(i+1))}${t.map(s=>step(s)).join("")}</div>`).join("")}</details>
+<h3>The twin (${esc(r.row.id)}, in E6's training data) on ${esc(r.twin_app.name)}</h3><p>Practises: ${esc(tk.trap)}.</p>${fnTable(r.twin_app.functions)}
+${problem({state:tk.initial_config,turns:tk.turns.map((u,i)=>({user:u,gold:tk.gold[i]}))})}
+<h4>The teacher's solution (what E6 trained on)</h4>${teacher({turns:r.row.turns})}
+<h3>The models' attempts on a practice-set car problem</h3>${compare(r.dev,r.runs,["base","placebo","e6","e9"])}`;
+}
+fetch("2026-12-08_e9_data.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(render).catch(e=>{$("#buckets").innerHTML=`<p>Could not load the data (${esc(e.message)}).</p>`});
+}
+</script>
+</body>
+</html>

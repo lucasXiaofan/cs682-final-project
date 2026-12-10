@@ -348,17 +348,177 @@ def cmd_suite(_):
     print("data/eval/mt_apps_v1.json", suite["n"], suite["groups"])
 
 
+# ----------------------------------------------------------------------------- E10/E11 (2026-12-08): the student's own rows
+# `student --mode base`: the base student solves a task unaided (T 0.7). A pass is an ANCHOR row (its own thinking and calls).
+# `student --mode hint`: each user turn carries the gold calls as a hidden reference; the student thinks in its own words toward
+# them. A pass, with the reference removed from the row and no thought mentioning it, is an OWN-VOICE row: teacher-verified
+# calls, student thinking. Output: data/train/mtapps_v1/student.jsonl (append-only, resumable per task and mode).
+HINT = ("\n\n[Reference for this request, hidden from the user: the correct calls, in order, are {calls}. A value written <<key>> "
+        "is the one an earlier tool result returned under that key; read it from that result. Think it through in your own words "
+        "and never mention this reference.]")
+LEAK = re.compile(r"\breference\b(?!\s*(?:id|number|code|no\.?)\b)|\bhint\b|hidden from the user|correct calls|one step at a time|returned under that key", re.I)
+
+
+def student_sets():
+    man = json.loads((OUT / "sft_mtapps105_deepseek_med_manifest.json").read_text())
+    t105 = set(man["targeted_shared"])
+    return {"teacher105": sorted(t105), "rest": sorted(t["task_id"] for t in tasks() if t["task_id"] not in t105),
+            "all": sorted(t["task_id"] for t in tasks()),
+            # E11 retry (2026-12-09): teacher tasks with no usable student pass yet, base or hinted
+            "uncovered": sorted(i for i in t105 if not ({(i, "base"), (i, "hint")} & set(student_rows())))}
+
+
+def student_one(t, mode, attempt, temp):
+    from .bfcl_bridge import rollout_multi, verify_multi_turn, batched_dependency
+    e = entry_of(t, 500 + attempt)
+    hints = []
+    if mode == "hint":
+        for i, calls in enumerate(t.get("gold_raw") or t["gold"]):
+            h = HINT.format(calls="; ".join(calls)); hints.append(h)
+            e["question"][i][0]["content"] += h
+    t0 = time.time()
+    try:
+        responses, conv, _ = rollout_multi(e, reasoning=True, temperature=temp, model=common.STUDENT_MODEL)
+        v = verify_multi_turn(responses, e, t["gold"])
+        if v["valid"]:
+            why = batched_dependency(conv)
+            if why: v = {"valid": False, "why": why}
+    except Exception as ex:
+        if "student server failed" in str(ex): raise
+        v, conv = {"valid": False, "why": f"rollout error {type(ex).__name__}: {str(ex)[:300]}"}, []
+    for m in conv:
+        for h in hints:
+            if m["role"] == "user" and h in m["content"]: m["content"] = m["content"].replace(h, "")
+    leaked = [m["reasoning"][:200] for m in conv if m["role"] == "assistant" and LEAK.search(m.get("reasoning") or "")]
+    keep = v["valid"]
+    if v["valid"] and leaked and mode == "hint": v = {"valid": False, "why": f"thought mentions the reference: {leaked[0]!r}"}
+    asst = [m for m in conv if m["role"] == "assistant"]
+    return {"task_id": t["task_id"], "mode": mode, "attempt": attempt, "temp": temp, "valid": v["valid"], "why": v["why"],
+            "seconds": round(time.time() - t0, 1), "steps": len(asst),
+            "empty_steps": sum(1 for m in asst if not m["content"].strip()),
+            "thoughts": [len(m.get("reasoning") or "") for m in asst], "conversation": conv if keep else None}
+
+
+def cmd_student(a):
+    R.register()
+    out = Path(a.out) if a.out else DIR / "student.jsonl"
+    T = {t["task_id"]: t for t in tasks()}
+    ids = list(filter(None, a.ids.split(","))) or student_sets()[a.set]
+    k, n = map(int, a.shard.split("/"))
+    ids = ids[k::n]
+    files = sorted(set(DIR.glob("student*.jsonl")) | ({out} if out.exists() else set()))
+    done = collections.Counter((x["task_id"], x["mode"]) for p in files for x in read_jsonl(p))   # attempt k uses seed 500+k
+    ok = set(student_rows()) | {(x["task_id"], x["mode"]) for x in (read_jsonl(out) if out.exists() else []) if x["valid"]}
+    jobs = [i for i in ids if (i, a.mode) not in ok and done[(i, a.mode)] < a.tries]
+    print(f"[mtapps:student] {a.mode} on {len(jobs)} of {len(ids)} tasks ({a.set}, shard {a.shard}) -> {out}", file=sys.stderr)
+    res = collections.Counter(); t0 = time.time()
+    for j, i in enumerate(jobs, 1):
+        while done[(i, a.mode)] < a.tries:
+            r = student_one(T[i], a.mode, done[(i, a.mode)], a.temp)
+            append_jsonl(out, r); done[(i, a.mode)] += 1
+            if r["valid"]: break
+        res["pass" if r["valid"] else "fail"] += 1
+        print(f"[mtapps:student] {j}/{len(jobs)} {i} {'PASS' if r['valid'] else 'fail'} {r['seconds']}s {dict(res)} "
+              f"{time.time() - t0:.0f}s | {r['why'][:90]}", file=sys.stderr, flush=True)
+
+
+LONG_THOUGHT = 6000   # chars; a step this long (or a thought that never closed) is not a habit to teach
+
+
+def student_rows():
+    """Passing student rollouts by (task_id, mode), first pass per pair, from student.jsonl and any downloaded Kaggle shards."""
+    best = {}
+    for p in sorted(DIR.glob("student*.jsonl")):
+        for x in read_jsonl(p):
+            # an unhinted run has nothing to leak: the first runs rejected base passes whose thought merely said "reference"
+            # hinted runs: re-check with the current LEAK ("reference ID 12446" in a task is not a leak)
+            leak_only = x["why"].startswith("thought mentions the reference") and x.get("conversation")
+            ok = x["valid"] or (leak_only and (x["mode"] == "base" or not any(
+                LEAK.search(m.get("reasoning") or "") for m in x["conversation"] if m["role"] == "assistant")))
+            if ok and x.get("conversation") and (x["task_id"], x["mode"]) not in best: best[(x["task_id"], x["mode"])] = x
+    return best
+
+
+def cmd_package_student(a):
+    """E10 = E9's 105 teacher rows + anchors (the base's own unaided passes on the OTHER written tasks).
+    E11 = the same 105 tasks in the student's own voice (an unaided pass, else a hinted pass; tasks with neither are left out)
+          + the same anchors. No teacher thinking in E11."""
+    from transformers import AutoTokenizer
+    from .package_twins import BASE_TOKENIZER, MAX_TOKENS
+    from .render import rows_for
+    tok = AutoTokenizer.from_pretrained(BASE_TOKENIZER); tok = getattr(tok, "tokenizer", tok)
+    T = {t["task_id"]: t for t in tasks()}; S = student_sets(); P = student_rows()
+    teacher = {json.loads(l)["id"]: json.loads(l) for l in open(OUT / "sft_mtapps105_deepseek_med/sft_think.jsonl")}
+    teacher_call = {json.loads(l)["id"]: json.loads(l) for l in open(OUT / "sft_mtapps105_deepseek_med/sft_call.jsonl")}
+    left = collections.Counter()
+
+    def row(x, role, source):
+        asst = [m for m in x["conversation"] if m["role"] == "assistant"]
+        if any(len(m.get("reasoning") or "") > LONG_THOUGHT for m in asst): left[f"{role}: thought over {LONG_THOUGHT} chars"] += 1; return None
+        call, think = rows_for({"id": x["task_id"], "type": "C", "category": "multi_turn_base", "conversation": x["conversation"]}, filler=False)
+        n = len(tok(think["text"])["input_ids"]) + 1
+        if n > MAX_TOKENS: left[f"{role}: over {MAX_TOKENS} tokens"] += 1; return None
+        th = [len(m.get("reasoning") or "") for m in asst if m.get("reasoning")]
+        meta = {"capability": "multi_turn", "role": role, "teacher": source, "thought_source": "base", "n_tokens": n,
+                "thought_per_turn": int(__import__("statistics").median(th)) if th else 0, "apps": T[x["task_id"]]["classes"],
+                "twin_of": T[x["task_id"]]["twin_of"], "student_mode": x["mode"], "student_temp": x["temp"]}
+        return {**call, **meta}, {**think, **meta}
+
+    anchors = [r for i in S["rest"] if (i, "base") in P for r in [row(P[(i, "base")], "anchor", "base")] if r]
+    own = []
+    for i in S["teacher105"]:
+        x = P.get((i, "base")) or P.get((i, "hint"))
+        r = row(x, "own_voice", "base" if x["mode"] == "base" else "base_hint") if x else None
+        if r: own.append(r)
+        elif not x: left["own_voice: no student pass"] += 1
+    # E10's anchor dose: the rest set alone gave 11 rows that fit (2026-12-09), against 105 teacher rows. The base's unaided
+    # passes on the teacher's own tasks are anchors too (E6 twins also pair a parent with its base trace), so E10 takes both.
+    # E11 already holds those passes as own-voice rows, so it takes only the rest-set anchors (no row twice).
+    t105_anchors = [tuple({**d, "id": d["id"] + "__base"} for d in r)   # same task as a teacher row: keep ids unique
+                    for i in S["teacher105"] if (i, "base") in P for r in [row(P[(i, "base")], "anchor", "base")] if r]
+    sets = {"anchors": [(teacher_call[i], teacher[i]) for i in S["teacher105"]] + anchors + t105_anchors, "ownvoice": own + anchors}
+    for name, rows in sets.items():
+        n = len(rows); d = OUT / f"sft_mtapps{n}_{name}"; d.mkdir(parents=True, exist_ok=True)
+        for k, v in enumerate(("call", "think")):
+            (d / f"sft_{v}.jsonl").write_text("".join(json.dumps(r[k], ensure_ascii=False) + "\n" for r in rows))
+        slug = f"cs682-train-mtapps{n}-{name}"
+        (d / "dataset-metadata.json").write_text(json.dumps({
+            "title": slug, "id": f"{a.kaggle_user}/{slug}", "licenses": [{"name": "CC-BY-SA-4.0"}],
+            "subtitle": f"{n} multi-turn rows on renamed BFCL apps ({name})",
+            "description": "CS682 E10/E11 (2026-12-08). Multi-turn rows on renamed copies of BFCL's MessageAPI, TicketAPI, TradingBot and "
+                           "TravelAPI. anchors = E9's 105 DeepSeek rows + the base student's own passing trajectories on other tasks; "
+                           "ownvoice = the same tasks with the student's own thinking (unaided or toward the teacher-verified calls) + the "
+                           "same anchors. Gemma 4 chat template."}, indent=1))
+        c = collections.Counter(f"{r[1]['capability']}/{r[1]['role']}" for r in rows)
+        key = "deepseek_med" if name == "anchors" else "own_voice"
+        man = {"targeted_shared": sorted(r[1]["id"] for r in rows if r[1]["role"] != "anchor"),
+               "anchors": sorted(r[1]["id"] for r in rows if r[1]["role"] == "anchor"), "teachers": [key], "max_tokens": MAX_TOKENS,
+               "left_out": dict(left), "apps_trained": TRAINED, "apps_held_out": list(R.HELD_OUT),
+               "sets": {key: {"dir": str(d.relative_to(ROOT)), "slug": slug, "rows": n, "by_capability_role": dict(sorted(c.items())),
+                              "max_tokens": max(r[1]["n_tokens"] for r in rows)}}}
+        (OUT / f"sft_mtapps{n}_{name}_manifest.json").write_text(json.dumps(man, indent=1))
+        print(name, n, dict(c), "->", d, file=sys.stderr)
+    print("left out:", dict(left), file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("write", "teach", "package", "suite"))
+    ap.add_argument("cmd", choices=("write", "teach", "package", "suite", "student", "package-student"))
+    ap.add_argument("--mode", choices=("base", "hint"), default="base", help="student: unaided (anchor) or with the gold calls as a reference")
+    ap.add_argument("--set", choices=("teacher105", "rest", "all", "uncovered"), default="rest", help="student: which tasks")
+    ap.add_argument("--shard", default="0/1", help="student: k/n, every n-th task from k (parallel servers)")
+    ap.add_argument("--temp", type=float, default=0.7)
+    ap.add_argument("--tries", type=int, default=1)
+    ap.add_argument("--out", default="", help="student: output jsonl (default data/train/mtapps_v1/student.jsonl)")
     ap.add_argument("--n", type=int, default=140)
     ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--kaggle-user", default="zavcodes")
+    ap.add_argument("--kaggle-user", default="zavcodes", help="package-student: pass langzhelu")
     ap.add_argument("--max-rows", type=int, default=105, help="package: cap rows (105 = E6's multi-turn block); 0 = no cap")
     ap.add_argument("--classes", default="", help="write: only this app combination, e.g. TripDeskAPI")
     ap.add_argument("--ids", default="", help="teach: only these task ids (comma-separated), for a smoke test")
     a = ap.parse_args()
-    {"write": cmd_write, "teach": cmd_teach, "package": cmd_package, "suite": cmd_suite}[a.cmd](a)
+    {"write": cmd_write, "teach": cmd_teach, "package": cmd_package, "suite": cmd_suite, "student": cmd_student,
+     "package-student": cmd_package_student}[a.cmd](a)
 
 
 if __name__ == "__main__":

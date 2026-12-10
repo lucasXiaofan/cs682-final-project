@@ -17,7 +17,7 @@ class Handler(OpenAICompletionsHandler):
 
     def _query_prompting(self, d):
         d["inference_input_log"] = {"message": repr(d["message"])}
-        return self.generate_with_backoff(messages=d["message"], model="local", temperature=0.0,
+        return self.generate_with_backoff(messages=d["message"], model="local", temperature=float(os.environ.get("TEMPERATURE", 0)),
                                           max_tokens=int(os.environ.get("MAX_NEW_TOKENS", 1024)))
 
 

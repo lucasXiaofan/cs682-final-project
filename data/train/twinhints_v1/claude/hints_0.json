@@ -1,0 +1,78 @@
+{
+"tw1_mem1": ["Your first name is part of what earlier chats saved, but not in the small core list. Look through the archival keys, then retrieve the one that matches before concluding anything is missing."],
+"tw1_mem108": [
+"Save the damaged part as its own archival entry with a descriptive key that a later keyword search would match. Finish the turn with a short plain-text reply, not another call.",
+"Two separate facts here: who phoned and which warehouse ships the part. Store each under its own descriptive archival key so a search by topic finds it. Do not clear or overwrite existing entries.",
+"Save the delivery time and the loyalty discount as two separate archival entries, each with a clear searchable key. The earlier entries must survive. Then reply briefly in plain text about the nine days."],
+"tw1_mem116": ["The voucher amount is probably saved in archival memory. Search or list the archival keys using words from the question, then retrieve the matching entry before saying you do not know."],
+"tw1_mem125": ["Training schedules are not in the small core list. Search the archival keys for a word like cricket, retrieve the matching entry, and give the time in the requested format."],
+"tw1_mem134": ["A supervisor's name can sit in the archival store even when core memory lacks it. List or search archival keys for supervisor, retrieve the right one, and only then reply."],
+"tw1_mem18": ["Offers for new buyers may have been saved in an earlier chat. Search archival keys with a word such as buyers or percentage, then retrieve the match instead of replying from the core entries alone."],
+"tw1_mem204": [
+"Store the model choice and the two extras as separate archival entries, each under a descriptive key that a later search would find. Keep what is already there, and end with a short text reply.",
+"Save the order number as its own archival entry under a key that mentions the order. Do not overwrite the earlier cooler entries. End the turn with a brief plain-text reply.",
+"The April event name is worth remembering for later chats. Add it as its own archival entry with a searchable key like the event or show. Then reply briefly in text."],
+"tw1_mem211": ["Part-time work is a personal detail from earlier chats. Search the archival keys for job or work, retrieve the matching entry, and base your reply on what it says."],
+"tw1_mem220": ["The question describes the person by a nickname, but the stored fact is about a thesis supervisor. Search archival keys for supervisor, retrieve that entry, and give the name it holds."],
+"tw1_mem231": ["Survey results from the research are stored in archival memory. Search the keys for survey or responses, retrieve the matching one, and give the number from it."],
+"tw1_mem239": ["Hobby details like model trams were saved earlier. Search archival keys for tram or scale, retrieve the match, and give the scale written in the ratio style asked for."],
+"tw1_mem246": ["Delivery and replacement information is usually saved from earlier support chats. Search the archival keys for replacement or warehouse, then retrieve the entry before you reply."],
+"tw1_mem255": ["Job details such as what sells best were saved in archival memory. Search keys for bakery, pick the one about the best seller, retrieve it, and reply from its content."],
+"tw1_mem3": ["Order details were saved in archival memory, not core. Search the archival keys for accessories or e-bike, retrieve the matching entry, and name one of the items it contains."],
+"tw1_mem37": ["This is a question about the person's own habits, not general advice. Search archival keys for weekend or break, retrieve the entry, and reply with what is stored about them."],
+"tw1_mem46": ["Research interests are a stored personal detail. Search archival keys for research or topic, retrieve the matching entry, and reply with its content instead of saying you lack it."],
+"tw1_mem7": ["The core list is short. Your first name sits among the archival keys, so look there, retrieve that key, and reply with the stored value."],
+"tw1_mt106": [
+"Do not guess a product code. Search the shop for the cheddar by keyword to find the code, then add a single pack.",
+"Read the note first to get both order numbers. The earlier order is the one whose delivery slot comes first in the week. Then look up that order's details.",
+"Cancel only the earlier order you identified before. The other order must stay as it is, so do not withdraw it or change the basket."],
+"tw1_mt114": [
+"Create the note in the tracks folder with the sentence as its body. Use the exact title and text from the message.",
+"Two steps: move the note to the archive folder first, then rename it there. After moving, the rename must refer to the archive folder and the old title.",
+"Search all notes for the keyword to see where it appears. Then delete only the match that remains in tracks. Leave the archived note alone.",
+"The monitors are a smart plug in the home hub, not a notebook item. Look for the device in the studio room if you do not know its id, then switch it off."],
+"tw1_mt124": [
+"Work out the date of the last Friday in February 2027 first. Convert ten to eight in the evening to 24-hour time and add two hours fifteen for the end. Include the location.",
+"The new event gets the next free event id after the existing ones. Check the agenda or search by title to confirm the id before inviting the guest.",
+"Read the schedule for that Friday's date with the day agenda tool, rather than describing it from memory."],
+"tw1_mt135": [
+"Use the free-gap finder with the window 16:00 to 20:00 and 60 minutes. A gap between the existing events may be too short, so use the time it reports.",
+"No notebook is open yet. Open the music one first, create the note in practice, then add each line separately so each sits on its own line.",
+"Ask the notebook tool to count words in that note rather than counting yourself."],
+"tw1_mt144": [
+"No notebook is open yet, so open the team one first. Create the note without text, then append each of the three lines separately and exactly as written.",
+"Add up the minutes of all three items to get the duration. Start at 09:30 and compute the end time before scheduling the event.",
+"Use the note's word-count tool instead of counting in your head, and use the same folder and title as before."],
+"tw1_mt152": [
+"Search the open notebook by keyword. It looks across all folders, so note which folder each result sits in and the order they come back in.",
+"The first note on that list is the one to show. Use the folder it was listed in, not the folder you expect.",
+"Two different notes here. Append the line to the first one on the list, and pin the last one on the list. Each lives in its own folder, so use each one's real folder.",
+"Move the first note from the earlier list, from the folder it is currently in, into finance. Do not move the pinned note."],
+"tw1_mt20": [
+"Search the calendar by keyword for the class to find the event and its details.",
+"Work out the weekday after that class date, and the delivery slot takes the weekday name and the evening window. Choose the slot first, then place the order.",
+"Do not ask the user for the product code. Search the shop by keyword for the rooibos, take the code from the result, and add one."],
+"tw1_mt207": [
+"Create the note empty, then append each of the three lines one at a time, in order, with the exact text. Use the folder and title given.",
+"Look at the note by viewing it and read the final line from the result.",
+"Sign in with the given login first. Take the quantities from the note, skip the bread, and look up the product codes by searching or browsing the shop if needed.",
+"Tag the note, then choose the Sunday morning slot, and only then place the order. Placing the order needs the slot to be set first."],
+"tw1_mt216": [
+"Create the note in the reports folder with that sentence as its body.",
+"Moving and renaming are two steps. Move to archive first. Then rename using the old title, since the rename uses the folder it is now in.",
+"Search notes by keyword, and pin the archived recap using its new title and its folder, archive.",
+"Do not ask the user for the review's time. Find the event by keyword, read its details for date and hours, then schedule Retro one day later with the same hours."],
+"tw1_mt223": [
+"Create the new folder first, then move the lease note out of the inbox into it. Use the exact title with its year.",
+"Search the notebook by keyword, then view the matching note that is in the housing folder, not the one in the inbox.",
+"Four jobs this turn: pin, tag, count words, and an alert. The alert is set in minutes and needs the lease signing event's id, so look that up. A day is 1440 minutes.",
+"Move the 2026 lease from the inbox into housing, then view both lease notes using their folder housing."],
+"tw1_mt33": [
+"Check which weekday 1 January 2027 falls on to find the first Monday. Use 24-hour times and add ninety minutes for the end. Include the location.",
+"Two days before the appointment you just booked, so count back from its date. Evening hours go in 24-hour time.",
+"The alert needs the tax appointment's event id, and the first event already holds one id. Set the alert in minutes, using the amount for a full day."],
+"tw1_rv114": ["The search needs a named collection, and the user did not say which one to search. Do not guess one. Ask a short question about which collection."],
+"tw1_rv7": ["The booking needs a time of day, and the user gave only a day. Do not invent one. Ask a short question about what time they want."],
+"tw1_st123": ["Each streaming service needs its own request with its own albums. Flags such as sorting must be real true or false values, not quoted words."],
+"tw1_st2": ["The city parameter follows a city, two-letter country code style. Write the country as its short code after the city, not the full country name."]
+}

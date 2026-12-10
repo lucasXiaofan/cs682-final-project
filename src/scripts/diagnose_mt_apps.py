@@ -15,6 +15,10 @@ K = "results/kaggle/"
 RUNS = {"m4": ["cs682-eval-mtapps-m4-mt-apps-v1", "cs682-eval-mtapps-m4-mt-apps-v1-rest"],
         "placebo": ["cs682-eval-placebo200-eval-set-v1", "cs682-eval-placebo200-dev-v1"],
         "e6": ["cs682-eval-twins512-deepseek-med-eval-set-v1", "cs682-eval-twins512-deepseek-med-dev-v1"]}
+# more runs: RUNS_EXTRA="e10=<results/kaggle dir>[+<dir>],e11=..."; TRAIN_EXTRA="e10=<sft_think.jsonl>,..."
+import os
+RUNS.update({k: v.split("+") for k, v in (x.split("=", 1) for x in filter(None, os.environ.get("RUNS_EXTRA", "").split(",")))})
+TRAIN_EXTRA = dict(x.split("=", 1) for x in filter(None, os.environ.get("TRAIN_EXTRA", "").split(",")))
 from src.traingen.bfcl_apps_renamed import APPS
 NEW2OLD = {new: old for _, (_, _, _, _, fns) in APPS.items() for old, (new, _) in fns.items()}
 OLD_PARAMS = {old: {np_: op for op, np_ in pm.items()} for _, (_, _, _, _, fns) in APPS.items() for old, (new, pm) in fns.items()}
@@ -74,6 +78,7 @@ def train_stats(path, cap=None):
 R["train_m4"], train_fn = train_stats("data/train/sft_mtapps105_deepseek_med/sft_think.jsonl")
 R["train_e6_multi_turn"], _ = train_stats("data/train/sft_twins512_deepseek_med/sft_think.jsonl", "multi_turn")
 R["train_e6_memory"], _ = train_stats("data/train/sft_twins512_deepseek_med/sft_think.jsonl", "memory")
+for k, p in TRAIN_EXTRA.items(): R[f"train_{k}"], _ = train_stats(p)
 
 # ---------------- test structure and function coverage (trained group) -----------------------------------------------
 def group_ids(g): return [i for i in items if items[i]["group"] == g]
@@ -112,11 +117,11 @@ def norm(c):
 def load_run(dirs):
     res, sco = {}, {}
     for d in dirs:
-        for f in glob.glob(f"{K}{d}/bfcl/multi_turn_base/result/*/multi_turn/BFCL_v4_multi_turn_base_result.json"):
+        for f in glob.glob(f"{K}{d}/bfcl/multi_turn_base*/result/*/multi_turn/BFCL_v4_multi_turn_base_result.json"):
             for l in open(f):
                 e = json.loads(l)
                 if e["id"] in items: res[e["id"]] = e
-        for f in glob.glob(f"{K}{d}/bfcl/multi_turn_base/score/*/multi_turn/BFCL_v4_multi_turn_base_score.json"):
+        for f in glob.glob(f"{K}{d}/bfcl/multi_turn_base*/score/*/multi_turn/BFCL_v4_multi_turn_base_score.json"):
             for l in list(open(f))[1:]:
                 e = json.loads(l)
                 if e["id"] in items: sco[e["id"]] = e
@@ -154,7 +159,7 @@ for name, dirs in RUNS.items():
         rest = {x["id"] for x in map(json.loads, open(f"{K}{dirs[1]}/per_case.jsonl"))}
         sco = {}
         for d in dirs:
-            for f in glob.glob(f"{K}{d}/bfcl/multi_turn_base/score/*/multi_turn/BFCL_v4_multi_turn_base_score.json"):
+            for f in glob.glob(f"{K}{d}/bfcl/multi_turn_base*/score/*/multi_turn/BFCL_v4_multi_turn_base_score.json"):
                 for l in list(open(f))[1:]:
                     e = json.loads(l)
                     if e["id"] in items and (d.endswith("-rest") or e["id"] not in rest): sco[e["id"]] = e

@@ -101,11 +101,12 @@ def validate(task):
     return bool(r["valid"]), "" if r["valid"] else f"self-check: {r.get('error_type')}"
 
 
-def solve_and_verify(task, attempt, temperature, model=None):
+def solve_and_verify(task, attempt, temperature, model=None, hints=None):
     register_envs()
-    from .bfcl_bridge import rollout_multi, verify_multi_turn
-    e = entry_of(task, attempt)
+    from .bfcl_bridge import rollout_multi, verify_multi_turn, add_hints, strip_hints
+    e = entry_of(task, attempt); added = add_hints(e, hints)
     responses, conv, _ = rollout_multi(e, reasoning=True, temperature=temperature, model=model)
+    strip_hints(conv, added)
     v = verify_multi_turn(responses, entry_of(task, attempt), task["gold"])
     if v["valid"]:
         from .bfcl_bridge import batched_dependency

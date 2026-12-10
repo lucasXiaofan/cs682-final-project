@@ -46,6 +46,42 @@ def to_gemma(messages):
     return out
 
 
+HINT_WRAP = "\n\n[Mentor's whisper, unseen by the user: {hint} Use it without mentioning it; reason in your own words.]"
+
+
+HINT_MODE = os.environ.get("TWINHINT_MODE", "prefill")   # E12: "whisper" (v1, 2026-12-09: the 2B student narrated it) | "prefill"
+PREFILL = {}   # user-message text -> hint; the student server opens the thought with the hint on that turn's first step
+
+
+def add_hints(entry, hints):
+    """E12 hints, one per user turn. Returns the exact strings added to the prompt, so strip_hints can remove them.
+    whisper: hints[i] is appended to the last user message of turn i (v1; the student kept quoting the 'whisper').
+    prefill: the prompt is untouched; the thought of turn i's first step starts with hints[i] (TeacherHandler)."""
+    added = []; PREFILL.clear()
+    for i, h in enumerate(hints or []):
+        if not (h or "").strip() or i >= len(entry["question"]): continue
+        m = next(m for m in reversed(entry["question"][i]) if m["role"] == "user")
+        if HINT_MODE == "prefill": PREFILL[m["content"]] = h.strip(); continue
+        s = HINT_WRAP.format(hint=h.strip()); m["content"] += s; added.append(s)
+    return added
+
+
+def turn_prefix(raw_messages):
+    """The hint for this step if it is the first step of a hinted turn (the last message is that turn's user text)."""
+    if not PREFILL or not raw_messages: return None
+    last = raw_messages[-1]; last = last if isinstance(last, dict) else {"role": last.role, "content": last.content}
+    c = last.get("content") or ""
+    if last.get("role") != "user" or not isinstance(c, str): return None
+    return next((h for k, h in PREFILL.items() if k and k in c), None)
+
+
+def strip_hints(conv, added):
+    for m in conv:
+        if m.get("role") == "user":
+            for s in added: m["content"] = m["content"].replace(s, "")
+    return conv
+
+
 def prep_functions(functions, category):
     """Same doc pre-processing BFCL applies on load (adds ' Note that the provided function is in Python 3 syntax.')."""
     return _func_doc_language_specific_pre_processing(copy.deepcopy(functions), category)
@@ -63,11 +99,12 @@ class TeacherHandler(OpenAICompletionsHandler):
     def _build_client_kwargs(self): return {"api_key": "unused", "base_url": "http://unused.invalid"}
 
     def _query_prompting(self, d):
-        msgs = to_gemma(d["message"])
+        msgs = to_gemma(d["message"]); prefix = turn_prefix(d["message"])
         t0 = time.time()
         from .common import FALLBACK_MODEL
         for k in range(1 if self.teacher_model == FALLBACK_MODEL else 4):   # native tool syntax -> resample; Kimi: never (cost rule 2026-11-29)
-            r = chat(msgs, reasoning=self.reasoning, temperature=min(1.0, self.temperature + 0.15 * k), max_tokens=self.max_tokens, model=self.teacher_model)
+            r = chat(msgs, reasoning=self.reasoning, temperature=min(1.0, self.temperature + 0.15 * k), max_tokens=self.max_tokens, model=self.teacher_model,
+                     **({"prefix": prefix} if prefix else {}))
             content = clean_reply(r["content"])
             if not any(x in content for x in ("DSML", "<tool_call", "<|tool", "<｜tool", "function_calls>", "<|tool_calls_section")): break
         self.steps.append({"messages_in": msgs, "content": content, "reasoning": r["reasoning"].strip()})

@@ -1,0 +1,1043 @@
+{
+ "types": {
+  "multi_list_format": {
+   "group": "format",
+   "label": "Several [..] lists instead of one"
+  },
+  "malformed_call_syntax": {
+   "group": "format",
+   "label": "Malformed call syntax"
+  },
+  "prose_instead_of_call": {
+   "group": "relevance",
+   "label": "Prose instead of a needed call"
+  },
+  "forced_call_irrelevance": {
+   "group": "relevance",
+   "label": "Forced call when no tool fits"
+  },
+  "wrong_function": {
+   "group": "selection",
+   "label": "Wrong function chosen"
+  },
+  "too_few_calls": {
+   "group": "selection",
+   "label": "Too few calls (merged or dropped)"
+  },
+  "too_many_calls": {
+   "group": "selection",
+   "label": "Too many calls"
+  },
+  "missing_param": {
+   "group": "arguments",
+   "label": "Missing parameter"
+  },
+  "unrequested_param": {
+   "group": "arguments",
+   "label": "Extra/unrequested parameter value"
+  },
+  "type_slip": {
+   "group": "arguments",
+   "label": "Type slip ('true' string, int for float, None)"
+  },
+  "date_year_slip": {
+   "group": "arguments",
+   "label": "Date with wrong year"
+  },
+  "value_surface_form": {
+   "group": "arguments",
+   "label": "Value surface-form slip (same entity)"
+  },
+  "value_wrong": {
+   "group": "arguments",
+   "label": "Wrong value (different entity/number)"
+  },
+  "mem_no_search_fact_in_archival": {
+   "group": "memory",
+   "label": "No archival search; fact WAS stored"
+  },
+  "mem_core_misread": {
+   "group": "memory",
+   "label": "Fact in core memory, still wrong"
+  },
+  "mem_fact_never_stored": {
+   "group": "memory",
+   "label": "Fact never stored (store sessions failed)"
+  },
+  "mem_searched_still_wrong": {
+   "group": "memory",
+   "label": "Searched, still wrong"
+  },
+  "mt_empty_turn_multi_list": {
+   "group": "multi_turn",
+   "label": "Empty turn: one-list-per-line output"
+  },
+  "mt_empty_turn_asks_user": {
+   "group": "multi_turn",
+   "label": "Empty turn: asks user / refuses instead of looking up"
+  },
+  "mt_empty_turn_malformed": {
+   "group": "multi_turn",
+   "label": "Empty turn: malformed call"
+  },
+  "mt_step_limit_loop": {
+   "group": "multi_turn",
+   "label": "Hit 20-step limit (repeat loop)"
+  },
+  "mt_state_mismatch": {
+   "group": "multi_turn",
+   "label": "Final env state differs from gold"
+  },
+  "mt_exec_response_mismatch": {
+   "group": "multi_turn",
+   "label": "Missing/wrong execution results"
+  },
+  "other": {
+   "group": "other",
+   "label": "Other / unclassified"
+  },
+  "empty_after_thinking": {
+   "group": "format",
+   "label": "Thought, then an empty answer"
+  },
+  "hallucinated_param": {
+   "group": "arguments",
+   "label": "Parameter the schema does not have"
+  },
+  "extra_calls_single": {
+   "group": "selection",
+   "label": "Extra calls where one call is needed"
+  },
+  "not_generated": {
+   "group": "other",
+   "label": "Not generated (run timed out)"
+  },
+  "mem_other_backend": {
+   "group": "memory",
+   "label": "Memory (summary backend), wrong answer"
+  }
+ },
+ "sets": {
+  "eval": {
+   "n_items": 613,
+   "n_base_wrong": 333,
+   "n_base_right": 280,
+   "base_wrong_by_type": {
+    "mt_state_mismatch": 27,
+    "malformed_call_syntax": 14,
+    "missing_param": 17,
+    "too_few_calls": 7,
+    "value_surface_form": 45,
+    "value_wrong": 14,
+    "forced_call_irrelevance": 99,
+    "wrong_function": 11,
+    "type_slip": 16,
+    "mt_exec_response_mismatch": 11,
+    "date_year_slip": 4,
+    "mem_searched_still_wrong": 13,
+    "prose_instead_of_call": 6,
+    "mem_no_search_fact_in_archival": 22,
+    "unrequested_param": 4,
+    "extra_calls_single": 3,
+    "multi_list_format": 1,
+    "mt_empty_turn_asks_user": 6,
+    "empty_after_thinking": 7,
+    "mem_fact_never_stored": 3,
+    "hallucinated_param": 1,
+    "mt_step_limit_loop": 2
+   },
+   "base_right_by_skill": {
+    "relevance": 100,
+    "single-turn": 150,
+    "multi-turn": 20,
+    "memory": 10
+   },
+   "base_wrong_by_skill": {
+    "multi-turn": 46,
+    "single-turn": 150,
+    "relevance": 99,
+    "memory": 38
+   },
+   "runs": [
+    {
+     "key": "E2",
+     "label": "placebo (200 chat rows)",
+     "run": "cs682-eval-placebo200-eval-set-v1",
+     "fixed": 55,
+     "broken": 29,
+     "fixed_by_type": {
+      "malformed_call_syntax": 6,
+      "too_few_calls": 1,
+      "value_surface_form": 10,
+      "forced_call_irrelevance": 13,
+      "mem_no_search_fact_in_archival": 5,
+      "missing_param": 2,
+      "multi_list_format": 1,
+      "unrequested_param": 1,
+      "type_slip": 4,
+      "mt_empty_turn_asks_user": 1,
+      "wrong_function": 4,
+      "mem_searched_still_wrong": 1,
+      "empty_after_thinking": 1,
+      "prose_instead_of_call": 2,
+      "value_wrong": 1,
+      "extra_calls_single": 1,
+      "mt_state_mismatch": 1
+     },
+     "fixed_by_skill": {
+      "single-turn": 34,
+      "relevance": 13,
+      "memory": 6,
+      "multi-turn": 2
+     },
+     "broken_by_skill": {
+      "single-turn": 12,
+      "memory": 8,
+      "multi-turn": 6,
+      "relevance": 3
+     },
+     "broken_by_type": {
+      "value_wrong": 3,
+      "type_slip": 2,
+      "value_surface_form": 3,
+      "malformed_call_syntax": 2,
+      "mem_no_search_fact_in_archival": 7,
+      "mt_state_mismatch": 3,
+      "missing_param": 2,
+      "mt_empty_turn_asks_user": 3,
+      "forced_call_irrelevance": 3,
+      "mem_fact_never_stored": 1
+     },
+     "broken_by_skill_type": {
+      "single-turn|value_wrong": 3,
+      "single-turn|type_slip": 2,
+      "single-turn|value_surface_form": 3,
+      "single-turn|malformed_call_syntax": 2,
+      "memory|mem_no_search_fact_in_archival": 7,
+      "multi-turn|mt_state_mismatch": 3,
+      "single-turn|missing_param": 2,
+      "multi-turn|mt_empty_turn_asks_user": 3,
+      "relevance|forced_call_irrelevance": 3,
+      "memory|mem_fact_never_stored": 1
+     }
+    },
+    {
+     "key": "E5",
+     "label": "DeepSeek twins, 280 rows (main)",
+     "run": "cs682-eval-twins280-deepseek-med-eval-set-v1",
+     "fixed": 76,
+     "broken": 31,
+     "fixed_by_type": {
+      "malformed_call_syntax": 7,
+      "forced_call_irrelevance": 24,
+      "type_slip": 10,
+      "mem_no_search_fact_in_archival": 11,
+      "missing_param": 1,
+      "mt_state_mismatch": 1,
+      "value_wrong": 3,
+      "multi_list_format": 1,
+      "mt_empty_turn_asks_user": 2,
+      "wrong_function": 4,
+      "mem_searched_still_wrong": 3,
+      "prose_instead_of_call": 1,
+      "value_surface_form": 8
+     },
+     "fixed_by_skill": {
+      "single-turn": 35,
+      "relevance": 24,
+      "memory": 14,
+      "multi-turn": 3
+     },
+     "broken_by_skill": {
+      "relevance": 6,
+      "multi-turn": 9,
+      "single-turn": 13,
+      "memory": 3
+     },
+     "broken_by_type": {
+      "forced_call_irrelevance": 5,
+      "mt_state_mismatch": 3,
+      "missing_param": 2,
+      "prose_instead_of_call": 2,
+      "value_surface_form": 3,
+      "empty_after_thinking": 3,
+      "mt_step_limit_loop": 4,
+      "mt_empty_turn_asks_user": 2,
+      "value_wrong": 2,
+      "mem_searched_still_wrong": 3,
+      "type_slip": 1,
+      "too_few_calls": 1
+     },
+     "broken_by_skill_type": {
+      "relevance|forced_call_irrelevance": 5,
+      "multi-turn|mt_state_mismatch": 3,
+      "single-turn|missing_param": 2,
+      "relevance|prose_instead_of_call": 1,
+      "single-turn|value_surface_form": 3,
+      "single-turn|empty_after_thinking": 3,
+      "multi-turn|mt_step_limit_loop": 4,
+      "multi-turn|mt_empty_turn_asks_user": 2,
+      "single-turn|value_wrong": 2,
+      "memory|mem_searched_still_wrong": 3,
+      "single-turn|type_slip": 1,
+      "single-turn|prose_instead_of_call": 1,
+      "single-turn|too_few_calls": 1
+     }
+    },
+    {
+     "key": "E6",
+     "label": "DeepSeek twins, 512 rows",
+     "run": "cs682-eval-twins512-deepseek-med-eval-set-v1",
+     "fixed": 88,
+     "broken": 22,
+     "fixed_by_type": {
+      "malformed_call_syntax": 10,
+      "forced_call_irrelevance": 18,
+      "value_surface_form": 12,
+      "mt_state_mismatch": 5,
+      "type_slip": 11,
+      "mem_no_search_fact_in_archival": 10,
+      "missing_param": 1,
+      "multi_list_format": 1,
+      "mt_exec_response_mismatch": 1,
+      "wrong_function": 6,
+      "mem_fact_never_stored": 1,
+      "mem_searched_still_wrong": 4,
+      "empty_after_thinking": 2,
+      "mt_empty_turn_asks_user": 1,
+      "prose_instead_of_call": 1,
+      "value_wrong": 3,
+      "too_few_calls": 1
+     },
+     "fixed_by_skill": {
+      "single-turn": 48,
+      "relevance": 18,
+      "multi-turn": 7,
+      "memory": 15
+     },
+     "broken_by_skill": {
+      "memory": 3,
+      "multi-turn": 7,
+      "single-turn": 6,
+      "relevance": 6
+     },
+     "broken_by_type": {
+      "mem_searched_still_wrong": 3,
+      "mt_state_mismatch": 2,
+      "missing_param": 1,
+      "forced_call_irrelevance": 6,
+      "mt_step_limit_loop": 3,
+      "value_surface_form": 3,
+      "mt_empty_turn_asks_user": 2,
+      "prose_instead_of_call": 1,
+      "empty_after_thinking": 1
+     },
+     "broken_by_skill_type": {
+      "memory|mem_searched_still_wrong": 3,
+      "multi-turn|mt_state_mismatch": 2,
+      "single-turn|missing_param": 1,
+      "relevance|forced_call_irrelevance": 6,
+      "multi-turn|mt_step_limit_loop": 3,
+      "single-turn|value_surface_form": 3,
+      "multi-turn|mt_empty_turn_asks_user": 2,
+      "single-turn|prose_instead_of_call": 1,
+      "single-turn|empty_after_thinking": 1
+     }
+    }
+   ]
+  },
+  "dev": {
+   "n_items": 181,
+   "n_base_wrong": 105,
+   "n_base_right": 76,
+   "base_wrong_by_type": {
+    "mem_fact_never_stored": 6,
+    "mem_searched_still_wrong": 14,
+    "value_surface_form": 5,
+    "hallucinated_param": 1,
+    "value_wrong": 6,
+    "forced_call_irrelevance": 29,
+    "extra_calls_single": 3,
+    "wrong_function": 2,
+    "mem_no_search_fact_in_archival": 4,
+    "missing_param": 3,
+    "mt_exec_response_mismatch": 3,
+    "type_slip": 3,
+    "malformed_call_syntax": 4,
+    "empty_after_thinking": 3,
+    "unrequested_param": 2,
+    "mt_empty_turn_asks_user": 1,
+    "mt_empty_turn_malformed": 1,
+    "multi_list_format": 2,
+    "mt_empty_turn_multi_list": 1,
+    "prose_instead_of_call": 3,
+    "date_year_slip": 2,
+    "mt_step_limit_loop": 2,
+    "mt_state_mismatch": 3,
+    "too_few_calls": 2
+   },
+   "base_right_by_skill": {
+    "single-turn": 40,
+    "relevance": 30,
+    "multi-turn": 5,
+    "memory": 1
+   },
+   "base_wrong_by_skill": {
+    "memory": 24,
+    "single-turn": 40,
+    "relevance": 30,
+    "multi-turn": 11
+   },
+   "runs": [
+    {
+     "key": "E2",
+     "label": "placebo (200 chat rows)",
+     "run": "cs682-eval-placebo200-dev-v1",
+     "fixed": 20,
+     "broken": 8,
+     "fixed_by_type": {
+      "wrong_function": 1,
+      "forced_call_irrelevance": 7,
+      "type_slip": 2,
+      "extra_calls_single": 1,
+      "mem_searched_still_wrong": 1,
+      "malformed_call_syntax": 2,
+      "multi_list_format": 1,
+      "value_surface_form": 2,
+      "mem_no_search_fact_in_archival": 1,
+      "prose_instead_of_call": 1,
+      "mt_state_mismatch": 1
+     },
+     "fixed_by_skill": {
+      "single-turn": 10,
+      "relevance": 7,
+      "memory": 2,
+      "multi-turn": 1
+     },
+     "broken_by_skill": {
+      "relevance": 3,
+      "single-turn": 2,
+      "memory": 1,
+      "multi-turn": 2
+     },
+     "broken_by_type": {
+      "forced_call_irrelevance": 3,
+      "value_wrong": 2,
+      "mem_fact_never_stored": 1,
+      "mt_empty_turn_asks_user": 1,
+      "mt_step_limit_loop": 1
+     },
+     "broken_by_skill_type": {
+      "relevance|forced_call_irrelevance": 3,
+      "single-turn|value_wrong": 2,
+      "memory|mem_fact_never_stored": 1,
+      "multi-turn|mt_empty_turn_asks_user": 1,
+      "multi-turn|mt_step_limit_loop": 1
+     }
+    },
+    {
+     "key": "E1",
+     "label": "generic pilot, 200 rows",
+     "run": "cs682-eval-pilot200v2-dev-v1",
+     "fixed": 19,
+     "broken": 10,
+     "fixed_by_type": {
+      "value_wrong": 3,
+      "forced_call_irrelevance": 3,
+      "type_slip": 3,
+      "mem_searched_still_wrong": 1,
+      "mem_fact_never_stored": 1,
+      "mem_no_search_fact_in_archival": 2,
+      "malformed_call_syntax": 2,
+      "multi_list_format": 1,
+      "date_year_slip": 1,
+      "value_surface_form": 2
+     },
+     "fixed_by_skill": {
+      "single-turn": 12,
+      "relevance": 3,
+      "memory": 4
+     },
+     "broken_by_skill": {
+      "single-turn": 4,
+      "relevance": 3,
+      "multi-turn": 2,
+      "memory": 1
+     },
+     "broken_by_type": {
+      "malformed_call_syntax": 1,
+      "prose_instead_of_call": 1,
+      "forced_call_irrelevance": 3,
+      "value_wrong": 2,
+      "mt_empty_turn_asks_user": 1,
+      "other": 1,
+      "mt_empty_turn_malformed": 1
+     },
+     "broken_by_skill_type": {
+      "single-turn|malformed_call_syntax": 1,
+      "single-turn|prose_instead_of_call": 1,
+      "relevance|forced_call_irrelevance": 3,
+      "single-turn|value_wrong": 2,
+      "multi-turn|mt_empty_turn_asks_user": 1,
+      "memory|other": 1,
+      "multi-turn|mt_empty_turn_malformed": 1
+     }
+    },
+    {
+     "key": "E3a-D",
+     "label": "DeepSeek twins, 103 rows",
+     "run": "cs682-eval-twins103-deepseek-med-dev-v1",
+     "fixed": 19,
+     "broken": 7,
+     "fixed_by_type": {
+      "value_wrong": 2,
+      "value_surface_form": 2,
+      "forced_call_irrelevance": 2,
+      "mem_fact_never_stored": 1,
+      "wrong_function": 1,
+      "mem_searched_still_wrong": 3,
+      "malformed_call_syntax": 2,
+      "multi_list_format": 1,
+      "mt_state_mismatch": 3,
+      "empty_after_thinking": 1,
+      "type_slip": 1
+     },
+     "fixed_by_skill": {
+      "single-turn": 10,
+      "relevance": 2,
+      "memory": 4,
+      "multi-turn": 3
+     },
+     "broken_by_skill": {
+      "single-turn": 4,
+      "relevance": 2,
+      "memory": 1
+     },
+     "broken_by_type": {
+      "prose_instead_of_call": 1,
+      "forced_call_irrelevance": 2,
+      "value_wrong": 2,
+      "too_many_calls": 1,
+      "mem_searched_still_wrong": 1
+     },
+     "broken_by_skill_type": {
+      "single-turn|prose_instead_of_call": 1,
+      "relevance|forced_call_irrelevance": 2,
+      "single-turn|value_wrong": 2,
+      "single-turn|too_many_calls": 1,
+      "memory|mem_searched_still_wrong": 1
+     }
+    },
+    {
+     "key": "E3a-G",
+     "label": "Gemma 31B twins, 103 rows",
+     "run": "cs682-eval-twins103-gemma31b-dev-v1",
+     "fixed": 23,
+     "broken": 11,
+     "fixed_by_type": {
+      "mem_searched_still_wrong": 4,
+      "hallucinated_param": 1,
+      "value_wrong": 2,
+      "value_surface_form": 3,
+      "wrong_function": 1,
+      "mem_no_search_fact_in_archival": 2,
+      "forced_call_irrelevance": 2,
+      "type_slip": 2,
+      "unrequested_param": 1,
+      "multi_list_format": 1,
+      "mt_state_mismatch": 2,
+      "too_few_calls": 1,
+      "mem_fact_never_stored": 1
+     },
+     "fixed_by_skill": {
+      "memory": 7,
+      "single-turn": 12,
+      "relevance": 2,
+      "multi-turn": 2
+     },
+     "broken_by_skill": {
+      "relevance": 3,
+      "single-turn": 6,
+      "memory": 1,
+      "multi-turn": 1
+     },
+     "broken_by_type": {
+      "forced_call_irrelevance": 3,
+      "value_wrong": 3,
+      "too_many_calls": 1,
+      "mem_searched_still_wrong": 1,
+      "wrong_function": 1,
+      "mt_empty_turn_asks_user": 1,
+      "missing_param": 1
+     },
+     "broken_by_skill_type": {
+      "relevance|forced_call_irrelevance": 3,
+      "single-turn|value_wrong": 3,
+      "single-turn|too_many_calls": 1,
+      "memory|mem_searched_still_wrong": 1,
+      "single-turn|wrong_function": 1,
+      "multi-turn|mt_empty_turn_asks_user": 1,
+      "single-turn|missing_param": 1
+     }
+    },
+    {
+     "key": "E3b-G",
+     "label": "Gemma 31B twins, 280 rows",
+     "run": "cs682-eval-twins280-gemma31b-dev-v1",
+     "fixed": 24,
+     "broken": 11,
+     "fixed_by_type": {
+      "value_wrong": 2,
+      "value_surface_form": 3,
+      "wrong_function": 1,
+      "forced_call_irrelevance": 5,
+      "mem_fact_never_stored": 2,
+      "type_slip": 3,
+      "unrequested_param": 1,
+      "extra_calls_single": 1,
+      "mem_searched_still_wrong": 1,
+      "mem_no_search_fact_in_archival": 2,
+      "malformed_call_syntax": 2,
+      "multi_list_format": 1
+     },
+     "fixed_by_skill": {
+      "single-turn": 14,
+      "relevance": 5,
+      "memory": 5
+     },
+     "broken_by_skill": {
+      "single-turn": 8,
+      "relevance": 3
+     },
+     "broken_by_type": {
+      "wrong_function": 1,
+      "empty_after_thinking": 1,
+      "value_wrong": 3,
+      "forced_call_irrelevance": 3,
+      "missing_param": 2,
+      "too_few_calls": 1
+     },
+     "broken_by_skill_type": {
+      "single-turn|wrong_function": 1,
+      "single-turn|empty_after_thinking": 1,
+      "single-turn|value_wrong": 3,
+      "relevance|forced_call_irrelevance": 3,
+      "single-turn|missing_param": 2,
+      "single-turn|too_few_calls": 1
+     }
+    },
+    {
+     "key": "E5",
+     "label": "DeepSeek twins, 280 rows (main)",
+     "run": "cs682-eval-twins280-deepseek-med-dev-v1",
+     "fixed": 34,
+     "broken": 6,
+     "fixed_by_type": {
+      "mem_searched_still_wrong": 8,
+      "forced_call_irrelevance": 7,
+      "wrong_function": 1,
+      "mem_no_search_fact_in_archival": 2,
+      "mem_fact_never_stored": 3,
+      "missing_param": 1,
+      "type_slip": 3,
+      "unrequested_param": 1,
+      "mt_exec_response_mismatch": 2,
+      "malformed_call_syntax": 2,
+      "multi_list_format": 1,
+      "value_wrong": 1,
+      "value_surface_form": 1,
+      "prose_instead_of_call": 1
+     },
+     "fixed_by_skill": {
+      "memory": 13,
+      "relevance": 7,
+      "single-turn": 12,
+      "multi-turn": 2
+     },
+     "broken_by_skill": {
+      "single-turn": 5,
+      "relevance": 1
+     },
+     "broken_by_type": {
+      "empty_after_thinking": 1,
+      "forced_call_irrelevance": 1,
+      "value_wrong": 3,
+      "missing_param": 1
+     },
+     "broken_by_skill_type": {
+      "single-turn|empty_after_thinking": 1,
+      "relevance|forced_call_irrelevance": 1,
+      "single-turn|value_wrong": 3,
+      "single-turn|missing_param": 1
+     }
+    },
+    {
+     "key": "E4",
+     "label": "E5 rows, 3 epochs + lr 2e-4",
+     "run": "cs682-eval-twins280-deepseek-med-ep3lr2e4-dev-v1",
+     "fixed": 27,
+     "broken": 6,
+     "fixed_by_type": {
+      "mem_searched_still_wrong": 7,
+      "value_wrong": 2,
+      "wrong_function": 1,
+      "forced_call_irrelevance": 3,
+      "mem_fact_never_stored": 2,
+      "type_slip": 2,
+      "unrequested_param": 1,
+      "mem_no_search_fact_in_archival": 2,
+      "malformed_call_syntax": 2,
+      "multi_list_format": 1,
+      "date_year_slip": 1,
+      "value_surface_form": 2,
+      "mt_state_mismatch": 1
+     },
+     "fixed_by_skill": {
+      "memory": 11,
+      "single-turn": 12,
+      "relevance": 3,
+      "multi-turn": 1
+     },
+     "broken_by_skill": {
+      "relevance": 2,
+      "single-turn": 3,
+      "memory": 1
+     },
+     "broken_by_type": {
+      "forced_call_irrelevance": 2,
+      "value_wrong": 3,
+      "mem_searched_still_wrong": 1
+     },
+     "broken_by_skill_type": {
+      "relevance|forced_call_irrelevance": 2,
+      "single-turn|value_wrong": 3,
+      "memory|mem_searched_still_wrong": 1
+     }
+    },
+    {
+     "key": "E7",
+     "label": "E5 without anchors (179 rows)",
+     "run": "cs682-eval-twins179-noanchor-dev-v1",
+     "fixed": 27,
+     "broken": 7,
+     "fixed_by_type": {
+      "mem_searched_still_wrong": 4,
+      "value_wrong": 3,
+      "mem_fact_never_stored": 3,
+      "wrong_function": 2,
+      "mem_no_search_fact_in_archival": 2,
+      "type_slip": 3,
+      "extra_calls_single": 1,
+      "forced_call_irrelevance": 1,
+      "mt_empty_turn_asks_user": 1,
+      "malformed_call_syntax": 2,
+      "multi_list_format": 1,
+      "value_surface_form": 2,
+      "mt_exec_response_mismatch": 1,
+      "prose_instead_of_call": 1
+     },
+     "fixed_by_skill": {
+      "memory": 9,
+      "single-turn": 15,
+      "relevance": 1,
+      "multi-turn": 2
+     },
+     "broken_by_skill": {
+      "relevance": 3,
+      "single-turn": 2,
+      "multi-turn": 2
+     },
+     "broken_by_type": {
+      "forced_call_irrelevance": 3,
+      "value_wrong": 2,
+      "mt_step_limit_loop": 1,
+      "mt_empty_turn_malformed": 1
+     },
+     "broken_by_skill_type": {
+      "relevance|forced_call_irrelevance": 3,
+      "single-turn|value_wrong": 2,
+      "multi-turn|mt_step_limit_loop": 1,
+      "multi-turn|mt_empty_turn_malformed": 1
+     }
+    },
+    {
+     "key": "E8",
+     "label": "E5, memory tools renamed",
+     "run": "cs682-eval-twins277-memrenamed-dev-v1",
+     "fixed": 29,
+     "broken": 10,
+     "fixed_by_type": {
+      "mem_fact_never_stored": 4,
+      "mem_searched_still_wrong": 6,
+      "value_wrong": 2,
+      "wrong_function": 1,
+      "missing_param": 1,
+      "forced_call_irrelevance": 3,
+      "type_slip": 3,
+      "unrequested_param": 1,
+      "extra_calls_single": 1,
+      "mem_no_search_fact_in_archival": 2,
+      "malformed_call_syntax": 2,
+      "multi_list_format": 1,
+      "mt_exec_response_mismatch": 1,
+      "prose_instead_of_call": 1
+     },
+     "fixed_by_skill": {
+      "memory": 12,
+      "single-turn": 13,
+      "relevance": 3,
+      "multi-turn": 1
+     },
+     "broken_by_skill": {
+      "single-turn": 4,
+      "relevance": 3,
+      "memory": 1,
+      "multi-turn": 2
+     },
+     "broken_by_type": {
+      "empty_after_thinking": 1,
+      "value_wrong": 2,
+      "forced_call_irrelevance": 3,
+      "mem_searched_still_wrong": 1,
+      "mt_empty_turn_asks_user": 1,
+      "mt_step_limit_loop": 1,
+      "missing_param": 1
+     },
+     "broken_by_skill_type": {
+      "single-turn|empty_after_thinking": 1,
+      "single-turn|value_wrong": 2,
+      "relevance|forced_call_irrelevance": 3,
+      "memory|mem_searched_still_wrong": 1,
+      "multi-turn|mt_empty_turn_asks_user": 1,
+      "multi-turn|mt_step_limit_loop": 1,
+      "single-turn|missing_param": 1
+     }
+    },
+    {
+     "key": "E6",
+     "label": "DeepSeek twins, 512 rows",
+     "run": "cs682-eval-twins512-deepseek-med-dev-v1",
+     "fixed": 31,
+     "broken": 9,
+     "fixed_by_type": {
+      "mem_fact_never_stored": 3,
+      "mem_searched_still_wrong": 8,
+      "value_surface_form": 2,
+      "wrong_function": 1,
+      "mem_no_search_fact_in_archival": 3,
+      "forced_call_irrelevance": 6,
+      "type_slip": 3,
+      "unrequested_param": 1,
+      "malformed_call_syntax": 2,
+      "multi_list_format": 1,
+      "mt_state_mismatch": 1
+     },
+     "fixed_by_skill": {
+      "memory": 14,
+      "single-turn": 10,
+      "relevance": 6,
+      "multi-turn": 1
+     },
+     "broken_by_skill": {
+      "single-turn": 5,
+      "relevance": 2,
+      "memory": 1,
+      "multi-turn": 1
+     },
+     "broken_by_type": {
+      "prose_instead_of_call": 1,
+      "forced_call_irrelevance": 2,
+      "value_wrong": 3,
+      "other": 1,
+      "mt_empty_turn_asks_user": 1,
+      "missing_param": 1
+     },
+     "broken_by_skill_type": {
+      "single-turn|prose_instead_of_call": 1,
+      "relevance|forced_call_irrelevance": 2,
+      "single-turn|value_wrong": 3,
+      "memory|other": 1,
+      "multi-turn|mt_empty_turn_asks_user": 1,
+      "single-turn|missing_param": 1
+     }
+    }
+   ]
+  },
+  "transfer": {
+   "n_items": 260,
+   "n_base_wrong": 122,
+   "n_base_right": 138,
+   "base_wrong_by_type": {
+    "type_slip": 16,
+    "mt_empty_turn_malformed": 2,
+    "mt_empty_turn_asks_user": 10,
+    "value_surface_form": 9,
+    "mem_other_backend": 22,
+    "mt_exec_response_mismatch": 7,
+    "malformed_call_syntax": 13,
+    "mt_state_mismatch": 15,
+    "mt_empty_turn_multi_list": 3,
+    "value_wrong": 8,
+    "mt_step_limit_loop": 8,
+    "prose_instead_of_call": 3,
+    "missing_param": 2,
+    "other": 3,
+    "hallucinated_param": 1
+   },
+   "base_right_by_skill": {
+    "single-turn": 95,
+    "multi-turn": 15,
+    "memory": 28
+   },
+   "base_wrong_by_skill": {
+    "single-turn": 55,
+    "multi-turn": 45,
+    "memory": 22
+   },
+   "runs": [
+    {
+     "key": "E2",
+     "label": "placebo (200 chat rows)",
+     "run": "cs682-eval-transfer-v1-placebo",
+     "fixed": 18,
+     "broken": 20,
+     "fixed_by_type": {
+      "mt_empty_turn_asks_user": 2,
+      "mem_other_backend": 10,
+      "mt_state_mismatch": 3,
+      "malformed_call_syntax": 1,
+      "value_wrong": 1,
+      "value_surface_form": 1
+     },
+     "fixed_by_skill": {
+      "multi-turn": 5,
+      "memory": 10,
+      "single-turn": 3
+     },
+     "broken_by_skill": {
+      "memory": 12,
+      "multi-turn": 5,
+      "single-turn": 3
+     },
+     "broken_by_type": {
+      "mem_other_backend": 12,
+      "mt_state_mismatch": 2,
+      "prose_instead_of_call": 1,
+      "value_surface_form": 1,
+      "malformed_call_syntax": 1,
+      "mt_step_limit_loop": 2,
+      "mt_empty_turn_asks_user": 1
+     },
+     "broken_by_skill_type": {
+      "memory|mem_other_backend": 12,
+      "multi-turn|mt_state_mismatch": 2,
+      "single-turn|prose_instead_of_call": 1,
+      "single-turn|value_surface_form": 1,
+      "single-turn|malformed_call_syntax": 1,
+      "multi-turn|mt_step_limit_loop": 2,
+      "multi-turn|mt_empty_turn_asks_user": 1
+     }
+    },
+    {
+     "key": "E5",
+     "label": "DeepSeek twins, 280 rows (main)",
+     "run": "cs682-eval-transfer-v1-e5",
+     "fixed": 11,
+     "broken": 39,
+     "fixed_by_type": {
+      "mem_other_backend": 1,
+      "mt_step_limit_loop": 2,
+      "malformed_call_syntax": 1,
+      "mt_empty_turn_asks_user": 3,
+      "mt_state_mismatch": 1,
+      "value_wrong": 2,
+      "value_surface_form": 1
+     },
+     "fixed_by_skill": {
+      "memory": 1,
+      "multi-turn": 6,
+      "single-turn": 4
+     },
+     "broken_by_skill": {
+      "memory": 20,
+      "single-turn": 9,
+      "multi-turn": 10
+     },
+     "broken_by_type": {
+      "mem_other_backend": 20,
+      "value_surface_form": 2,
+      "not_generated": 6,
+      "prose_instead_of_call": 3,
+      "other": 2,
+      "malformed_call_syntax": 1,
+      "mt_step_limit_loop": 2,
+      "mt_empty_turn_asks_user": 1,
+      "mt_state_mismatch": 1,
+      "value_wrong": 1
+     },
+     "broken_by_skill_type": {
+      "memory|mem_other_backend": 20,
+      "single-turn|value_surface_form": 2,
+      "multi-turn|not_generated": 6,
+      "single-turn|prose_instead_of_call": 3,
+      "single-turn|other": 2,
+      "single-turn|malformed_call_syntax": 1,
+      "multi-turn|mt_step_limit_loop": 2,
+      "multi-turn|mt_empty_turn_asks_user": 1,
+      "multi-turn|mt_state_mismatch": 1,
+      "single-turn|value_wrong": 1
+     }
+    },
+    {
+     "key": "E6",
+     "label": "DeepSeek twins, 512 rows",
+     "run": "cs682-eval-transfer-v1-e6",
+     "fixed": 10,
+     "broken": 36,
+     "fixed_by_type": {
+      "mt_empty_turn_asks_user": 2,
+      "mt_step_limit_loop": 2,
+      "malformed_call_syntax": 1,
+      "mt_state_mismatch": 1,
+      "value_wrong": 1,
+      "mt_empty_turn_multi_list": 1,
+      "value_surface_form": 1,
+      "mem_other_backend": 1
+     },
+     "fixed_by_skill": {
+      "multi-turn": 6,
+      "single-turn": 3,
+      "memory": 1
+     },
+     "broken_by_skill": {
+      "memory": 16,
+      "single-turn": 8,
+      "multi-turn": 12
+     },
+     "broken_by_type": {
+      "mem_other_backend": 16,
+      "prose_instead_of_call": 5,
+      "not_generated": 7,
+      "malformed_call_syntax": 1,
+      "missing_param": 1,
+      "mt_empty_turn_asks_user": 1,
+      "type_slip": 1,
+      "mt_step_limit_loop": 2,
+      "mt_state_mismatch": 2
+     },
+     "broken_by_skill_type": {
+      "memory|mem_other_backend": 16,
+      "single-turn|prose_instead_of_call": 5,
+      "multi-turn|not_generated": 7,
+      "single-turn|malformed_call_syntax": 1,
+      "single-turn|missing_param": 1,
+      "multi-turn|mt_empty_turn_asks_user": 1,
+      "single-turn|type_slip": 1,
+      "multi-turn|mt_step_limit_loop": 2,
+      "multi-turn|mt_state_mismatch": 2
+     }
+    }
+   ]
+  }
+ }
+}

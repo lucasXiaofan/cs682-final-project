@@ -1,0 +1,1219 @@
+{
+ "runs": [
+  {
+   "key": "placebo",
+   "label": "Placebo (200 chat rows)",
+   "run": "cs682-eval-placebo200-dev-v1"
+  },
+  {
+   "key": "e5",
+   "label": "E5: DeepSeek's own rows, 280",
+   "run": "cs682-eval-twins280-deepseek-med-dev-v1"
+  },
+  {
+   "key": "e12d",
+   "label": "E12-D: student rows, DeepSeek hint",
+   "run": "cs682-eval-twinhint-deepseek-dev-v1"
+  },
+  {
+   "key": "e12c",
+   "label": "E12-C: student rows, Claude hint",
+   "run": "cs682-eval-twinhint-claude-dev-v1"
+  }
+ ],
+ "have": [
+  "placebo",
+  "e5",
+  "e12d",
+  "e12c"
+ ],
+ "scores": {
+  "e5": {
+   "model": {
+    "single_turn": {
+     "f": 0.3,
+     "b": 0.125,
+     "n_wrong": 40,
+     "n_right": 40,
+     "d": -0.03354000000000003,
+     "f_ci": [
+      0.17073170731707318,
+      0.43902439024390244
+     ],
+     "b_ci": [
+      0.02564102564102566,
+      0.23076923076923073
+     ],
+     "d_ci": [
+      -0.11993299145299145,
+      0.04448630393996242
+     ]
+    },
+    "relevance": {
+     "f": 0.23333333333333334,
+     "b": 0.033333333333333326,
+     "n_wrong": 30,
+     "n_right": 30,
+     "d": 0.007840000000000003,
+     "f_ci": [
+      0.1,
+      0.4
+     ],
+     "b_ci": [
+      0.0,
+      0.10344827586206895
+     ],
+     "d_ci": [
+      -0.06174252873563217,
+      0.05661333333333332
+     ]
+    },
+    "multi_turn": {
+     "f": 0.18181818181818182,
+     "b": 0.0,
+     "n_wrong": 11,
+     "n_right": 5,
+     "d": 0.12545454545454546,
+     "f_ci": [
+      0.0,
+      0.45454545454545453
+     ],
+     "b_ci": [
+      0.0,
+      0.0
+     ],
+     "d_ci": [
+      0.0,
+      0.3136363636363636
+     ]
+    },
+    "memory": {
+     "f": 0.5416666666666666,
+     "b": 0.0,
+     "n_wrong": 24,
+     "n_right": 1,
+     "d": 0.4892333333333333,
+     "f_ci": [
+      0.3333333333333333,
+      0.75
+     ],
+     "b_ci": [
+      0.0,
+      0.0
+     ],
+     "d_ci": [
+      0.30106666666666665,
+      0.6774
+     ]
+    },
+    "all": {
+     "f": 0.3238095238095238,
+     "b": 0.07894736842105265,
+     "n_wrong": 105,
+     "n_right": 76,
+     "d": 0.14724696969696968,
+     "f_ci": [
+      0.24299065420560748,
+      0.4074074074074074
+     ],
+     "b_ci": [
+      0.025974025974025983,
+      0.1351351351351351
+     ],
+     "d_ci": [
+      0.08650821428571427,
+      0.2120737372405665
+     ]
+    }
+   },
+   "gap": {
+    "single_turn": {
+     "f": 0.04999999999999999,
+     "f_ci": [
+      -0.07500000000000001,
+      0.16666666666666666
+     ],
+     "b": 0.07499999999999996,
+     "b_ci": [
+      0.0,
+      0.1707317073170732
+     ],
+     "d": -0.048099999999999976,
+     "d_ci": [
+      -0.1226639281129653,
+      0.011369606003752315
+     ]
+    },
+    "relevance": {
+     "f": 0.0,
+     "f_ci": [
+      -0.2,
+      0.2
+     ],
+     "b": -0.06666666666666665,
+     "b_ci": [
+      -0.16129032258064513,
+      0.0
+     ],
+     "d": 0.05637333333333332,
+     "d_ci": [
+      -0.015439999999999995,
+      0.14241833333333334
+     ]
+    },
+    "multi_turn": {
+     "f": 0.09090909090909091,
+     "f_ci": [
+      -0.18181818181818182,
+      0.36363636363636365
+     ],
+     "b": -0.4,
+     "b_ci": [
+      -0.8,
+      0.0
+     ],
+     "d": 0.18672727272727274,
+     "d_ci": [
+      -0.06345454545454544,
+      0.43690909090909086
+     ]
+    },
+    "memory": {
+     "f": 0.4583333333333333,
+     "f_ci": [
+      0.16666666666666669,
+      0.7083333333333334
+     ],
+     "b": -1.0,
+     "b_ci": [
+      -1.0,
+      -1.0
+     ],
+     "d": 0.5107666666666666,
+     "d_ci": [
+      0.24733333333333335,
+      0.7365666666666667
+     ]
+    },
+    "all": {
+     "f": 0.13333333333333336,
+     "f_ci": [
+      0.028301886792452824,
+      0.23076923076923078
+     ],
+     "b": -0.02631578947368418,
+     "b_ci": [
+      -0.08860759493670878,
+      0.039999999999999925
+     ],
+     "d": 0.17644181818181817,
+     "d_ci": [
+      0.0858079605484995,
+      0.259144976076555
+     ]
+    }
+   }
+  },
+  "placebo": {
+   "single_turn": {
+    "f": 0.25,
+    "b": 0.050000000000000044,
+    "n_wrong": 40,
+    "n_right": 40,
+    "d": 0.014559999999999948,
+    "f_ci": [
+     0.12195121951219512,
+     0.39473684210526316
+    ],
+    "b_ci": [
+     0.0,
+     0.125
+    ],
+    "d_ci": [
+     -0.04681538461538462,
+     0.06868085106382978
+    ]
+   },
+   "relevance": {
+    "f": 0.23333333333333334,
+    "b": 0.09999999999999998,
+    "n_wrong": 30,
+    "n_right": 30,
+    "d": -0.04853333333333332,
+    "f_ci": [
+     0.1,
+     0.4
+    ],
+    "b_ci": [
+     0.0,
+     0.21875
+    ],
+    "d_ci": [
+     -0.14921839080459767,
+     0.036026666666666665
+    ]
+   },
+   "multi_turn": {
+    "f": 0.09090909090909091,
+    "b": 0.4,
+    "n_wrong": 11,
+    "n_right": 5,
+    "d": -0.06127272727272727,
+    "f_ci": [
+     0.0,
+     0.2727272727272727
+    ],
+    "b_ci": [
+     0.0,
+     0.8
+    ],
+    "d_ci": [
+     -0.248,
+     0.12618181818181817
+    ]
+   },
+   "memory": {
+    "f": 0.08333333333333333,
+    "b": 1.0,
+    "n_wrong": 24,
+    "n_right": 1,
+    "d": -0.021533333333333335,
+    "f_ci": [
+     0.0,
+     0.20833333333333334
+    ],
+    "b_ci": [
+     1.0,
+     1.0
+    ],
+    "d_ci": [
+     -0.0968,
+     0.09136666666666668
+    ]
+   },
+   "all": {
+    "f": 0.19047619047619047,
+    "b": 0.10526315789473684,
+    "n_wrong": 105,
+    "n_right": 76,
+    "d": -0.029194848484848494,
+    "f_ci": [
+     0.12264150943396226,
+     0.26732673267326734
+    ],
+    "b_ci": [
+     0.052631578947368474,
+     0.16666666666666663
+    ],
+    "d_ci": [
+     -0.08534880952380954,
+     0.030949826311899475
+    ]
+   }
+  },
+  "e12d": {
+   "model": {
+    "single_turn": {
+     "f": 0.35,
+     "b": 0.09999999999999998,
+     "n_wrong": 40,
+     "n_right": 40,
+     "d": -0.003160000000000024,
+     "f_ci": [
+      0.21951219512195122,
+      0.4878048780487805
+     ],
+     "b_ci": [
+      0.024390243902439046,
+      0.19999999999999996
+     ],
+     "d_ci": [
+      -0.08566461538461545,
+      0.06960926829268288
+     ]
+    },
+    "relevance": {
+     "f": 0.1,
+     "b": 0.09999999999999998,
+     "n_wrong": 30,
+     "n_right": 30,
+     "d": -0.06911999999999999,
+     "f_ci": [
+      0.0,
+      0.23333333333333334
+     ],
+     "b_ci": [
+      0.0,
+      0.21875
+     ],
+     "d_ci": [
+      -0.169535,
+      0.015439999999999999
+     ]
+    },
+    "multi_turn": {
+     "f": 0.18181818181818182,
+     "b": 0.19999999999999996,
+     "n_wrong": 11,
+     "n_right": 5,
+     "d": 0.06345454545454547,
+     "f_ci": [
+      0.0,
+      0.45454545454545453
+     ],
+     "b_ci": [
+      0.0,
+      0.6
+     ],
+     "d_ci": [
+      -0.124,
+      0.2516363636363636
+     ]
+    },
+    "memory": {
+     "f": 0.3333333333333333,
+     "b": 1.0,
+     "n_wrong": 24,
+     "n_right": 1,
+     "d": 0.20426666666666665,
+     "f_ci": [
+      0.16666666666666666,
+      0.5416666666666666
+     ],
+     "b_ci": [
+      1.0,
+      1.0
+     ],
+     "d_ci": [
+      0.05373333333333333,
+      0.3924333333333333
+     ]
+    },
+    "all": {
+     "f": 0.2571428571428571,
+     "b": 0.11842105263157898,
+     "n_wrong": 105,
+     "n_right": 76,
+     "d": 0.04886030303030303,
+     "f_ci": [
+      0.18095238095238095,
+      0.33980582524271846
+     ],
+     "b_ci": [
+      0.052631578947368474,
+      0.18918918918918914
+     ],
+     "d_ci": [
+      -0.020229062049062052,
+      0.12079898356029933
+     ]
+    }
+   },
+   "gap": {
+    "single_turn": {
+     "f": 0.09999999999999998,
+     "f_ci": [
+      0.0,
+      0.21951219512195122
+     ],
+     "b": 0.04999999999999993,
+     "b_ci": [
+      0.0,
+      0.125
+     ],
+     "d": -0.017719999999999972,
+     "d_ci": [
+      -0.0790953846153846,
+      0.03228
+     ]
+    },
+    "relevance": {
+     "f": -0.13333333333333333,
+     "f_ci": [
+      -0.3,
+      0.0
+     ],
+     "b": 0.0,
+     "b_ci": [
+      0.0,
+      0.0
+     ],
+     "d": -0.02058666666666667,
+     "d_ci": [
+      -0.04631999999999999,
+      0.0
+     ]
+    },
+    "multi_turn": {
+     "f": 0.09090909090909091,
+     "f_ci": [
+      0.0,
+      0.2727272727272727
+     ],
+     "b": -0.20000000000000007,
+     "b_ci": [
+      -0.8,
+      0.4
+     ],
+     "d": 0.12472727272727274,
+     "d_ci": [
+      -0.124,
+      0.3734545454545454
+     ]
+    },
+    "memory": {
+     "f": 0.25,
+     "f_ci": [
+      0.0,
+      0.49999999999999994
+     ],
+     "b": 0.0,
+     "b_ci": [
+      0.0,
+      0.0
+     ],
+     "d": 0.2258,
+     "d_ci": [
+      0.0,
+      0.45159999999999995
+     ]
+    },
+    "all": {
+     "f": 0.06666666666666665,
+     "f_ci": [
+      -0.018867924528301883,
+      0.14953271028037385
+     ],
+     "b": 0.013157894736842146,
+     "b_ci": [
+      -0.03947368421052633,
+      0.07792207792207784
+     ],
+     "d": 0.07805515151515152,
+     "d_ci": [
+      -0.007968692851863579,
+      0.15932222155892886
+     ]
+    }
+   }
+  },
+  "e12c": {
+   "model": {
+    "single_turn": {
+     "f": 0.325,
+     "b": 0.125,
+     "n_wrong": 40,
+     "n_right": 40,
+     "d": -0.02816000000000002,
+     "f_ci": [
+      0.2,
+      0.4634146341463415
+     ],
+     "b_ci": [
+      0.02564102564102566,
+      0.23076923076923073
+     ],
+     "d_ci": [
+      -0.1165476923076923,
+      0.053359849906191345
+     ]
+    },
+    "relevance": {
+     "f": 0.13333333333333333,
+     "b": 0.09999999999999998,
+     "n_wrong": 30,
+     "n_right": 30,
+     "d": -0.06397333333333333,
+     "f_ci": [
+      0.03333333333333333,
+      0.26666666666666666
+     ],
+     "b_ci": [
+      0.0,
+      0.21875
+     ],
+     "d_ci": [
+      -0.16642666666666664,
+      0.015439999999999999
+     ]
+    },
+    "multi_turn": {
+     "f": 0.09090909090909091,
+     "b": 0.19999999999999996,
+     "n_wrong": 11,
+     "n_right": 5,
+     "d": 0.0007272727272727431,
+     "f_ci": [
+      0.0,
+      0.2727272727272727
+     ],
+     "b_ci": [
+      0.0,
+      0.6
+     ],
+     "d_ci": [
+      -0.18527272727272726,
+      0.18818181818181814
+     ]
+    },
+    "memory": {
+     "f": 0.25,
+     "b": 0.0,
+     "n_wrong": 24,
+     "n_right": 1,
+     "d": 0.2258,
+     "f_ci": [
+      0.08333333333333333,
+      0.4166666666666667
+     ],
+     "b_ci": [
+      0.0,
+      0.0
+     ],
+     "d_ci": [
+      0.07526666666666666,
+      0.37633333333333335
+     ]
+    },
+    "all": {
+     "f": 0.22857142857142856,
+     "b": 0.11842105263157898,
+     "n_wrong": 105,
+     "n_right": 76,
+     "d": 0.03359848484848485,
+     "f_ci": [
+      0.1553398058252427,
+      0.3076923076923077
+     ],
+     "b_ci": [
+      0.052631578947368474,
+      0.19480519480519476
+     ],
+     "d_ci": [
+      -0.027617131363260404,
+      0.09667555709534367
+     ]
+    }
+   },
+   "gap": {
+    "single_turn": {
+     "f": 0.07500000000000001,
+     "f_ci": [
+      -0.05263157894736842,
+      0.20512820512820512
+     ],
+     "b": 0.07499999999999996,
+     "b_ci": [
+      0.0,
+      0.1707317073170731
+     ],
+     "d": -0.042719999999999966,
+     "d_ci": [
+      -0.11508947368421052,
+      0.020995121951219504
+     ]
+    },
+    "relevance": {
+     "f": -0.1,
+     "f_ci": [
+      -0.23333333333333336,
+      0.03333333333333334
+     ],
+     "b": 0.0,
+     "b_ci": [
+      0.0,
+      0.0
+     ],
+     "d": -0.01544000000000001,
+     "d_ci": [
+      -0.036026666666666665,
+      0.0051466666666666674
+     ]
+    },
+    "multi_turn": {
+     "f": 0.0,
+     "f_ci": [
+      -0.2727272727272727,
+      0.2727272727272727
+     ],
+     "b": -0.20000000000000007,
+     "b_ci": [
+      -0.6,
+      0.0
+     ],
+     "d": 0.06200000000000001,
+     "d_ci": [
+      -0.12545454545454546,
+      0.25018181818181817
+     ]
+    },
+    "memory": {
+     "f": 0.16666666666666669,
+     "f_ci": [
+      0.041666666666666664,
+      0.3333333333333333
+     ],
+     "b": -1.0,
+     "b_ci": [
+      -1.0,
+      -1.0
+     ],
+     "d": 0.24733333333333335,
+     "d_ci": [
+      0.13443333333333332,
+      0.39786666666666665
+     ]
+    },
+    "all": {
+     "f": 0.0380952380952381,
+     "f_ci": [
+      -0.038461538461538464,
+      0.1132075471698113
+     ],
+     "b": 0.013157894736842146,
+     "b_ci": [
+      -0.027027027027026973,
+      0.06578947368421051
+     ],
+     "d": 0.06279333333333334,
+     "d_ci": [
+      0.0006835995085995236,
+      0.12666415359415362
+     ]
+    }
+   }
+  }
+ },
+ "n": 181,
+ "writer_gap": {
+  "single_turn": {
+   "f": -0.024999999999999967,
+   "f_ci": [
+    -0.07894736842105265,
+    0.0
+   ],
+   "b": 0.025000000000000022,
+   "b_ci": [
+    0.0,
+    0.07692307692307698
+   ],
+   "d": -0.024999999999999994,
+   "d_ci": [
+    -0.07086679174484056,
+    0.0
+   ]
+  },
+  "relevance": {
+   "f": 0.033333333333333326,
+   "f_ci": [
+    -0.06666666666666668,
+    0.13333333333333336
+   ],
+   "b": 0.0,
+   "b_ci": [
+    0.0,
+    0.0
+   ],
+   "d": 0.0051466666666666605,
+   "d_ci": [
+    -0.010293333333333335,
+    0.02058666666666667
+   ]
+  },
+  "multi_turn": {
+   "f": -0.09090909090909091,
+   "f_ci": [
+    -0.36363636363636365,
+    0.18181818181818182
+   ],
+   "b": 0.0,
+   "b_ci": [
+    -0.6,
+    0.6
+   ],
+   "d": -0.06272727272727273,
+   "d_ci": [
+    -0.3136363636363636,
+    0.18818181818181817
+   ]
+  },
+  "memory": {
+   "f": -0.08333333333333331,
+   "f_ci": [
+    -0.2916666666666667,
+    0.12500000000000003
+   ],
+   "b": -1.0,
+   "b_ci": [
+    -1.0,
+    -1.0
+   ],
+   "d": 0.02153333333333335,
+   "d_ci": [
+    -0.16663333333333336,
+    0.20970000000000003
+   ]
+  },
+  "all": {
+   "f": -0.028571428571428553,
+   "f_ci": [
+    -0.10185185185185183,
+    0.044247787610619455
+   ],
+   "b": 0.0,
+   "b_ci": [
+    -0.040000000000000036,
+    0.04054054054054057
+   ],
+   "d": -0.015261818181818182,
+   "d_ci": [
+    -0.10145708353661839,
+    0.06940951048951048
+   ]
+  }
+ },
+ "base": {
+  "wrong_by_skill": {
+   "multi-turn": 11,
+   "relevance": 30,
+   "single-turn": 40,
+   "memory": 24
+  },
+  "right_by_skill": {
+   "single-turn": 40,
+   "relevance": 30,
+   "multi-turn": 5,
+   "memory": 1
+  }
+ },
+ "types": {
+  "multi_list_format": "Several [..] lists instead of one",
+  "malformed_call_syntax": "Malformed call syntax",
+  "prose_instead_of_call": "Prose instead of a needed call",
+  "forced_call_irrelevance": "Forced call when no tool fits",
+  "wrong_function": "Wrong function chosen",
+  "too_few_calls": "Too few calls (merged or dropped)",
+  "too_many_calls": "Too many calls",
+  "missing_param": "Missing parameter",
+  "unrequested_param": "Extra/unrequested parameter value",
+  "type_slip": "Type slip ('true' string, int for float, None)",
+  "date_year_slip": "Date with wrong year",
+  "value_surface_form": "Value surface-form slip (same entity)",
+  "value_wrong": "Wrong value (different entity/number)",
+  "mem_no_search_fact_in_archival": "No archival search; fact WAS stored",
+  "mem_core_misread": "Fact in core memory, still wrong",
+  "mem_fact_never_stored": "Fact never stored (store sessions failed)",
+  "mem_searched_still_wrong": "Searched, still wrong",
+  "mt_empty_turn_multi_list": "Empty turn: one-list-per-line output",
+  "mt_empty_turn_asks_user": "Empty turn: asks user / refuses instead of looking up",
+  "mt_empty_turn_malformed": "Empty turn: malformed call",
+  "mt_step_limit_loop": "Hit 20-step limit (repeat loop)",
+  "mt_state_mismatch": "Final env state differs from gold",
+  "mt_exec_response_mismatch": "Missing/wrong execution results",
+  "other": "Other / unclassified",
+  "empty_after_thinking": "Thought, then an empty answer",
+  "hallucinated_param": "Parameter the schema does not have",
+  "extra_calls_single": "Extra calls where one call is needed"
+ },
+ "fixbreak": {
+  "placebo": {
+   "fixed": 20,
+   "broken": 8,
+   "fixed_by_skill": {
+    "single-turn": 10,
+    "multi-turn": 1,
+    "relevance": 7,
+    "memory": 2
+   },
+   "broken_by_skill": {
+    "multi-turn": 2,
+    "relevance": 3,
+    "single-turn": 2,
+    "memory": 1
+   },
+   "fixed_by_type": {
+    "malformed_call_syntax": 2,
+    "wrong_function": 1,
+    "prose_instead_of_call": 1,
+    "mt_state_mismatch": 1,
+    "forced_call_irrelevance": 7,
+    "type_slip": 2,
+    "multi_list_format": 1,
+    "value_surface_form": 2,
+    "mem_searched_still_wrong": 1,
+    "extra_calls_single": 1,
+    "mem_no_search_fact_in_archival": 1
+   },
+   "broken_by_type": {
+    "mt_step_limit_loop": 1,
+    "forced_call_irrelevance": 3,
+    "value_wrong": 2,
+    "mt_empty_turn_asks_user": 1,
+    "mem_fact_never_stored": 1
+   }
+  },
+  "e5": {
+   "fixed": 34,
+   "broken": 6,
+   "fixed_by_skill": {
+    "relevance": 7,
+    "single-turn": 12,
+    "memory": 13,
+    "multi-turn": 2
+   },
+   "broken_by_skill": {
+    "single-turn": 5,
+    "relevance": 1
+   },
+   "fixed_by_type": {
+    "forced_call_irrelevance": 7,
+    "malformed_call_syntax": 2,
+    "wrong_function": 1,
+    "missing_param": 1,
+    "prose_instead_of_call": 1,
+    "mem_searched_still_wrong": 8,
+    "mem_fact_never_stored": 3,
+    "type_slip": 3,
+    "multi_list_format": 1,
+    "value_wrong": 1,
+    "mt_exec_response_mismatch": 2,
+    "mem_no_search_fact_in_archival": 2,
+    "unrequested_param": 1,
+    "value_surface_form": 1
+   },
+   "broken_by_type": {
+    "value_wrong": 3,
+    "missing_param": 1,
+    "forced_call_irrelevance": 1,
+    "empty_after_thinking": 1
+   }
+  },
+  "e12d": {
+   "fixed": 27,
+   "broken": 9,
+   "fixed_by_skill": {
+    "memory": 8,
+    "single-turn": 14,
+    "relevance": 3,
+    "multi-turn": 2
+   },
+   "broken_by_skill": {
+    "single-turn": 4,
+    "relevance": 3,
+    "multi-turn": 1,
+    "memory": 1
+   },
+   "fixed_by_type": {
+    "mem_searched_still_wrong": 5,
+    "malformed_call_syntax": 2,
+    "forced_call_irrelevance": 3,
+    "wrong_function": 1,
+    "prose_instead_of_call": 1,
+    "mem_fact_never_stored": 2,
+    "mt_state_mismatch": 2,
+    "type_slip": 3,
+    "multi_list_format": 1,
+    "value_wrong": 1,
+    "extra_calls_single": 1,
+    "empty_after_thinking": 1,
+    "unrequested_param": 1,
+    "value_surface_form": 2,
+    "mem_no_search_fact_in_archival": 1
+   },
+   "broken_by_type": {
+    "missing_param": 1,
+    "forced_call_irrelevance": 3,
+    "mt_step_limit_loop": 1,
+    "value_wrong": 3,
+    "other": 1
+   }
+  },
+  "e12c": {
+   "fixed": 24,
+   "broken": 9,
+   "fixed_by_skill": {
+    "memory": 6,
+    "single-turn": 13,
+    "relevance": 4,
+    "multi-turn": 1
+   },
+   "broken_by_skill": {
+    "single-turn": 5,
+    "relevance": 3,
+    "multi-turn": 1
+   },
+   "fixed_by_type": {
+    "mem_searched_still_wrong": 2,
+    "malformed_call_syntax": 2,
+    "forced_call_irrelevance": 4,
+    "wrong_function": 1,
+    "prose_instead_of_call": 1,
+    "mem_fact_never_stored": 2,
+    "type_slip": 3,
+    "multi_list_format": 1,
+    "value_wrong": 1,
+    "mt_exec_response_mismatch": 1,
+    "extra_calls_single": 1,
+    "empty_after_thinking": 1,
+    "unrequested_param": 1,
+    "value_surface_form": 1,
+    "mem_no_search_fact_in_archival": 2
+   },
+   "broken_by_type": {
+    "value_wrong": 4,
+    "missing_param": 1,
+    "forced_call_irrelevance": 3,
+    "mt_empty_turn_asks_user": 1
+   }
+  }
+ },
+ "cap": {
+  "placebo": {
+   "steps": 352,
+   "capped": 4
+  },
+  "e5": {
+   "steps": 429,
+   "capped": 11
+  },
+  "e12d": {
+   "steps": 404,
+   "capped": 5
+  },
+  "e12c": {
+   "steps": 401,
+   "capped": 4
+  }
+ },
+ "tasks_by_skill": {
+  "memory": 131,
+  "multi_turn": 88,
+  "relevance": 14,
+  "single_turn": 18
+ },
+ "yield": {
+  "whisper": {
+   "deepseek": {
+    "attempts": 718,
+    "leak_rejected": 366,
+    "clean": {
+     "multi_turn": 15,
+     "memory": 3,
+     "single_turn": 8,
+     "relevance": 1
+    },
+    "solved": {
+     "multi_turn": 36,
+     "memory": 101,
+     "single_turn": 16,
+     "relevance": 14
+    }
+   },
+   "claude": {
+    "attempts": 718,
+    "leak_rejected": 348,
+    "clean": {
+     "multi_turn": 15,
+     "single_turn": 7,
+     "memory": 3
+    },
+    "solved": {
+     "multi_turn": 43,
+     "memory": 98,
+     "single_turn": 15,
+     "relevance": 12
+    }
+   }
+  },
+  "prefill": {
+   "deepseek": {
+    "attempts": 492,
+    "leak_rejected": 1,
+    "clean": {
+     "multi_turn": 27,
+     "memory": 93,
+     "single_turn": 13,
+     "relevance": 14
+    },
+    "solved": {
+     "multi_turn": 27,
+     "memory": 93,
+     "single_turn": 13,
+     "relevance": 14
+    }
+   },
+   "claude": {
+    "attempts": 534,
+    "leak_rejected": 0,
+    "clean": {
+     "multi_turn": 29,
+     "memory": 86,
+     "single_turn": 13,
+     "relevance": 13
+    },
+    "solved": {
+     "multi_turn": 29,
+     "memory": 86,
+     "single_turn": 13,
+     "relevance": 13
+    }
+   }
+  }
+ },
+ "hint_words": {
+  "deepseek": {
+   "median": 24,
+   "n": 521
+  },
+  "claude": {
+   "median": 28,
+   "n": 518
+  }
+ },
+ "train": {
+  "deepseek": {
+   "rows": 229,
+   "slug": "cs682-train-twinhint229-deepseek",
+   "by": {
+    "memory/anchor": 9,
+    "memory/own_hinted": 86,
+    "memory/own_unaided": 11,
+    "multi_turn/anchor": 25,
+    "multi_turn/own_hinted": 27,
+    "multi_turn/own_unaided": 6,
+    "relevance/anchor": 16,
+    "relevance/own_hinted": 12,
+    "relevance/own_unaided": 4,
+    "single_turn/anchor": 12,
+    "single_turn/own_hinted": 13,
+    "single_turn/own_unaided": 8
+   },
+   "match": {
+    "memory": {
+     "deepseek_pass": 93,
+     "claude_pass": 86,
+     "both": 76,
+     "kept_each": 86
+    },
+    "multi_turn": {
+     "deepseek_pass": 27,
+     "claude_pass": 28,
+     "both": 19,
+     "kept_each": 27
+    },
+    "relevance": {
+     "deepseek_pass": 12,
+     "claude_pass": 13,
+     "both": 12,
+     "kept_each": 12
+    },
+    "single_turn": {
+     "deepseek_pass": 13,
+     "claude_pass": 13,
+     "both": 12,
+     "kept_each": 13
+    }
+   },
+   "left_out": {
+    "anchor: thought over 6000 chars": 1,
+    "own_hinted: thought over 6000 chars": 3
+   }
+  },
+  "claude": {
+   "rows": 229,
+   "slug": "cs682-train-twinhint229-claude",
+   "by": {
+    "memory/anchor": 9,
+    "memory/own_hinted": 86,
+    "memory/own_unaided": 11,
+    "multi_turn/anchor": 25,
+    "multi_turn/own_hinted": 27,
+    "multi_turn/own_unaided": 6,
+    "relevance/anchor": 16,
+    "relevance/own_hinted": 12,
+    "relevance/own_unaided": 4,
+    "single_turn/anchor": 12,
+    "single_turn/own_hinted": 13,
+    "single_turn/own_unaided": 8
+   },
+   "match": {
+    "memory": {
+     "deepseek_pass": 93,
+     "claude_pass": 86,
+     "both": 76,
+     "kept_each": 86
+    },
+    "multi_turn": {
+     "deepseek_pass": 27,
+     "claude_pass": 28,
+     "both": 19,
+     "kept_each": 27
+    },
+    "relevance": {
+     "deepseek_pass": 12,
+     "claude_pass": 13,
+     "both": 12,
+     "kept_each": 12
+    },
+    "single_turn": {
+     "deepseek_pass": 13,
+     "claude_pass": 13,
+     "both": 12,
+     "kept_each": 13
+    }
+   },
+   "left_out": {
+    "anchor: thought over 6000 chars": 1,
+    "own_hinted: thought over 6000 chars": 3
+   }
+  }
+ },
+ "example": {
+  "id": "tw1_mem237",
+  "persona": "24-year-old urban planning master's student in Tallinn who studies night buses and grows tomatoes on a roof",
+  "question": "On which day of the week do I water the roof garden plants?",
+  "first_user": "On which day of the week do I water the roof garden plants?",
+  "hints": {
+   "deepseek": [
+    "The watering day is a stored user fact, so look in archival memory: search its keys for roof garden watering, then retrieve the matching key before answering."
+   ],
+   "claude": [
+    "The watering schedule was saved earlier. Search archival memory keys for roof garden or watering, or list the keys, then retrieve the matching entry and answer with the stored day."
+   ]
+  },
+  "steps": {
+   "deepseek": [
+    {
+     "thought": "The watering day is a stored user fact, so look in archival memory: search its keys for roof garden watering, then retrieve the matching key before answering.\nFirst, I should check if I have any information about when the user waters the roof garden plants. I will use `archival_memory_key_search` with a query related to \"water roof garden plants\".",
+     "reply": "[archival_memory_key_search(query=\"day to water roof garden plants\")]",
+     "result": "[{'role': 'tool', 'name': \"archival_memory_key_search(query='day to water roof garden plants')\", 'content': '{\"ranked_results\": [[9.680584864171003, \"roof_garden_watering_day\"], [7.70513917478983, \"roof_garden_bed_count\"], [7.70513917478983, \"roof_garden_tomato_variety\"], [7.70513917478983, \"roof_garden_helper_neighbour\"], [7.009349818750095, \"model_club_meeting_day\"]]}'}]"
+    },
+    {
+     "thought": "The user is asking \"On which day of the week do I water the roof garden plants?\".\nIn the previous turn, I used `archival_memory_key_search` with the query \"day to water roof garden plants\".\nThe search returned several results, including a key named \"roof_garden_watering_day\" with a score of 9.680584864171003. This key is the most relevant to the user's question.\n\nNow I need to retrieve the value associated with the key \"roof_garden_watering_day\" from the archival memory to answer the question.\n\nI will use the `archival_memory_retrieve` function.",
+     "reply": "[archival_memory_retrieve(key=\"roof_garden_watering_day\")]",
+     "result": "[{'role': 'tool', 'name': \"archival_memory_retrieve(key='roof_garden_watering_day')\", 'content': '{\"value\": \"On which day of the week do I water the roof garden plants: Sundays\"}'}]"
+    },
+    {
+     "thought": "",
+     "reply": "{'answer': 'Sundays', 'context': 'The information was retrieved from the archival memory using the key \"roof_garden_watering_day\".'}"
+    }
+   ],
+   "claude": [
+    {
+     "thought": "The watering schedule was saved earlier. Search archival memory keys for roof garden or watering, or list the keys, then retrieve the matching entry and answer with the stored day.\nSince I don't have any memory about the watering schedule in the current context, I should check the memory. I'll start by listing the keys in the archival memory to see what information is available.",
+     "reply": "[archival_memory_list_keys()]",
+     "result": "[{'role': 'tool', 'name': 'archival_memory_list_keys()', 'content': '{\"keys\": [\"user_first_name\", \"user_age\", \"thesis_subject_service\", \"night_bus_line_studied\", \"night_bus_survey_responses\", \"thesis_supervisor_name\", \"thesis_length_cap\", \"night_bus_ticket_price\", \"roof_garden_bed_count\", \"roof_garden_tomato_variety\", \"roof_garden_watering_day\", \"roof_garden_helper_neighbour\", \"tram_model_scale\", "
+    },
+    {
+     "thought": "The user is asking \"On which day of the week do I water the roof garden plants?\".\nIn the previous turn, I called `archival_memory_list_keys()` to see what information is available in the memory.\nThe tool output returned a list of keys, and one of the keys is `\"roof_garden_watering_day\"`.\nThis suggests the information might be stored in the memory.\nI should now use the `archival_memory_retrieve` function to get the value associated with the key `\"roof_garden_watering_day\"`.\n\n1.  **Identify the goal:** Find the day of the week for watering the roof garden plants.\n2.  **Check memory:** The key `\"roof_garden_watering_day\"` exists in the memory.\n3.  **Action:** Call `archival_memory_retrieve` with the key `\"roof_garden_watering_day\"`.",
+     "reply": "[archival_memory_retrieve(key=\"roof_garden_watering_day\")]",
+     "result": "[{'role': 'tool', 'name': \"archival_memory_retrieve(key='roof_garden_watering_day')\", 'content': '{\"value\": \"On which day of the week do I water the roof garden plants: Sundays\"}'}]"
+    },
+    {
+     "thought": "",
+     "reply": "{'answer': 'You water the roof garden plants on Sundays.', 'context': 'The information was retrieved from the archival memory using the key \"roof_garden_watering_day\".'}"
+    }
+   ]
+  }
+ }
+}

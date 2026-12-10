@@ -42,12 +42,14 @@ STUDENT_URL = os.environ.get("STUDENT_URL", "http://127.0.0.1:8202/v1")
 STUDENT_MAX_NEW = 2048                     # same as the eval notebooks
 
 
-def chat_student(messages, temperature=0.7, max_tokens=STUDENT_MAX_NEW, tries=3):
+def chat_student(messages, temperature=0.7, max_tokens=STUDENT_MAX_NEW, tries=3, prefix=None):
     """One call to the local student. An empty answer is a real answer (e.g. an abstention), so it is NOT retried.
-    The thought comes back as `reasoning_content`; its leading channel label 'thought' is stripped."""
+    The thought comes back as `reasoning_content`; its leading channel label 'thought' is stripped.
+    prefix: the server opens the thought with this text and the student continues it (E12 hints); it stays in the thought."""
     import urllib.request
     body = json.dumps({"model": "local", "messages": messages, "temperature": temperature,
-                       "max_tokens": min(max_tokens, STUDENT_MAX_NEW), "seed": random.randrange(1 << 30)}).encode()
+                       "max_tokens": min(max_tokens, STUDENT_MAX_NEW), "seed": random.randrange(1 << 30),
+                       **({"thought_prefix": prefix} if prefix else {})}).encode()
     last = None
     for i in range(tries):
         try:
@@ -62,9 +64,11 @@ def chat_student(messages, temperature=0.7, max_tokens=STUDENT_MAX_NEW, tries=3)
     raise RuntimeError(f"student server failed after {tries} tries: {last}")
 
 
-def chat(messages, reasoning=True, temperature=0.6, max_tokens=8000, json_mode=False, tries=5, model=None):
-    """One teacher call. Returns {content, reasoning, usage}. Retries on transport errors and empty replies."""
-    if model == STUDENT_MODEL: return chat_student(messages, temperature, max_tokens)
+def chat(messages, reasoning=True, temperature=0.6, max_tokens=8000, json_mode=False, tries=5, model=None, prefix=None):
+    """One teacher call. Returns {content, reasoning, usage}. Retries on transport errors and empty replies.
+    prefix (student only, E12): text the student's thought starts with."""
+    if model == STUDENT_MODEL: return chat_student(messages, temperature, max_tokens, prefix=prefix)
+    assert prefix is None, "thought prefix is only for the local student"
     if model == FALLBACK_MODEL: tries = 1   # Kimi: exactly one call per attempt, no retry on errors or empty replies (2026-11-29)
     body = {"reasoning": (REASONING.get(model or TEACHER_MODEL, {"enabled": True}) if reasoning else {"enabled": False})}
     if json_mode: body["response_format"] = {"type": "json_object"}

@@ -142,12 +142,13 @@ def register():
     register_env_class("MemoryAPI_kv", "src.traingen.memory_env")
 
 
-def solve_and_verify(p, ep, eid, temperature, model=None):
+def solve_and_verify(p, ep, eid, temperature, model=None, hints=None):
     register()
-    from .bfcl_bridge import rollout_multi, decode_turns, one_list, verify_memory_answer, contains_call
+    from .bfcl_bridge import rollout_multi, decode_turns, one_list, verify_memory_answer, contains_call, add_hints, strip_hints
     from . import memory_env
-    e = entry_of(p, ep, eid)
+    e = entry_of(p, ep, eid); added = add_hints(e, hints)
     responses, conv, _ = rollout_multi(e, reasoning=True, temperature=temperature, model=model)
+    strip_hints(conv, added)
     inst = memory_env.INSTANCES.pop(eid, None)
     calls = [c for turn in decode_turns(responses) for step in turn for c in step]
     for turn in responses:

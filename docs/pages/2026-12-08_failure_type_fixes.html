@@ -1,0 +1,214 @@
+<title>Fixes and Breaks by Failure Type</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* LAYOUT: one reading column; findings first, then one section per question, each a table with in-cell bars.
+   Colour: ink on paper, grey = placebo, blue = twin models, red = breaks. Same family as the E9 page. */
+:root{
+  --bg:#fbfbfa; --panel:#ffffff; --fg:#1b1d22; --mute:#646a75; --line:#e3e4e7;
+  --plac:#9aa0aa; --e5:#2f63c7; --e6:#173e86; --brk:#c2412d; --good:#2f8a4e; --tint:#eef3fc;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14161a; --panel:#1b1e23; --fg:#e7e8ea; --mute:#9aa0aa; --line:#2c3038;
+  --plac:#6d737d; --e5:#6f9cf0; --e6:#a9c4f7; --brk:#ef7a66; --good:#5cc183; --tint:#1d2638; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14161a; --panel:#1b1e23; --fg:#e7e8ea; --mute:#9aa0aa; --line:#2c3038;
+  --plac:#6d737d; --e5:#6f9cf0; --e6:#a9c4f7; --brk:#ef7a66; --good:#5cc183; --tint:#1d2638; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans)}
+main{max-width:980px;margin:0 auto;padding-block:32px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:40px}
+h1{font-size:30px;line-height:1.15;margin:0;font-stretch:112%;font-weight:750;text-wrap:balance}
+h2{font-size:20px;margin:0 0 4px;font-stretch:108%;font-weight:700;text-wrap:balance}
+p{margin:0;max-width:68ch}
+.lead{color:var(--mute);margin-top:8px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.read div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px}
+.read b{display:block;font-size:13px}
+.findings{display:grid;gap:10px;counter-reset:f}
+.finding{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:28px 1fr;gap:4px 10px}
+.finding::before{counter-increment:f;content:counter(f);font:600 14px var(--mono);color:var(--e5)}
+.finding b{font-weight:650}
+.sec{display:flex;flex-direction:column;gap:10px}
+.note{font-size:13px;color:var(--mute);max-width:80ch}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
+tr.grp td{background:var(--tint);font-weight:650;font-size:12.5px;letter-spacing:.03em}
+tr.small td{color:var(--mute)}
+td.n{color:var(--mute);text-align:right;width:1%;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:8px;min-width:120px}
+.bar .t{flex:1;height:9px;background:var(--line);border-radius:2px;position:relative;min-width:60px}
+.bar .f{position:absolute;inset:0 auto 0 0;border-radius:2px}
+.bar span{font:12px var(--mono);white-space:nowrap;min-width:54px}
+.d{font:600 12.5px var(--mono);white-space:nowrap}
+.up{color:var(--good)} .dn{color:var(--brk)} .eq{color:var(--mute)}
+.heat td{text-align:center;font:12.5px var(--mono);white-space:nowrap}
+.heat td:first-child{text-align:left;font:13.5px var(--sans);white-space:nowrap}
+.heat th{text-align:center;vertical-align:bottom;white-space:normal;min-width:62px;line-height:1.25}
+.heat th small{display:block;font-weight:400;font-size:11px}
+.heat .ref{outline:2px solid var(--plac);outline-offset:-2px}
+code{font:12.5px var(--mono)}
+footer{font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
+@media (max-width:560px){h1{font-size:25px}.finding{grid-template-columns:22px 1fr}}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">CS682 · Gemma 4 E2B on BFCL V4 · 2026-12-08</div>
+  <h1>Fixes and Breaks by Failure Type</h1>
+  <p class="lead">For each type of mistake the base model makes, how many each training setting fixes, compared with the placebo. And for answers the base got right, what the trained models break and how.</p>
+  <div class="read">
+    <div><b>Fixed</b>The base got it wrong, the trained model gets it right.</div>
+    <div><b>Broken</b>The base got it right, the trained model gets it wrong.</div>
+    <div><b>Placebo (E2)</b>Fine-tuned on 200 chat rows with no tool calls. A fix count at or below the placebo's is just fine-tuning noise.</div>
+  </div>
+</header>
+
+<section class="sec">
+  <h2>Findings</h2>
+  <div class="findings">
+    <div class="finding"><div><b>Training fixes habits, not formats.</b> On the locked test set, the twin models beat the placebo on <i>calling no tool when none fits</i> (E5 24 vs 13 of 99), <i>searching memory first</i> (11 vs 5 of 22) and <i>value types</i> such as <code>True</code> vs <code>true</code> (10 vs 4 of 16). <i>Right value, wrong format</i>, the largest call-argument type (45 items), does not move (8 vs 10). Neither do missing arguments.</div></div>
+    <div class="finding"><div><b>Teacher and amount decide memory; anchors decide relevance.</b> On dev, memory fixes are 2 of 24 for the placebo, 4–7 for the 103-row sets and for Gemma 31B with 280 rows, and 13 for DeepSeek with 280 rows. Renaming the memory tools keeps 12. Removing anchors drops relevance fixes from 7 to 1.</div></div>
+    <div class="finding"><div><b>Twins break things differently from the placebo.</b> Overall break counts are close (test set: 29 / 31 / 22). The placebo mostly stops searching memory (7 of its 29 breaks). The twin models instead loop until the step limit in multi-turn (E5 4, E6 3, placebo 0), think and then answer nothing (E5 3), and call a tool when none fits (5–6 vs 3). Multi-turn is the most fragile skill: E5 breaks 9 of the 20 the base got right.</div></div>
+    <div class="finding"><div><b>Off the training distribution, breaks double.</b> On the transfer set (T0), E5 and E6 break 39 and 36 against the placebo's 20. Most of these are memory on a different backend (20 / 16 vs 12), multi-turn runs that time out (6 / 7 vs 0), and text answers where a Java or JavaScript call was needed (3 / 5 vs 1).</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">Locked test set · eval_set_v1 · 613 items, 333 base-wrong</div>
+  <h2>What each model fixes, by failure type</h2>
+  <div class="legend"><span><i style="background:var(--plac)"></i>E2 placebo</span><span><i style="background:var(--e5)"></i>E5 DeepSeek twins, 280 rows (main)</span><span><i style="background:var(--e6)"></i>E6 DeepSeek twins, 512 rows</span></div>
+  <div class="scroll"><table id="t-eval"></table></div>
+  <p class="note">Ranked by how often the base makes the mistake. Bar = share of that type's base-wrong items now right. The last column is E5 / E6 fixes minus the placebo's. Grey rows have fewer than 10 items, so one item moves the rate by 10+ points.</p>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">Dev set · dev_v1 · 181 items, 105 base-wrong, 76 base-right</div>
+  <h2>Which training setting fixes which skill</h2>
+  <div class="scroll"><table class="heat" id="t-dev"></table></div>
+  <p class="note">Skills ranked by base-wrong count. Cell = fixed / base-wrong (bottom row: broken / base-right). Shading is relative to the placebo column (outlined): blue is more fixes, red is more breaks. Dev is small: two runs on identical rows (E5 and E8 outside memory) disagree on about 10% of items, so differences of 1–3 are noise.</p>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">Locked test set · 280 base-right</div>
+  <h2>What breaks, by skill</h2>
+  <div class="scroll"><table id="t-brk-skill"></table></div>
+  <h2 style="margin-top:14px">What the broken answers look like</h2>
+  <div class="scroll"><table id="t-brk-type"></table></div>
+  <p class="note">Both tables are ranked by total breaks across the three models. Each broken answer is classified with the same rules as the base model's failures. Rows where E5 or E6 break more than the placebo are marked.</p>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">Transfer set · T0 · 260 items no training touched (memory_vector void)</div>
+  <h2>What breaks off the training distribution</h2>
+  <div class="scroll"><table id="t-tr"></table></div>
+  <p class="note">Base-right: 138 (single-turn Java/JavaScript 95, memory with the summary backend 28, multi-turn with missing parameters or functions 15). "Timed out" means the 3-hour Kaggle cap left the item without an answer, which BFCL scores as wrong.</p>
+</section>
+
+<footer>
+  <div>Failure types: <code>docs/methodology/01b_test_set_failure_analysis.md</code> (one type per wrong answer, first matching rule). Experiments: <code>docs/experiments.md</code>.</div>
+  <div>Rebuild: <code>uv run python -m src.report.failure_type_fixes_data</code>. It reads <code>results/kaggle/cs682-eval-*/</code> and <code>results/analysis/failure_taxonomy_bnb_think.json</code>, then writes <code>docs/pages/2026-12-08_failure_type_fixes.json</code> and refreshes this page's data. It writes counts only, no item ids.</div>
+</footer>
+</main>
+
+<script id="data" type="application/json">{"types":{"multi_list_format":{"group":"format","label":"Several [..] lists instead of one"},"malformed_call_syntax":{"group":"format","label":"Malformed call syntax"},"prose_instead_of_call":{"group":"relevance","label":"Prose instead of a needed call"},"forced_call_irrelevance":{"group":"relevance","label":"Forced call when no tool fits"},"wrong_function":{"group":"selection","label":"Wrong function chosen"},"too_few_calls":{"group":"selection","label":"Too few calls (merged or dropped)"},"too_many_calls":{"group":"selection","label":"Too many calls"},"missing_param":{"group":"arguments","label":"Missing parameter"},"unrequested_param":{"group":"arguments","label":"Extra/unrequested parameter value"},"type_slip":{"group":"arguments","label":"Type slip ('true' string, int for float, None)"},"date_year_slip":{"group":"arguments","label":"Date with wrong year"},"value_surface_form":{"group":"arguments","label":"Value surface-form slip (same entity)"},"value_wrong":{"group":"arguments","label":"Wrong value (different entity/number)"},"mem_no_search_fact_in_archival":{"group":"memory","label":"No archival search; fact WAS stored"},"mem_core_misread":{"group":"memory","label":"Fact in core memory, still wrong"},"mem_fact_never_stored":{"group":"memory","label":"Fact never stored (store sessions failed)"},"mem_searched_still_wrong":{"group":"memory","label":"Searched, still wrong"},"mt_empty_turn_multi_list":{"group":"multi_turn","label":"Empty turn: one-list-per-line output"},"mt_empty_turn_asks_user":{"group":"multi_turn","label":"Empty turn: asks user / refuses instead of looking up"},"mt_empty_turn_malformed":{"group":"multi_turn","label":"Empty turn: malformed call"},"mt_step_limit_loop":{"group":"multi_turn","label":"Hit 20-step limit (repeat loop)"},"mt_state_mismatch":{"group":"multi_turn","label":"Final env state differs from gold"},"mt_exec_response_mismatch":{"group":"multi_turn","label":"Missing/wrong execution results"},"other":{"group":"other","label":"Other / unclassified"},"empty_after_thinking":{"group":"format","label":"Thought, then an empty answer"},"hallucinated_param":{"group":"arguments","label":"Parameter the schema does not have"},"extra_calls_single":{"group":"selection","label":"Extra calls where one call is needed"},"not_generated":{"group":"other","label":"Not generated (run timed out)"},"mem_other_backend":{"group":"memory","label":"Memory (summary backend), wrong answer"}},"sets":{"eval":{"n_items":613,"n_base_wrong":333,"n_base_right":280,"base_wrong_by_type":{"mt_state_mismatch":27,"malformed_call_syntax":14,"missing_param":17,"too_few_calls":7,"value_surface_form":45,"value_wrong":14,"forced_call_irrelevance":99,"wrong_function":11,"type_slip":16,"mt_exec_response_mismatch":11,"date_year_slip":4,"mem_searched_still_wrong":13,"prose_instead_of_call":6,"mem_no_search_fact_in_archival":22,"unrequested_param":4,"extra_calls_single":3,"multi_list_format":1,"mt_empty_turn_asks_user":6,"empty_after_thinking":7,"mem_fact_never_stored":3,"hallucinated_param":1,"mt_step_limit_loop":2},"base_right_by_skill":{"relevance":100,"single-turn":150,"multi-turn":20,"memory":10},"base_wrong_by_skill":{"multi-turn":46,"single-turn":150,"relevance":99,"memory":38},"runs":[{"key":"E2","label":"placebo (200 chat rows)","run":"cs682-eval-placebo200-eval-set-v1","fixed":55,"broken":29,"fixed_by_type":{"malformed_call_syntax":6,"too_few_calls":1,"value_surface_form":10,"forced_call_irrelevance":13,"mem_no_search_fact_in_archival":5,"missing_param":2,"multi_list_format":1,"unrequested_param":1,"type_slip":4,"mt_empty_turn_asks_user":1,"wrong_function":4,"mem_searched_still_wrong":1,"empty_after_thinking":1,"prose_instead_of_call":2,"value_wrong":1,"extra_calls_single":1,"mt_state_mismatch":1},"fixed_by_skill":{"single-turn":34,"relevance":13,"memory":6,"multi-turn":2},"broken_by_skill":{"single-turn":12,"memory":8,"multi-turn":6,"relevance":3},"broken_by_type":{"value_wrong":3,"type_slip":2,"value_surface_form":3,"malformed_call_syntax":2,"mem_no_search_fact_in_archival":7,"mt_state_mismatch":3,"missing_param":2,"mt_empty_turn_asks_user":3,"forced_call_irrelevance":3,"mem_fact_never_stored":1},"broken_by_skill_type":{"single-turn|value_wrong":3,"single-turn|type_slip":2,"single-turn|value_surface_form":3,"single-turn|malformed_call_syntax":2,"memory|mem_no_search_fact_in_archival":7,"multi-turn|mt_state_mismatch":3,"single-turn|missing_param":2,"multi-turn|mt_empty_turn_asks_user":3,"relevance|forced_call_irrelevance":3,"memory|mem_fact_never_stored":1}},{"key":"E5","label":"DeepSeek twins, 280 rows (main)","run":"cs682-eval-twins280-deepseek-med-eval-set-v1","fixed":76,"broken":31,"fixed_by_type":{"malformed_call_syntax":7,"forced_call_irrelevance":24,"type_slip":10,"mem_no_search_fact_in_archival":11,"missing_param":1,"mt_state_mismatch":1,"value_wrong":3,"multi_list_format":1,"mt_empty_turn_asks_user":2,"wrong_function":4,"mem_searched_still_wrong":3,"prose_instead_of_call":1,"value_surface_form":8},"fixed_by_skill":{"single-turn":35,"relevance":24,"memory":14,"multi-turn":3},"broken_by_skill":{"relevance":6,"multi-turn":9,"single-turn":13,"memory":3},"broken_by_type":{"forced_call_irrelevance":5,"mt_state_mismatch":3,"missing_param":2,"prose_instead_of_call":2,"value_surface_form":3,"empty_after_thinking":3,"mt_step_limit_loop":4,"mt_empty_turn_asks_user":2,"value_wrong":2,"mem_searched_still_wrong":3,"type_slip":1,"too_few_calls":1},"broken_by_skill_type":{"relevance|forced_call_irrelevance":5,"multi-turn|mt_state_mismatch":3,"single-turn|missing_param":2,"relevance|prose_instead_of_call":1,"single-turn|value_surface_form":3,"single-turn|empty_after_thinking":3,"multi-turn|mt_step_limit_loop":4,"multi-turn|mt_empty_turn_asks_user":2,"single-turn|value_wrong":2,"memory|mem_searched_still_wrong":3,"single-turn|type_slip":1,"single-turn|prose_instead_of_call":1,"single-turn|too_few_calls":1}},{"key":"E6","label":"DeepSeek twins, 512 rows","run":"cs682-eval-twins512-deepseek-med-eval-set-v1","fixed":88,"broken":22,"fixed_by_type":{"malformed_call_syntax":10,"forced_call_irrelevance":18,"value_surface_form":12,"mt_state_mismatch":5,"type_slip":11,"mem_no_search_fact_in_archival":10,"missing_param":1,"multi_list_format":1,"mt_exec_response_mismatch":1,"wrong_function":6,"mem_fact_never_stored":1,"mem_searched_still_wrong":4,"empty_after_thinking":2,"mt_empty_turn_asks_user":1,"prose_instead_of_call":1,"value_wrong":3,"too_few_calls":1},"fixed_by_skill":{"single-turn":48,"relevance":18,"multi-turn":7,"memory":15},"broken_by_skill":{"memory":3,"multi-turn":7,"single-turn":6,"relevance":6},"broken_by_type":{"mem_searched_still_wrong":3,"mt_state_mismatch":2,"missing_param":1,"forced_call_irrelevance":6,"mt_step_limit_loop":3,"value_surface_form":3,"mt_empty_turn_asks_user":2,"prose_instead_of_call":1,"empty_after_thinking":1},"broken_by_skill_type":{"memory|mem_searched_still_wrong":3,"multi-turn|mt_state_mismatch":2,"single-turn|missing_param":1,"relevance|forced_call_irrelevance":6,"multi-turn|mt_step_limit_loop":3,"single-turn|value_surface_form":3,"multi-turn|mt_empty_turn_asks_user":2,"single-turn|prose_instead_of_call":1,"single-turn|empty_after_thinking":1}}]},"dev":{"n_items":181,"n_base_wrong":105,"n_base_right":76,"base_wrong_by_type":{"mem_fact_never_stored":6,"mem_searched_still_wrong":14,"value_surface_form":5,"hallucinated_param":1,"value_wrong":6,"forced_call_irrelevance":29,"extra_calls_single":3,"wrong_function":2,"mem_no_search_fact_in_archival":4,"missing_param":3,"mt_exec_response_mismatch":3,"type_slip":3,"malformed_call_syntax":4,"empty_after_thinking":3,"unrequested_param":2,"mt_empty_turn_asks_user":1,"mt_empty_turn_malformed":1,"multi_list_format":2,"mt_empty_turn_multi_list":1,"prose_instead_of_call":3,"date_year_slip":2,"mt_step_limit_loop":2,"mt_state_mismatch":3,"too_few_calls":2},"base_right_by_skill":{"single-turn":40,"relevance":30,"multi-turn":5,"memory":1},"base_wrong_by_skill":{"memory":24,"single-turn":40,"relevance":30,"multi-turn":11},"runs":[{"key":"E2","label":"placebo (200 chat rows)","run":"cs682-eval-placebo200-dev-v1","fixed":20,"broken":8,"fixed_by_type":{"wrong_function":1,"forced_call_irrelevance":7,"type_slip":2,"extra_calls_single":1,"mem_searched_still_wrong":1,"malformed_call_syntax":2,"multi_list_format":1,"value_surface_form":2,"mem_no_search_fact_in_archival":1,"prose_instead_of_call":1,"mt_state_mismatch":1},"fixed_by_skill":{"single-turn":10,"relevance":7,"memory":2,"multi-turn":1},"broken_by_skill":{"relevance":3,"single-turn":2,"memory":1,"multi-turn":2},"broken_by_type":{"forced_call_irrelevance":3,"value_wrong":2,"mem_fact_never_stored":1,"mt_empty_turn_asks_user":1,"mt_step_limit_loop":1},"broken_by_skill_type":{"relevance|forced_call_irrelevance":3,"single-turn|value_wrong":2,"memory|mem_fact_never_stored":1,"multi-turn|mt_empty_turn_asks_user":1,"multi-turn|mt_step_limit_loop":1}},{"key":"E1","label":"generic pilot, 200 rows","run":"cs682-eval-pilot200v2-dev-v1","fixed":19,"broken":10,"fixed_by_type":{"value_wrong":3,"forced_call_irrelevance":3,"type_slip":3,"mem_searched_still_wrong":1,"mem_fact_never_stored":1,"mem_no_search_fact_in_archival":2,"malformed_call_syntax":2,"multi_list_format":1,"date_year_slip":1,"value_surface_form":2},"fixed_by_skill":{"single-turn":12,"relevance":3,"memory":4},"broken_by_skill":{"single-turn":4,"relevance":3,"multi-turn":2,"memory":1},"broken_by_type":{"malformed_call_syntax":1,"prose_instead_of_call":1,"forced_call_irrelevance":3,"value_wrong":2,"mt_empty_turn_asks_user":1,"other":1,"mt_empty_turn_malformed":1},"broken_by_skill_type":{"single-turn|malformed_call_syntax":1,"single-turn|prose_instead_of_call":1,"relevance|forced_call_irrelevance":3,"single-turn|value_wrong":2,"multi-turn|mt_empty_turn_asks_user":1,"memory|other":1,"multi-turn|mt_empty_turn_malformed":1}},{"key":"E3a-D","label":"DeepSeek twins, 103 rows","run":"cs682-eval-twins103-deepseek-med-dev-v1","fixed":19,"broken":7,"fixed_by_type":{"value_wrong":2,"value_surface_form":2,"forced_call_irrelevance":2,"mem_fact_never_stored":1,"wrong_function":1,"mem_searched_still_wrong":3,"malformed_call_syntax":2,"multi_list_format":1,"mt_state_mismatch":3,"empty_after_thinking":1,"type_slip":1},"fixed_by_skill":{"single-turn":10,"relevance":2,"memory":4,"multi-turn":3},"broken_by_skill":{"single-turn":4,"relevance":2,"memory":1},"broken_by_type":{"prose_instead_of_call":1,"forced_call_irrelevance":2,"value_wrong":2,"too_many_calls":1,"mem_searched_still_wrong":1},"broken_by_skill_type":{"single-turn|prose_instead_of_call":1,"relevance|forced_call_irrelevance":2,"single-turn|value_wrong":2,"single-turn|too_many_calls":1,"memory|mem_searched_still_wrong":1}},{"key":"E3a-G","label":"Gemma 31B twins, 103 rows","run":"cs682-eval-twins103-gemma31b-dev-v1","fixed":23,"broken":11,"fixed_by_type":{"mem_searched_still_wrong":4,"hallucinated_param":1,"value_wrong":2,"value_surface_form":3,"wrong_function":1,"mem_no_search_fact_in_archival":2,"forced_call_irrelevance":2,"type_slip":2,"unrequested_param":1,"multi_list_format":1,"mt_state_mismatch":2,"too_few_calls":1,"mem_fact_never_stored":1},"fixed_by_skill":{"memory":7,"single-turn":12,"relevance":2,"multi-turn":2},"broken_by_skill":{"relevance":3,"single-turn":6,"memory":1,"multi-turn":1},"broken_by_type":{"forced_call_irrelevance":3,"value_wrong":3,"too_many_calls":1,"mem_searched_still_wrong":1,"wrong_function":1,"mt_empty_turn_asks_user":1,"missing_param":1},"broken_by_skill_type":{"relevance|forced_call_irrelevance":3,"single-turn|value_wrong":3,"single-turn|too_many_calls":1,"memory|mem_searched_still_wrong":1,"single-turn|wrong_function":1,"multi-turn|mt_empty_turn_asks_user":1,"single-turn|missing_param":1}},{"key":"E3b-G","label":"Gemma 31B twins, 280 rows","run":"cs682-eval-twins280-gemma31b-dev-v1","fixed":24,"broken":11,"fixed_by_type":{"value_wrong":2,"value_surface_form":3,"wrong_function":1,"forced_call_irrelevance":5,"mem_fact_never_stored":2,"type_slip":3,"unrequested_param":1,"extra_calls_single":1,"mem_searched_still_wrong":1,"mem_no_search_fact_in_archival":2,"malformed_call_syntax":2,"multi_list_format":1},"fixed_by_skill":{"single-turn":14,"relevance":5,"memory":5},"broken_by_skill":{"single-turn":8,"relevance":3},"broken_by_type":{"wrong_function":1,"empty_after_thinking":1,"value_wrong":3,"forced_call_irrelevance":3,"missing_param":2,"too_few_calls":1},"broken_by_skill_type":{"single-turn|wrong_function":1,"single-turn|empty_after_thinking":1,"single-turn|value_wrong":3,"relevance|forced_call_irrelevance":3,"single-turn|missing_param":2,"single-turn|too_few_calls":1}},{"key":"E5","label":"DeepSeek twins, 280 rows (main)","run":"cs682-eval-twins280-deepseek-med-dev-v1","fixed":34,"broken":6,"fixed_by_type":{"mem_searched_still_wrong":8,"forced_call_irrelevance":7,"wrong_function":1,"mem_no_search_fact_in_archival":2,"mem_fact_never_stored":3,"missing_param":1,"type_slip":3,"unrequested_param":1,"mt_exec_response_mismatch":2,"malformed_call_syntax":2,"multi_list_format":1,"value_wrong":1,"value_surface_form":1,"prose_instead_of_call":1},"fixed_by_skill":{"memory":13,"relevance":7,"single-turn":12,"multi-turn":2},"broken_by_skill":{"single-turn":5,"relevance":1},"broken_by_type":{"empty_after_thinking":1,"forced_call_irrelevance":1,"value_wrong":3,"missing_param":1},"broken_by_skill_type":{"single-turn|empty_after_thinking":1,"relevance|forced_call_irrelevance":1,"single-turn|value_wrong":3,"single-turn|missing_param":1}},{"key":"E4","label":"E5 rows, 3 epochs + lr 2e-4","run":"cs682-eval-twins280-deepseek-med-ep3lr2e4-dev-v1","fixed":27,"broken":6,"fixed_by_type":{"mem_searched_still_wrong":7,"value_wrong":2,"wrong_function":1,"forced_call_irrelevance":3,"mem_fact_never_stored":2,"type_slip":2,"unrequested_param":1,"mem_no_search_fact_in_archival":2,"malformed_call_syntax":2,"multi_list_format":1,"date_year_slip":1,"value_surface_form":2,"mt_state_mismatch":1},"fixed_by_skill":{"memory":11,"single-turn":12,"relevance":3,"multi-turn":1},"broken_by_skill":{"relevance":2,"single-turn":3,"memory":1},"broken_by_type":{"forced_call_irrelevance":2,"value_wrong":3,"mem_searched_still_wrong":1},"broken_by_skill_type":{"relevance|forced_call_irrelevance":2,"single-turn|value_wrong":3,"memory|mem_searched_still_wrong":1}},{"key":"E7","label":"E5 without anchors (179 rows)","run":"cs682-eval-twins179-noanchor-dev-v1","fixed":27,"broken":7,"fixed_by_type":{"mem_searched_still_wrong":4,"value_wrong":3,"mem_fact_never_stored":3,"wrong_function":2,"mem_no_search_fact_in_archival":2,"type_slip":3,"extra_calls_single":1,"forced_call_irrelevance":1,"mt_empty_turn_asks_user":1,"malformed_call_syntax":2,"multi_list_format":1,"value_surface_form":2,"mt_exec_response_mismatch":1,"prose_instead_of_call":1},"fixed_by_skill":{"memory":9,"single-turn":15,"relevance":1,"multi-turn":2},"broken_by_skill":{"relevance":3,"single-turn":2,"multi-turn":2},"broken_by_type":{"forced_call_irrelevance":3,"value_wrong":2,"mt_step_limit_loop":1,"mt_empty_turn_malformed":1},"broken_by_skill_type":{"relevance|forced_call_irrelevance":3,"single-turn|value_wrong":2,"multi-turn|mt_step_limit_loop":1,"multi-turn|mt_empty_turn_malformed":1}},{"key":"E8","label":"E5, memory tools renamed","run":"cs682-eval-twins277-memrenamed-dev-v1","fixed":29,"broken":10,"fixed_by_type":{"mem_fact_never_stored":4,"mem_searched_still_wrong":6,"value_wrong":2,"wrong_function":1,"missing_param":1,"forced_call_irrelevance":3,"type_slip":3,"unrequested_param":1,"extra_calls_single":1,"mem_no_search_fact_in_archival":2,"malformed_call_syntax":2,"multi_list_format":1,"mt_exec_response_mismatch":1,"prose_instead_of_call":1},"fixed_by_skill":{"memory":12,"single-turn":13,"relevance":3,"multi-turn":1},"broken_by_skill":{"single-turn":4,"relevance":3,"memory":1,"multi-turn":2},"broken_by_type":{"empty_after_thinking":1,"value_wrong":2,"forced_call_irrelevance":3,"mem_searched_still_wrong":1,"mt_empty_turn_asks_user":1,"mt_step_limit_loop":1,"missing_param":1},"broken_by_skill_type":{"single-turn|empty_after_thinking":1,"single-turn|value_wrong":2,"relevance|forced_call_irrelevance":3,"memory|mem_searched_still_wrong":1,"multi-turn|mt_empty_turn_asks_user":1,"multi-turn|mt_step_limit_loop":1,"single-turn|missing_param":1}},{"key":"E6","label":"DeepSeek twins, 512 rows","run":"cs682-eval-twins512-deepseek-med-dev-v1","fixed":31,"broken":9,"fixed_by_type":{"mem_fact_never_stored":3,"mem_searched_still_wrong":8,"value_surface_form":2,"wrong_function":1,"mem_no_search_fact_in_archival":3,"forced_call_irrelevance":6,"type_slip":3,"unrequested_param":1,"malformed_call_syntax":2,"multi_list_format":1,"mt_state_mismatch":1},"fixed_by_skill":{"memory":14,"single-turn":10,"relevance":6,"multi-turn":1},"broken_by_skill":{"single-turn":5,"relevance":2,"memory":1,"multi-turn":1},"broken_by_type":{"prose_instead_of_call":1,"forced_call_irrelevance":2,"value_wrong":3,"other":1,"mt_empty_turn_asks_user":1,"missing_param":1},"broken_by_skill_type":{"single-turn|prose_instead_of_call":1,"relevance|forced_call_irrelevance":2,"single-turn|value_wrong":3,"memory|other":1,"multi-turn|mt_empty_turn_asks_user":1,"single-turn|missing_param":1}}]},"transfer":{"n_items":260,"n_base_wrong":122,"n_base_right":138,"base_wrong_by_type":{"type_slip":16,"mt_empty_turn_malformed":2,"mt_empty_turn_asks_user":10,"value_surface_form":9,"mem_other_backend":22,"mt_exec_response_mismatch":7,"malformed_call_syntax":13,"mt_state_mismatch":15,"mt_empty_turn_multi_list":3,"value_wrong":8,"mt_step_limit_loop":8,"prose_instead_of_call":3,"missing_param":2,"other":3,"hallucinated_param":1},"base_right_by_skill":{"single-turn":95,"multi-turn":15,"memory":28},"base_wrong_by_skill":{"single-turn":55,"multi-turn":45,"memory":22},"runs":[{"key":"E2","label":"placebo (200 chat rows)","run":"cs682-eval-transfer-v1-placebo","fixed":18,"broken":20,"fixed_by_type":{"mt_empty_turn_asks_user":2,"mem_other_backend":10,"mt_state_mismatch":3,"malformed_call_syntax":1,"value_wrong":1,"value_surface_form":1},"fixed_by_skill":{"multi-turn":5,"memory":10,"single-turn":3},"broken_by_skill":{"memory":12,"multi-turn":5,"single-turn":3},"broken_by_type":{"mem_other_backend":12,"mt_state_mismatch":2,"prose_instead_of_call":1,"value_surface_form":1,"malformed_call_syntax":1,"mt_step_limit_loop":2,"mt_empty_turn_asks_user":1},"broken_by_skill_type":{"memory|mem_other_backend":12,"multi-turn|mt_state_mismatch":2,"single-turn|prose_instead_of_call":1,"single-turn|value_surface_form":1,"single-turn|malformed_call_syntax":1,"multi-turn|mt_step_limit_loop":2,"multi-turn|mt_empty_turn_asks_user":1}},{"key":"E5","label":"DeepSeek twins, 280 rows (main)","run":"cs682-eval-transfer-v1-e5","fixed":11,"broken":39,"fixed_by_type":{"mem_other_backend":1,"mt_step_limit_loop":2,"malformed_call_syntax":1,"mt_empty_turn_asks_user":3,"mt_state_mismatch":1,"value_wrong":2,"value_surface_form":1},"fixed_by_skill":{"memory":1,"multi-turn":6,"single-turn":4},"broken_by_skill":{"memory":20,"single-turn":9,"multi-turn":10},"broken_by_type":{"mem_other_backend":20,"value_surface_form":2,"not_generated":6,"prose_instead_of_call":3,"other":2,"malformed_call_syntax":1,"mt_step_limit_loop":2,"mt_empty_turn_asks_user":1,"mt_state_mismatch":1,"value_wrong":1},"broken_by_skill_type":{"memory|mem_other_backend":20,"single-turn|value_surface_form":2,"multi-turn|not_generated":6,"single-turn|prose_instead_of_call":3,"single-turn|other":2,"single-turn|malformed_call_syntax":1,"multi-turn|mt_step_limit_loop":2,"multi-turn|mt_empty_turn_asks_user":1,"multi-turn|mt_state_mismatch":1,"single-turn|value_wrong":1}},{"key":"E6","label":"DeepSeek twins, 512 rows","run":"cs682-eval-transfer-v1-e6","fixed":10,"broken":36,"fixed_by_type":{"mt_empty_turn_asks_user":2,"mt_step_limit_loop":2,"malformed_call_syntax":1,"mt_state_mismatch":1,"value_wrong":1,"mt_empty_turn_multi_list":1,"value_surface_form":1,"mem_other_backend":1},"fixed_by_skill":{"multi-turn":6,"single-turn":3,"memory":1},"broken_by_skill":{"memory":16,"single-turn":8,"multi-turn":12},"broken_by_type":{"mem_other_backend":16,"prose_instead_of_call":5,"not_generated":7,"malformed_call_syntax":1,"missing_param":1,"mt_empty_turn_asks_user":1,"type_slip":1,"mt_step_limit_loop":2,"mt_state_mismatch":2},"broken_by_skill_type":{"memory|mem_other_backend":16,"single-turn|prose_instead_of_call":5,"multi-turn|not_generated":7,"single-turn|malformed_call_syntax":1,"single-turn|missing_param":1,"multi-turn|mt_empty_turn_asks_user":1,"single-turn|type_slip":1,"multi-turn|mt_step_limit_loop":2,"multi-turn|mt_state_mismatch":2}}]}}}</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const LABEL = {
+  forced_call_irrelevance:"Calls a tool when none fits", prose_instead_of_call:"Answers in text instead of calling",
+  value_surface_form:"Right value, wrong format", type_slip:"Wrong value type (true vs True, int vs float)",
+  value_wrong:"Wrong value", missing_param:"Leaves out an argument", date_year_slip:"Wrong year in a date",
+  unrequested_param:"Fills an argument nobody asked for", hallucinated_param:"Invents an argument",
+  wrong_function:"Wrong function", too_few_calls:"Too few calls", too_many_calls:"Too many calls",
+  extra_calls_single:"Splits one call into several", malformed_call_syntax:"Broken call syntax",
+  multi_list_format:"One list per call", empty_after_thinking:"Thinks, then answers nothing",
+  mem_no_search_fact_in_archival:"Memory: never searched", mem_searched_still_wrong:"Memory: searched, still wrong",
+  mem_fact_never_stored:"Memory: fact never saved", mem_core_misread:"Memory: misread a visible fact",
+  mem_other_backend:"Memory (summary backend): wrong answer",
+  mt_state_mismatch:"App ends in the wrong state", mt_exec_response_mismatch:"Missing or wrong lookup result",
+  mt_empty_turn_asks_user:"Asks the user instead of looking up", mt_step_limit_loop:"Repeats a call until the step limit",
+  mt_empty_turn_malformed:"Empty turn: broken call", mt_empty_turn_multi_list:"Empty turn: one list per line",
+  not_generated:"Timed out (no answer)", other:"Other"
+};
+const GROUP = {arguments:"Call arguments", selection:"Which and how many calls", format:"Output format",
+  relevance:"Call or not", memory:"Memory", multi_turn:"Multi-turn apps", other:"Other"};
+const GORDER = ["relevance","arguments","selection","format","memory","multi_turn","other"];
+const COL = {E2:"var(--plac)", E5:"var(--e5)", E6:"var(--e6)"};
+const lab = t => LABEL[t] || t;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bar = (k, n, of, col) => `<div class="bar"><div class="t"><div class="f" style="width:${of ? 100*n/of : 0}%;background:${col}"></div></div><span>${n}/${of}</span></div>`;
+const diff = x => `<span class="d ${x > 0 ? "up" : x < 0 ? "dn" : "eq"}">${x > 0 ? "+" : ""}${x}</span>`;
+const run = (S, k) => S.runs.find(r => r.key === k);
+
+// 1. held-out fixes per type
+(function(){
+  const S = D.sets.eval, R = ["E2","E5","E6"].map(k => run(S, k));
+  let h = `<tr><th class="n">#</th><th>failure type</th><th>kind</th><th class="n">base wrong</th>${R.map(r => `<th>${r.key}</th>`).join("")}<th>vs placebo</th></tr>`;
+  const rows = Object.entries(S.base_wrong_by_type).sort((a, b) => b[1] - a[1]);
+  rows.forEach(([t, n], i) => {
+    const f = R.map(r => r.fixed_by_type[t] || 0);
+    h += `<tr class="${n < 10 ? "small" : ""}"><td class="n">${i + 1}</td><td>${esc(lab(t))}</td><td style="color:var(--mute)">${GROUP[(D.types[t]||{}).group] || ""}</td><td class="n">${n}</td>${f.map((x,j) => `<td>${bar(R[j].key, x, n, COL[R[j].key])}</td>`).join("")}<td>${diff(f[1]-f[0])} / ${diff(f[2]-f[0])}</td></tr>`;
+  });
+  const tot = R.map(r => r.fixed);
+  h += `<tr class="grp"><td></td><td>All</td><td></td><td class="n">${S.n_base_wrong}</td>${tot.map((x,i) => `<td>${bar("", x, S.n_base_wrong, COL[R[i].key])}</td>`).join("")}<td>${diff(tot[1]-tot[0])} / ${diff(tot[2]-tot[0])}</td></tr>`;
+  document.getElementById("t-eval").innerHTML = h;
+})();
+
+// 2. dev heatmap: skill x setting
+(function(){
+  const S = D.sets.dev, SK = Object.entries(S.base_wrong_by_skill).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+  const SKL = {relevance:"Call or not", memory:"Memory", "single-turn":"Single-turn calls", "multi-turn":"Multi-turn apps"};
+  const pl = run(S, "E2");
+  const shade = (x, ref, of, bad) => {
+    if (!of) return "";
+    const d = (x - ref) / of, a = Math.min(Math.abs(d) * 2.2, .85);
+    if (Math.abs(x - ref) < 1) return "";
+    const pos = bad ? d < 0 : d > 0;
+    return `background:color-mix(in srgb, ${pos ? "var(--e5)" : "var(--brk)"} ${Math.round(a*100)}%, transparent);${a > .45 ? "color:#fff" : ""}`;
+  };
+  let h = `<tr><th style="text-align:left">skill <small>base-wrong</small></th>${S.runs.map(r => `<th>${r.key}<small>${esc(r.label)}</small></th>`).join("")}</tr>`;
+  for (const s of SK) {
+    const n = S.base_wrong_by_skill[s] || 0, ref = pl.fixed_by_skill[s] || 0;
+    h += `<tr><td>${SKL[s]} <span style="color:var(--mute)">(${n})</span></td>${S.runs.map(r => { const x = r.fixed_by_skill[s] || 0;
+      return `<td class="${r.key === "E2" ? "ref" : ""}" style="${r.key === "E2" ? "" : shade(x, ref, n, false)}">${x}/${n}</td>`; }).join("")}</tr>`;
+  }
+  const nb = S.n_base_wrong;
+  h += `<tr><td><b>All fixed</b> <span style="color:var(--mute)">(${nb})</span></td>${S.runs.map(r => `<td class="${r.key === "E2" ? "ref" : ""}" style="${r.key === "E2" ? "" : shade(r.fixed, pl.fixed, nb, false)}"><b>${r.fixed}</b>/${nb}</td>`).join("")}</tr>`;
+  const nr = S.n_base_right;
+  h += `<tr><td><b>Broken</b> <span style="color:var(--mute)">(${nr} base-right)</span></td>${S.runs.map(r => `<td class="${r.key === "E2" ? "ref" : ""}" style="${r.key === "E2" ? "" : shade(r.broken, pl.broken, nr, true)}"><b>${r.broken}</b>/${nr}</td>`).join("")}</tr>`;
+  document.getElementById("t-dev").innerHTML = h;
+})();
+
+// 3. held-out breaks by skill, then by type of broken answer
+function breakTables(S, idSkill, idType, keys){
+  const R = keys.map(k => run(S, k));
+  if (idSkill) {
+    const SK = Object.keys(S.base_right_by_skill).sort((a, b) => R.reduce((s, r) => s + (r.broken_by_skill[b] || 0), 0) - R.reduce((s, r) => s + (r.broken_by_skill[a] || 0), 0)), SKL = {relevance:"Call or not", memory:"Memory", "single-turn":"Single-turn calls", "multi-turn":"Multi-turn apps"};
+    let h = `<tr><th>skill</th><th class="n">base right</th>${R.map(r => `<th>${r.key}</th>`).join("")}</tr>`;
+    for (const s of SK) { const n = S.base_right_by_skill[s] || 0;
+      h += `<tr><td>${SKL[s]}</td><td class="n">${n}</td>${R.map(r => `<td>${bar("", r.broken_by_skill[s] || 0, n, r.key === "E2" ? "var(--plac)" : "var(--brk)")}</td>`).join("")}</tr>`; }
+    h += `<tr class="grp"><td>All</td><td class="n">${S.n_base_right}</td>${R.map(r => `<td>${bar("", r.broken, S.n_base_right, r.key === "E2" ? "var(--plac)" : "var(--brk)")}</td>`).join("")}</tr>`;
+    document.getElementById(idSkill).innerHTML = h;
+  }
+  const keysT = new Set(); R.forEach(r => Object.keys(r.broken_by_skill_type).forEach(k => keysT.add(k)));
+  const rows = [...keysT].map(k => [k, R.map(r => r.broken_by_skill_type[k] || 0)])
+    .sort((a, b) => b[1].reduce((s, x) => s + x, 0) - a[1].reduce((s, x) => s + x, 0) || (b[1][1] + b[1][2]) - (a[1][1] + a[1][2]));
+  const mx = Math.max(...rows.flatMap(r => r[1]));
+  let h = `<tr><th class="n">#</th><th>broken answer</th><th>skill</th>${R.map(r => `<th>${r.key}</th>`).join("")}<th></th></tr>`;
+  for (const [idx, [k, v]] of rows.entries()) {
+    const [sk, t] = k.split("|"), more = Math.max(v[1], v[2]) > v[0];
+    h += `<tr><td class="n">${idx + 1}</td><td>${esc(lab(t))}</td><td style="color:var(--mute)">${sk}</td>${v.map((x, i) => `<td>${bar("", x, mx, i === 0 ? "var(--plac)" : "var(--brk)").replace(`${x}/${mx}`, x)}</td>`).join("")}<td>${more ? '<span class="d dn">twins break more</span>' : ""}</td></tr>`;
+  }
+  h += `<tr class="grp"><td></td><td>All</td><td></td>${R.map(r => `<td style="font:600 12.5px var(--mono)">${r.broken}</td>`).join("")}<td></td></tr>`;
+  document.getElementById(idType).innerHTML = h;
+}
+breakTables(D.sets.eval, "t-brk-skill", "t-brk-type", ["E2","E5","E6"]);
+breakTables(D.sets.transfer, null, "t-tr", ["E2","E5","E6"]);
+</script>

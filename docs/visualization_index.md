@@ -5,6 +5,10 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 | date | artifact | what it is about |
 |---|---|---|
+| 2026-12-10 | [E12 hint distillation](https://claude.ai/artifact/BDTEJjtTQrCVbRAtwTKqjq) | E12 on dev_v1: the base Gemma solves Claude-written twins with a DeepSeek or a Claude hint opening its thought, and trains on its own passes (229 rows per arm). Fix gap to placebo +6.7 [−1.9, 15.0] (DeepSeek hint) and +3.8 [−3.8, 11.3] (Claude hint) vs E5's +13.3; memory gains, relevance loses; writers tie (−1.5 d); thinking-cap rate back to the placebo level |
+| 2026-12-08 | [Fixes and Breaks by Failure Type](https://claude.ai/artifact/E6dZYL4LuQdCpu3R7H3ijT) | per base failure type, fixes by placebo / E5 / E6 on eval_set_v1; per skill, fixes and breaks for every dev_v1 setting (E1–E8); what the broken answers become on eval_set_v1 and on T0 |
+| 2026-12-09 | [E10 and E11 multi-turn](https://claude.ai/artifact/EncrEFz6LFFCmfzrQZGJq8) | what E10 (E9 teacher rows + 48 anchors) and E11 (the student's own thinking, alone or toward hidden verified calls, + anchors) are; E11 fix gap +12.3 [3.2, 22.0] overall and +14.8 [3.6, 29.6] on held-out apps, trained-app gap not clear of 0; steps out of thinking room 14% (E9) to 0.7%. E10 (teacher rows + anchors) fix gap 0.0 [−8.3, 8.5] overall |
+| 2026-12-08 | [E9 multi-turn diagnosis](https://claude.ai/artifact/VaFDRbq8vV6b26oXZwdFEQ) | why E9 (M4) failed: on trained apps the student knows the call but loops until the 2,048-token thinking cap (teacher thoughts are short; the cap tracks teacher-only training); on new apps the error-recovery habit transfers but app-specific facts do not. One dev_v1 example each |
 | 2026-12-01 | [Skills or the Test?](https://claude.ai/artifact/GkP4MNk2xQgzZ3uP7fHLhe) | self-check of the design: no test items in training, what a twin is (parent vs twin), skills vs BFCL conventions, the transfer ladder, eval weak spots, and the rethink (transfer suite, skill-first data). 2026-12-02: T0 result added (transfer test fails: fixes at the placebo level, breaks about double) |
 | 2026-12-01 | [E5 vs E8 Training Data](https://claude.ai/artifact/4xz64nj5a4zBT6KotGHZod) | the main run's 280 rows vs the renamed-memory-API set (E8): which rows differ, the two memory APIs, and every memory twin side by side |
 | 2026-12-01 | [Where the Twins Transfer](https://claude.ai/artifact/WoYsYYNiEtGm2RksRmvo5D) | all four skills after E5, plus E6 (512 rows, held-out) and E7 (no anchors, dev) results: which transfer, failure types per skill with twins and examples, why d is only +4.5, what a fix is worth, and the next-step plan (P1–P5) |
@@ -16,6 +20,42 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 | 2026-11-22 | [Pilot-200 Training Set](https://claude.ai/artifact/R7isQkez3gcN55hE8KZCw1) | superseded: the first pilot set, with teacher-written tasks |
 | 2026-11-18 | [BFCL Case Atlas](https://claude.ai/artifact/HdLAySq1CGgCo5XHEEtvcr) | one right and one wrong base case per BFCL category, and how each checker grades |
 | 2026-11-16 | [Test Set Walkthrough](https://claude.ai/artifact/GCJNmhPZXzXhxbvRmHrDJd) | how the test set was labelled with the 4-bit base model |
+
+## 2026-12-08 · Fixes and Breaks by Failure Type
+**Link:** https://claude.ai/artifact/E6dZYL4LuQdCpu3R7H3ijT
+**Local:** `docs/pages/2026-12-08_failure_type_fixes.html` + `docs/pages/2026-12-08_failure_type_fixes.json` · **Rebuild:** `uv run python -m src.report.failure_type_fixes_data` (refreshes the page's inline data). Counts only, no item ids. Base types from `results/analysis/failure_taxonomy_bnb_think.json`; broken answers are classified with the same rules on each run's raw bfcl files.
+
+- **Fixes (eval_set_v1, 333 base-wrong).** Beyond the placebo: call-or-not E5 24 vs 13 of 99, memory never searched 11 vs 5 of 22, type slip 10 vs 4 of 16. Right value, wrong format (45) and missing argument (17) do not move.
+- **Settings (dev_v1).** Memory fixes: placebo 2/24, 103-row sets and Gemma 31B-280 4–7, DeepSeek-280 13, renamed tools 12. No anchors: relevance 7 → 1.
+- **Breaks (eval_set_v1, 280 base-right).** Totals 29 / 31 / 22 (E2 / E5 / E6). Placebo breaks memory by not searching (7). The twin models loop until the step limit in multi-turn (4 / 3 vs 0), think and then answer nothing (E5 3), and call a tool when none fits (5–6 vs 3). Multi-turn: E5 breaks 9 of 20.
+- **Breaks (T0).** 20 / 39 / 36: memory summary backend 12 / 20 / 16, multi-turn timeouts 0 / 6 / 7, text instead of a Java/JS call 1 / 3 / 5.
+
+## 2026-12-10 · E12 hint distillation
+**Link:** https://claude.ai/artifact/BDTEJjtTQrCVbRAtwTKqjq
+**Local:** `docs/pages/2026-12-10_e12_hint_distillation.html` + `docs/pages/2026-12-10_e12_data.json` · **Rebuild data:** `uv run python -m src.report.e12_data` (rewrites the JSON and the page's embedded data). **Source:** hand-built page. Runs: `results/kaggle/cs682-eval-twinhint-{deepseek,claude}-dev-v1`, placebo and E5 dev runs; training rows `data/train/sft_twinhint229_{deepseek,claude}`; rollouts `data/train/twinhints_v1/`. Experiment: `07` §5c.
+
+- What E12 is (tasks by Claude, hints by DeepSeek or Claude, rows by the base), rollout yields of the leaky run 1 (hint in the prompt) and the clean run 2 (hint opens the thought), training-set make-up, fix and break gap forest plots per skill (E5, E12-D, E12-C), paired writer gap, fixes and breaks by failure type, thinking-cap rate, answers, and one memory row in both arms.
+
+## 2026-12-09 · E10 and E11 multi-turn
+
+**Local:** `docs/pages/2026-12-09_e10_e11_own_voice.html` + `docs/pages/2026-12-09_e10_e11_data.json` · **Rebuild data:** `uv run python -m src.report.e10_e11_data` (rewrites the JSON and the page's embedded data; runs `score_mt_apps --json` and `diagnose_mt_apps` with RUNS_EXTRA / TRAIN_EXTRA). Experiment: `07` §5b.
+
+- Training-set make-up per adapter, how a hinted own-voice row is made, fix-gap interval plot per group (E9, E10, E11, E6 ref.), fix/break table, thinking-limit step rate, failure anatomy at the first wrong turn, turns passed, and answers to: why E9 failed, do anchors fix it, did the model learn the apps, does it help unseen apps, how to train.
+
+## 2026-12-08 · E9 multi-turn diagnosis
+**Link:** https://claude.ai/artifact/VaFDRbq8vV6b26oXZwdFEQ
+**Local:** `docs/pages/2026-12-08_e9_why_multiturn_fails.html` + `docs/pages/2026-12-08_e9_data.json` · **Rebuild data:** `uv run python -m src.report.e9_explainer_data <replay dir>` (replay dir = base.json / m4.json / probe.json from the local rerun of the stuck step). **Source:** hand-built page. Aggregates from `src/scripts/diagnose_mt_apps.py`; M4 eval `results/kaggle/cs682-eval-mtapps-m4-mt-apps-v1{,-rest}`; placebo and E6 dev runs; training rows `data/train/sft_mtapps105_deepseek_med` (anchors from `sft_twins512_deepseek_med`). Experiment: E9 in `experiments.md`, `07` §5.
+
+- **Full cases (v3).** Q1: TradingBot vs renamed BrokerageAPI function table, the dev problem with correct calls, a full teacher training conversation (notes, calls, app replies), and base / placebo / E9 side by side per request. Q2: VehicleControlAPI manual, the BFCL training parent the twin came from (and the base's failed answer), the HomeHub twin with its app, problem and teacher solution, and base / placebo / E6 / E9 on a dev car problem.
+- **Cause and scope.** Running out of thinking room by problem type for every dev run: teacher-only models (E1, E7, E9) 4–24% on all four types, the base model ≤ 0.4%, anchored models about 1–5%. Next experiment: forced stop at inference (no training), then E9 + anchors, student-written notes, and no notes.
+- **v4: conclusion first.** Four findings on top; then where the base's 23 multi-turn failures (train_source + dev_v1) come from (exact value or format 8, stops/asks 7, a step the app requires 6), why the twins miss them (our apps have 0 enum and 0 list parameters and almost no "do X first" rules), a replay of the stuck step on 7 models (E7 and E9 get stuck, the others answer; E9 sampled at T 0.7 answers 5 of 5), and an anchor vs teacher thinking example. Casebooks are folded. Extra inputs: `uv run python -m src.report.e9_app_features <dir>` and `uv run python -m src.report.e9_base_mt_failures <dir>`.
+- **Wording.** Written in plain language with a who's-who box. "E9 model" on the page = the M4 adapter in the notes (multi-turn only, 105 DeepSeek rows on 4 renamed BFCL apps, no anchors).
+
+- **Same app (trained group).** M4 fixes 1/15 (placebo 1/15) and breaks 10/18 (placebo 5/18); 14.5% of its steps hit the thinking cap with an empty reply (placebo 2.6%, E6 0.8%), on 9 of its 10 breaks.
+- **Example (dev_v1 TradingBot).** After `get_symbol_by_name`, M4 writes "I will call get_stock_info(symbol=\"ZETA\")" and repeats it 42 times until the cap; the base closes after 242 tokens. A local replay (MPS fp16, adapter merged, greedy) gives P(close thought) at that point 0.97 for the base vs 0.30 → 0.32 → 0.12 for M4.
+- **Teacher thoughts are not long.** Median about 150 characters per step vs 1,139 for the student's own (anchor) thoughts; the teacher hedges more (33% vs 16%). The cap tracks teacher-only training (E1 12.5%, E7 8.8%, M4 14.5% vs 1–3% anchored; loss 1.44–1.55 vs 0.90–1.17), so the learnability verdict is confounded until M4 is retrained with anchors.
+- **Different app.** E8 renamed memory's tools but kept its rules; on a backend with other rules (T0 summary backend) memory fails too (f gap −40.9). Grid: same rules / new rules × memory / multi-turn.
+- **Example (dev_v1 VehicleControl).** E6 recovers from the "doors unlocked" and "brake not pressed" errors (the placebo gives up), but asks `displayCarStatus("engine")` instead of `"climate"` for AC and fan speed, so BFCL fails the turn: the habit transfers, the app's facts do not.
 
 ## 2026-12-01 · E5 vs E8 Training Data
 **Link:** https://claude.ai/artifact/4xz64nj5a4zBT6KotGHZod

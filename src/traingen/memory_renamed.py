@@ -165,13 +165,14 @@ def entry_of(p, ep, eid):
             "function": prep_functions(copy.deepcopy(DOCS), "memory_kv")}
 
 
-def solve_and_verify(p, ep, eid, temperature, model=None):
-    """gen_memory.solve_and_verify with the renamed tool names; identical checks."""
+def solve_and_verify(p, ep, eid, temperature, model=None, hints=None):
+    """gen_memory.solve_and_verify with the renamed tool names; identical checks. `hints` as in gen_memory (E13, 2026-12-10)."""
     register()
-    from .bfcl_bridge import rollout_multi, decode_turns, one_list, verify_memory_answer, contains_call
+    from .bfcl_bridge import rollout_multi, decode_turns, one_list, verify_memory_answer, contains_call, add_hints, strip_hints
     from .gen_memory import stored, _norm
-    e = entry_of(p, ep, eid)
+    e = entry_of(p, ep, eid); added = add_hints(e, hints)
     responses, conv, _ = rollout_multi(e, reasoning=True, temperature=temperature, model=model)
+    strip_hints(conv, added)
     inst = INSTANCES.pop(eid, None)
     calls = [c for turn in decode_turns(responses) for step in turn for c in step]
     for turn in responses:

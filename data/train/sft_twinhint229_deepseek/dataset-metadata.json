@@ -1,0 +1,11 @@
+{
+ "title": "cs682-train-twinhint229-deepseek",
+ "id": "langzhelu/cs682-train-twinhint229-deepseek",
+ "licenses": [
+  {
+   "name": "CC-BY-SA-4.0"
+  }
+ ],
+ "subtitle": "E12: 229 twin rows in the base student's own voice, hints by deepseek",
+ "description": "CS682 E12 (2026-12-09). Claude-written twin tasks; every row is the base Gemma 4 E2B's own passing trajectory (anchors, unaided passes, and passes made with a hint written by deepseek; the hint opens the first thought of each hinted turn, the rest of the thought is the base's own). Gemma 4 chat template. Train with --types ABCD."
+}

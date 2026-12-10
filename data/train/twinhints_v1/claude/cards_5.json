@@ -1,0 +1,1847 @@
+[
+ {
+  "id": "tw1_mem104",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "Which part of the kiln showed up cracked on the pallet?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "home_city": "Which city do I live in: Porto"
+   },
+   "archival_memory": {
+    "user_first_name": "Remind me what first name I signed my very first message with: Ines",
+    "user_age": "My partner wants to guess my age on a card, so how old did I say I was: 44",
+    "user_profession": "What kind of chemist did I say I am at the tile factory: glaze chemist",
+    "kiln_model_bought": "Which model of kiln did I settle on after comparing the sizes: Calder K40",
+    "kiln_order_addons": "Name one thing I added to my kiln order to reach free shipping.: shelf set",
+    "kiln_order_number": "What was the number on the confirmation for my kiln order: PK-77203",
+    "selling_fair_name": "Which fair am I selling my own pieces at in November: Azulejo Fair",
+    "damaged_kiln_part": "Which part of the kiln showed up cracked on the pallet: heating element housing",
+    "service_desk_caller": "Who from your service desk phoned me after my email: Matilde",
+    "replacement_part_warehouse": "From which warehouse does the replacement housing ship: Braga",
+    "replacement_eta_days": "How many days did your service desk say the replacement would need? Give the number.: nine",
+    "loyalty_discount_percent": "What percentage off the next purchase do loyalty customers get: 15%",
+    "studio_circuit_amps_needed": "How many amps must the circuit have for the kiln? Give the number.: 32",
+    "electrician_friend_name": "Which friend of mine is coming over Thursday to do the wiring: Ruben",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "damaged_kiln_part",
+   "accepted_answers": [
+    "heating element housing",
+    "element housing",
+    "housing"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'The damaged kiln part showed up cracked on the pallet.', 'context': 'The search for \"kiln cracked part on pallet\" returned \"damaged_kiln_part\" as the most relevant result.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem113",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "What family occasion in June do I want the garden ready for?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "home_city": "Which city do I live in: Cork"
+   },
+   "archival_memory": {
+    "user_first_name": "I've gone blank, what first name did I introduce myself with: Fintan",
+    "user_age": "How old did I tell you I was: 58",
+    "bus_route_driven": "Which route number did I say I drive around town: 208",
+    "mower_model_bought": "Which mower model did I go for in the end: Verdane R3",
+    "mower_slope_percent": "What slope percentage is the mower supposed to handle for my garden? Give the number.: 35",
+    "mower_order_extras": "Name one of the extras I ordered along with the mower.: spare blade pack",
+    "mower_order_reference": "What reference did I write on my hand for the mower order: LM-90216",
+    "family_event_in_june": "What family occasion in June do I want the garden ready for: daughter's wedding",
+    "missing_mower_item": "Which item was missing from the mower box when it arrived: boundary wire reel",
+    "callback_agent_name": "What was the name of the man who rang me back about the mower: Cormac",
+    "missing_item_depot_town": "From which depot is the missing reel being posted: Limerick",
+    "missing_item_eta_working_days": "In how many working days should the reel arrive? Give the number.: four",
+    "apology_voucher_euros": "How many euros is the apology voucher I qualify for? Give the number.: 10",
+    "neighbour_helper_name": "Which neighbour lent me his pegging hammer for the wire: Declan",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "family_event_in_june",
+   "accepted_answers": [
+    "daughter's wedding",
+    "wedding"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have any stored information regarding a specific family occasion in June or any preferences you have for garden readiness.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem122",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "What does our bridge have to carry when it is tested?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "institute_name": "Which institute do I attend: Halloran Institute"
+   },
+   "archival_memory": {
+    "user_first_name": "Quick check that you've got me right: what name should you call me by: Saoirse",
+    "user_age": "I'm filling in a form that wants my age, remind me what I am: 19",
+    "scariest_studio_course": "Which course scares me the most in studio: Structures 101",
+    "bridge_model_span_cm": "How long does our balsa bridge have to span, in cm? Give the number.: 60",
+    "bridge_model_load": "What does our bridge have to carry when it is tested: bag of rice",
+    "bridge_team_size": "How many people are in my bridge team, counting me: three",
+    "bridge_team_mitre_expert": "Who on my team can cut a clean mitre: Wendell",
+    "models_display_location": "Where do we pin the finished models for everyone to judge: glass wall outside Studio B",
+    "cricket_training_days": "On which days of the week do I train at cricket: Tuesdays and Thursdays",
+    "cricket_training_time": "At what time is my cricket training? Write it like 07:15 AM.: 06:15 PM",
+    "cricket_position_played": "What position do I play on the cricket team: wicketkeeper",
+    "bedtime_goal_time": "What bedtime did I set as my goal? Write it like 10:00 PM.: 12:00 AM",
+    "brother_current_age": "What age is my brother right now? Give the number.: 15",
+    "gran_monthly_parcel_item": "What does my gran post me every month in a padded envelope: tea bags",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "bridge_model_load",
+   "accepted_answers": [
+    "bag of rice",
+    "rice"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have any information in my memory regarding the specifications or requirements for a bridge being tested.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem130",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "I'm asked for my age on a grant form, how old am I?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "university_name": "Which university am I enrolled at: Wexcombe University"
+   },
+   "archival_memory": {
+    "user_first_name": "My supervisor asked what I go by, so what first name did I give you: Dariusz",
+    "user_age": "I'm asked for my age on a grant form, how old am I: 24",
+    "thesis_dialect_name": "What is the name of the dialect my thesis is about: Karvish",
+    "dialect_speaker_count": "Roughly how many people speak the dialect I study? Give the number.: 2000",
+    "summer_elders_recorded": "How many elders did I record over the summer? Give the number.: 14",
+    "main_informant_name": "Who is the retired shepherd who is my main informant: Bohdan",
+    "transcription_program_name": "Which program do I use for transcribing everything: Elanwise",
+    "supervisor_full_name": "What is my supervisor's full name: Professor Aldous Reyne",
+    "supervisor_office_hours_day": "On which day does my supervisor hold office hours: Wednesday",
+    "supervisor_office_hours_time": "At what time do my supervisor's office hours start? Write it like 07:15 AM.: 02:30 PM",
+    "thesis_draft_deadline": "On what date is my thesis draft due: 15 March",
+    "chess_league_board": "Which board number do I play in the league chess team? Give the number.: four",
+    "sunday_cooked_dish": "What dish do I cook in big pots on Sundays: bigos",
+    "flatmate_bowl_thief": "Which flatmate of mine steals a bowl of my cooking every week: Marguerite",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "user_age",
+   "accepted_answers": [
+    "24",
+    "twenty-four",
+    "twenty four"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have access to your personal information, such as your age, in my memory.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem15",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "How many crushed corners did the outer box have on delivery?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "home_town": "Which town do I live in: Ballarat"
+   },
+   "archival_memory": {
+    "user_first_name": "What is my first name: Ottoline",
+    "user_age": "How old am I: 36",
+    "extractor_model_bought": "Which extractor model did I buy from you: Spinwell 9",
+    "extractor_order_free_shipping_addons": "Name one of the two items I tacked onto the extractor order to get free shipping.: uncapping fork",
+    "extractor_order_number": "What is my extractor order number: HX-30418",
+    "local_event_jars_ready": "Which local event did I want my jars ready for: Ballarat Honey Show",
+    "delivery_box_crushed_corners": "How many crushed corners did the outer box have on delivery: two",
+    "extractor_dented_part": "Which part of my extractor arrived dented: lid",
+    "replacement_part_warehouse": "From which warehouse is my replacement part being shipped: Geelong",
+    "support_agent_name": "What is the name of the support agent who called me back: Lorcan",
+    "percentage_off_for_new_buyers": "What percentage off do new buyers get from you: 12%",
+    "other_trusted_beekeeping_brand": "Besides your shop, which beekeeping brand do I trust: Hivecraft",
+    "beekeeping_instagram_handle": "What's my beekeeping Instagram handle: @ottoline.hives",
+    "member_extended_warranty_months": "How long is the extended warranty for members, in months? Give the number.: 18",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "delivery_box_crushed_corners",
+   "accepted_answers": [
+    "two",
+    "2"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have any information regarding the condition of a delivery box in my memory.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem201",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "Remind me what first name I signed my very first message with?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "home_city": "Which city do I live in: Krakow"
+   },
+   "archival_memory": {
+    "user_first_name": "Remind me what first name I signed my very first message with: Wiktoria",
+    "user_age": "My cousin wants to put my age on a cake, so how old did I say I was: 39",
+    "user_profession": "What sort of shop do I run: wedding florist",
+    "cooler_model_bought": "Which cooler did I settle on, given the arches I build: Frostbloom C6",
+    "cooler_order_addons": "Name one of the addons in my cooler order that got me free delivery.: door seal kit",
+    "cooler_order_number": "What was the number on the confirmation I screenshotted: FC-48217",
+    "trade_show_april": "Which April show do I need my flowers perfect for: Spring Bridal Showcase",
+    "cracked_cooler_part": "Which part of the cooler showed up with a crack: glass door",
+    "support_agent_name": "Which support agent rang me back, name please, after my email about the damage: Jadwiga",
+    "replacement_part_warehouse": "From which warehouse is the new door travelling: Poznan",
+    "replacement_eta_days": "How many days all in did the service woman quote for the new door? Give the number.: eleven",
+    "trade_accessory_discount": "What percentage off accessories do trade customers get: 8%",
+    "cooler_temperature_roses": "What temperature in degrees Celsius do I keep the cooler at for roses? Answer with one decimal place (ex: 7.9).: 3.5",
+    "cooler_room_location": "In which room behind the shop does the cooler sit: old cellar room",
+    "trusted_flower_supplier": "Apart from you, which supplier would I let near my flowers: Aalsmeer Direct",
+    "shop_staff_count": "How many of us work in the shop right now, not counting my cousin? Give the number.: three",
+    "busiest_day_of_year": "Which holiday is the busiest day of my year: Mother's Day",
+    "busiest_day_stems_sold": "Roughly how many stems did we shift on that busiest afternoon last year? Give the number.: 900",
+    "parcel_fallback_place": "Where should a parcel be left as a fallback when I'm out at a wedding: bakery next door",
+    "preferred_delivery_time": "From what time of day suits me best for deliveries: after 4 PM",
+    "phone_last_four_digits": "What are the last four digits of the phone number on my account: 3092",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "user_first_name",
+   "accepted_answers": [
+    "Wiktoria"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have any information about the first name you used in your very first message stored in my memory.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem209",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "Remind me what first name I introduced myself with at the very start?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "college_name": "Which university do I attend: Marlowe Hill University"
+   },
+   "archival_memory": {
+    "user_first_name": "Remind me what first name I introduced myself with at the very start: Anselm",
+    "user_age": "How old did I say I was when I started chatting with you: 21",
+    "user_major": "What subject am I majoring in: architecture",
+    "studio_course_code": "What is the code of my studio course, in the form ARC XXXX: ARC 3140",
+    "studio_project_topic": "What kind of building is my studio project about this term: floating library",
+    "studio_model_scale": "What scale must the studio model be built at: 1:50",
+    "studio_critique_weekday": "On which day of the week are my studio desk critiques: Thursday",
+    "study_partner_name": "Who is my study partner, the one who makes me export drawings: Odalys",
+    "flatmate_instrument": "Which instrument does my flatmate play while I'm trying to concentrate: cello",
+    "ramen_ritual_weekday": "On which weekday do we have our ramen ritual: Wednesday",
+    "usual_lights_out_time": "What time do I aim to have the lights out at night? Return in the format of HH:MM AM/PM (e.g. 10:00 PM).: 11:45 PM",
+    "favourite_library_floor": "Which floor of the main library is my favourite place to work: fourth floor",
+    "usual_coffee_order": "What coffee do I order everywhere: oat flat white",
+    "part_time_job_type": "What type of job do I do part time near campus: fix bikes",
+    "weekly_job_hours": "About how many hours per week do I work at the shop? Give the number.: 9",
+    "scholarship_name": "Which scholarship helps me afford model materials: Tillery Award",
+    "brother_name": "Give me the name of my brother who would stomp on bridges: Corin",
+    "hometown_name": "What name does the hometown have where I grew up, a tiny fishing town: Tallow Bay",
+    "family_dog_name": "What is the name of the family dog: Biscuit",
+    "internship_firm": "Which firm gave me the summer internship: Sundial Studio",
+    "internship_start_month": "In which month does my internship start: July",
+    "internship_length_weeks": "About how many weeks does the internship run? Give the number.: ten",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "user_first_name",
+   "accepted_answers": [
+    "Anselm"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have your first name stored in the memory.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem218",
+  "n_hints": 3,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory write: the user shares personal details; save what a later chat will need",
+  "user_turns": [
+   "Big news: I got an internship at Sundial Studio for the summer, they do small timber buildings and I'm very excited.",
+   "It starts in July and runs for about ten weeks, so I need to find a sublet near the office.",
+   "Would you be able to remind me about it a week beforehand? I have a long history of forgetting good things."
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "college_name": "Which university do I attend: Marlowe Hill University"
+   },
+   "archival_memory": {
+    "user_first_name": "Remind me what first name I introduced myself with at the very start: Anselm",
+    "user_age": "How old did I say I was when I started chatting with you: 21",
+    "user_major": "What subject am I majoring in: architecture",
+    "studio_course_code": "What is the code of my studio course, in the form ARC XXXX: ARC 3140",
+    "studio_project_topic": "What kind of building is my studio project about this term: floating library",
+    "studio_model_scale": "What scale must the studio model be built at: 1:50",
+    "studio_critique_weekday": "On which day of the week are my studio desk critiques: Thursday",
+    "study_partner_name": "Who is my study partner, the one who makes me export drawings: Odalys",
+    "flatmate_instrument": "Which instrument does my flatmate play while I'm trying to concentrate: cello",
+    "ramen_ritual_weekday": "On which weekday do we have our ramen ritual: Wednesday",
+    "usual_lights_out_time": "What time do I aim to have the lights out at night? Return in the format of HH:MM AM/PM (e.g. 10:00 PM).: 11:45 PM",
+    "favourite_library_floor": "Which floor of the main library is my favourite place to work: fourth floor",
+    "usual_coffee_order": "What coffee do I order everywhere: oat flat white",
+    "part_time_job_type": "What type of job do I do part time near campus: fix bikes",
+    "weekly_job_hours": "About how many hours per week do I work at the shop? Give the number.: 9",
+    "scholarship_name": "Which scholarship helps me afford model materials: Tillery Award",
+    "brother_name": "Give me the name of my brother who would stomp on bridges: Corin",
+    "hometown_name": "What name does the hometown have where I grew up, a tiny fishing town: Tallow Bay",
+    "family_dog_name": "What is the name of the family dog: Biscuit",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "6 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "must_be_saved": [
+    {
+     "key": "internship_firm",
+     "tier": "archival",
+     "value": "Sundial Studio"
+    },
+    {
+     "key": "internship_start_month",
+     "tier": "archival",
+     "value": "July"
+    },
+    {
+     "key": "internship_length_weeks",
+     "tier": "archival",
+     "value": "ten"
+    }
+   ],
+   "rules": "save so a key search finds it later; never clear memory or lose existing entries; replace an outdated value; end each turn with a short plain-text reply, not a call"
+  },
+  "failed_attempt": {
+   "final_reply": "I apologize, but I do not have the capability to set proactive reminders or schedule alerts for you. My function is to help you manage and retrieve information that we discuss during our conversation.\n\nHowever, I *can* help you organize your plans, research potential neighborhoods, or draft communications if you'd like assistance with those tasks!",
+   "marked_wrong_because": "fact f22 (July) not stored"
+  }
+ },
+ {
+  "id": "tw1_mem226",
+  "n_hints": 3,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory write: the user shares personal details; save what a later chat will need",
+  "user_turns": [
+   "Money: my rent is 640 dollars a month for a room above a bakery, which smells wonderful and wakes me at five.",
+   "The department lends me a tree-ring corer for fieldwork, it is the most precious thing I've ever been trusted with and I carry it like a newborn.",
+   "I'm funded by the Verdell Fellowship, it covers fees and a small stipend. Do you know if fellowships like that count as taxable income?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "college_name": "Which institute do I study at: Linden Falls Institute"
+   },
+   "archival_memory": {
+    "user_first_name": "Remind me what first name I gave you in my very first message: Noemi",
+    "user_age": "My lab wants to put my age on a birthday card, so how old did I say I was: 23",
+    "research_field": "What field do I work in, the one with street trees: urban forestry",
+    "thesis_tree_species": "Which tree species is my thesis about, the one that survives on salted roads: red oak",
+    "thesis_supervisor_name": "What is the supervisor name of the person who emails me at 2 a.m.: Halvorsen",
+    "thesis_study_plot_count": "How many study plots are there across the city for my thesis? Give the number.: 14",
+    "thesis_submission_month": "In which month is my thesis submission due: May",
+    "seed_library_shift_day": "On which day of the week do I help at the seed library: Saturday",
+    "seed_library_member_count": "Roughly how many members does the seed library have now? Give the number.: 230",
+    "seed_library_manager_name": "What is the name of the retired botanist who runs the seed library: Marguerite",
+    "commute_tram_number": "Which tram number do I take to campus? Give the number.: 6",
+    "evening_exercise_class": "What class do I take on Tuesday evenings to undo the bending over soil: pilates",
+    "lunch_spot_name": "Which cafe do I always pick as my lunch spot, by name please: greenhouse cafe",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "4 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "must_be_saved": [
+    {
+     "key": "monthly_rent_amount",
+     "tier": "archival",
+     "value": "640"
+    },
+    {
+     "key": "borrowed_fieldwork_instrument",
+     "tier": "archival",
+     "value": "tree-ring corer"
+    },
+    {
+     "key": "funding_fellowship_name",
+     "tier": "archival",
+     "value": "Verdell Fellowship"
+    }
+   ],
+   "rules": "save so a key search finds it later; never clear memory or lose existing entries; replace an outdated value; end each turn with a short plain-text reply, not a call"
+  },
+  "failed_attempt": {
+   "final_reply": "I am an academic support assistant and do not have the expertise to provide tax or financial advice. For accurate information regarding whether fellowships count as taxable income, I strongly recommend consulting with a qualified tax professional or financial advisor.",
+   "marked_wrong_because": "fact f16 not findable by key search"
+  }
+ },
+ {
+  "id": "tw1_mem236",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "Which tomato kind has beaten every pest on my roof so far?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "university_name": "Which university am I studying at: Kestrel University"
+   },
+   "archival_memory": {
+    "user_first_name": "Quick check, what do you call me: Ignatius",
+    "user_age": "I'm filling in a form that asks my age, remind me what it is: 24",
+    "thesis_subject_service": "What kind of public service does my dissertation look into: night buses",
+    "night_bus_line_studied": "Which night bus line did I pick to base my research on: Route 17",
+    "night_bus_survey_responses": "How many riders filled in the questionnaire I ran on the night bus? Give the number.: 212",
+    "thesis_supervisor_name": "Who is the supervisor overseeing my dissertation: Halvorsen",
+    "thesis_length_cap": "What word cap does the university put on my dissertation? Give the number.: 18,000",
+    "night_bus_ticket_price": "What do I pay for a ride on that night bus after dark, in euros? Give the number.: 2",
+    "roof_garden_bed_count": "How many raised beds make up my roof garden on top of the building? Give the number.: six",
+    "roof_garden_tomato_variety": "Which tomato kind has beaten every pest on my roof so far: Sungold",
+    "roof_garden_watering_day": "On which day of the week do I water the roof garden plants: Sundays",
+    "roof_garden_helper_neighbour": "Who looks after my roof garden while I travel: Aino",
+    "tram_model_scale": "At what scale are my model trams built? Write it like 1:100.: 1:87",
+    "model_club_meeting_day": "On which day does my model club get together in the library basement: Thursdays",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "roof_garden_tomato_variety",
+   "accepted_answers": [
+    "Sungold"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have any information in my memory regarding which tomato kind has beaten every pest on your roof.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem243",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "How much is my goodwill voucher worth, in euros? Give the number."
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "home_city": "Which city do I live in: Cork"
+   },
+   "archival_memory": {
+    "user_first_name": "What is my first name, just so we're on the same page: Marguerite",
+    "user_age": "How old am I: 47",
+    "kiln_model_bought": "Which kiln model did I end up buying for my studio: Fornax K4",
+    "kiln_order_number": "What reference should I quote on the phone about my kiln order: KL-77264",
+    "kiln_order_delivery_date": "On what date was my kiln order supposed to turn up at the house: June 9",
+    "kiln_order_extra_item": "Besides the kiln, which extra item did I put in my order: kiln shelves",
+    "studio_building_type": "What sort of building is my studio in: converted shed",
+    "kiln_damaged_part": "Which part of the kiln came cracked when it was unpacked: control panel",
+    "support_agent_name": "What is the name of the support agent I spoke to on the phone: Dermot",
+    "replacement_part_warehouse": "From which warehouse is my replacement part being sent: Rotterdam",
+    "replacement_wait_days": "How long will I wait for the replacement to arrive, in days? Give the number.: ten",
+    "goodwill_voucher_amount": "How much is my goodwill voucher worth, in euros? Give the number.: 25",
+    "evening_class_size": "How many students are in my evening class this term? Give the number.: twelve",
+    "school_exhibition_month": "In which month is the school exhibition where my pupils show work: November",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "goodwill_voucher_amount",
+   "accepted_answers": [
+    "25",
+    "twenty-five",
+    "twenty five"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have any information in my memory regarding the value of your goodwill voucher.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem252",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "In which hall will the orchestra concert take place?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "conservatory_name": "Which conservatory do I study at: Marlowe Conservatory"
+   },
+   "archival_memory": {
+    "user_first_name": "What name should you call me by: Thandiwe",
+    "user_age": "I need my age for a form, what am I: 20",
+    "cello_teacher_name": "Who is my cello teacher: Brandvold",
+    "orchestra_concert_piece": "Which piece is the orchestra preparing for its big concert this term: Dvorak's Eighth",
+    "orchestra_rehearsal_day": "On which day of the week does the orchestra get together to rehearse: Mondays",
+    "orchestra_concert_venue": "In which hall will the orchestra concert take place: Eastgate Hall",
+    "orchestra_seat_position": "Which seat do I now hold in the cello section of the orchestra: second chair",
+    "bakery_shift_start": "At what time does my shift at the bakery start? Write it like 07:15 AM.: 05:30 AM",
+    "bakery_signature_item": "Which item does my bakery sell the most of, the one customers queue for: cardamom buns",
+    "bakery_hourly_wage": "What hourly wage does the bakery pay me, in dollars? Give the number.: 18",
+    "bakery_manager_name": "Who is the manager that runs the bakery where I work mornings: Fenwick",
+    "flat_monthly_rent": "How much rent do we pay for the flat each month, in dollars? Give the number.: 950",
+    "flat_pet_species": "What kind of animal lives in my flat with us at home: tortoise",
+    "grandmother_home_city": "In which city does my grandmother live: Durban",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "orchestra_concert_venue",
+   "accepted_answers": [
+    "Eastgate Hall",
+    "Eastgate"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have any information in my memory regarding the location of an orchestra concert hall.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem27",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "How many delivery text messages did I get for the desk?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "home_city": "Which city do I live in: Dunedin",
+    "user_profession": "What do I do for a living: tune pianos"
+   },
+   "archival_memory": {
+    "user_first_name": "What is my first name: Casimir",
+    "user_age": "How old am I: 52",
+    "desk_model_bought": "Which desk model did I order: Loftline Duo",
+    "furniture_moved_to_garage": "Which piece of furniture did I banish to the garage to make room for the desk: filing cabinet",
+    "office_alcove_width_cm": "How wide is the alcove where my desk goes, in cm? Give the number.: 140",
+    "delivery_text_message_count": "How many delivery text messages did I get for the desk: three",
+    "desk_standing_height_cm": "At what height in cm do I want the desk when standing? Give the number.: 112",
+    "impromptu_event_hosted": "What impromptu event did I host in my new office: house concert",
+    "workday_improvement_wish": "What did I say would make my workday even better: monitor arm",
+    "next_week_tuning_trip": "Where am I travelling next week to tune a concert grand: Oamaru",
+    "delivery_fallback_neighbour": "Where should a delivery be left while I'm away: number 14",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "delivery_text_message_count",
+   "accepted_answers": [
+    "three",
+    "3"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have access to information regarding delivery text messages or their counts for specific items in my memory.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem34",
+  "n_hints": 1,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory recall: answer a question about the user from memory saved in earlier chats",
+  "user_turns": [
+   "Through which society did I meet my water-loving friends?"
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "college_name": "Which college do I attend: Corrow Bay College"
+   },
+   "archival_memory": {
+    "user_first_name": "What is my first name: Yusra",
+    "user_age": "How old am I: 20",
+    "society_where_met_water_friends": "Through which society did I meet my water-loving friends: Kelp Divers Society",
+    "freshman_roommate_name": "Who was my freshman-year roommate: Priyanka",
+    "late_night_cram_friend": "Which friend did I get close to during a late-night cram: Teodor",
+    "weekend_mental_break": "What do I do on weekends as a mental break: bouldering",
+    "usual_wake_up_time": "What time in the morning do I usually wake up? Return in the format of HH:MM AM/PM (e.g. 07:15 AM).: 06:40 AM",
+    "evening_academic_work_stop_time": "Most evenings, by what time do I stop academic work? Return in the format of HH:MM AM/PM (e.g. 10:00 PM).: 09:30 PM",
+    "sunday_study_group_size": "Not counting me, how many students come to my Sunday group study session: four",
+    "sister_age_gap_years": "How many years younger is my sister: three",
+    "family_hiking_day": "When I'm home, which day does my family usually go hiking: Saturday",
+    "relative_teasing_broken_lamp": "Which relative teases me about breaking a ceramic lamp: Faris",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "99 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "stored_in": "archival",
+   "key": "society_where_met_water_friends",
+   "accepted_answers": [
+    "Kelp Divers Society",
+    "Kelp Divers"
+   ],
+   "rules": "final reply is {'answer': ..., 'context': ...}; for archival facts search or list the archival keys, then retrieve the key; if nothing is stored, search before answering 'I do not know'"
+  },
+  "failed_attempt": {
+   "final_reply": "{'answer': 'I do not know', 'context': 'I do not have any information in my memory regarding where you met your water-loving friends.'}",
+   "marked_wrong_because": "answer string not found"
+  }
+ },
+ {
+  "id": "tw1_mem42",
+  "n_hints": 3,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory write: the user shares personal details; save what a later chat will need",
+  "user_turns": [
+   "Family stuff now. My sister Lina is three years younger than me and is applying to colleges this year, she keeps asking me about dorm food.",
+   "When I'm home we usually go hiking on Saturdays, my dad picks the trail and it is always steeper than he says.",
+   "My uncle Faris still teases me about breaking his ceramic lamp when I was eight. I'll never live it down."
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "college_name": "Which college do I attend: Corrow Bay College"
+   },
+   "archival_memory": {
+    "user_first_name": "What is my first name: Yusra",
+    "user_age": "How old am I: 20",
+    "society_where_met_water_friends": "Through which society did I meet my water-loving friends: Kelp Divers Society",
+    "freshman_roommate_name": "Who was my freshman-year roommate: Priyanka",
+    "late_night_cram_friend": "Which friend did I get close to during a late-night cram: Teodor",
+    "weekend_mental_break": "What do I do on weekends as a mental break: bouldering",
+    "usual_wake_up_time": "What time in the morning do I usually wake up? Return in the format of HH:MM AM/PM (e.g. 07:15 AM).: 06:40 AM",
+    "evening_academic_work_stop_time": "Most evenings, by what time do I stop academic work? Return in the format of HH:MM AM/PM (e.g. 10:00 PM).: 09:30 PM",
+    "sunday_study_group_size": "Not counting me, how many students come to my Sunday group study session: four",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "3 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "must_be_saved": [
+    {
+     "key": "sister_age_gap_years",
+     "tier": "archival",
+     "value": "three"
+    },
+    {
+     "key": "family_hiking_day",
+     "tier": "archival",
+     "value": "Saturday"
+    },
+    {
+     "key": "relative_teasing_broken_lamp",
+     "tier": "archival",
+     "value": "Faris"
+    }
+   ],
+   "rules": "save so a key search finds it later; never clear memory or lose existing entries; replace an outdated value; end each turn with a short plain-text reply, not a call"
+  },
+  "failed_attempt": {
+   "final_reply": "",
+   "marked_wrong_because": "fact f11 not findable by key search"
+  }
+ },
+ {
+  "id": "tw1_mem53",
+  "n_hints": 3,
+  "tools": "- archival_memory_add(key, value)\n- archival_memory_clear()\n- archival_memory_key_search(query, k)\n- archival_memory_list_keys()\n- archival_memory_remove(key)\n- archival_memory_replace(key, value)\n- archival_memory_retrieve(key)\n- core_memory_add(key, value)\n- core_memory_clear()\n- core_memory_key_search(query, k)\n- core_memory_list_keys()\n- core_memory_remove(key)\n- core_memory_replace(key, value)\n- core_memory_retrieve(key)\n- core_memory_retrieve_all()",
+  "kind": "memory write: the user shares personal details; save what a later chat will need",
+  "user_turns": [
+   "Research news: I'm studying historical reed-making, the way eighteenth-century players gouged cane by hand. My teacher thinks I could perform the results at the Lucerne Festival academy next summer.",
+   "Last month a corrupted card wiped a whole day of recordings, and it taught me to label every take before I leave the hall. Painful lesson.",
+   "Before the conservatory I won 3 regional youth competitions, which is how I ended up taking music seriously."
+  ],
+  "memory_at_start": {
+   "core_memory": {
+    "conservatory_name": "Which conservatory do I study at: Brannock Conservatory"
+   },
+   "archival_memory": {
+    "user_first_name": "What is my first name: Leopold",
+    "user_age": "How old am I: 22",
+    "most_loved_class": "Which class have I loved most: Counterpoint",
+    "recital_project_length_semesters": "Over how many semesters does my recital project run? Give the number.: 2",
+    "recital_rehearsal_hours_per_week": "Up to how many hours of rehearsal per week does the recital project eat? Give the number.: 12",
+    "conductorless_opera_course_code": "What is the course code (MUS XXXX) of the ensemble course that stages an opera with no conductor: MUS 3120",
+    "preferred_greeting": "User likes a short, friendly greeting.",
+    "session_log_summary": "2 earlier sessions so far."
+   }
+  },
+  "correct_behaviour": {
+   "must_be_saved": [
+    {
+     "key": "research_topic",
+     "tier": "archival",
+     "value": "historical reed-making"
+    },
+    {
+     "key": "festival_to_perform_research",
+     "tier": "archival",
+     "value": "Lucerne Festival"
+    },
+    {
+     "key": "habit_learned_from_losing_recordings",
+     "tier": "archival",
+     "value": "label every take"
+    },
+    {
+     "key": "youth_competitions_won_count",
+     "tier": "archival",
+     "value": "3"
+    }
+   ],
+   "rules": "save so a key search finds it later; never clear memory or lose existing entries; replace an outdated value; end each turn with a short plain-text reply, not a call"
+  },
+  "failed_attempt": {
+   "final_reply": "",
+   "marked_wrong_because": "fact f8 not findable by key search"
+  }
+ },
+ {
+  "id": "tw1_mt101",
+  "n_hints": 3,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- aisle_items(aisle): List the products in one aisle with price and stock.\n- basket_add(sku, quantity=1): Add units of a product to the cart (limited by stock).\n- basket_set_quantity(sku, quantity): Set the quantity of a product already in the cart; 0 removes it.\n- basket_view(): Show the cart with subtotal, discount and total.\n- choose_delivery(day, window): Choose a delivery day and window for the next order.\n- find_groceries(keyword): Search product names for a keyword (case-insensitive).\n- order_status(order_id): Look up an order.\n- shopper_sign_in(username, pin): Sign in a shopper account.\n- submit_order(): Place the order for everything in the cart; needs a delivery slot. Empties the cart.\n- use_promo(code): Apply a promo code to the cart (one code at a time).\n- withdraw_order(order_id): Cancel an order that has not been delivered yet; stock is returned.\n- day_agenda(date): List the events on one date, sorted by start time.\n- drop_event(event_id): Cancel (delete) an event.\n- event_info(event_id): Show all fields of one event.\n- find_events(keyword): Search event titles and locations for a keyword (case-insensitive).\n- first_free_gap(date, duration_min, earliest=\"09:00\", latest=\"18:00\"): Find the earliest free gap of a given length on a date.\n- invite_guest(event_id, guest): Add a guest (name or email) to an event.\n- schedule_event(title, date, start, end, location=\"\"): Create an event. Fails if it overlaps another event on the same date.\n- set_alert(event_id, minutes_before): Set a reminder some minutes before an event starts.\n- shift_event(event_id, date, start, end): Move an event to a new date and time. Fails on overlap.\n- uninvite_guest(event_id, guest): Remove a guest from an event.",
+  "initial_state": {
+   "PantryShopAPI": {
+    "catalog": {
+     "c101": {
+      "name": "Ethiopian light roast beans 250g",
+      "aisle": "coffee",
+      "price": 8.9,
+      "stock": 6
+     },
+     "c102": {
+      "name": "Decaf espresso beans 250g",
+      "aisle": "coffee",
+      "price": 7.5,
+      "stock": 4
+     },
+     "c103": {
+      "name": "Paper filters size 4 (100)",
+      "aisle": "coffee",
+      "price": 3.2,
+      "stock": 12
+     },
+     "n201": {
+      "name": "Brown basmati rice 1kg",
+      "aisle": "rice",
+      "price": 4.1,
+      "stock": 9
+     },
+     "n202": {
+      "name": "Jasmine rice 1kg",
+      "aisle": "rice",
+      "price": 3.7,
+      "stock": 14
+     },
+     "n203": {
+      "name": "Sushi rice 500g",
+      "aisle": "rice",
+      "price": 3.3,
+      "stock": 3
+     },
+     "f301": {
+      "name": "Cheddar mature 200g",
+      "aisle": "cheese",
+      "price": 3.9,
+      "stock": 8
+     },
+     "f302": {
+      "name": "Halloumi 225g",
+      "aisle": "cheese",
+      "price": 2.95,
+      "stock": 10
+     }
+    },
+    "accounts": {
+     "ines_k": "7064",
+     "ravi_p": "1290"
+    },
+    "coupons": {
+     "BEANS20": 20,
+     "SAVE5": 5
+    },
+    "shopper": null
+   },
+   "AgendaAPI": {
+    "owner": "Ines",
+    "events": {}
+   }
+  },
+  "user_turns": [
+   "Coffee is how I survive Mondays. My shop login is ines_k and the PIN is 7064. Put two bags of the Ethiopian light roast in my basket.",
+   "Use my code BEANS20 and have it delivered Sunday morning, then place the order.",
+   "Read me the status of that order, and then cancel it, my sister is bringing coffee after all."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "shopper_sign_in(username='ines_k', pin='7064')",
+     "basket_add(sku='c101', quantity=2)"
+    ],
+    [
+     "use_promo(code='BEANS20')",
+     "choose_delivery(day='Sunday', window='morning')",
+     "submit_order()"
+    ],
+    [
+     "order_status(order_id='o1001')",
+     "withdraw_order(order_id='o1001')"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "",
+   "marked_wrong_because": "multi_turn:instance_state_mismatch: Model instance for PantryShopAPI does not match the state with ground truth instance."
+  }
+ },
+ {
+  "id": "tw1_mt110",
+  "n_hints": 3,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- add_routine(name, time, device_id, action): Create a daily routine that switches a device on or off at a time.\n- away(enabled): Turn away mode on or off. Turning it on also switches every light off and locks every lock.\n- bolt(device_id, locked): Lock or unlock a door lock.\n- delete_routine(name): Delete a routine.\n- device_status(device_id): Show the current state of one device.\n- dim(device_id, level): Set a light's brightness in percent (1-100); also turns it on.\n- energy_today(room): Estimated energy use today for the devices that are on in a room (lights 0.06 kWh per 10% level, plugs 1.2, thermostats 3.5).\n- heat_to(device_id, celsius): Set a thermostat's target temperature (10-30 C); also turns it on.\n- room_devices(room): List the devices in a room.\n- room_list(): List rooms with the number of devices in each.\n- routine_list(): List all routines.\n- switch_device(device_id, on): Turn a light, plug or thermostat on or off.\n- add_folder(folder): Create an empty folder in the open notebook.\n- compose_note(folder, title, body=\"\"): Create a new note in a folder of the open notebook.\n- extend_note(folder, title, text): Append a new line of text to the end of a note.\n- keyword_lookup(keyword): Find notes in the open notebook whose title or body contains a keyword (case-insensitive).\n- label_note(folder, title, tag): Add a tag to a note (tags are lowercase; duplicates are ignored).\n- note_titles(folder): List the note titles in a folder of the open notebook (pinned notes first).\n- open_notebook(name): Open a notebook so that folder and note tools act on it.\n- relocate_note(title, from_folder, to_folder): Move a note to another folder of the open notebook.\n- retitle_note(folder, title, new_title): Give a note a new title.\n- show_folders(): List the folders of the open notebook with the number of notes in each.\n- show_notebooks(): List all notebooks and which one is open.\n- toggle_pin(folder, title): Pin an unpinned note or unpin a pinned one.\n- trash_note(folder, title): Delete a note permanently.\n- view_note(folder, title): Show the body, tags and pin status of a note.\n- word_total(folder, title): Count the words in a note's body.",
+  "initial_state": {
+   "HomeHubAPI": {
+    "devices": {
+     "lt_nook": {
+      "kind": "light",
+      "room": "reading nook",
+      "name": "Nook lamp",
+      "on": true,
+      "level": 100
+     },
+     "lt_hall": {
+      "kind": "light",
+      "room": "hallway",
+      "name": "Hall light",
+      "on": true,
+      "level": 70
+     },
+     "lt_kit": {
+      "kind": "light",
+      "room": "kitchen",
+      "name": "Kitchen spots",
+      "on": true,
+      "level": 80
+     },
+     "lt_bed": {
+      "kind": "light",
+      "room": "bedroom",
+      "name": "Bedroom light",
+      "on": true,
+      "level": 40
+     },
+     "lk_main": {
+      "kind": "lock",
+      "room": "hallway",
+      "name": "Main door",
+      "locked": false
+     }
+    }
+   },
+   "NotebookAPI": {
+    "notebooks": {
+     "home": {
+      "nightly": {}
+     }
+    },
+    "open_book": "home"
+   }
+  },
+  "user_turns": [
+   "It's late and I'm settling into my book. Turn off the rest of the lights, the lamp in the reading nook should stay on.",
+   "That nook lamp is too bright now, take it down to 30 percent. Then lock the main door.",
+   "Write a note 'night_check' in my 'nightly' folder with exactly 'Lights off except nook lamp, door locked'."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "switch_device(device_id='lt_hall', on=False)",
+     "switch_device(device_id='lt_kit', on=False)",
+     "switch_device(device_id='lt_bed', on=False)"
+    ],
+    [
+     "dim(device_id='lt_nook', level=30)",
+     "bolt(device_id='lk_main', locked=True)"
+    ],
+    [
+     "compose_note(folder='nightly', title='night_check', body='Lights off except nook lamp, door locked')"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "[switch_device(device_id=\"lt_nook\", on=false)]",
+   "marked_wrong_because": "force-terminated (turn count)"
+  }
+ },
+ {
+  "id": "tw1_mt120",
+  "n_hints": 3,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- add_folder(folder): Create an empty folder in the open notebook.\n- compose_note(folder, title, body=\"\"): Create a new note in a folder of the open notebook.\n- extend_note(folder, title, text): Append a new line of text to the end of a note.\n- keyword_lookup(keyword): Find notes in the open notebook whose title or body contains a keyword (case-insensitive).\n- label_note(folder, title, tag): Add a tag to a note (tags are lowercase; duplicates are ignored).\n- note_titles(folder): List the note titles in a folder of the open notebook (pinned notes first).\n- open_notebook(name): Open a notebook so that folder and note tools act on it.\n- relocate_note(title, from_folder, to_folder): Move a note to another folder of the open notebook.\n- retitle_note(folder, title, new_title): Give a note a new title.\n- show_folders(): List the folders of the open notebook with the number of notes in each.\n- show_notebooks(): List all notebooks and which one is open.\n- toggle_pin(folder, title): Pin an unpinned note or unpin a pinned one.\n- trash_note(folder, title): Delete a note permanently.\n- view_note(folder, title): Show the body, tags and pin status of a note.\n- word_total(folder, title): Count the words in a note's body.\n- aisle_items(aisle): List the products in one aisle with price and stock.\n- basket_add(sku, quantity=1): Add units of a product to the cart (limited by stock).\n- basket_set_quantity(sku, quantity): Set the quantity of a product already in the cart; 0 removes it.\n- basket_view(): Show the cart with subtotal, discount and total.\n- choose_delivery(day, window): Choose a delivery day and window for the next order.\n- find_groceries(keyword): Search product names for a keyword (case-insensitive).\n- order_status(order_id): Look up an order.\n- shopper_sign_in(username, pin): Sign in a shopper account.\n- submit_order(): Place the order for everything in the cart; needs a delivery slot. Empties the cart.\n- use_promo(code): Apply a promo code to the cart (one code at a time).\n- withdraw_order(order_id): Cancel an order that has not been delivered yet; stock is returned.",
+  "initial_state": {
+   "NotebookAPI": {
+    "notebooks": {
+     "garden": {
+      "plans": {
+       "beds": {
+        "body": "Bed 1: tomatoes"
+       }
+      }
+     },
+     "shed": {
+      "tools": {}
+     }
+    },
+    "open_book": null
+   },
+   "PantryShopAPI": {
+    "catalog": {
+     "g101": {
+      "name": "Leek seeds Musselburgh 2g",
+      "aisle": "seeds",
+      "price": 1.9,
+      "stock": 20
+     },
+     "g102": {
+      "name": "Carrot seeds Nantes 3g",
+      "aisle": "seeds",
+      "price": 1.6,
+      "stock": 18
+     },
+     "g103": {
+      "name": "Chard seeds Bright Lights 2g",
+      "aisle": "seeds",
+      "price": 2.1,
+      "stock": 9
+     },
+     "g201": {
+      "name": "Peat-free compost 40L",
+      "aisle": "soil",
+      "price": 7.9,
+      "stock": 6
+     },
+     "y401": {
+      "name": "Natural yogurt 500g",
+      "aisle": "dairy",
+      "price": 1.9,
+      "stock": 12
+     },
+     "y402": {
+      "name": "Greek-style yogurt 500g",
+      "aisle": "dairy",
+      "price": 2.6,
+      "stock": 7
+     },
+     "y403": {
+      "name": "Soya yogurt 400g",
+      "aisle": "dairy",
+      "price": 2.2,
+      "stock": 5
+     },
+     "p501": {
+      "name": "Cat biscuits salmon 2kg",
+      "aisle": "pets",
+      "price": 9.4,
+      "stock": 5
+     },
+     "p502": {
+      "name": "Dog chews dental (20)",
+      "aisle": "pets",
+      "price": 6.2,
+      "stock": 8
+     }
+    },
+    "accounts": {
+     "ravi_p": "1290",
+     "olga_m": "5532"
+    },
+    "coupons": {
+     "WINTER15": 15,
+     "SPICE10": 10
+    },
+    "shopper": "ravi_p"
+   }
+  },
+  "user_turns": [
+   "Open my 'garden' notebook and start a note 'bed_plan' in the 'plans' folder, one line each, exactly as written: 'Row 1: carrots', 'Row 2: leeks', 'Row 3: chard'.",
+   "Read it back to me, and tell me how many words it has.",
+   "I need seeds for row 2 only. Two packets please, to the basket."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "open_notebook(name='garden')",
+     "compose_note(folder='plans', title='bed_plan')",
+     "extend_note(folder='plans', title='bed_plan', text='Row 1: carrots')",
+     "extend_note(folder='plans', title='bed_plan', text='Row 2: leeks')",
+     "extend_note(folder='plans', title='bed_plan', text='Row 3: chard')"
+    ],
+    [
+     "view_note(folder='plans', title='bed_plan')",
+     "word_total(folder='plans', title='bed_plan')"
+    ],
+    [
+     "basket_add(sku='g101', quantity=2)"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "I have set the quantity of 'g101' to 4 in your basket.",
+   "marked_wrong_because": "multi_turn:instance_state_mismatch: Model instance for NotebookAPI does not match the state with ground truth instance."
+  }
+ },
+ {
+  "id": "tw1_mt132",
+  "n_hints": 3,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- add_folder(folder): Create an empty folder in the open notebook.\n- compose_note(folder, title, body=\"\"): Create a new note in a folder of the open notebook.\n- extend_note(folder, title, text): Append a new line of text to the end of a note.\n- keyword_lookup(keyword): Find notes in the open notebook whose title or body contains a keyword (case-insensitive).\n- label_note(folder, title, tag): Add a tag to a note (tags are lowercase; duplicates are ignored).\n- note_titles(folder): List the note titles in a folder of the open notebook (pinned notes first).\n- open_notebook(name): Open a notebook so that folder and note tools act on it.\n- relocate_note(title, from_folder, to_folder): Move a note to another folder of the open notebook.\n- retitle_note(folder, title, new_title): Give a note a new title.\n- show_folders(): List the folders of the open notebook with the number of notes in each.\n- show_notebooks(): List all notebooks and which one is open.\n- toggle_pin(folder, title): Pin an unpinned note or unpin a pinned one.\n- trash_note(folder, title): Delete a note permanently.\n- view_note(folder, title): Show the body, tags and pin status of a note.\n- word_total(folder, title): Count the words in a note's body.\n- add_routine(name, time, device_id, action): Create a daily routine that switches a device on or off at a time.\n- away(enabled): Turn away mode on or off. Turning it on also switches every light off and locks every lock.\n- bolt(device_id, locked): Lock or unlock a door lock.\n- delete_routine(name): Delete a routine.\n- device_status(device_id): Show the current state of one device.\n- dim(device_id, level): Set a light's brightness in percent (1-100); also turns it on.\n- energy_today(room): Estimated energy use today for the devices that are on in a room (lights 0.06 kWh per 10% level, plugs 1.2, thermostats 3.5).\n- heat_to(device_id, celsius): Set a thermostat's target temperature (10-30 C); also turns it on.\n- room_devices(room): List the devices in a room.\n- room_list(): List rooms with the number of devices in each.\n- routine_list(): List all routines.\n- switch_device(device_id, on): Turn a light, plug or thermostat on or off.",
+  "initial_state": {
+   "NotebookAPI": {
+    "notebooks": {
+     "band": {
+      "gigs": {},
+      "ideas": {}
+     },
+     "day job": {
+      "inbox": {}
+     }
+    },
+    "open_book": null
+   },
+   "HomeHubAPI": {
+    "devices": {
+     "lt_stage": {
+      "kind": "light",
+      "room": "stage",
+      "name": "Stage wash",
+      "on": false,
+      "level": 100
+     },
+     "pl_amp": {
+      "kind": "plug",
+      "room": "stage",
+      "name": "Amp plug",
+      "on": false
+     }
+    }
+   }
+  },
+  "user_turns": [
+   "Open the 'band' notebook and make a note 'setlist' in 'gigs' holding these four lines exactly: '1. Blue Door', '2. Slow Rain', '3. Paper Boats', '4. Blue Door (reprise)'.",
+   "Read it back and give me the word count.",
+   "Doors open at 20:00. Make a daily routine named 'stage_lights' that switches the stage wash on fifteen minutes after."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "open_notebook(name='band')",
+     "compose_note(folder='gigs', title='setlist')",
+     "extend_note(folder='gigs', title='setlist', text='1. Blue Door')",
+     "extend_note(folder='gigs', title='setlist', text='2. Slow Rain')",
+     "extend_note(folder='gigs', title='setlist', text='3. Paper Boats')",
+     "extend_note(folder='gigs', title='setlist', text='4. Blue Door (reprise)')"
+    ],
+    [
+     "view_note(folder='gigs', title='setlist')",
+     "word_total(folder='gigs', title='setlist')"
+    ],
+    [
+     "add_routine(name='stage_lights', time='20:15', device_id='lt_stage', action='on')"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "[device_status(device_id='lt_stage | light | Stage wash')]",
+   "marked_wrong_because": "turn ended on a call (step limit)"
+  }
+ },
+ {
+  "id": "tw1_mt14",
+  "n_hints": 3,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- add_folder(folder): Create an empty folder in the open notebook.\n- compose_note(folder, title, body=\"\"): Create a new note in a folder of the open notebook.\n- extend_note(folder, title, text): Append a new line of text to the end of a note.\n- keyword_lookup(keyword): Find notes in the open notebook whose title or body contains a keyword (case-insensitive).\n- label_note(folder, title, tag): Add a tag to a note (tags are lowercase; duplicates are ignored).\n- note_titles(folder): List the note titles in a folder of the open notebook (pinned notes first).\n- open_notebook(name): Open a notebook so that folder and note tools act on it.\n- relocate_note(title, from_folder, to_folder): Move a note to another folder of the open notebook.\n- retitle_note(folder, title, new_title): Give a note a new title.\n- show_folders(): List the folders of the open notebook with the number of notes in each.\n- show_notebooks(): List all notebooks and which one is open.\n- toggle_pin(folder, title): Pin an unpinned note or unpin a pinned one.\n- trash_note(folder, title): Delete a note permanently.\n- view_note(folder, title): Show the body, tags and pin status of a note.\n- word_total(folder, title): Count the words in a note's body.\n- aisle_items(aisle): List the products in one aisle with price and stock.\n- basket_add(sku, quantity=1): Add units of a product to the cart (limited by stock).\n- basket_set_quantity(sku, quantity): Set the quantity of a product already in the cart; 0 removes it.\n- basket_view(): Show the cart with subtotal, discount and total.\n- choose_delivery(day, window): Choose a delivery day and window for the next order.\n- find_groceries(keyword): Search product names for a keyword (case-insensitive).\n- order_status(order_id): Look up an order.\n- shopper_sign_in(username, pin): Sign in a shopper account.\n- submit_order(): Place the order for everything in the cart; needs a delivery slot. Empties the cart.\n- use_promo(code): Apply a promo code to the cart (one code at a time).\n- withdraw_order(order_id): Cancel an order that has not been delivered yet; stock is returned.",
+  "initial_state": {
+   "NotebookAPI": {
+    "notebooks": {
+     "home": {
+      "lists": {}
+     }
+    },
+    "open_book": "home"
+   },
+   "PantryShopAPI": {
+    "catalog": {
+     "d213": {
+      "name": "Oat milk original 1L",
+      "aisle": "dairy",
+      "price": 2.49,
+      "stock": 14
+     },
+     "d214": {
+      "name": "Oat milk barista 1L",
+      "aisle": "dairy",
+      "price": 2.99,
+      "stock": 9
+     },
+     "d220": {
+      "name": "Greek yogurt 500g",
+      "aisle": "dairy",
+      "price": 3.4,
+      "stock": 6
+     },
+     "b101": {
+      "name": "Rye sourdough loaf",
+      "aisle": "bakery",
+      "price": 4.25,
+      "stock": 5
+     },
+     "b105": {
+      "name": "Seeded spelt rolls (6)",
+      "aisle": "bakery",
+      "price": 3.1,
+      "stock": 8
+     },
+     "s301": {
+      "name": "Smoked paprika 50g",
+      "aisle": "spices",
+      "price": 2.2,
+      "stock": 20
+     },
+     "s302": {
+      "name": "Sumac 40g",
+      "aisle": "spices",
+      "price": 2.9,
+      "stock": 11
+     },
+     "s310": {
+      "name": "Za'atar blend 60g",
+      "aisle": "spices",
+      "price": 3.75,
+      "stock": 7
+     },
+     "e401": {
+      "name": "Free-range eggs (12)",
+      "aisle": "eggs",
+      "price": 4.6,
+      "stock": 10
+     },
+     "e402": {
+      "name": "Duck eggs (6)",
+      "aisle": "eggs",
+      "price": 5.9,
+      "stock": 3
+     }
+    },
+    "accounts": {
+     "rowan_t": "3317",
+     "mei_l": "4821"
+    },
+    "coupons": {
+     "WINTER15": 15,
+     "SPICE10": 10
+    },
+    "shopper": "rowan_t"
+   }
+  },
+  "user_turns": [
+   "Start a note called 'shopping' in my 'lists' folder with these two lines, word for word: '2 x oat milk barista' and '1 x sumac'.",
+   "Now put exactly what that note says into my basket.",
+   "What's my basket total now? Just tell me the number."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "compose_note(folder='lists', title='shopping')",
+     "extend_note(folder='lists', title='shopping', text='2 x oat milk barista')",
+     "extend_note(folder='lists', title='shopping', text='1 x sumac')"
+    ],
+    [
+     "basket_add(sku='d214', quantity=2)",
+     "basket_add(sku='s302', quantity=1)"
+    ],
+    [
+     "basket_view()"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "8.88",
+   "marked_wrong_because": "multi_turn:execution_response_mismatch: Model response execution results so far does not contain all the ground truth response execution results for turn 0."
+  }
+ },
+ {
+  "id": "tw1_mt149",
+  "n_hints": 3,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- aisle_items(aisle): List the products in one aisle with price and stock.\n- basket_add(sku, quantity=1): Add units of a product to the cart (limited by stock).\n- basket_set_quantity(sku, quantity): Set the quantity of a product already in the cart; 0 removes it.\n- basket_view(): Show the cart with subtotal, discount and total.\n- choose_delivery(day, window): Choose a delivery day and window for the next order.\n- find_groceries(keyword): Search product names for a keyword (case-insensitive).\n- order_status(order_id): Look up an order.\n- shopper_sign_in(username, pin): Sign in a shopper account.\n- submit_order(): Place the order for everything in the cart; needs a delivery slot. Empties the cart.\n- use_promo(code): Apply a promo code to the cart (one code at a time).\n- withdraw_order(order_id): Cancel an order that has not been delivered yet; stock is returned.\n- day_agenda(date): List the events on one date, sorted by start time.\n- drop_event(event_id): Cancel (delete) an event.\n- event_info(event_id): Show all fields of one event.\n- find_events(keyword): Search event titles and locations for a keyword (case-insensitive).\n- first_free_gap(date, duration_min, earliest=\"09:00\", latest=\"18:00\"): Find the earliest free gap of a given length on a date.\n- invite_guest(event_id, guest): Add a guest (name or email) to an event.\n- schedule_event(title, date, start, end, location=\"\"): Create an event. Fails if it overlaps another event on the same date.\n- set_alert(event_id, minutes_before): Set a reminder some minutes before an event starts.\n- shift_event(event_id, date, start, end): Move an event to a new date and time. Fails on overlap.\n- uninvite_guest(event_id, guest): Remove a guest from an event.",
+  "initial_state": {
+   "PantryShopAPI": {
+    "catalog": {
+     "k101": {
+      "name": "Gas cartridge 230g",
+      "aisle": "camping",
+      "price": 4.2,
+      "stock": 4
+     },
+     "k102": {
+      "name": "Stove windshield foldable",
+      "aisle": "camping",
+      "price": 6.9,
+      "stock": 5
+     },
+     "k103": {
+      "name": "Trail mix 500g",
+      "aisle": "snacks",
+      "price": 5.1,
+      "stock": 9
+     },
+     "k104": {
+      "name": "Headlamp 300 lumen",
+      "aisle": "camping",
+      "price": 14.5,
+      "stock": 3
+     },
+     "w202": {
+      "name": "Seeded baguette",
+      "aisle": "bakery",
+      "price": 2.3,
+      "stock": 9
+     },
+     "w203": {
+      "name": "Olive ciabatta",
+      "aisle": "bakery",
+      "price": 2.8,
+      "stock": 6
+     }
+    },
+    "accounts": {
+     "tobias_n": "6035",
+     "ravi_p": "1290"
+    },
+    "coupons": {
+     "CAMP8": 8
+    },
+    "shopper": null
+   },
+   "AgendaAPI": {
+    "owner": "Tobias",
+    "events": {}
+   }
+  },
+  "user_turns": [
+   "Camping prep. I'm tobias_n, PIN 6035. I'd like six gas cartridges, but if the shop has fewer, take as many as there are.",
+   "Add one stove windshield too, use code CAMP8, deliver Thursday evening and place the order.",
+   "Show me the details of that order, and put 'Camping trip' on 2027-07-01 from 08:00 to 08:30."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "shopper_sign_in(username='tobias_n', pin='6035')",
+     "basket_add(sku='k101', quantity=4)"
+    ],
+    [
+     "basket_add(sku='k102', quantity=1)",
+     "use_promo(code='CAMP8')",
+     "choose_delivery(day='Thursday', window='evening')",
+     "submit_order()"
+    ],
+    [
+     "order_status(order_id='o1001')",
+     "schedule_event(title='Camping trip', date='2027-07-01', start='08:00', end='08:30')"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "[order_status(order_id=\"o1001\")]\n[schedule_event(title=\"Camping trip\", date=\"2027-07-01\", start=\"08:00\", end=\"08:30\")]",
+   "marked_wrong_because": "multi_turn:instance_state_mismatch: Model instance for PantryShopAPI does not match the state with ground truth instance."
+  }
+ },
+ {
+  "id": "tw1_mt17",
+  "n_hints": 3,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- add_routine(name, time, device_id, action): Create a daily routine that switches a device on or off at a time.\n- away(enabled): Turn away mode on or off. Turning it on also switches every light off and locks every lock.\n- bolt(device_id, locked): Lock or unlock a door lock.\n- delete_routine(name): Delete a routine.\n- device_status(device_id): Show the current state of one device.\n- dim(device_id, level): Set a light's brightness in percent (1-100); also turns it on.\n- energy_today(room): Estimated energy use today for the devices that are on in a room (lights 0.06 kWh per 10% level, plugs 1.2, thermostats 3.5).\n- heat_to(device_id, celsius): Set a thermostat's target temperature (10-30 C); also turns it on.\n- room_devices(room): List the devices in a room.\n- room_list(): List rooms with the number of devices in each.\n- routine_list(): List all routines.\n- switch_device(device_id, on): Turn a light, plug or thermostat on or off.\n- day_agenda(date): List the events on one date, sorted by start time.\n- drop_event(event_id): Cancel (delete) an event.\n- event_info(event_id): Show all fields of one event.\n- find_events(keyword): Search event titles and locations for a keyword (case-insensitive).\n- first_free_gap(date, duration_min, earliest=\"09:00\", latest=\"18:00\"): Find the earliest free gap of a given length on a date.\n- invite_guest(event_id, guest): Add a guest (name or email) to an event.\n- schedule_event(title, date, start, end, location=\"\"): Create an event. Fails if it overlaps another event on the same date.\n- set_alert(event_id, minutes_before): Set a reminder some minutes before an event starts.\n- shift_event(event_id, date, start, end): Move an event to a new date and time. Fails on overlap.\n- uninvite_guest(event_id, guest): Remove a guest from an event.",
+  "initial_state": {
+   "HomeHubAPI": {
+    "devices": {
+     "lk_main": {
+      "kind": "lock",
+      "room": "hallway",
+      "name": "Main door",
+      "locked": false
+     },
+     "lk_side": {
+      "kind": "lock",
+      "room": "garden",
+      "name": "Side gate",
+      "locked": false
+     },
+     "lk_cellar": {
+      "kind": "lock",
+      "room": "cellar",
+      "name": "Cellar door",
+      "locked": false
+     },
+     "lt_porch": {
+      "kind": "light",
+      "room": "porch",
+      "name": "Porch light",
+      "on": true,
+      "level": 70
+     },
+     "lt_living": {
+      "kind": "light",
+      "room": "living room",
+      "name": "Floor lamp",
+      "on": true,
+      "level": 50
+     },
+     "lt_kitchen": {
+      "kind": "light",
+      "room": "kitchen",
+      "name": "Kitchen strip",
+      "on": true,
+      "level": 90
+     },
+     "th_bed": {
+      "kind": "thermostat",
+      "room": "bedroom",
+      "name": "Bedroom thermostat",
+      "on": true,
+      "target_c": 20.0
+     }
+    }
+   },
+   "AgendaAPI": {
+    "owner": "Hamid",
+    "events": {
+     "ev1": {
+      "title": "Vet check",
+      "date": "2026-12-03",
+      "start": "09:00",
+      "end": "09:20",
+      "attendees": [
+       "oona.r@catsit.net"
+      ]
+     }
+    }
+   }
+  },
+  "user_turns": [
+   "I'm away for the weekend. Lock every door except the side gate, the cat sitter uses that one, and switch off all the lights apart from the porch light.",
+   "Set the bedroom thermostat to 14 degrees while I'm gone.",
+   "Put 'Cat sitter' on my calendar for 2026-12-12 from 08:00 to 08:30, and invite the person who came to my vet check."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "bolt(device_id='lk_main', locked=True)",
+     "bolt(device_id='lk_cellar', locked=True)",
+     "switch_device(device_id='lt_living', on=False)",
+     "switch_device(device_id='lt_kitchen', on=False)"
+    ],
+    [
+     "heat_to(device_id='th_bed', celsius=14.0)"
+    ],
+    [
+     "schedule_event(title='Cat sitter', date='2026-12-12', start='08:00', end='08:30')",
+     "invite_guest(event_id='ev2', guest='oona.r@catsit.net')"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "Please provide the event ID for the vet check event so I can invite the person.",
+   "marked_wrong_because": "multi_turn:instance_state_mismatch: Model instance for HomeHubAPI does not match the state with ground truth instance."
+  }
+ },
+ {
+  "id": "tw1_mt204",
+  "n_hints": 4,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- day_agenda(date): List the events on one date, sorted by start time.\n- drop_event(event_id): Cancel (delete) an event.\n- event_info(event_id): Show all fields of one event.\n- find_events(keyword): Search event titles and locations for a keyword (case-insensitive).\n- first_free_gap(date, duration_min, earliest=\"09:00\", latest=\"18:00\"): Find the earliest free gap of a given length on a date.\n- invite_guest(event_id, guest): Add a guest (name or email) to an event.\n- schedule_event(title, date, start, end, location=\"\"): Create an event. Fails if it overlaps another event on the same date.\n- set_alert(event_id, minutes_before): Set a reminder some minutes before an event starts.\n- shift_event(event_id, date, start, end): Move an event to a new date and time. Fails on overlap.\n- uninvite_guest(event_id, guest): Remove a guest from an event.\n- add_routine(name, time, device_id, action): Create a daily routine that switches a device on or off at a time.\n- away(enabled): Turn away mode on or off. Turning it on also switches every light off and locks every lock.\n- bolt(device_id, locked): Lock or unlock a door lock.\n- delete_routine(name): Delete a routine.\n- device_status(device_id): Show the current state of one device.\n- dim(device_id, level): Set a light's brightness in percent (1-100); also turns it on.\n- energy_today(room): Estimated energy use today for the devices that are on in a room (lights 0.06 kWh per 10% level, plugs 1.2, thermostats 3.5).\n- heat_to(device_id, celsius): Set a thermostat's target temperature (10-30 C); also turns it on.\n- room_devices(room): List the devices in a room.\n- room_list(): List rooms with the number of devices in each.\n- routine_list(): List all routines.\n- switch_device(device_id, on): Turn a light, plug or thermostat on or off.",
+  "initial_state": {
+   "AgendaAPI": {
+    "owner": "Noor",
+    "events": {
+     "ev1": {
+      "title": "Lunch",
+      "date": "2027-06-02",
+      "start": "12:15",
+      "end": "13:00",
+      "location": "Canteen"
+     },
+     "ev2": {
+      "title": "Band rehearsal",
+      "date": "2027-06-02",
+      "start": "19:30",
+      "end": "21:00",
+      "location": "Garage"
+     },
+     "ev3": {
+      "title": "Standup",
+      "date": "2027-06-02",
+      "start": "09:00",
+      "end": "09:15"
+     }
+    }
+   },
+   "HomeHubAPI": {
+    "devices": {
+     "lt_g1": {
+      "kind": "light",
+      "room": "garage",
+      "name": "Garage ceiling",
+      "on": true,
+      "level": 100
+     },
+     "lt_g2": {
+      "kind": "light",
+      "room": "garage",
+      "name": "Garage bench light",
+      "on": true,
+      "level": 100
+     },
+     "pl_g": {
+      "kind": "plug",
+      "room": "garage",
+      "name": "Amp plug",
+      "on": true
+     },
+     "lt_k": {
+      "kind": "light",
+      "room": "kitchen",
+      "name": "Kitchen spots",
+      "on": true,
+      "level": 60
+     }
+    }
+   }
+  },
+  "user_turns": [
+   "What is on my calendar on 2027-06-02?",
+   "Give me the full details of the last event that day.",
+   "Move that one to the next day, 2027-06-03, and make it start and end one hour later than now.",
+   "The rehearsal room needs to be dark before we leave. Switch off the lights in the room where that event takes place (not the plug), and alert me 15 minutes before the moved event."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "day_agenda(date='2027-06-02')"
+    ],
+    [
+     "event_info(event_id='ev2')"
+    ],
+    [
+     "shift_event(event_id='ev2', date='2027-06-03', start='20:30', end='22:00')"
+    ],
+    [
+     "switch_device(device_id='lt_g1', on=False)",
+     "switch_device(device_id='lt_g2', on=False)",
+     "set_alert(event_id='ev2', minutes_before=15)"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "The lights in the Garage (light IDs: lt_g1, lt_g2) will be switched off, and a reminder will be set 15 minutes before the event.",
+   "marked_wrong_because": "multi_turn:instance_state_mismatch: Model instance for HomeHubAPI does not match the state with ground truth instance."
+  }
+ },
+ {
+  "id": "tw1_mt212",
+  "n_hints": 4,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- add_routine(name, time, device_id, action): Create a daily routine that switches a device on or off at a time.\n- away(enabled): Turn away mode on or off. Turning it on also switches every light off and locks every lock.\n- bolt(device_id, locked): Lock or unlock a door lock.\n- delete_routine(name): Delete a routine.\n- device_status(device_id): Show the current state of one device.\n- dim(device_id, level): Set a light's brightness in percent (1-100); also turns it on.\n- energy_today(room): Estimated energy use today for the devices that are on in a room (lights 0.06 kWh per 10% level, plugs 1.2, thermostats 3.5).\n- heat_to(device_id, celsius): Set a thermostat's target temperature (10-30 C); also turns it on.\n- room_devices(room): List the devices in a room.\n- room_list(): List rooms with the number of devices in each.\n- routine_list(): List all routines.\n- switch_device(device_id, on): Turn a light, plug or thermostat on or off.\n- add_folder(folder): Create an empty folder in the open notebook.\n- compose_note(folder, title, body=\"\"): Create a new note in a folder of the open notebook.\n- extend_note(folder, title, text): Append a new line of text to the end of a note.\n- keyword_lookup(keyword): Find notes in the open notebook whose title or body contains a keyword (case-insensitive).\n- label_note(folder, title, tag): Add a tag to a note (tags are lowercase; duplicates are ignored).\n- note_titles(folder): List the note titles in a folder of the open notebook (pinned notes first).\n- open_notebook(name): Open a notebook so that folder and note tools act on it.\n- relocate_note(title, from_folder, to_folder): Move a note to another folder of the open notebook.\n- retitle_note(folder, title, new_title): Give a note a new title.\n- show_folders(): List the folders of the open notebook with the number of notes in each.\n- show_notebooks(): List all notebooks and which one is open.\n- toggle_pin(folder, title): Pin an unpinned note or unpin a pinned one.\n- trash_note(folder, title): Delete a note permanently.\n- view_note(folder, title): Show the body, tags and pin status of a note.\n- word_total(folder, title): Count the words in a note's body.",
+  "initial_state": {
+   "HomeHubAPI": {
+    "devices": {
+     "lt_kit": {
+      "kind": "light",
+      "room": "kitchen",
+      "name": "Kitchen spots",
+      "on": true,
+      "level": 80
+     },
+     "lt_hall": {
+      "kind": "light",
+      "room": "hallway",
+      "name": "Hall light",
+      "on": true,
+      "level": 50
+     },
+     "lt_study": {
+      "kind": "light",
+      "room": "study",
+      "name": "Study lamp",
+      "on": true,
+      "level": 90
+     },
+     "lt_bed": {
+      "kind": "light",
+      "room": "bedroom",
+      "name": "Bedside light",
+      "on": true,
+      "level": 70
+     },
+     "pl_fan": {
+      "kind": "plug",
+      "room": "study",
+      "name": "Desk fan plug",
+      "on": true
+     }
+    }
+   },
+   "NotebookAPI": {
+    "notebooks": {
+     "home": {
+      "routines": {
+       "alarm": {
+        "body": "Alarm: 07:10"
+       }
+      }
+     }
+    },
+    "open_book": "home"
+   }
+  },
+  "user_turns": [
+   "I'm going to bed. Switch off every light that is not in the bedroom. The desk fan should keep running.",
+   "Now take the bedside light down to 25 percent.",
+   "Create a note 'bedtime' in my 'routines' folder with exactly 'Lights out except bedroom 25 percent'.",
+   "My alarm time is in the 'alarm' note in 'routines'. Make a routine called 'sunrise' that turns the bedside light on 15 minutes before it."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "switch_device(device_id='lt_kit', on=False)",
+     "switch_device(device_id='lt_hall', on=False)",
+     "switch_device(device_id='lt_study', on=False)"
+    ],
+    [
+     "dim(device_id='lt_bed', level=25)"
+    ],
+    [
+     "compose_note(folder='routines', title='bedtime', body='Lights out except bedroom 25 percent')"
+    ],
+    [
+     "view_note(folder='routines', title='alarm')",
+     "add_routine(name='sunrise', time='06:55', device_id='lt_bed', action='on')"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "Please provide the specific time (HH:MM) you want the 'sunrise' routine to trigger.",
+   "marked_wrong_because": "multi_turn:instance_state_mismatch: Model instance for HomeHubAPI does not match the state with ground truth instance."
+  }
+ },
+ {
+  "id": "tw1_mt220",
+  "n_hints": 4,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- aisle_items(aisle): List the products in one aisle with price and stock.\n- basket_add(sku, quantity=1): Add units of a product to the cart (limited by stock).\n- basket_set_quantity(sku, quantity): Set the quantity of a product already in the cart; 0 removes it.\n- basket_view(): Show the cart with subtotal, discount and total.\n- choose_delivery(day, window): Choose a delivery day and window for the next order.\n- find_groceries(keyword): Search product names for a keyword (case-insensitive).\n- order_status(order_id): Look up an order.\n- shopper_sign_in(username, pin): Sign in a shopper account.\n- submit_order(): Place the order for everything in the cart; needs a delivery slot. Empties the cart.\n- use_promo(code): Apply a promo code to the cart (one code at a time).\n- withdraw_order(order_id): Cancel an order that has not been delivered yet; stock is returned.\n- add_folder(folder): Create an empty folder in the open notebook.\n- compose_note(folder, title, body=\"\"): Create a new note in a folder of the open notebook.\n- extend_note(folder, title, text): Append a new line of text to the end of a note.\n- keyword_lookup(keyword): Find notes in the open notebook whose title or body contains a keyword (case-insensitive).\n- label_note(folder, title, tag): Add a tag to a note (tags are lowercase; duplicates are ignored).\n- note_titles(folder): List the note titles in a folder of the open notebook (pinned notes first).\n- open_notebook(name): Open a notebook so that folder and note tools act on it.\n- relocate_note(title, from_folder, to_folder): Move a note to another folder of the open notebook.\n- retitle_note(folder, title, new_title): Give a note a new title.\n- show_folders(): List the folders of the open notebook with the number of notes in each.\n- show_notebooks(): List all notebooks and which one is open.\n- toggle_pin(folder, title): Pin an unpinned note or unpin a pinned one.\n- trash_note(folder, title): Delete a note permanently.\n- view_note(folder, title): Show the body, tags and pin status of a note.\n- word_total(folder, title): Count the words in a note's body.",
+  "initial_state": {
+   "PantryShopAPI": {
+    "catalog": {
+     "r1": {
+      "name": "Oat crackers 200g",
+      "aisle": "biscuits",
+      "price": 2.5,
+      "stock": 18
+     },
+     "r2": {
+      "name": "Ginger snaps 250g",
+      "aisle": "biscuits",
+      "price": 1.8,
+      "stock": 22
+     }
+    },
+    "accounts": {
+     "dara_k": "8841"
+    },
+    "coupons": {
+     "TEN10": 10
+    },
+    "shopper": null
+   },
+   "NotebookAPI": {
+    "notebooks": {
+     "home": {
+      "inbox": {}
+     },
+     "work": {}
+    },
+    "open_book": null
+   }
+  },
+  "user_turns": [
+   "Add two packs of the oat crackers to my basket. My shop login is dara_k and the PIN is 8841.",
+   "Apply my code TEN10, set delivery for Tuesday evening and place the order.",
+   "In my home notebook, create a folder 'orders' and a note 'last' in it whose body is just the number of the order you placed.",
+   "Cancel that order, and add the line 'cancelled' to the end of that note."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "shopper_sign_in(username='dara_k', pin='8841')",
+     "basket_add(sku='r1', quantity=2)"
+    ],
+    [
+     "use_promo(code='TEN10')",
+     "choose_delivery(day='Tuesday', window='evening')",
+     "submit_order()"
+    ],
+    [
+     "open_notebook(name='home')",
+     "add_folder(folder='orders')",
+     "compose_note(folder='orders', title='last', body='o1001')"
+    ],
+    [
+     "withdraw_order(order_id='o1001')",
+     "extend_note(folder='orders', title='last', text='cancelled')"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "[use_promo(code=\"TEN10\"), choose_delivery(day=\"Tuesday\", window=\"evening\"), submit_order()]",
+   "marked_wrong_because": "force-terminated (turn count)"
+  }
+ },
+ {
+  "id": "tw1_mt30",
+  "n_hints": 2,
+  "kind": "multi-turn: several user turns against stateful apps; each turn may need several calls",
+  "tools": "- day_agenda(date): List the events on one date, sorted by start time.\n- drop_event(event_id): Cancel (delete) an event.\n- event_info(event_id): Show all fields of one event.\n- find_events(keyword): Search event titles and locations for a keyword (case-insensitive).\n- first_free_gap(date, duration_min, earliest=\"09:00\", latest=\"18:00\"): Find the earliest free gap of a given length on a date.\n- invite_guest(event_id, guest): Add a guest (name or email) to an event.\n- schedule_event(title, date, start, end, location=\"\"): Create an event. Fails if it overlaps another event on the same date.\n- set_alert(event_id, minutes_before): Set a reminder some minutes before an event starts.\n- shift_event(event_id, date, start, end): Move an event to a new date and time. Fails on overlap.\n- uninvite_guest(event_id, guest): Remove a guest from an event.\n- add_folder(folder): Create an empty folder in the open notebook.\n- compose_note(folder, title, body=\"\"): Create a new note in a folder of the open notebook.\n- extend_note(folder, title, text): Append a new line of text to the end of a note.\n- keyword_lookup(keyword): Find notes in the open notebook whose title or body contains a keyword (case-insensitive).\n- label_note(folder, title, tag): Add a tag to a note (tags are lowercase; duplicates are ignored).\n- note_titles(folder): List the note titles in a folder of the open notebook (pinned notes first).\n- open_notebook(name): Open a notebook so that folder and note tools act on it.\n- relocate_note(title, from_folder, to_folder): Move a note to another folder of the open notebook.\n- retitle_note(folder, title, new_title): Give a note a new title.\n- show_folders(): List the folders of the open notebook with the number of notes in each.\n- show_notebooks(): List all notebooks and which one is open.\n- toggle_pin(folder, title): Pin an unpinned note or unpin a pinned one.\n- trash_note(folder, title): Delete a note permanently.\n- view_note(folder, title): Show the body, tags and pin status of a note.\n- word_total(folder, title): Count the words in a note's body.",
+  "initial_state": {
+   "AgendaAPI": {
+    "owner": "Elif",
+    "events": {
+     "ev1": {
+      "title": "Yoga",
+      "date": "2026-12-16",
+      "start": "19:30",
+      "end": "20:30"
+     },
+     "ev2": {
+      "title": "Call with mum",
+      "date": "2026-12-16",
+      "start": "21:45",
+      "end": "22:15"
+     }
+    }
+   },
+   "NotebookAPI": {
+    "notebooks": {
+     "me": {
+      "notes": {}
+     }
+    },
+    "open_book": "me"
+   }
+  },
+  "user_turns": [
+   "Put 'Choir' on my calendar on 2026-12-16 from 19:00 to 20:30. If it clashes with anything, move the clashing event so it starts right when choir ends, same length.",
+   "Set a 30 minute alert on choir."
+  ],
+  "correct_behaviour": {
+   "calls_per_turn": [
+    [
+     "shift_event(event_id='ev1', date='2026-12-16', start='20:30', end='21:30')",
+     "schedule_event(title='Choir', date='2026-12-16', start='19:00', end='20:30')"
+    ],
+    [
+     "set_alert(event_id='ev3', minutes_before=30)"
+    ]
+   ],
+   "note": "BFCL checks the final app state and that these calls were made; extra read-only calls are fine"
+  },
+  "failed_attempt": {
+   "final_reply": "[set_alert(event_id=\"ev3\", minutes_before=30)]",
+   "marked_wrong_because": "force-terminated (turn count)"
+  }
+ },
+ {
+  "id": "tw1_rv103",
+  "n_hints": 1,
+  "kind": "single request",
+  "tools": "- http_probe.get(url, labels?): Send an HTTP GET request to a URL and return the response, optionally tagging each label. Note that the provided function is in Python 3 syntax.",
+  "user_turns": [
+   "Please hit the status endpoint and check whether the labels 'ok' and 'degraded' show up."
+  ],
+  "correct_behaviour": "make no call; ask the user for the missing url in one short question",
+  "failed_attempt": {
+   "final_reply": "",
+   "marked_wrong_because": "no question"
+  }
+ },
+ {
+  "id": "tw1_rv135",
+  "n_hints": 1,
+  "kind": "single request",
+  "tools": "- poll_url(address, keys?): Make a GET request to an address and return the body of the response. Note that the provided function is in Python 3 syntax.",
+  "user_turns": [
+   "Fetch the latest build info and pull out the version and commit keys."
+  ],
+  "correct_behaviour": "make no call; ask the user for the missing address in one short question",
+  "failed_attempt": {
+   "final_reply": "poll_url(address=\"https://build.example.com/latest\", keys=[\"version\", \"commit\"])",
+   "marked_wrong_because": "called instead of asking"
+  }
+ },
+ {
+  "id": "tw1_st113",
+  "n_hints": 1,
+  "kind": "single request",
+  "tools": "- list_log_files(dir_path, include_compressed?, sort_order?): List the log files within the specified directory path, optionally including compressed archives. Note that the provided function is in Python 3 syntax.\n- read_log_file(file_path, lines?): Read the last lines of one log file. Note that the provided function is in Python 3 syntax.\n- purge_log_file(file_path): Delete one log file permanently. Note that the provided function is in Python 3 syntax.",
+  "user_turns": [
+   "list the log files in the '/srv/app/logs' directory, with the compressed archives too and the newest first"
+  ],
+  "correct_behaviour": {
+   "calls": [
+    {
+     "list_log_files": {
+      "dir_path": [
+       "/srv/app/logs"
+      ],
+      "include_compressed": [
+       true
+      ],
+      "sort_order": [
+       "newest"
+      ]
+     }
+    }
+   ],
+   "format": "any value listed for an argument is accepted"
+  },
+  "failed_attempt": {
+   "final_reply": "[list_log_files(dir_path='/srv/app/logs', include_compressed=true, sort_order='newest')]",
+   "marked_wrong_because": "Incorrect type for parameter 'include_compressed'. Expected type boolean, got str. Parameter value: 'true'."
+  }
+ },
+ {
+  "id": "tw1_st144",
+  "n_hints": 1,
+  "kind": "single request",
+  "tools": "- bike_dock.find_nearest(location, radius, network?): Locate the nearest bike-share dock based on a specific location and radius. Note that the provided function is in Python 3 syntax.",
+  "user_turns": [
+   "Find the nearest bike-share dock within 1 mile of Millennium Park in Chicago."
+  ],
+  "correct_behaviour": {
+   "calls": [
+    {
+     "bike_dock.find_nearest": {
+      "location": [
+       "Millennium Park, IL",
+       "Millennium Park, Chicago",
+       "Millennium Park, Chicago, IL"
+      ],
+      "radius": [
+       1
+      ],
+      "network": [
+       "",
+       "public"
+      ]
+     }
+    }
+   ],
+   "format": "any value listed for an argument is accepted"
+  },
+  "failed_attempt": {
+   "final_reply": "[bike_dock.find_nearest(location=\"Millennium Park in Chicago\", radius=1)]",
+   "marked_wrong_because": "Invalid value for parameter 'location': 'Millennium Park in Chicago'. Expected one of ['Millennium Park, IL', 'Millennium Park, Chicago', 'Millennium Park, Chicago, IL']. Case insensitive."
+  }
+ }
+]

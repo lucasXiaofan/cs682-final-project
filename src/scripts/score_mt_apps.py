@@ -25,7 +25,7 @@ def load(paths, keep):
     for p in paths.split(","):
         p = ROOT / p
         out.update({x["id"]: x for x in map(json.loads, open(p)) if x and x["id"] in keep})
-        for f in (p.parent / "bfcl/multi_turn_base/score").glob("*/multi_turn/BFCL_v4_multi_turn_base_score.json"):
+        for f in (p.parent / "bfcl").glob("multi_turn_base*/score/*/multi_turn/BFCL_v4_multi_turn_base_score.json"):
             for l in list(open(f))[1:]:
                 e = json.loads(l)
                 if e["id"] in keep: errs[e["id"]] = e["error"]["error_type"].split(":")[-1]
@@ -46,6 +46,7 @@ def main():
     ap.add_argument("--placebo", default=DEFAULT_PLACEBO)
     ap.add_argument("--no-refs", action="store_true", help="skip the E5 / E6 references")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--json", default="", help="also write every number printed here to this file")
     a = ap.parse_args()
     S = json.loads((ROOT / "data/eval/mt_apps_v1.json").read_text())
     items = S["ids"]["multi_turn_base"]
@@ -69,6 +70,10 @@ def main():
         _, _, _, nw, _, nr = rates(ids, lab, PL)
         print(f"{g:9s} {nw:5d} {nr:5d}  " + "  ".join(f"{c:>24s}" for c in cells))
 
+    J = {"groups": {g: dict(zip(("wrong", "right"), rates(ids, lab, PL)[3::2])) for g, ids in groups.items()}, "runs": {}}
+    for m, run in [("placebo", PL), *[(k, r[0]) for k, r in runs.items()]]:
+        J["runs"][m] = {"rates": {g: dict(zip(("f", "b", "fix", "wrong", "brk", "right"), rates(ids, lab, run))) for g, ids in groups.items()},
+                        "gap": {}, "errors": {}}
     rng = random.Random(0)
     for m, (run, _, _) in runs.items():
         print(f"\n{m} - placebo (points, 95% item bootstrap, {a.boot} draws)")
@@ -82,6 +87,10 @@ def main():
                 return f"[{s[int(.025*len(s))]*100:6.1f}, {s[int(.975*len(s))-1]*100:6.1f}]" if s else "[  n/a ]"
             bg = f"b gap {pt[1]*100:6.1f} {ci(1)}" if pt[1] == pt[1] else "b gap    n/a"
             print(f"  {g:9s} f gap {pt[0]*100:6.1f} {ci(0)}   {bg}")
+            def lim(k):
+                s_ = sorted(d[k] for d in draws if d[k] == d[k])
+                return [s_[int(.025*len(s_))], s_[int(.975*len(s_))-1]] if s_ else None
+            J["runs"][m]["gap"][g] = {"f": pt[0], "f_ci": lim(0), "b": pt[1] if pt[1] == pt[1] else None, "b_ci": lim(1)}
 
     print("\nfailures by BFCL checker error type (counts; 'other' = not in the score file, e.g. not generated)")
     print(f"{'run':9s} {'group':9s} {'fail':>4s}  " + "  ".join(f"{e[:22]:>22s}" for e in ERR) + f"  {'other':>5s}")
@@ -89,8 +98,10 @@ def main():
         for g, ids in groups.items():
             fails = [i for i in ids if not run[i]]
             c = collections.Counter(err.get(i, "other") for i in fails)
+            J["runs"][m]["errors"][g] = dict(c, fail=len(fails))
             print(f"{m:9s} {g:9s} {len(fails):4d}  " + "  ".join(f"{c.get(e, 0):22d}" for e in ERR)
                   + f"  {sum(v for k, v in c.items() if k not in ERR):5d}")
+    if a.json: Path(a.json).write_text(json.dumps(J, indent=1))
 
 
 if __name__ == "__main__":

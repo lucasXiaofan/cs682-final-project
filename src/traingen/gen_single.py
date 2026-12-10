@@ -133,10 +133,11 @@ def entry_of(task, attempt):
             "question": [[{"role": "user", "content": task["query"]}]], "function": prep_functions(task["functions"], cat)}
 
 
-def solve_and_verify(task, attempt, temperature, model=None):
-    from .bfcl_bridge import rollout_single, verify_ast, verify_abstain
-    e = entry_of(task, attempt)
+def solve_and_verify(task, attempt, temperature, model=None, hints=None):
+    from .bfcl_bridge import rollout_single, verify_ast, verify_abstain, add_hints, strip_hints
+    e = entry_of(task, attempt); added = add_hints(e, hints)
     reply, conv = rollout_single(e, reasoning=True, temperature=temperature, model=model)
+    strip_hints(conv, added)
     if task.get("kind") == "ask":
         from .bfcl_bridge import verify_ask
         v = verify_ask(reply, task["ask_terms"])

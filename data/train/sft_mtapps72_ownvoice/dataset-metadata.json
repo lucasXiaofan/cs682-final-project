@@ -1,0 +1,11 @@
+{
+ "title": "cs682-train-mtapps72-ownvoice",
+ "id": "langzhelu/cs682-train-mtapps72-ownvoice",
+ "licenses": [
+  {
+   "name": "CC-BY-SA-4.0"
+  }
+ ],
+ "subtitle": "72 multi-turn rows on renamed BFCL apps (ownvoice)",
+ "description": "CS682 E10/E11 (2026-12-08). Multi-turn rows on renamed copies of BFCL's MessageAPI, TicketAPI, TradingBot and TravelAPI. anchors = E9's 105 DeepSeek rows + the base student's own passing trajectories on other tasks; ownvoice = the same tasks with the student's own thinking (unaided or toward the teacher-verified calls) + the same anchors. Gemma 4 chat template."
+}

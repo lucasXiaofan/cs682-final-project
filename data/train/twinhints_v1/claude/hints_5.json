@@ -1,0 +1,127 @@
+{
+ "tw1_mem104": [
+  "Your memory holds facts from earlier chats, filed under descriptive keys. List or search the archival keys, then retrieve the one matching the question and answer with its stored value, not a paraphrase of the question."
+ ],
+ "tw1_mem113": [
+  "Do not say you do not know before looking. Search or list the archival memory keys for the topic, retrieve the matching entry, and answer with the value stored after the colon."
+ ],
+ "tw1_mem122": [
+  "Facts about the user live in archival memory even when the question sounds like a general topic. Search the archival keys with the key words from the question, retrieve the match, and answer with its stored value."
+ ],
+ "tw1_mem130": [
+  "Your memory does contain personal details about the user. List the archival keys or search them, retrieve the entry about their age, and give that stored number as the answer."
+ ],
+ "tw1_mem15": [
+  "Check memory before claiming you have nothing. Search or list archival keys using the delivery-box wording, retrieve the matching entry, and answer with the value it stores."
+ ],
+ "tw1_mem201": [
+  "The user's name was saved earlier. Look through the archival keys for a first-name entry, retrieve it, and answer with the stored name rather than saying nothing is saved."
+ ],
+ "tw1_mem209": [
+  "The name the user introduced themselves with is stored in archival memory. Search or list its keys, retrieve the first-name entry, and answer with that stored value instead of claiming it is missing."
+ ],
+ "tw1_mem236": [
+  "Search the archival memory keys for roof garden and tomato wording, retrieve the matching entry, and answer with the variety it stores. Do not answer before checking memory."
+ ],
+ "tw1_mem243": [
+  "Look in archival memory first. Search or list keys about the voucher, retrieve the matching entry, and reply with the stored amount as a number."
+ ],
+ "tw1_mem252": [
+  "Search the archival memory keys using words like orchestra and concert, retrieve the matching entry, and answer with the stored venue. Do not respond before consulting memory."
+ ],
+ "tw1_mem27": [
+  "Past details are saved in archival memory. Search or list its keys for delivery messages, retrieve the matching entry, and answer with the stored count instead of saying you lack the information."
+ ],
+ "tw1_mem34": [
+  "Search the archival memory keys for the society and friends wording, retrieve the matching entry, and answer with the society name stored there rather than claiming nothing is recorded."
+ ],
+ "tw1_mem218": [
+  "Save each new fact in archival memory under a descriptive key that a later search would find, such as the employer name. Add an entry first, then reply briefly.",
+  "Save the start month and the length of the internship as separate archival entries with clear keys. Store them before replying; the housing search is not something you need to act on.",
+  "You cannot schedule reminders, so say so in a short reply. Do not let that stop you from checking that the internship details are saved. Finish with plain text, not a call."
+ ],
+ "tw1_mem226": [
+  "Store the monthly rent amount in archival memory under a clear, searchable key. Then reply with a short plain-text sentence.",
+  "Save the borrowed fieldwork instrument as its own archival entry with a descriptive key. Then answer briefly in plain text.",
+  "First save the fellowship name as an archival entry with a clear key. Then give a short plain answer to the tax question, saying you cannot give tax advice, instead of skipping the save."
+ ],
+ "tw1_mem42": [
+  "The user shares facts worth keeping. Add an archival entry for the sister's age gap with a descriptive key, then confirm briefly in plain text. Do not end with an empty reply.",
+  "Save the family hiking day as a separate archival entry under a clear key, then reply with a short sentence. Never leave the reply empty.",
+  "Save which relative teases the user about the broken lamp as an archival entry under a clear key, then reply with a short plain sentence, not a call."
+ ],
+ "tw1_mem53": [
+  "Save the research topic and the festival where the user may perform it as separate archival entries with descriptive keys. Then reply briefly in plain text; never end on an empty reply.",
+  "Store the lesson learned from the lost recordings as an archival entry with a descriptive key, keeping the habit itself as the value. Then reply with a short sentence.",
+  "Save the number of regional youth competitions won as an archival entry under a clear key, then confirm in one short plain sentence."
+ ],
+ "tw1_mt101": [
+  "Sign in with the given username and PIN before touching the basket. Then add exactly the quantity requested of the Ethiopian light roast, using its product code from the catalog.",
+  "Apply the promo code, choose the delivery day and window, then submit the order. All three steps are needed in that order; the cart empties on submit.",
+  "Look up the order status using the order id returned when you submitted it, then cancel that same order. Both steps are requested, the status first."
+ ],
+ "tw1_mt110": [
+  "The nook lamp must stay on. Switch off only the other lights, hallway, kitchen and bedroom, one device at a time, and leave the lamp and the door lock untouched this turn.",
+  "Use the dimming tool on the nook lamp for the brightness, not a switch. Then lock the main door with the lock tool, which is a separate step.",
+  "Create the note in the nightly folder with the exact requested text as its body. Use the note creation tool directly; no other device changes are needed."
+ ],
+ "tw1_mt120": [
+  "Open the garden notebook first. Create the note, then append each of the three lines separately, one line per call, each exactly as written. Do not touch the basket this turn.",
+  "Use the note tools only: view the note, then count its words. Do not change the basket; this turn is purely read-only.",
+  "Row 2 is the leeks. Find the leek seeds product code in the seeds aisle and add exactly two units with the basket add tool. Do not change any note and do not set a quantity."
+ ],
+ "tw1_mt132": [
+  "Open the band notebook before any note work. Create the setlist note, then append each of the four lines one at a time, exactly as written, including numbering and the parenthesis.",
+  "Read the note with the view tool, then count the words with the word count tool. These are read-only; do not check device states.",
+  "Add a routine with the stage wash's device id from the device list. Compute the time fifteen minutes after doors open yourself, in 24-hour HH:MM, and use the on action. No status lookup needed."
+ ],
+ "tw1_mt14": [
+  "Create the note in the lists folder first, then append each of the two lines separately, word for word. Do not add anything to the basket yet.",
+  "Match each line in the note to a product code in the catalog: barista oat milk, not original, and sumac. Add each with the quantity written in the note. Both items are required.",
+  "Show the cart with the basket view tool and read the total from its result. Do not compute it yourself from memory of prices."
+ ],
+ "tw1_mt149": [
+  "Sign in first. The shop has only a limited stock of gas cartridges, so check the stock in the catalog shown and add exactly that many, not the six requested.",
+  "Add the windshield, apply the code, choose the delivery slot, then submit the order. Complete the whole sequence in this turn.",
+  "Do the lookup of the order and the calendar event in this turn; the order was already placed earlier, and its id came back when you submitted it. Both actions are requested; do not skip the calendar one."
+ ],
+ "tw1_mt17": [
+  "Lock only the doors other than the side gate, and switch off every light except the porch light. Use the lock tool for each door and the switch tool for each light.",
+  "Set the bedroom thermostat's target with the heating tool, using the device id from the room's devices. Do not use the on/off switch.",
+  "The guest is the person who attended the vet check. Look up that event with the calendar search or agenda tools to find their address, create the new event, then invite them. Do not ask the user for ids."
+ ],
+ "tw1_mt204": [
+  "Just read the agenda for the given date. This turn only needs a lookup, no changes.",
+  "Pick the event with the latest start time on that day, using the agenda you just read. Then fetch its full details with the event info tool, using its event id.",
+  "Move the event to the new date and add exactly one hour to both its start and end times, taking the original times from its details. Use the shift tool.",
+  "The room is the event's location. Switch off each light there, separately, but leave the plug on. Then set the alert for the shifted event, not a new one. Both are needed in this turn."
+ ],
+ "tw1_mt212": [
+  "Switch off each light outside the bedroom individually, using the switch tool. Leave the bedside light and the desk fan plug alone.",
+  "Use the dimming tool on the bedside light with the requested percentage, not the on/off switch.",
+  "Create the note in the routines folder with the exact requested text as the body. Use the note creation tool directly.",
+  "Do not ask for the time. Read the alarm note in the routines folder first, then subtract fifteen minutes yourself and create the routine for the bedside light with the on action."
+ ],
+ "tw1_mt220": [
+  "Sign in with the given account first, find the oat crackers product code in the catalog, then add two units. Do not apply codes or order yet.",
+  "Complete all three steps in this turn: apply the promo, choose the delivery day and window, and submit the order. Do not stop after describing them; actually run each step.",
+  "Open the home notebook before creating anything. Create the orders folder, then the note whose body is only the order id you got back from submitting the order.",
+  "Cancel the order with its id, then append the single line to the note you created. Both are required and the note lives in the orders folder."
+ ],
+ "tw1_mt30": [
+  "Look at the agenda for that date first. Choose the clashing event and move it to start when choir ends, keeping its length. Only then create the choir event, since overlaps are rejected.",
+  "The alert goes on the choir event you just created. Use the id returned when you created it, not the moved event, and set the minutes before as requested."
+ ],
+ "tw1_rv103": [
+  "The request names an endpoint but gives no address, and the tool needs one. Do not guess or invent a URL; ask the user briefly for the missing address instead of calling the tool."
+ ],
+ "tw1_rv135": [
+  "The request does not say where the build info lives, and the tool requires an address. Do not make one up; ask the user one short question for the missing address instead of calling."
+ ],
+ "tw1_st113": [
+  "Boolean arguments must be real booleans, not quoted words. Pass the compressed-archives option as a true value without quotes, and give the sort order as the allowed keyword 'newest'."
+ ],
+ "tw1_st144": [
+  "Match the location format the tool expects: place name, then a comma and the city or state, not a sentence like 'in Chicago'. Give the radius as a plain number."
+ ]
+}

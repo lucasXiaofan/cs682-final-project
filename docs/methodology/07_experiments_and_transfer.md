@@ -200,6 +200,113 @@ uv run python -m src.scripts.score_transfer --base results/kaggle/cs682-eval-tra
 - **Caveats.** The groups are small (15 base-wrong trained items). TripDesk rows are single-app only (TripDesk pairs exceeded the 10,240-token row limit), while 18 of the 33 trained-app items involve TravelAPI. The mixed group is reported but carries no claim.
 - **Data:** 105 DeepSeek-solved rows (`data/train/sft_mtapps105_deepseek_med`), 32–36 per app; details in the plan's run log. Kernels: `zavcodes/cs682-train-mtapps105-deepseek-med-think`, `zavcodes/cs682-eval-mtapps-m4-mt-apps-v1` (+ `-rest`). Score: `uv run python -m src.scripts.score_mt_apps --model m4=<first>/per_case.jsonl,<rest>/per_case.jsonl`.
 
+## 5b. Multi-turn with anchors and the student's own voice (E10, E11; declared 2026-12-09, before results)
+
+- **Question.** Is E9's flat result a data-style problem that anchors or the student's own thinking can fix, or is the 2B student unable to learn app procedures from about 100 multi-turn rows? And does what it learns carry over to unseen apps?
+- **E10 = M4 + anchors.** The same 105 DeepSeek rows, plus the base's own unaided passes (T 0.7, one try) on the other 153 valid written tasks for the same 4 renamed apps. Rows with any thought over 6,000 chars are dropped, so no anchor teaches the loop.
+- **E11 = own voice + anchors.**
+  - Same 105 tasks, same anchors, no teacher thinking.
+  - Each row is the student's unaided pass if it has one. Otherwise it is a hinted pass: the task's reference calls (written with the task by DeepSeek, kept only if they run cleanly on the app and pass the checker) are appended to each user turn as a hidden reference, the reference is stripped from the row, and passes whose thought mentions it are rejected.
+  - Code: `src/traingen/mtapps.py student` / `package-student`.
+- **Student runs (2026-12-09, data only, no eval seen).**
+  - Unaided base passes: 18 of 153 rest tasks (12%), but 43 of the 105 teacher tasks (41%); the tasks the teacher solved are the easier ones.
+  - Hinted: 32 passes out of 105 tries, plus 37 passes rejected because the thought named the reference.
+  - Rest anchors left after the 10,240-token limit: 11. That dose was too light next to 105 teacher rows, so **E10's anchors also include the base's unaided passes on the teacher's own tasks** (as E6 pairs a parent with its base trace).
+  - E10 = 105 teacher + 48 anchors = 153 rows (`data/train/sft_mtapps153_anchors`).
+  - E11, first pass: 55 own-voice rows on 61 covered tasks. A second hinted round (up to 2 more seeds) on the 44 uncovered tasks added 6 passes; most other tries leaked the reference.
+  - E11 = 37 unaided + 24 hinted own-voice rows + 11 rest anchors = 72 rows (`data/train/sft_mtapps72_ownvoice`).
+  - Caveat: only the 24 hinted rows hold calls the base could not already find, so E11 is a weaker app-learning test than E10. Its 2,048-token cap rate is still a clean read on the style question.
+- **Same recipe and test as E9.** r16, lr 1e-4, 2 epochs, 10,240-token rows; `mt_apps_v1`, greedy, placebo and E5/E6 as references, f/b and gaps only.
+- **Decision rules.**
+  - *Loop:* E10's 2,048-token cap rate on base-right items falls from M4's level to the placebo's level.
+  - *Learnability:* the trained-app fix gap over the placebo becomes positive with a 90% interval that clears 0 for E10 or E11. If both stay at 0 with the cap rate fixed, the student does not learn app procedures from this much data.
+  - *Teacher style:* if E11 beats E10 on the trained group, the teacher's thinking style is what blocks learning.
+  - *Transfer:* the held-out fix gap is read only if learnability holds. A held-out gain without a trained gain is a general multi-turn habit, not app learning.
+
+- **Results (2026-12-09).** Test: `mt_apps_v1`, 82 multi-turn items (66 from eval_set_v1, 16 from dev_v1), base 57 wrong / 25 right, one greedy run each. Page: `docs/pages/2026-12-09_e10_e11_own_voice.html` (https://claude.ai/artifact/EncrEFz6LFFCmfzrQZGJq8).
+
+  | all 82 | placebo | M4 (E9) | E10 | E11 |
+  |---|---|---|---|---|
+  | fixes / 57 | 3 | 1 | 3 | 10 |
+  | breaks / 25 | 8 | 13 | 6 | 7 |
+  | steps out of thinking room | 2.6% | 14.5% | 7.1% | 0.7% |
+
+  - Fix gaps vs placebo, 95% item bootstrap:
+    - E11: all +12.3 [3.2, 22.0]; held-out +14.8 [3.6, 29.6]; trained +6.7 [−16.7, 30.8].
+    - E10: all 0.0 [−8.3, 8.5]; trained +13.3 [−10.5, 38.9]; held-out −3.7.
+  - *Loop:* E10 halves it but stays at about 3× the placebo, so the rule is not met. E11 falls below the placebo.
+  - *Learnability:* not shown; both trained-app intervals include 0. The trained group is tested under BFCL's original names, while training used the renamed copies.
+  - *Teacher style:* E11 does not beat E10 on the trained group (2 vs 3 fixes). It does beat E10 on the loop and on held-out and overall fixes. Teacher thinking is what keeps the loop alive.
+  - *Transfer:* E11's held-out gain clears 0 without a trained gain. By the rule, this is a general multi-turn habit, not app knowledge carried over.
+  - Caveats: one run each and a small count (7 more fixes than the placebo out of 57). This is a further look at eval_set_v1, and the non-multi-turn items were not run.
+
+## 5c. Hint distillation on the twins: the student's own trajectories, hint by DeepSeek or by Claude (E12; declared 2026-12-09, before any rollout)
+
+- **Question.** Can the teacher's knowledge reach the student as a short hint during generation, with the training row in the student's own voice, on all four skills? And does it matter who writes the hint?
+- **Who wrote what.**
+  - **Tasks and gold answers:** Claude Code (Sonnet twin writers, `src/traingen/twins_v1/`); the same twin pool as E5/E6, every parent train_source. These run on our own apps (Pantry, Notebook, Agenda, HomeHub; `src/traingen/envs/`) and the memory scenarios. No BFCL app or tool name is used in training.
+  - **Hints:**
+    - E12-D: DeepSeek V4.1 Flash, medium effort, one call per task.
+    - E12-C: Claude Code, as Sonnet subagents.
+    - Both writers get the same brief (`twinhints.BRIEF`) and the same card: tools, user turns, start state, gold behaviour, and the base's failed attempt with its checker reason. They do not see the twin's "trap" note.
+  - **Training traces:** the base Gemma 4 E2B (thinking on, T 0.7, BFCL prompt mode, up to 3 tries), with the hint appended to each user turn as `[Mentor's whisper, unseen by the user: … ]`. Before the row is saved the hint is removed. A pass is rejected if its thought uses a marker word ("mentor", "whisper", "hint", …); these words appear in 0 of 789 unhinted base thoughts.
+- **The hint is guidance, not the answer.** At most 45 words per user turn. A hint may name a tool or a single value but must not write out a call; `check_hints` rejects call syntax. With answer-style hints both writers would hand over the same gold calls, and the comparison would measure nothing.
+- **Data** (`src/traingen/twinhints.py pool`):
+  - **Hint tasks:** targeted twins the base failed on its first sample. Every memory (131) and multi-turn (88) twin, plus the relevance (14) and single-turn (18) twins of E5's 280 set.
+  - **Shared rows,** the base's own unaided passes, identical in both arms:
+    - memory 20 = 9 anchors + 11 pass-then-fail;
+    - multi-turn 32 = 26 + 6;
+    - relevance 20;
+    - single-turn 20.
+  - **Arms are matched.** For each skill both arms keep the same number of hinted passes, taking tasks both arms passed first. Expected size: about 200 rows per arm.
+  - **Limits:** rows with a thought over 6,000 chars or over 10,240 tokens are dropped.
+- **Synthetic example.**
+  - User turn: "Add two of the oat milk to my basket and use my winter code."
+  - Gold: `find_groceries(keyword='oat milk')`, then `basket_add(sku='d213', quantity=2)`, then `use_promo(code='WINTER15')`.
+  - Hint: "Search first; the SKU comes from the search result. The code is in your account notes."
+  - Row: the user turn without the hint, followed by the base's own thoughts and calls.
+  - At test the model sees BFCL's own apps and tool names, unchanged.
+- **Recipe and test.**
+  - Recipe as E5: r16, lr 1e-4, 2 epochs, 10,240-token rows, `--types ABCD`.
+  - Test: **dev_v1 first** (181 items, greedy). References: the placebo (`cs682-eval-placebo200-dev-v1`) and E5 (`cs682-eval-twins280-deepseek-med-dev-v1`, the same twin tasks with DeepSeek's own rows).
+  - Reported: per-skill f/b gaps, d gap, failure types and the 2,048-token cap rate.
+- **Decision rules.**
+  - *Hint distillation works:* an E12 arm's dev f gap over the placebo clears 0, with no larger break gap than E5.
+  - *Writer matters:* E12-D and E12-C differ by more than dev noise (about 9 d points). Inside that band the writers tie.
+  - *Own voice vs teacher rows:* compare with E5 on the memory and multi-turn fix counts and the cap rate. The tasks are the same, but E5 has more targeted rows.
+  - The yield (hinted passes per task) is reported per writer as a result in itself.
+- **Run 1, whisper delivery (2026-12-09; failed the leak check, kept in `data/train/twinhints_v1/whisper/`).**
+  - 718 attempts per arm on 6 Kaggle T4s, about 4 h.
+  - **The hints work.** Tasks solved with a hint, out of tasks the base had failed:
+
+    | | memory (131) | multi-turn (88) | relevance (14) | single-turn (18) |
+    |---|---|---|---|---|
+    | DeepSeek hint | 101 | 36 | 14 | 16 |
+    | Claude hint | 98 | 43 | 12 | 15 |
+
+  - **But the passing attempts mostly narrate the hint:** 366 (DeepSeek) and 348 (Claude) correct attempts say "the mentor's whisper suggests …" in the thought. Only 27 and 25 tasks pass cleanly, 3 of them memory.
+  - Training on those rows would teach the student to cite a hint that is absent at test. Cutting the sentences out would edit the thought. Neither was done.
+- **Run 2, prefill delivery (changed 2026-12-09, before any training).**
+  - The prompt is untouched. On the first step of each hinted turn the student server opens the thought channel with the hint text (`<|channel>thought\n{hint}\n`), and the student continues the thought itself (`thought_prefix` in `kaggle/src/server.py` and `src/llm/mac_server.py`; `TWINHINT_MODE=prefill`, the default, in `bfcl_bridge.py`).
+  - **What changes in the row:** the hint is the first sentence of that step's thought, written by the hint writer; the rest of the thought and every call are the base's own. The distilled hint therefore sits *inside* the trained thought. Under the whisper design it would have shaped the thought without appearing in it.
+  - The leak check is unchanged. Rows are tagged `hint_mode`; `thought_source` reads "base, opened by the {arm} hint".
+  - Local smoke test, one task per skill, DeepSeek hints: 4/4 passed clean.
+
+- **Training (2026-12-09).** 229 rows per arm (`data/train/sft_twinhint229_{deepseek,claude}`): 138 hinted own passes (memory 86, multi-turn 27, relevance 12, single-turn 13) plus 91 shared rows. Run 2 clean passes per task, DeepSeek / Claude hint: memory 93 / 86 of 131, multi-turn 27 / 29 of 88, relevance 14 / 13 of 14, single-turn 13 / 13 of 18. Recipe as E5; Kaggle `langzhelu/cs682-train-twinhint-deepseek-think`, `shashankbhatt/cs682-train-twinhint-claude-think`.
+- **Results on dev_v1 (2026-12-10).** Runs `cs682-eval-twinhint-{deepseek,claude}-dev-v1`. Page: `docs/pages/2026-12-10_e12_hint_distillation.html` (https://claude.ai/artifact/BDTEJjtTQrCVbRAtwTKqjq).
+
+  | dev_v1 (105 wrong / 76 right) | fixed | broken | f gap | b gap | d gap | memory f gap | cap rate |
+  |---|---|---|---|---|---|---|---|
+  | placebo | 20 | 8 | — | — | — | — | 4 / 352 |
+  | E5 (DeepSeek rows, 280) | 34 | 6 | +13.3 [2.8, 23.1] | −2.6 | +17.6 [8.6, 25.9] | +45.8 [16.7, 70.8] | 11 / 429 |
+  | E12-D (DeepSeek hint) | 27 | 9 | +6.7 [−1.9, 15.0] | +1.3 | +7.8 [−0.8, 15.9] | +25.0 [0, 50] | 5 / 404 |
+  | E12-C (Claude hint) | 24 | 9 | +3.8 [−3.8, 11.3] | +1.3 | +6.3 [0.1, 12.7] | +16.7 [4.2, 33.3] | 4 / 401 |
+
+  - *Hint distillation works:* **not met.** Neither arm's overall f gap clears 0, and both break gaps exceed E5's. The gain is memory; relevance fixes fall below the placebo (3 and 4 vs 7; f gap −13.3, −10.0).
+  - *Writer matters:* **no, the writers tie.** Claude arm minus DeepSeek arm, paired: d −1.5 [−10.1, 6.9], f −2.9, b 0.
+  - *Own voice vs teacher rows:* E5 fixes more memory items (13 vs 8 and 6). Multi-turn is level (2 vs 2 and 1). The own-voice arms keep the 2,048-token cap rate at the placebo's level, while E5 more than doubles it.
+  - By the rule, no E12 arm goes to eval_set_v1. E5 remains the best dev result.
+
 ## 6. Limitations
 
 - **Fragile labels.** Each base label comes from one greedy run. The placebo controls for this on average, not per item.

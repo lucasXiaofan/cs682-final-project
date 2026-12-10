@@ -9,7 +9,7 @@ so BFCL sees the same answer format. Measured: ~30 tok/s on an M6, vs 1.2 tok/s 
 Extra (not on Kaggle): the reply also carries the stripped thought as `reasoning_content`, and a request with temperature > 0
 (optional `seed`) samples instead of greedy decoding, for student-written training trajectories.
 """
-import glob, json, os, sys, threading, time, traceback
+import glob, json, os, re, sys, threading, time, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import torch
@@ -73,9 +73,10 @@ def split_thought(gen):
 # ---- end copy ----
 
 
-def generate(messages, max_new, temperature=0.0, seed=None):
+def generate(messages, max_new, temperature=0.0, seed=None, prefix=None):
     """temperature 0 (BFCL default) = greedy, as on Kaggle; > 0 = sampling (student trajectories for training data)."""
     text = tok.apply_chat_template(to_gemma(messages), tokenize=False, add_generation_prompt=True, enable_thinking=think)
+    if prefix and think: text += "<|channel>thought\n" + prefix.strip() + "\n"   # E12: the thought opens with the hint
     ids = tok(text, return_tensors="pt", add_special_tokens=False).to(DEV)
     n = ids["input_ids"].shape[-1]
     if n + 16 > max_seq: return "", "", n, 0
@@ -86,7 +87,9 @@ def generate(messages, max_new, temperature=0.0, seed=None):
         gen = out[0][n:].tolist()
         del out, ids
         if DEV == "mps": torch.mps.empty_cache()   # the MPS cache otherwise grows with every new sequence length (39 GB after a day)
+    if prefix and think: gen = [START] + gen   # the prefilled channel opener: no END = unfinished thought, no answer
     thought, answer = split_thought(gen)
+    if prefix and think: thought = "thought\n" + prefix.strip() + "\n" + re.sub(r"^\s*thought\s*", "", thought, count=1)
     return thought, answer, n, len(gen)
 
 
@@ -102,7 +105,8 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         t0 = time.time()
-        try: thought, text, n_in, n_out = generate(req["messages"], req.get("max_tokens") or 1024, req.get("temperature") or 0.0, req.get("seed"))
+        try: thought, text, n_in, n_out = generate(req["messages"], req.get("max_tokens") or 1024, req.get("temperature") or 0.0, req.get("seed"),
+                                                   req.get("thought_prefix"))
         except Exception as e:   # e.g. MPS out of memory under PYTORCH_MPS_HIGH_WATERMARK_RATIO: an error, never an empty reply
             traceback.print_exc(); torch.mps.empty_cache()   # (an empty 200 would be scored as a base failure and mislabel the twin)
             print(json.dumps({"t": round(time.time() - t0, 2), "error": f"{type(e).__name__}: {str(e)[:200]}"}), flush=True)

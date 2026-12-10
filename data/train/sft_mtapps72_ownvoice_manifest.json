@@ -1,0 +1,111 @@
+{
+ "targeted_shared": [
+  "multi_turn_base_ma101",
+  "multi_turn_base_ma106",
+  "multi_turn_base_ma109",
+  "multi_turn_base_ma110",
+  "multi_turn_base_ma116",
+  "multi_turn_base_ma139",
+  "multi_turn_base_ma140",
+  "multi_turn_base_ma144",
+  "multi_turn_base_ma150",
+  "multi_turn_base_ma161",
+  "multi_turn_base_ma165",
+  "multi_turn_base_ma166",
+  "multi_turn_base_ma168",
+  "multi_turn_base_ma169",
+  "multi_turn_base_ma181",
+  "multi_turn_base_ma182",
+  "multi_turn_base_ma183",
+  "multi_turn_base_ma187",
+  "multi_turn_base_ma189",
+  "multi_turn_base_ma192",
+  "multi_turn_base_ma198",
+  "multi_turn_base_ma200",
+  "multi_turn_base_ma201",
+  "multi_turn_base_ma203",
+  "multi_turn_base_ma209",
+  "multi_turn_base_ma222",
+  "multi_turn_base_ma231",
+  "multi_turn_base_ma241",
+  "multi_turn_base_ma252",
+  "multi_turn_base_ma267",
+  "multi_turn_base_ma271",
+  "multi_turn_base_ma279",
+  "multi_turn_base_ma284",
+  "multi_turn_base_ma29",
+  "multi_turn_base_ma294",
+  "multi_turn_base_ma31",
+  "multi_turn_base_ma32",
+  "multi_turn_base_ma322",
+  "multi_turn_base_ma323",
+  "multi_turn_base_ma334",
+  "multi_turn_base_ma338",
+  "multi_turn_base_ma365",
+  "multi_turn_base_ma37",
+  "multi_turn_base_ma373",
+  "multi_turn_base_ma376",
+  "multi_turn_base_ma383",
+  "multi_turn_base_ma386",
+  "multi_turn_base_ma388",
+  "multi_turn_base_ma399",
+  "multi_turn_base_ma422",
+  "multi_turn_base_ma44",
+  "multi_turn_base_ma46",
+  "multi_turn_base_ma52",
+  "multi_turn_base_ma61",
+  "multi_turn_base_ma71",
+  "multi_turn_base_ma76",
+  "multi_turn_base_ma79",
+  "multi_turn_base_ma89",
+  "multi_turn_base_ma94",
+  "multi_turn_base_ma95",
+  "multi_turn_base_ma99"
+ ],
+ "anchors": [
+  "multi_turn_base_ma123",
+  "multi_turn_base_ma265",
+  "multi_turn_base_ma272",
+  "multi_turn_base_ma291",
+  "multi_turn_base_ma320",
+  "multi_turn_base_ma349",
+  "multi_turn_base_ma353",
+  "multi_turn_base_ma367",
+  "multi_turn_base_ma391",
+  "multi_turn_base_ma402",
+  "multi_turn_base_ma420"
+ ],
+ "teachers": [
+  "own_voice"
+ ],
+ "max_tokens": 10240,
+ "left_out": {
+  "anchor: over 10240 tokens": 13,
+  "own_voice: no student pass": 38,
+  "own_voice: over 10240 tokens": 6
+ },
+ "apps_trained": [
+  "ChatLinkAPI",
+  "HelpdeskAPI",
+  "BrokerageAPI",
+  "TripDeskAPI"
+ ],
+ "apps_held_out": [
+  "GorillaFileSystem",
+  "MathAPI",
+  "TwitterAPI",
+  "VehicleControlAPI"
+ ],
+ "sets": {
+  "own_voice": {
+   "dir": "data/train/sft_mtapps72_ownvoice",
+   "slug": "cs682-train-mtapps72-ownvoice",
+   "rows": 72,
+   "by_capability_role": {
+    "multi_turn/anchor": 11,
+    "multi_turn/own_voice": 61
+   },
+   "max_tokens": 10141
+  }
+ }
+}
