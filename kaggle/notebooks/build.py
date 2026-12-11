@@ -471,7 +471,8 @@ GPU T4 x2, Internet off. Output: `/kaggle/working/adapter/` (variation `placebo2
 # The same recipe on data/train/sft_twins<N>_<teacher>/ (src/traingen/package_twins.py): the same twins solved by both teachers
 # + the same base anchors; only the teacher of the targeted rows differs. MAX_LEN 10,240 (rows up to 9,780 tokens; at 8,192
 # the run would drop 12 Gemma rows and 4 DeepSeek rows). Evaluate each adapter with cs682_eval_dev_v1_think.
-HINT_ARMS = {a: f"the base student itself, solving with a hint written by {w} (hint removed from the row)" for a, w in (("deepseek", "DeepSeek"), ("claude", "Claude Code"))}
+HINT_ARMS = {"cascade": "a cascade: the base's own pass, else its pass with a DeepSeek hint, else DeepSeek V4.1 Flash itself (E13)"}
+HINT_ARMS |= {a: f"the base student itself, solving with a hint written by {w} (hint removed from the row)" for a, w in (("deepseek", "DeepSeek"), ("claude", "Claude Code"))}
 TWIN_TEACHERS = {"deepseek_med": "DeepSeek V4.1 Flash, reasoning effort medium", "gemma31b": "Gemma 4 31B, reasoning on"}
 
 
@@ -675,8 +676,28 @@ W = "/kaggle/working"; ADAPTER_LOAD = None
     return cells
 
 
+def cascade_rollouts(arm, part=0, parts=1, shards_per_part=2, tries=1, budget_h=4.0):
+    """E13 (2026-12-10): the same rollout code on data/train/cascade_v1 (E5's memory twins on the renamed memory API).
+    arm "none" = one unaided try per task; arm "deepseek" = up to 3 tries with a DeepSeek hint opening the thought."""
+    n = parts * shards_per_part
+    cells = twinhint_rollouts(part, parts, shards_per_part, budget_h, tries)
+    cells[0] = md(f"""
+# CS682 E13: the base student on E5's memory twins, renamed memory API, {"no hint" if arm == "none" else "DeepSeek hint"}, part {part + 1} of {parts}
+Runs `TWINHINT_SET=cascade_v1 python -m src.traingen.twinhints student --arm {arm}` (code + tasks from the `cs682-cascade-code`
+dataset) against one student server per T4. Output: `/kaggle/working/student_*.jsonl`, copied into `data/train/cascade_v1/`.
+Inputs: `<owner>/cs682-cascade-code`, `langzhelu/cs682-offline-packages`, model `{BASE_MODEL_KAGGLE}`. GPU T4 x2, Internet off.
+""")
+    src = cells[1]["source"]
+    jobs = [(arm, f"{part * shards_per_part + j}/{n}") for j in range(shards_per_part)]
+    a = [l for l in src.split("\n") if l.startswith("JOBS = ")][0]
+    cells[1] = code(src.replace(a, f"JOBS = {jobs!r}\nimport os; os.environ['TWINHINT_SET'] = 'cascade_v1'"))
+    return cells
+
+
 if __name__ == "__main__":
     for k in range(3): save(f"cs682_twinhint_rollouts_p{k}.ipynb", twinhint_rollouts(k))
+    save("cs682_cascade_rollouts_none.ipynb", cascade_rollouts("none"))
+    for k in range(3): save(f"cs682_cascade_rollouts_hint_p{k}.ipynb", cascade_rollouts("deepseek", k, 3, 2, 3))
     save("cs682_mtapps_student_rollouts.ipynb", student_rollouts())
     save("cs682_train_placebo_think.ipynb", placebo_train())
     save("cs682_train_placebo_think_ep3lr2e4.ipynb", placebo_train(3, 2e-4, "lr2e-4"))
@@ -707,6 +728,9 @@ if __name__ == "__main__":
     for arm, owner in (("deepseek", "langzhelu"), ("claude", "shashankbhatt")):
         for m in sorted((ROOT / "data/train").glob(f"sft_twinhint*_{arm}_manifest.json")):
             save(f"cs682_train_twinhint_{arm}_think.ipynb", twin_train(arm, manifest=m.name, owner=owner, data="twinhint"))
+    # E13 (2026-12-10): one row per E5 task: own pass, else hinted own pass, else DeepSeek (src/traingen/cascade.py)
+    for m in sorted((ROOT / "data/train").glob("sft_cascade*_deepseek_manifest.json")):
+        save("cs682_train_cascade_think.ipynb", twin_train("cascade", manifest=m.name, owner="zavcodes", data="cascade"))
     # transfer_v1: T0 suite (src/scripts/make_transfer_suite.py); mt_apps_v1: E9 suite (src/traingen/mtapps.py suite)
     for split in ("eval_set_v1", "dev_v1", "transfer_v1", "mt_apps_v1", "mt_apps_v1_rest"):
         if (ROOT / f"data/eval/{split}.json").exists(): save(f"cs682_eval_{split}_think.ipynb", eval_split(split))

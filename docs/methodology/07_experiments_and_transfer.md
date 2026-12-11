@@ -307,6 +307,80 @@ uv run python -m src.scripts.score_transfer --base results/kaggle/cs682-eval-tra
   - *Own voice vs teacher rows:* E5 fixes more memory items (13 vs 8 and 6). Multi-turn is level (2 vs 2 and 1). The own-voice arms keep the 2,048-token cap rate at the placebo's level, while E5 more than doubles it.
   - By the rule, no E12 arm goes to eval_set_v1. E5 remains the best dev result.
 
+## 5d. Cascade: own pass, else hinted own pass, else teacher (E13; declared 2026-12-10, before any E13 rollout)
+
+- **Question.** Does a per-task cascade beat or match E5 (DeepSeek rows + anchors) on the same tasks? Each task gets the first clean row from this order:
+  1. the base's own unaided pass;
+  2. the base's pass with a DeepSeek hint opening its thought;
+  3. DeepSeek's own verified trajectory.
+
+  Asked by the user after E12. E12 showed hinted own rows alone teach less than teacher rows. E13 keeps a teacher row wherever the student cannot produce one.
+- **Who wrote what.**
+  - **Tasks and gold answers:** Claude Code (Sonnet twin writers), E5's exact 280 twins (`sft_twins280_manifest.json`), every parent train_source. No new twins.
+    - Multi-turn tasks run only on our own apps (Pantry, Notebook, Agenda, HomeHub).
+    - Memory tasks run on the **renamed memory API** of E8 (`memory_renamed.py`: Pinned Notes / Notebook, new tool, parameter and result names).
+  - **Hints:** DeepSeek V4.1 Flash, medium effort (E12 showed the writers tie; DeepSeek also writes the teacher rows).
+    - Non-memory: E12's run-2 hints and passes.
+    - Memory: new hints from a renamed-interface card (`cascade.card`), with the base's failed renamed-API try. The E12 memory hints name BFCL's tiers ("archival memory", "keys"), so they are rewritten by the writer, not edited.
+  - **Rows:**
+    - own rows: the base Gemma 4 E2B (thinking on, T 0.7, BFCL prompt mode, prefill hint delivery);
+    - teacher rows: the E5 row (non-memory) or the E8 row (memory), unchanged.
+- **Cascade per task** (`src/traingen/cascade.py`). A row with a thought over 6,000 chars or over the token limit falls through to the next stage.
+
+  | E5 role | stage 1 | stage 2 | stage 3 |
+  |---|---|---|---|
+  | anchor | E5 anchor row (memory: E8's renamed-API base pass) | – | – |
+  | targeted, non-memory | twins base sample, if it passed | E12 run 2 DeepSeek-hinted pass | E5 DeepSeek row |
+  | targeted memory (and 2 memory anchors with no E8 renamed pass) | one unaided renamed-API try | up to 3 hinted renamed-API tries | E8 DeepSeek row |
+
+- **New compute:**
+  - Memory: 82 unaided tries (Kaggle, `cs682_cascade_rollouts_none`), then DeepSeek hints for the failures, then up to 3 hinted tries each (`cs682_cascade_rollouts_hint_p*`).
+  - Everything else is reused. Expected size: about 280 rows (E8 lost 3 unsolved memory twins; the cascade may recover them).
+- **Synthetic example (memory, renamed).**
+  - User: "What's the name of my climbing gym?"
+  - Gold: `notebook_find(phrase='climbing gym')`, then `notebook_read(label='climbing_gym')`, then `{'answer': 'Boulder Barn', ...}`.
+  - Hint: "The gym is a saved detail, not a pinned one. Search the Notebook labels for it and read the matching note before you answer."
+  - At test the model sees BFCL's own memory tools (`archival_memory_key_search`, `archival_memory_retrieve`), unchanged.
+- **Recipe and test.**
+  - Recipe as E5 (r16, lr 1e-4, 2 epochs, 10,240-token rows, `--types ABCD`); Kaggle `zavcodes/cs682-train-cascade-think`.
+  - Test: dev_v1 first, references placebo, E5 and E8.
+- **Decision rule for the final eval set.**
+  - Run eval_set_v1 (613 items, about 10 h on one T4) if E13's dev d gap to the placebo is at least E5's minus the dev noise band, i.e. ≥ +8.6 (E5 +17.6, noise about 9 points).
+  - Its overall f gap interval must also clear 0.
+  - That would be the fourth look at eval_set_v1 (after placebo, E5, E6), reported as such.
+- **Data (2026-12-10, before training).**
+  - Renamed-API memory, 82 twins:
+    - unaided pass on one try: 9;
+    - DeepSeek hints for the other 73 (all checked, $0.012);
+    - hinted pass within 3 tries: 39 of 73 (168 attempts, 0 leak rejections).
+  - Set: `data/train/sft_cascade279_deepseek` (279 rows; Kaggle `zavcodes/cs682-train-cascade279-deepseek`).
+
+    | skill | anchor | own unaided | own hinted | teacher |
+    |---|---|---|---|---|
+    | memory (86) | 5 | 9 | 39 | 33 |
+    | multi-turn (78) | 23 | 3 | 21 | 31 |
+    | relevance (51) | 33 | 4 | 12 | 2 |
+    | single-turn (64) | 38 | 8 | 13 | 5 |
+    | **all (279)** | **99** | **24** | **85** | **71** |
+
+  - Unsolved at every stage: 1 memory twin.
+  - 2 hinted relevance rows fell through to the teacher (thought over 6,000 chars).
+  - Compared with E5, 108 of E5's 179 teacher rows become the student's own rows.
+- **Result on dev_v1 (2026-12-10; `results/kaggle/cs682-eval-cascade-dev-v1`).** Gaps to the placebo, 95% family bootstrap:
+
+  | run | fix / brk | f gap | d gap | memory f gap | cap |
+  |---|---|---|---|---|---|
+  | E5 teacher + anchors | 34 / 6 | +13.3 [2.8, 23.1] | +17.6 [8.6, 25.9] | +45.8 | 2.6% |
+  | E8 renamed memory | 29 / 10 | +8.6 [0.0, 17.5] | +8.3 [1.2, 15.9] | +41.7 | 2.1% |
+  | E12-D hint rows | 27 / 9 | +6.7 [−1.9, 15.0] | +7.8 [−0.8, 15.9] | +25.0 | 1.2% |
+  | **E13 cascade** | **23 / 9** | **+2.9 [−6.7, 12.4]** | **+5.1 [−0.7, 11.1]** | **+8.3** | **1.6%** |
+
+  - **Decision rule not met** (d gap +5.1 < +8.6; f gap interval spans 0), so eval_set_v1 was **not** run for E13. eval_set_v1 looks stay at placebo, E5, E6 (+ E9 multi-turn).
+  - Paired against E5 on the same items: d −12.5 [−19.9, −4.9], f −10.5 [−18.3, −2.8]; almost all of it is memory (d −33.9 [−52.7, −15.1]). Against E8 (same renamed memory API, teacher rows): memory f −33.3 [−58.3, −8.3], overall d −3.2 [−9.8, 3.9].
+  - Memory: E13 fixes 4 of 24 base-wrong memory items (E5 13, E8 12, placebo 2). Still wrong: 13 search-then-wrong, 4 no search, 2 fact never stored. E5 and E8 fixed 3–4 "fact never stored" items; E13 fixed none.
+  - Elsewhere E13 ≈ E5: single-turn fixes and breaks match, relevance fixes 7 (as E5), multi-turn breaks 2 of 5 (E5 0, placebo 2).
+  - Reading: with the renamed API held fixed (E8 vs E13), replacing 48 of 86 teacher memory rows by the student's own (mostly hinted) rows removes most of the memory gain. The student's own memory traces carry the hint's strategy but not the teacher's habits (store facts as they come, read the matching entry before answering), and those habits are what transfer. Own rows keep the cap rate low (1.6% vs 2.6%) but that does not buy accuracy here.
+
 ## 6. Limitations
 
 - **Fragile labels.** Each base label comes from one greedy run. The placebo controls for this on average, not per item.

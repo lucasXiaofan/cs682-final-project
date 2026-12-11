@@ -266,6 +266,7 @@ def cmd_student(a):
     T = json.loads((DIR / "tasks.json").read_text())
     ids = sorted(T, key=_h)[int(a.shard.split("/")[0])::int(a.shard.split("/")[1])]   # hash order mixes the four kinds
     if a.ids: ids = [i for i in a.ids.split(",") if i in T]
+    ids = [i for i in ids if a.arm in T[i]["hints"]]   # E13: only tasks that carry this arm's hint
     out = Path(a.out) if a.out else DIR / f"student_{a.arm}.jsonl"
     prev = attempts(a.arm, extra=[out])
     done = collections.Counter(x["train_id"] for x in prev); ok = {x["train_id"] for x in prev if x["valid"]}

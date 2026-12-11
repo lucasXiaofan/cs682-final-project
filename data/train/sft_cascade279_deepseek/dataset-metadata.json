@@ -1,0 +1,11 @@
+{
+ "title": "cs682-train-cascade279-deepseek",
+ "id": "zavcodes/cs682-train-cascade279-deepseek",
+ "licenses": [
+  {
+   "name": "CC-BY-SA-4.0"
+  }
+ ],
+ "subtitle": "E13: 279 twin rows, own pass, else hinted own pass, else DeepSeek",
+ "description": "CS682 E13 (2026-12-10). E5's 280 Claude-written twin tasks (memory on a renamed memory API). One row per task, the first that exists of: the base Gemma 4 E2B's own pass; its pass with a DeepSeek hint opening its thought; DeepSeek V4.1 Flash's own verified trajectory. Gemma 4 chat template. Train with --types ABCD."
+}
