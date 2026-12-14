@@ -6,7 +6,7 @@ Data:
 - base model `unsloth/gemma-4-E2B-it-unsloth-bnb-4bit`, BFCL prompt mode, greedy, thinking on (the current label model);
 - **2,123 labelled items, 530 wrong** (`cs682-eval-base-think` 1,003 + `cs682-label-think-candidates` 1,120). The 1,623 live seeds are not in yet (the Kaggle run is still going).
 
-Script: `src/report/failure_taxonomy_bnb.py` → `results/analysis/failure_taxonomy_bnb_think.json`, with every case and its evidence.
+Script: `src/report/failure_taxonomy_bnb.py` → `data/results/analysis/failure_taxonomy_bnb_think.json`, with every case and its evidence.
 - Each wrong item gets **one** failure type, from the first matching rule.
 - The rules are those of `src/report/failure_taxonomy.py` (QAT, 2026-11-18), plus three types the thinking-on run adds: `empty_after_thinking`, `hallucinated_param` and `extra_calls_single`.
 - 1 item is unclassified.

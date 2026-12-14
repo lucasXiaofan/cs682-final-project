@@ -1,12 +1,12 @@
-"""Thin helpers around the `kaggle` CLI so a notebook in tutorial/ can be run on a Kaggle GPU in one call.
+"""Thin helpers around the `kaggle` CLI so a notebook in docs/tutorial/ can be run on a Kaggle GPU in one call.
 Credentials: KAGGLE_API_TOKEN in the environment or in the repo's .env (loaded here). Never hard-coded.
 
     from src.kaggle_tools import helpers as k
     k.upload_dataset("data/archive/bfcl_v3_single_turn")                       # one-time / when data changes
-    ref = k.push_notebook("tutorial/kaggle_gemma4_e2b_bfcl_baseline.ipynb", "gemma4-e2b-bfcl-baseline",
+    ref = k.push_notebook("docs/tutorial/kaggle_gemma4_e2b_bfcl_baseline.ipynb", "gemma4-e2b-bfcl-baseline",
                           datasets=["langzhelu/bfcl-v3-python-cs682"], models=["google/gemma-4/transformers/gemma-4-e2b-it/1"])
     k.wait(ref)                         # blocks until COMPLETE / ERROR (prints status every 60 s, bounded by max_hours)
-    k.download_output(ref, "results/my-run/raw")
+    k.download_output(ref, "data/results/my-run/raw")
 """
 import json, os, pathlib, shutil, subprocess, tempfile, time
 

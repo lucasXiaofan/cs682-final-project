@@ -1,6 +1,6 @@
 # 07. Experiments, self-check and transfer (2026-12-02)
 
-The details behind the poster (`poster/poster_a1.tex`) from E5 onward. The run ledger, with kernels, datasets and commands, is `docs/experiments.md`. The eval design is in [01](01_test_set.md) and the data pipeline in [02](02_training_data.md). Never quote eval_set_v1 ids here; every number is a total.
+The details behind the poster (`docs/poster/poster_a1.tex`) from E5 onward. The run ledger, with kernels, datasets and commands, is `docs/experiments.md`. The eval design is in [01](01_test_set.md) and the data pipeline in [02](02_training_data.md). Never quote eval_set_v1 ids here; every number is a total.
 
 ## 0. Main question
 
@@ -21,7 +21,7 @@ Building SFT data means making a decision at each stage. Each run below changes 
 
 ## 1. Held-out results (eval_set_v1, 613 items)
 
-Scored with `uv run python -m src.scripts.score_eval_run <per_case> --set eval_set_v1 --placebo results/kaggle/cs682-eval-placebo200-eval-set-v1/per_case.jsonl`. Intervals are 95% family bootstrap (2,000 draws).
+Scored with `uv run python -m src.scripts.score_eval_run <per_case> --set eval_set_v1 --placebo data/results/kaggle/cs682-eval-placebo200-eval-set-v1/per_case.jsonl`. Intervals are 95% family bootstrap (2,000 draws).
 
 | skill (n wrong / right) | E5 f gap | E6 f gap | E6 b gap | E5 d | E6 d | placebo d |
 |---|---|---|---|---|---|---|
@@ -123,12 +123,12 @@ Memory twins (151) use new personas. So the held-out claim is transfer **within 
 
 **Scoring.**
 ```bash
-uv run python -m src.scripts.score_transfer --base results/kaggle/cs682-eval-transfer-v1-base/per_case.jsonl \
-  --placebo results/kaggle/cs682-eval-transfer-v1-placebo/per_case.jsonl \
-  --model e5=results/kaggle/cs682-eval-transfer-v1-e5/per_case.jsonl --model e6=results/kaggle/cs682-eval-transfer-v1-e6/per_case.jsonl \
+uv run python -m src.scripts.score_transfer --base data/results/kaggle/cs682-eval-transfer-v1-base/per_case.jsonl \
+  --placebo data/results/kaggle/cs682-eval-transfer-v1-placebo/per_case.jsonl \
+  --model e5=data/results/kaggle/cs682-eval-transfer-v1-e5/per_case.jsonl --model e6=data/results/kaggle/cs682-eval-transfer-v1-e6/per_case.jsonl \
   --exclude memory_vector            # add --generated-only for the timeout check
 ```
-- Outputs: `results/kaggle/transfer_v1_score.txt` and `transfer_v1_score_generated_only.txt`.
+- Outputs: `data/results/kaggle/transfer_v1_score.txt` and `transfer_v1_score_generated_only.txt`.
 - Blocks are averaged equally.
 - Clusters:
   - memory by scenario × question number;
@@ -366,7 +366,7 @@ uv run python -m src.scripts.score_transfer --base results/kaggle/cs682-eval-tra
   - Unsolved at every stage: 1 memory twin.
   - 2 hinted relevance rows fell through to the teacher (thought over 6,000 chars).
   - Compared with E5, 108 of E5's 179 teacher rows become the student's own rows.
-- **Result on dev_v1 (2026-12-10; `results/kaggle/cs682-eval-cascade-dev-v1`).** Gaps to the placebo, 95% family bootstrap:
+- **Result on dev_v1 (2026-12-10; `data/results/kaggle/cs682-eval-cascade-dev-v1`).** Gaps to the placebo, 95% family bootstrap:
 
   | run | fix / brk | f gap | d gap | memory f gap | cap |
   |---|---|---|---|---|---|

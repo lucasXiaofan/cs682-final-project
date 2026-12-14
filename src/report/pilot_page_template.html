@@ -342,7 +342,7 @@ python src/train/sft_qlora.py --data data/train/pilot_200/sft_call.jsonl \
       <tr><td><code>src/traingen/bfcl_bridge.py</code></td><td>teacher inside BFCL's prompt-mode handler; BFCL checkers + one-list / abstain rules</td></tr>
       <tr><td><code>src/traingen/gen_single.py · gen_multiturn.py · gen_memory.py</code></td><td>writers, validators and solve/verify for A+B, C, D</td></tr>
       <tr><td><code>src/traingen/envs/</code> · <code>memory_env.py</code></td><td>4 new stateful envs; BFCL MemoryAPI_kv with inline snapshots</td></tr>
-      <tr><td><code>src/traingen/leakcheck.py</code> · <code>report.py</code> · <code>render.py</code></td><td>overlap + relevance; report.json; Gemma 4 rendering (official template, vendored in <code>configs/</code>)</td></tr>
+      <tr><td><code>src/traingen/leakcheck.py</code> · <code>report.py</code> · <code>render.py</code></td><td>overlap + relevance; report.json; Gemma 4 rendering (official template, vendored in <code>src/configs/</code>)</td></tr>
       <tr><td><code>data/train/pilot_200/</code></td><td><code>accepted.jsonl</code> (full trajectories), <code>sft_call.jsonl</code>, <code>sft_think.jsonl</code>, <code>attempts.jsonl</code>, <code>tasks.jsonl</code>, <code>personas.jsonl</code>, <code>report.json</code></td></tr>
       <tr><td><code>src/train/sft_qlora.py</code> · <code>kaggle/notebooks/gemma4_e2b_sft_pilot.ipynb</code></td><td>QLoRA training (standalone), Kaggle wrapper</td></tr>
     </tbody></table></div>

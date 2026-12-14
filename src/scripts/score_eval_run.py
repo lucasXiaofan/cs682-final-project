@@ -1,7 +1,7 @@
 """Score one Kaggle eval run on eval_set_v1 / dev_v1 the way docs/methodology/01_test_set.md prescribes.
 
-  uv run python -m src.scripts.score_eval_run results/kaggle/<run>/per_case.jsonl [--set eval_set_v1]
-         [--placebo results/kaggle/<placebo-run>/per_case.jsonl] [--partial] [--json out.json]
+  uv run python -m src.scripts.score_eval_run data/results/kaggle/<run>/per_case.jsonl [--set eval_set_v1]
+         [--placebo data/results/kaggle/<placebo-run>/per_case.jsonl] [--partial] [--json out.json]
 
 Per capability (single_turn, relevance, multi_turn, memory):
   f  fix rate   = right / base-wrong items           (what the base is bad at: did it improve?)

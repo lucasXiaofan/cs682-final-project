@@ -1,10 +1,17 @@
-# docs/
+# Experiment results and analysis
 
-The written side of the CS682 project: distilling tool use into Gemma 4 E2B and evaluating it on BFCL V4. The
-high-level story is the poster (`poster/poster_a1.pdf`) and the report (`report/main.tex`). This folder holds the
-design rationale, the run ledger, the analyses and the plans behind them.
+See the [reproduction and training guide](workflow.md) for commands and the [experiment index](experiments.md) for settings, run links and outcomes. Download the repository and open the HTML pages in a browser to view these analyses without a Claude account.
 
-Never quote eval_set_v1 item ids anywhere in `docs/` (see the data rules in `CLAUDE.md`).
+| Analysis | Local visualization |
+|---|---|
+| Which failures did training fix, and which correct answers broke? | [Fixes and breaks by failure type](pages/2026-12-08_failure_type_fixes.html) |
+| Where did multi-turn calls go wrong? | [E9 diagnosis](pages/2026-12-08_e9_why_multiturn_fails.html) |
+| Does training on the student's own traces help? | [E10 and E11](pages/2026-12-09_e10_e11_own_voice.html) |
+| What happens when the student receives a hint? | [E12 hint distillation](pages/2026-12-10_e12_hint_distillation.html) |
+
+[BFCL tutorials](tutorial/) and the [original proposal](proposal/) provide historical context.
+
+Never quote eval_set_v1 item ids anywhere in `docs/`.
 
 ## Where to start
 

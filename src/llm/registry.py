@@ -1,7 +1,7 @@
-"""Name -> LLM. Add a model by adding an entry to configs/models.json (or call register())."""
+"""Name -> LLM. Add a model by adding an entry to src/configs/models.json (or call register())."""
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CONFIG = ROOT / "configs" / "models.json"
+CONFIG = ROOT / "src" / "configs" / "models.json"
 
 def load_config(path=CONFIG) -> dict:
     return {k: v for k, v in json.load(open(path)).items() if not k.startswith("_")}

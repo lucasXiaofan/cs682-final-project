@@ -1,7 +1,7 @@
 """Sample the base model k times on real BFCL single-turn items (the same conditions as the twin difficulty filter:
 bnb-4bit, thinking on, T 0.7, BFCL prompt mode via src/llm/mac_server.py) and score each sample with BFCL's own checker.
 
-  uv run python -m src.scripts.sample_base_on_items --ids a,b,... [--k 4] [--out results/analysis/base_samples_twin_parents.jsonl]
+  uv run python -m src.scripts.sample_base_on_items --ids a,b,... [--k 4] [--out data/results/analysis/base_samples_twin_parents.jsonl]
   uv run python -m src.scripts.sample_base_on_items --twin-parents   # the eval items that have a twin
 
 Why: a greedy-wrong item whose sampled pass rate is high is a boundary item (its label is unstable), so a twin that the
@@ -33,7 +33,7 @@ def score(item, reply):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--ids", default=""); ap.add_argument("--twin-parents", action="store_true")
     ap.add_argument("--k", type=int, default=4); ap.add_argument("--workers", type=int, default=3)
-    ap.add_argument("--out", default="results/analysis/base_samples_twin_parents.jsonl")
+    ap.add_argument("--out", default="data/results/analysis/base_samples_twin_parents.jsonl")
     a = ap.parse_args()
     items = json.load(open(ROOT / "data/eval/pool_v0.json"))["items"]
     ids = a.ids.split(",") if a.ids else []

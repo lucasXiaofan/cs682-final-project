@@ -5,8 +5,8 @@ Strata are (category, base label). Each stratum's weight is its share of BFCL V4
 base-wrong / base-right rate from the labelled pool), stored in the test file under "weights" (build_test_set_bnb.py).
 
   python -m src.bench.natural compare --test data/eval_sets/eval_ids_v4_bnb_w70.json \
-      --base results/kaggle/cs682-eval-base-think/per_case.jsonl \
-      --run pilot=results/kaggle/cs682-eval-pilot200v2-think/per_case.jsonl [--run ...] [--placebo P.jsonl] [--md out.md]
+      --base data/results/kaggle/cs682-eval-base-think/per_case.jsonl \
+      --run pilot=data/results/kaggle/cs682-eval-pilot200v2-think/per_case.jsonl [--run ...] [--placebo P.jsonl] [--md out.md]
 
 Per run: natural accuracy (weighted, with 95% cluster-bootstrap CI), macro accuracy (mean over categories of within-category
 natural accuracy), fix rate f (base-wrong -> right), break rate b (base-right -> wrong), f/b minus the placebo's,

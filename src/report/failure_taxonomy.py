@@ -6,14 +6,14 @@ Usage (repo root):
   uv run python src/report/failure_taxonomy.py --no-page
 
 Reads only:
-  results/testset_labels_e2b_q4/labels.jsonl                      (which ids are wrong; 2123 rows)
-  results/testset_labels_e2b_q4/raw/score/**/*_score.json         (checker verdict per wrong case)
-  results/testset_labels_e2b_q4/raw/result/**/*_result.json       (multi-turn steps, memory final session)
+  data/results/testset_labels_e2b_q4/labels.jsonl                      (which ids are wrong; 2123 rows)
+  data/results/testset_labels_e2b_q4/raw/score/**/*_score.json         (checker verdict per wrong case)
+  data/results/testset_labels_e2b_q4/raw/result/**/*_result.json       (multi-turn steps, memory final session)
   .../agentic/memory/kv/memory_snapshot/<scenario>_final.json      (what memory the final question sees)
   data/eval_sets/eval_ids_v4_1003_w70.json                        (frozen 70/30 test set, read-only)
   docs/pages/base_model_acceptance.json                                 (per-category totals, cross-check)
 Writes:
-  results/testset_labels_e2b_q4/failure_taxonomy.json
+  data/results/testset_labels_e2b_q4/failure_taxonomy.json
   docs/pages/failure_taxonomy_and_strategies.html
 
 Every wrong case gets exactly ONE failure type, decided by the first matching rule in RULES order
@@ -22,7 +22,7 @@ Every wrong case gets exactly ONE failure type, decided by the first matching ru
 import argparse, collections, datetime, html, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-RUN = ROOT / "results/testset_labels_e2b_q4"
+RUN = ROOT / "data/results/testset_labels_e2b_q4"
 SCORE = RUN / "raw/score/cs682-e2b-q4-prompt"
 RESULT = RUN / "raw/result/cs682-e2b-q4-prompt"
 MEM = RESULT / "agentic/memory/kv"
@@ -484,7 +484,7 @@ def build(args):
         "headline": {k: acc["run"][k] for k in ("done", "right", "wrong", "accuracy")},
         "testset": {"file": str(TESTSET.relative_to(ROOT)), "items": n_test, "base_wrong": len(tcases),
                     "base_right": n_test - len(tcases)},
-        "sources": {"labels": "results/testset_labels_e2b_q4/labels.jsonl",
+        "sources": {"labels": "data/results/testset_labels_e2b_q4/labels.jsonl",
                     "score_dir": str(SCORE.relative_to(ROOT)), "result_dir": str(RESULT.relative_to(ROOT)),
                     "memory_snapshots": str((MEM / "memory_snapshot").relative_to(ROOT))},
         "rules": {t: {"group": g, "label": l, "refines": src, "rule": rule} for t, (g, l, src, rule) in TYPES.items()},
@@ -587,7 +587,7 @@ def page(o):
     h.append("<h1>What the base model gets wrong, and which training trajectories fix it</h1>")
     h.append(f"<p>{e(o['model']['id'])} ({e(o['model']['quant'])}), {e(o['model']['mode'])}, bfcl-eval {e(o['model']['bfcl_eval'])}. "
              "Every wrong case is classified from the raw score and result files; counts add up exactly. "
-             "Data: <code>results/testset_labels_e2b_q4/failure_taxonomy.json</code> (each case with id, failure type, evidence, "
+             "Data: <code>data/results/testset_labels_e2b_q4/failure_taxonomy.json</code> (each case with id, failure type, evidence, "
              "score-file line and a <code>show_case.py</code> command). Related: "
              "<a href='base_model_acceptance.html'>acceptance</a> · <a href='2026-11-18_bfcl_case_atlas.html'>case atlas</a> · "
              "<code>docs/notes/2026-11-18_case-atlas-and-training-factory.md</code>.</p>")
@@ -701,7 +701,7 @@ def page(o):
                  f"<details><summary>show_case.py {e(cid)}</summary><pre>{e(show_case_text(cid))}</pre></details></div>")
     h.append("<h2>5. How to rebuild and check</h2><pre>uv run python src/report/failure_taxonomy.py      # JSON + this page; asserts 761 / 702 and per-category totals\n"
              "python src/report/show_case.py &lt;case_id&gt;          # every raw record behind one case\n"
-             "jq '.cases[] | select(.failure_type==\"multi_list_format\") | .id' results/testset_labels_e2b_q4/failure_taxonomy.json</pre>")
+             "jq '.cases[] | select(.failure_type==\"multi_list_format\") | .id' data/results/testset_labels_e2b_q4/failure_taxonomy.json</pre>")
     h.append("</main></body></html>")
     OUT_HTML.write_text("\n".join(h))
     print(f"wrote {OUT_HTML.relative_to(ROOT)}")

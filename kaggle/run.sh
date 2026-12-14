@@ -12,7 +12,7 @@
 #   --kernel user/slug      attach another notebook's output, e.g. a training run's adapter (repeatable)
 #   --gpu NvidiaTeslaT4     accelerator (default); use "none" for CPU
 #   --internet              enable internet in the kernel (default off)
-#   --out DIR               where to download results (default: results/kaggle/SLUG)
+#   --out DIR               where to download results (default: data/results/kaggle/SLUG)
 #   --no-wait               push and return; check later with `status` / `output`
 #   --public                make the notebook public (default private)
 #
@@ -40,7 +40,7 @@ status) kstatus "${1:?usage: status user/slug}" ;;
 output) kaggle kernels output "${1:?usage: output REF OUT_DIR}" -p "${2:?usage: output REF OUT_DIR}" ;;
 run)
   nb="${1:?usage: run NOTEBOOK SLUG [options]}"; slug="${2:?usage: run NOTEBOOK SLUG [options]}"; shift 2
-  gpu=NvidiaTeslaT4; internet=false; public=false; wait=1; out="results/kaggle/$slug"; datasets=(); models=(); kernels=()
+  gpu=NvidiaTeslaT4; internet=false; public=false; wait=1; out="data/results/kaggle/$slug"; datasets=(); models=(); kernels=()
   while [[ $# -gt 0 ]]; do case "$1" in
     --dataset) datasets+=("$2"); shift 2;;
     --model) models+=("$2"); shift 2;;

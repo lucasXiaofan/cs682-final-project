@@ -1,5 +1,5 @@
 """One experiment = one folder:
-  results/<timestamp>_<model>_<tag>/
+  data/results/<timestamp>_<model>_<tag>/
     summary.json   headline metrics first: accuracy, time, per-category, failure types, config
     cases.jsonl    one line per case: id, category, question, expected, model_output, correct, reason, latency_s
     report.md      human-readable (failures first)
@@ -11,7 +11,7 @@ from src.report import human_readable as hr
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 def new_dir(model: str, tag: str = "") -> pathlib.Path:
-    d = ROOT / "results" / (f"{datetime.datetime.now():%Y%m%d-%H%M}_{model}" + (f"_{tag}" if tag else ""))
+    d = ROOT / "data" / "results" / (f"{datetime.datetime.now():%Y%m%d-%H%M}_{model}" + (f"_{tag}" if tag else ""))
     d.mkdir(parents=True, exist_ok=True); return d
 
 def read_timing(path) -> dict:

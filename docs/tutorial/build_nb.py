@@ -4,7 +4,7 @@ def code(s): return {"cell_type":"code","metadata":{},"execution_count":None,"ou
 C=[]
 C.append(md("""# BFCL tutorial: V3 vs V4, one single-turn question, one memory question
 Runs locally against **LM Studio** (`google/gemma-4-e4b`, Q4_K_M GGUF, OpenAI-compatible server on :1234).
-Data: `../data/bfcl_v4/` (BFCL V4 questions + `possible_answer/` ground truth; see `data/README.md`).
+Data: `../../data/bfcl_v4/` (BFCL V4 questions + `possible_answer/` ground truth; see `data/README.md`).
 
 ## 0. Findings (V3 vs V4, T4)
 | | |
@@ -15,7 +15,7 @@ Data: `../data/bfcl_v4/` (BFCL V4 questions + `possible_answer/` ground truth; s
 | **Memory on Kaggle?** | **Manageable**: pure Python, in-memory stores, no internet. KV backend needs nothing; vector backend needs `all-MiniLM-L6-v2` + FAISS (attach as a Kaggle model/dataset since internet is off). Cost = many LLM calls: customer scenario alone has **109 prefill turns** before its 30 questions. Web search is *not* manageable offline. |
 | **T4 on Kaggle** | Free option is `NvidiaTeslaT4` = **2x T4 16 GB**. P100 is retired (CLI says it runs on a replacement). T4 has no native bf16 (slow) and `device_map='auto'` over 2 GPUs just splits layers (no speedup). Fits E2B on one T4; for speed run 2 processes, one per GPU. |"""))
 C.append(code("""import json, re, ast, urllib.request, textwrap, collections
-D='../data/bfcl_v4'
+D='../../data/bfcl_v4'
 rd=lambda p:[json.loads(l) for l in open(p) if l.strip()]
 LM='http://localhost:1234/v1/chat/completions'; MODEL='google/gemma-4-e4b'
 def chat(messages, tools=None, max_tokens=2048):
@@ -120,6 +120,6 @@ def std(s): return re.sub(r'[\\,\\.\\/\\-\\_\\*\\^\\(\\)]','',s).lower().replace
 def agentic_check(resp,poss): return any(re.search(rf'\\b{re.escape(std(p))}\\b',std(resp)) for p in poss)
 print('FINAL ANSWER:',ans_text); print('CORRECT     :',agentic_check(ans_text,ans[q['id']]['ground_truth']))"""))
 C.append(md("""## 3. Taking this to Kaggle
-Single-turn: already done (`tutorial/kaggle_gemma4_e2b_bfcl_baseline.ipynb`). Memory: copy `KV`, `agent`, `agentic_check` into a Kaggle notebook, replace `chat()` with `model.generate` (or `vllm`), attach `data/bfcl_v4` (memory json, `memory_prereq_conversation/`, `multi_turn_func_doc/`) as a Kaggle dataset. Budget: ~109-170 prefill turns per scenario x tool-loop steps x ~2-5 s/call on a T4 -> hours for all 155 questions; start with one scenario (customer, 30 q)."""))
+Single-turn: already done (`docs/tutorial/kaggle_gemma4_e2b_bfcl_baseline.ipynb`). Memory: copy `KV`, `agent`, `agentic_check` into a Kaggle notebook, replace `chat()` with `model.generate` (or `vllm`), attach `data/bfcl_v4` (memory json, `memory_prereq_conversation/`, `multi_turn_func_doc/`) as a Kaggle dataset. Budget: ~109-170 prefill turns per scenario x tool-loop steps x ~2-5 s/call on a T4 -> hours for all 155 questions; start with one scenario (customer, 30 q)."""))
 nb={"cells":C,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"}},"nbformat":4,"nbformat_minor":5}
 json.dump(nb,open('bfcl_v3_v4_tutorial.ipynb','w'),indent=1)

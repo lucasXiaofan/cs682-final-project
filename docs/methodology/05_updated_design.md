@@ -93,8 +93,8 @@ both placebos in their own mode, the seed repeat. A determinism check re-runs 10
 
 ```bash
 python -m src.bench.natural compare --test data/eval_sets/eval_ids_v4_bnb_w70.json \
-  --base results/kaggle/<base-think>/per_case.jsonl --placebo results/kaggle/<placebo-think>/per_case.jsonl \
-  --run 200=results/kaggle/<train200v4-think>/per_case.jsonl --run 500=... --run 1000=... --md results/compare_think.md
+  --base data/results/kaggle/<base-think>/per_case.jsonl --placebo data/results/kaggle/<placebo-think>/per_case.jsonl \
+  --run 200=data/results/kaggle/<train200v4-think>/per_case.jsonl --run 500=... --run 1000=... --md data/results/compare_think.md
 ```
 Think and call adapters get separate tables, each against the base and placebo in the same thinking mode.
 

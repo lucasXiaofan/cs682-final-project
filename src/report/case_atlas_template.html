@@ -217,7 +217,7 @@ tr:last-child td{border-bottom:0}
 <section id="cases">
   <div class="prose">
     <h2>1. Real cases, one right and one wrong per category</h2>
-    <p>Every case below is taken from the base-model labelling run (<code>results/testset_labels_e2b_q4</code>, Unsloth Q4 GGUF, prompt mode, greedy, thinking off). For each category the wrong case shows the most common failure type. Picks favour short prompts so the whole case fits on screen.</p>
+    <p>Every case below is taken from the base-model labelling run (<code>data/results/testset_labels_e2b_q4</code>, Unsloth Q4 GGUF, prompt mode, greedy, thinking off). For each category the wrong case shows the most common failure type. Picks favour short prompts so the whole case fits on screen.</p>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Category"></div>
   <div id="catinfo"></div>
@@ -656,7 +656,7 @@ tr:last-child td{border-bottom:0}
 <section id="code">
   <div class="prose">
     <h2>5. Where the code goes</h2>
-    <p>A new package <code>src/traingen/</code> sits next to <code>src/bench/</code>. It reuses the model clients in <code>configs/models.json</code> and BFCL's prompt-mode system prompt, so training trajectories have exactly the format that is scored at test time.</p>
+    <p>A new package <code>src/traingen/</code> sits next to <code>src/bench/</code>. It reuses the model clients in <code>src/configs/models.json</code> and BFCL's prompt-mode system prompt, so training trajectories have exactly the format that is scored at test time.</p>
   </div>
   <div class="two">
     <div class="card tree">

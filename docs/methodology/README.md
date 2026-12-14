@@ -1,6 +1,6 @@
 # Methodology: distilling tool use into Gemma 4 E2B
 
-The poster (`poster/poster_a1.tex`, A1 landscape; the portrait version is `poster_a1_portrait.tex`) and the report (`report/main.tex`) are the high-level story. These files hold the details behind it, and an agent improving the poster or report should read them in this order.
+The poster (`docs/poster/poster_a1.tex`, A1 landscape; the portrait version is `poster_a1_portrait.tex`) and the report (`report/main.tex`) are the high-level story. These files hold the details behind it, and an agent improving the poster or report should read them in this order.
 
 | poster panel / report section | detail file |
 |---|---|

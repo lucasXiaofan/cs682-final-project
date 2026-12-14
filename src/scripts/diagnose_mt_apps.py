@@ -11,11 +11,11 @@ import ast, collections, contextlib, glob, io, json, re, statistics as st, sys
 from pathlib import Path
 
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "/dev/stdout")
-K = "results/kaggle/"
+K = "data/results/kaggle/"
 RUNS = {"m4": ["cs682-eval-mtapps-m4-mt-apps-v1", "cs682-eval-mtapps-m4-mt-apps-v1-rest"],
         "placebo": ["cs682-eval-placebo200-eval-set-v1", "cs682-eval-placebo200-dev-v1"],
         "e6": ["cs682-eval-twins512-deepseek-med-eval-set-v1", "cs682-eval-twins512-deepseek-med-dev-v1"]}
-# more runs: RUNS_EXTRA="e10=<results/kaggle dir>[+<dir>],e11=..."; TRAIN_EXTRA="e10=<sft_think.jsonl>,..."
+# more runs: RUNS_EXTRA="e10=<data/results/kaggle dir>[+<dir>],e11=..."; TRAIN_EXTRA="e10=<sft_think.jsonl>,..."
 import os
 RUNS.update({k: v.split("+") for k, v in (x.split("=", 1) for x in filter(None, os.environ.get("RUNS_EXTRA", "").split(",")))})
 TRAIN_EXTRA = dict(x.split("=", 1) for x in filter(None, os.environ.get("TRAIN_EXTRA", "").split(",")))

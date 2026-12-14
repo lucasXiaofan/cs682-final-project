@@ -16,7 +16,7 @@ Phases
   fixed   multi_turn_base 100 + memory_kv 155 (+37 prereq sessions)     -> re-labels the FIXED ids on this
           model (selection does not change; we report agreement with the Kaggle bnb-4bit labels)
   seeds   1,623 live training-seed items (train_seed_pool.json), run ALONE into its own folder:
-            uv run python -m src.scripts.build_test_set run --phases seeds --out results/seed_labels_e2b_q4
+            uv run python -m src.scripts.build_test_set run --phases seeds --out data/results/seed_labels_e2b_q4
           -> base right/wrong + failure type per seed = input to the structure cards
 
 Context / memory management (long runs on a 32 GB Mac, llama-server with 4 slots sharing one 64K KV cache)
@@ -42,7 +42,7 @@ LOCAL_DATA = ROOT / "data/kaggle_test_candidates/out"
 KAGGLE_SLUG = "langzhelu/cs682-bfcl-v4-test-candidates"
 NONLIVE = ["simple_python", "multiple", "parallel", "parallel_multiple", "irrelevance"]
 LIVE = ["live_simple", "live_multiple", "live_parallel", "live_parallel_multiple", "live_irrelevance", "live_relevance"]
-MODEL_KEY = "unsloth-studio-gemma-4-e2b-q4"   # entry in configs/models.json
+MODEL_KEY = "unsloth-studio-gemma-4-e2b-q4"   # entry in src/configs/models.json
 BFCL_NAME = "cs682-e2b-q4-prompt"             # name the model is registered under inside BFCL
 PRIOR_SEC = {"multi_turn_base": 60.0, "memory_kv": 25.0}   # ETA prior before the first case of a category finishes
 
@@ -492,20 +492,20 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     def common(p, default_out):
         p.add_argument("--out", default=str(ROOT / default_out)); p.add_argument("--download", action="store_true", help=f"fetch {KAGGLE_SLUG} with the kaggle CLI")
-    for name, out in (("run", "results/testset_labels_e2b_q4"), ("probe", "results/testset_probe_e2b_q4")):
+    for name, out in (("run", "data/results/testset_labels_e2b_q4"), ("probe", "data/results/testset_probe_e2b_q4")):
         p = sp.add_parser(name); common(p, out)
         p.add_argument("--phases", default="single,fixed"); p.add_argument("--threads", type=int, default=4, help="single-turn parallel requests (= server slots)")
         p.add_argument("--fixed-threads", type=int, default=2, help="multi-turn/memory parallel requests (long histories share one KV cache)")
         p.add_argument("--max-tokens", type=int, default=1024); p.add_argument("--min-free-gb", type=float, default=2.5)
         p.add_argument("--limit", type=int, help="random N ids per category (smoke test)"); p.add_argument("--per-category", type=int, default=3)
-    s = sp.add_parser("select"); common(s, "results/testset_labels_e2b_q4")
+    s = sp.add_parser("select"); common(s, "data/results/testset_labels_e2b_q4")
     s.add_argument("--per-category", type=int, default=90); s.add_argument("--wrong-frac", type=float, default=0.8)
     s.add_argument("--include-live", action=argparse.BooleanOptionalAction, default=True); s.add_argument("--allow-partial", action="store_true"); s.add_argument("--force", action="store_true")
-    s2 = sp.add_parser("select-ratio", help="70%% wrong / 30%% right test set from this run's labels"); common(s2, "results/testset_labels_e2b_q4")
+    s2 = sp.add_parser("select-ratio", help="70%% wrong / 30%% right test set from this run's labels"); common(s2, "data/results/testset_labels_e2b_q4")
     s2.add_argument("--total", type=int, default=1003); s2.add_argument("--wrong-frac", type=float, default=0.7); s2.add_argument("--seed", type=int, default=0)
     s2.add_argument("--keep-whole", default="multi_turn_base,memory_kv", help="categories taken completely (comma list, empty = none)")
     s2.add_argument("--allow-partial", action="store_true"); s2.add_argument("--force", action="store_true")
-    e = sp.add_parser("examples"); common(e, "results/testset_labels_e2b_q4")
+    e = sp.add_parser("examples"); common(e, "data/results/testset_labels_e2b_q4")
     e.add_argument("--prefer-error-types", default="multi_turn:instance_state_mismatch,value_error,type_error,simple_function_checker,irrelevance")
     a = ap.parse_args()
     {"run": cmd_run, "probe": lambda a: cmd_run(a, probe=True), "select": cmd_select, "select-ratio": cmd_select_ratio, "examples": cmd_examples}[a.cmd](a)

@@ -13,7 +13,7 @@ import functools, re
 
 from .common import ROOT, chat
 
-TEMPLATE = ROOT / "configs" / "gemma4_chat_template.jinja"
+TEMPLATE = ROOT / "src" / "configs" / "gemma4_chat_template.jinja"
 GATE = "{%- set thinking_gate = (loop.index0 > ns_turn.last_user_idx) or (preserve_thinking and message.get('tool_calls')) -%}"
 MAX_THOUGHT_CHARS = 1200
 

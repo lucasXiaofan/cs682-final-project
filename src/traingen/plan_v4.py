@@ -45,7 +45,7 @@ def pool_counts(provisional):
     if not provisional: sys.exit(f"{TEST.name} not frozen yet; run src.scripts.build_test_set_bnb first, or use --provisional")
     from src.bench.natural import weights_from_pool
     lab = {}
-    for p in sorted(glob.glob(str(ROOT / "results/kaggle/cs682-*-think*/per_case.jsonl"))):
+    for p in sorted(glob.glob(str(ROOT / "data/results/kaggle/cs682-*-think*/per_case.jsonl"))):
         if "base-think" not in p and "label-think" not in p: continue
         for r in read_jsonl(p): lab.setdefault(r["id"], (r["category"], r["correct"]))
     comp = collections.defaultdict(lambda: {"pool_wrong": 0, "pool_right": 0})

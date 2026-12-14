@@ -3,14 +3,14 @@
   python3 src/scripts/make_label_ids.py candidates   # the 2,123 test candidates not yet run with thinking on
   python3 src/scripts/make_label_ids.py seeds        # the 1,623 live seed-pool items (only if candidates give < 700 wrong)
 
-Already-labelled ids come from results/kaggle/cs682-eval-base-think/per_case.jsonl (2026-11-27, greedy, same notebook).
+Already-labelled ids come from data/results/kaggle/cs682-eval-base-think/per_case.jsonl (2026-11-27, greedy, same notebook).
 Output: data/eval_sets/label_think_<pool>.json with {"name", "ids": {category: [{"id", "bfcl_id", "label": "unknown"}]}}.
 """
 import json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/kaggle_test_candidates/out"
-DONE = ROOT / "results/kaggle/cs682-eval-base-think/per_case.jsonl"
+DONE = ROOT / "data/results/kaggle/cs682-eval-base-think/per_case.jsonl"
 
 
 def pool(name):

@@ -1,7 +1,7 @@
 """Run the base model (unsloth/gemma-4-E2B-it-unsloth-bnb-4bit) on BFCL ids locally: same steps as the Kaggle eval notebook
 (sections 3-5 of kaggle/notebooks/build.py EVAL), with src/llm/mac_server.py instead of the CUDA server.
 
-  uv run python -m src.scripts.label_local --ids data/eval_sets/label_think_candidates.json --out results/local/label-think-candidates \
+  uv run python -m src.scripts.label_local --ids data/eval_sets/label_think_candidates.json --out data/results/local/label-think-candidates \
       --server-python <venv with torch + transformers 5.23 + bitsandbytes 0.50.2>/bin/python [--servers 2] [--think 1] [--sample N]
 
 --sample N: a stratified random N of the ids (seed 0), for the local-vs-Kaggle agreement check.

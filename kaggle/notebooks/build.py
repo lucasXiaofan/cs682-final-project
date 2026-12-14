@@ -1,8 +1,6 @@
-"""Build the two public Kaggle notebooks from the code in kaggle/src/ and src/train/ (so the notebooks never drift):
+"""Regenerate the Kaggle experiment notebooks from kaggle/src and data manifests.
 
-  python kaggle/notebooks/build.py
-    -> kaggle/notebooks/cs682_eval_bfcl_w70.ipynb   evaluate base model or any LoRA adapter on the frozen 1,003-item test set
-    -> kaggle/notebooks/cs682_train_qlora.ipynb     QLoRA-train Gemma 4 E2B on a training set, publish the adapter as a Kaggle Model
+Run python kaggle/notebooks/build.py from the repository root.
 """
 import json, pathlib
 
@@ -277,7 +275,7 @@ VARIATION = f"{DATA}-{VARIANT}-qlora-r{RANK}-ep{EPOCHS:g}" + (f"-s{SEED}" if SEE
 print("variation:", VARIATION)
 """),
 code(SETUP),
-writefile("/kaggle/working/sft_qlora.py", read("src/train/sft_qlora.py")),
+writefile("/kaggle/working/sft_qlora.py", read("kaggle/src/sft_qlora.py")),
 code("""
 import glob, subprocess
 import json

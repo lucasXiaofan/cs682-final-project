@@ -5,9 +5,9 @@
 
 Label of an item = its result in a thinking-on, greedy run of unsloth/gemma-4-E2B-it-unsloth-bnb-4bit (official bfcl-eval):
 right = correct, wrong = not correct (user decision 2026-11-28). Sources (same notebook, model, settings):
-  results/kaggle/cs682-eval-base-think/per_case.jsonl           1,003 items (2026-11-27)
-  results/kaggle/cs682-label-think-candidates/per_case.jsonl    the other 1,120 candidates
-  results/kaggle/cs682-label-think-seeds/per_case.jsonl         the 1,623 live seeds (only if candidates give < 700 wrong)
+  data/results/kaggle/cs682-eval-base-think/per_case.jsonl           1,003 items (2026-11-27)
+  data/results/kaggle/cs682-label-think-candidates/per_case.jsonl    the other 1,120 candidates
+  data/results/kaggle/cs682-label-think-seeds/per_case.jsonl         the 1,623 live seeds (only if candidates give < 700 wrong)
 
 Rule (seed 0, per (category, label) shuffled with random.Random(f"0:{cat}:{label}")):
   1. dev first: DEV_WRONG = min(60, max(30, W - 702)) wrong + 120 right, split over categories by largest remainder.
@@ -21,9 +21,9 @@ import argparse, hashlib, json, pathlib, random, sys
 from src.bench.natural import BFCL_N, weights_from_pool
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LABEL_RUNS = ["results/kaggle/cs682-eval-base-think/per_case.jsonl",
-              "results/kaggle/cs682-label-think-candidates/per_case.jsonl",
-              "results/kaggle/cs682-label-think-seeds/per_case.jsonl"]
+LABEL_RUNS = ["data/results/kaggle/cs682-eval-base-think/per_case.jsonl",
+              "data/results/kaggle/cs682-label-think-candidates/per_case.jsonl",
+              "data/results/kaggle/cs682-label-think-seeds/per_case.jsonl"]
 TEST_OUT = ROOT / "data/eval_sets/eval_ids_v4_bnb_w70.json"
 DEV_OUT = ROOT / "data/eval_sets/eval_ids_v4_bnb_dev.json"
 TARGET_TOTAL, TARGET_WRONG = 1003, 702

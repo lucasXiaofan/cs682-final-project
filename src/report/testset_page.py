@@ -1,6 +1,6 @@
 """Build the test-set walkthrough page from a labelling run.
 
-    uv run python -m src.report.testset_page --run results/testset_labels_e2b_q4 \
+    uv run python -m src.report.testset_page --run data/results/testset_labels_e2b_q4 \
         --ids data/eval_sets/eval_ids_v4_<N>.json --out docs/pages/2026-11-16_test_set_walkthrough.html
 
 Reads run_config.json, labels.jsonl, labels_raw.jsonl, progress.log, examples.json (from build_test_set examples)
@@ -338,7 +338,7 @@ and froze <b>{total_test} test items</b> with the rule from the test page. Every
     w(f"""<h2>5. Next step: building the training data</h2>
 <p>The test side is frozen, so the training side can start. Every step below uses only the seed pool, our own environments and the teacher. Nothing on the test side is used.</p>
 <div class="flow">
-<div class="step"><h4>Label the seed pool with the same harness</h4><p><code>uv run python -m src.scripts.build_test_set run --phases seeds --out results/seed_labels_e2b_q4</code>: 1,623 live items, about as fast as the live test candidates above. Output: right/wrong and an error type per seed.</p></div>
+<div class="step"><h4>Label the seed pool with the same harness</h4><p><code>uv run python -m src.scripts.build_test_set run --phases seeds --out data/results/seed_labels_e2b_q4</code>: 1,623 live items, about as fast as the live test candidates above. Output: right/wrong and an error type per seed.</p></div>
 <div class="step"><h4>Seeds to structure cards (code, no LLM)</h4><p>Keep only the features shown in the cards above: type, tool count, call count, parameter types, optional parameters, and base failure. Aim for about 70% cards from base-wrong seeds. For multi-turn and memory, the cards come from the failure-type table in section 3 (state mismatch, missing results, format, memory not searched), never from BFCL tasks.</p></div>
 <div class="step"><h4>Teacher writes and solves new items</h4><p>DeepSeek V4.1 Flash, reasoning off, sees only the card and a domain from a list (Calendar, Notes, ShoppingCart, SmartHome, Bank, Email, and others). It writes new schemas and a new query, then acts as the agent in our harness. Multi-turn and memory tools really execute. Target pool: ~1,760 items.</p></div>
 <div class="step"><h4>Verify, keep only correct</h4><ul><li>Single-turn: the call count matches the card and the teacher's second independent answer agrees.</li><li>Multi-turn: the executed final state equals the reference state.</li><li>Memory: the answer contains the planted fact, or says 'unknown' when the fact was never stored.</li></ul></div>

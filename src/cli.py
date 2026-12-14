@@ -1,7 +1,7 @@
 """python -m src.cli <command>
-  models                                          list models from configs/models.json
+  models                                          list models from src/configs/models.json
   single --model M [--categories ..] [--ids-file F] [--limit N] [--workers W] [--tag T]
-                                                  run + score single-turn -> results/<experiment>/
+                                                  run + score single-turn -> data/results/<experiment>/
   finalize EXP_DIR --model M --categories a,b     turn an official-BFCL run in EXP_DIR/raw into summary.json/cases.jsonl/report.md
   report RESULTS.jsonl --out DIR                  rebuild an experiment folder from a CaseResult jsonl (e.g. imported Kaggle run)
   select --results BASE.jsonl --n 500 --out ids.json   pick wrong/correct stratified subset

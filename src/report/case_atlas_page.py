@@ -5,9 +5,9 @@ with input, model output, ground truth and checker verdict. Writes cases.json ne
 import json, glob, pathlib, re, sys
 
 ROOT = pathlib.Path(sys.argv[1])
-R = ROOT / "results/testset_labels_e2b_q4/raw"
+R = ROOT / "data/results/testset_labels_e2b_q4/raw"
 D = ROOT / "data/bfcl_v4"
-OUT = ROOT / "results/testset_labels_e2b_q4/case_atlas_cases.json"
+OUT = ROOT / "data/results/testset_labels_e2b_q4/case_atlas_cases.json"
 PAGE = ROOT / "docs/pages/2026-11-18_bfcl_case_atlas.html"
 TEMPLATE = pathlib.Path(__file__).with_name("case_atlas_template.html")
 

@@ -12,15 +12,15 @@ from bfcl_eval.eval_checker.multi_turn_eval.multi_turn_checker import multi_turn
 OUTD = sys.argv[1]
 RUN = sys.argv[2] if len(sys.argv) > 2 else "cs682-eval-base-think"
 res, sco, corr = {}, {}, {}
-for f in glob.glob(f"results/kaggle/{RUN}/bfcl/multi_turn_base/result/*/multi_turn/*_result.json"):
+for f in glob.glob(f"data/results/kaggle/{RUN}/bfcl/multi_turn_base/result/*/multi_turn/*_result.json"):
     for l in open(f):
         e = json.loads(l)
         if e["id"] in tests: res[e["id"]] = e
-for f in glob.glob(f"results/kaggle/{RUN}/bfcl/multi_turn_base/score/*/multi_turn/*_score.json"):
+for f in glob.glob(f"data/results/kaggle/{RUN}/bfcl/multi_turn_base/score/*/multi_turn/*_score.json"):
     for l in list(open(f))[1:]:
         e = json.loads(l)
         if e["id"] in tests: sco[e["id"]] = e
-for x in map(json.loads, open(f"results/kaggle/{RUN}/per_case.jsonl")):
+for x in map(json.loads, open(f"data/results/kaggle/{RUN}/per_case.jsonl")):
     if x["id"] in tests: corr[x["id"]] = x["correct"]
 fname = lambda c: (re.match(r"\s*([\w.]+)\(", c) or [None, None])[1]
 def decode(o):

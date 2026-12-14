@@ -1,11 +1,11 @@
 """Official bfcl-eval harness (multi_turn_base, memory_kv/vector/rec_sum, ...) driven by OUR model registry.
-Any model in configs/models.json becomes selectable by BFCL. Results -> $BFCL_PROJECT_ROOT/{result,score}/<model>/... (run_v4_local.sh sets it to <experiment>/raw)
+Any model in src/configs/models.json becomes selectable by BFCL. Results -> $BFCL_PROJECT_ROOT/{result,score}/<model>/... (run_v4_local.sh sets it to <experiment>/raw)
 Usage: python -m src.bench.bfcl_official generate --model lmstudio-gemma-4-e2b --test-category memory_kv ...
        (all other bfcl CLI args pass through)
 """
 import json, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-os.environ.setdefault("BFCL_PROJECT_ROOT", str(ROOT / "results" / "_scratch"))   # run scripts set this to <experiment>/raw
+os.environ.setdefault("BFCL_PROJECT_ROOT", str(ROOT / "data" / "results" / "_scratch"))   # run scripts set this to <experiment>/raw
 RESULTS = pathlib.Path(os.environ["BFCL_PROJECT_ROOT"]); RESULTS.mkdir(parents=True, exist_ok=True)
 
 from bfcl_eval.constants import model_config as mc
@@ -22,7 +22,7 @@ def _lp_tokens(choice):
     return [{"token": t.token, "logprob": t.logprob, "top": [{"token": x.token, "logprob": x.logprob} for x in (t.top_logprobs or [])]} for t in toks]
 
 class RegistryHandler(OpenAICompletionsHandler):
-    """Same as BFCL's OpenAI handler but base_url / key / model / extra_body come from configs/models.json."""
+    """Same as BFCL's OpenAI handler but base_url / key / model / extra_body come from src/configs/models.json."""
     def _cfg(self): return load_config()[self.registry_name]
     def _build_client_kwargs(self):
         c = load_config()[self.registry_name]

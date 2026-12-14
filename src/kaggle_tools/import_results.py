@@ -18,7 +18,7 @@ def convert(src, model="kaggle-gemma-4-e2b"):
     return out
 
 if __name__ == "__main__":
-    # python -m src.kaggle_tools.import_results results/<kaggle run>/raw/bfcl_results.json results/<kaggle run>
+    # python -m src.kaggle_tools.import_results data/results/<kaggle run>/raw/bfcl_results.json data/results/<kaggle run>
     res = convert(sys.argv[1])
     print(sum(r.trace[0]["kaggle_flag"] != r.correct for r in res), "of", len(res), "cases disagree with the notebook scorer")
     import json, pathlib

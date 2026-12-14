@@ -5,24 +5,24 @@ labelled wrong item, with label stability per failure type and short examples.
 
 Same 22 failure types and the same first-match rules as src/report/failure_taxonomy.py (QAT, 2026-11-18); only the
 inputs change. Reads (raw bfcl-eval score/result files of each labelling run, plus their per_case.jsonl):
-  results/kaggle/cs682-eval-base-think/        1,003 items, all 13 categories
-  results/kaggle/cs682-label-think-candidates/ 1,120 single-turn items
-  results/kaggle/cs682-label-think-seeds/      1,623 live items (used when present)
+  data/results/kaggle/cs682-eval-base-think/        1,003 items, all 13 categories
+  data/results/kaggle/cs682-label-think-candidates/ 1,120 single-turn items
+  data/results/kaggle/cs682-label-think-seeds/      1,623 live items (used when present)
 Stability (only the 1,003 items that have it): the same item under bnb thinking OFF (cs682-eval-base-nothink). A base-wrong
 item that is right with thinking off is a 'boundary' item (its label depends on the decoding mode). Separately, 'pilot_fixed'
 counts the items the pilot adapter (cs682-eval-pilot200v2-think) gets right (docs/methodology/01b_test_set_failure_analysis.md).
-Writes results/analysis/failure_taxonomy_bnb_think.json.
+Writes data/results/analysis/failure_taxonomy_bnb_think.json.
 """
 import collections, json, pathlib, re
 
 from src.report import failure_taxonomy as ft
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-RUNS = ["results/kaggle/cs682-eval-base-think", "results/kaggle/cs682-label-think-candidates",
-        "results/kaggle/cs682-label-think-seeds"]
-OTHER = {"nothink": "results/kaggle/cs682-eval-base-nothink/per_case.jsonl",
-         "pilot": "results/kaggle/cs682-eval-pilot200v2-think/per_case.jsonl"}
-OUT = ROOT / "results/analysis/failure_taxonomy_bnb_think.json"
+RUNS = ["data/results/kaggle/cs682-eval-base-think", "data/results/kaggle/cs682-label-think-candidates",
+        "data/results/kaggle/cs682-label-think-seeds"]
+OTHER = {"nothink": "data/results/kaggle/cs682-eval-base-nothink/per_case.jsonl",
+         "pilot": "data/results/kaggle/cs682-eval-pilot200v2-think/per_case.jsonl"}
+OUT = ROOT / "data/results/analysis/failure_taxonomy_bnb_think.json"
 
 
 # three types the thinking-on run adds to the QAT taxonomy (the QAT rules sent them to 'other')

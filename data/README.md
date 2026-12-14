@@ -1,5 +1,9 @@
 # data/
 
+## Local outputs
+
+Kaggle downloads and raw experiment outputs live in `data/results/` and are ignored by Git. Generation logs live in `data/logs/`. In frozen metadata and historical notes, paths starting with `results/` or `logs/` refer to these directories under `data/`. The original split files and traces are preserved.
+
 ## Start here: the latest versions
 
 | what | CSV (one row per item, easy to scan) | JSON (full details) | README |

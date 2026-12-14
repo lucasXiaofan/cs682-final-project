@@ -18,6 +18,6 @@ outputs/
 *.gguf
 
 # Local-only
-.venv/
+.venv-bnb/
 results/
 video/.venv-bnb/

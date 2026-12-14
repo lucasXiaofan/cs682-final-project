@@ -1,8 +1,8 @@
 """Score the T0 transfer suite (data/eval/transfer_v1.json). Labels come from the base model's own run on the suite.
 
-    uv run python -m src.scripts.score_transfer --base results/kaggle/cs682-eval-transfer-v1-base/per_case.jsonl \
-        --placebo results/kaggle/cs682-eval-transfer-v1-placebo/per_case.jsonl \
-        --model e5=results/kaggle/cs682-eval-transfer-v1-e5/per_case.jsonl --model e6=...
+    uv run python -m src.scripts.score_transfer --base data/results/kaggle/cs682-eval-transfer-v1-base/per_case.jsonl \
+        --placebo data/results/kaggle/cs682-eval-transfer-v1-placebo/per_case.jsonl \
+        --model e5=data/results/kaggle/cs682-eval-transfer-v1-e5/per_case.jsonl --model e6=...
 
 Per block: f = share of base-wrong items now right, b = share of base-right items now wrong, and the paired gaps to the placebo.
 "all" averages the four blocks equally (memory = vector + rec_sum, multi-turn = miss_param + miss_func, java, javascript),

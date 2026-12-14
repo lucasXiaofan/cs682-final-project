@@ -1,6 +1,6 @@
 """Score E9, the multi-turn app split (docs/plan/2026-12-02_multiturn_app_split_plan.md), on data/eval/mt_apps_v1.json.
 
-    uv run python -m src.scripts.score_mt_apps --model m4=results/kaggle/cs682-eval-mtapps-m4-mt-apps-v1/per_case.jsonl
+    uv run python -m src.scripts.score_mt_apps --model m4=data/results/kaggle/cs682-eval-mtapps-m4-mt-apps-v1/per_case.jsonl
 
 Defaults add the placebo (eval_set_v1 + dev_v1 runs) and the references E5 and E6 (their eval_set_v1 + dev_v1 runs); every
 run is cut to the suite's 82 items. Labels and groups (trained / held_out / mixed) come from the suite file (base labels of
@@ -12,7 +12,7 @@ import argparse, collections, json, random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-K = "results/kaggle/"
+K = "data/results/kaggle/"
 DEFAULT_PLACEBO = f"{K}cs682-eval-placebo200-eval-set-v1/per_case.jsonl,{K}cs682-eval-placebo200-dev-v1/per_case.jsonl"
 DEFAULT_REFS = [f"e5={K}cs682-eval-twins280-deepseek-med-eval-set-v1/per_case.jsonl,{K}cs682-eval-twins280-deepseek-med-dev-v1/per_case.jsonl",
                 f"e6={K}cs682-eval-twins512-deepseek-med-eval-set-v1/per_case.jsonl,{K}cs682-eval-twins512-deepseek-med-dev-v1/per_case.jsonl"]

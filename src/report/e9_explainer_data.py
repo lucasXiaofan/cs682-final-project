@@ -16,7 +16,7 @@ if __name__ != "__main__": raise ImportError("run as a script: uv run python -m 
 from src.traingen.bfcl_apps_renamed import APPS
 
 OUT = Path("docs/pages/2026-12-08_e9_data.json")
-K = "results/kaggle/"
+K = "data/results/kaggle/"
 BF = ".venv/lib/python3.11/site-packages/bfcl_eval/data/"
 Q1_DEV, Q2_DEV, Q2_PARENT = "multi_turn_base_107", "multi_turn_base_74", "multi_turn_base_76"
 Q1_ROW, Q2_ROW = "multi_turn_base_ma31", "tw1_mt3"

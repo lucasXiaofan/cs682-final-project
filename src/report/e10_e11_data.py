@@ -4,7 +4,7 @@ training-set make-up and student-run yields. Writes docs/pages/2026-12-09_e10_e1
 
     uv run python -m src.report.e10_e11_data
 
-A run whose results/kaggle folder is missing (E10 while it is still evaluating) is left out, and the page shows it as pending.
+A run whose data/results/kaggle folder is missing (E10 while it is still evaluating) is left out, and the page shows it as pending.
 Aggregates only: no eval item id is read into the output.
 """
 import collections, glob, json, os, re, subprocess, sys
@@ -13,7 +13,7 @@ from pathlib import Path
 if __name__ != "__main__": raise ImportError("run as a script: uv run python -m src.report.e10_e11_data")
 
 ROOT = Path(__file__).resolve().parents[2]
-K = ROOT / "results/kaggle"
+K = ROOT / "data/results/kaggle"
 PAGE = ROOT / "docs/pages/2026-12-09_e10_e11_own_voice.html"
 OUT = ROOT / "docs/pages/2026-12-09_e10_e11_data.json"
 TMP = Path(os.environ.get("TMPDIR", "/tmp"))
@@ -25,7 +25,7 @@ print("runs with results:", list(have), file=sys.stderr)
 # ---- scores (f, b, gaps to placebo with 95% item bootstrap, BFCL error types) ----------------------------------------
 sj = TMP / "e10_e11_score.json"
 cmd = [sys.executable, "-m", "src.scripts.score_mt_apps", "--json", str(sj)]
-for k, ds in have.items(): cmd += ["--model", f"{k}=" + ",".join(f"results/kaggle/{d}/per_case.jsonl" for d in ds)]
+for k, ds in have.items(): cmd += ["--model", f"{k}=" + ",".join(f"data/results/kaggle/{d}/per_case.jsonl" for d in ds)]
 subprocess.run(cmd, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 score = json.loads(sj.read_text())
 

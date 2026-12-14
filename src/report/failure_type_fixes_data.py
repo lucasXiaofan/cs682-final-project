@@ -2,7 +2,7 @@
 
   uv run python -m src.report.failure_type_fixes_data
 
-Fixes: every base-wrong item carries one failure type from results/analysis/failure_taxonomy_bnb_think.json
+Fixes: every base-wrong item carries one failure type from data/results/analysis/failure_taxonomy_bnb_think.json
 (src/report/failure_taxonomy_bnb.py). For each eval run we count how many items of each type the adapter gets right.
 Breaks: base-right items the adapter gets wrong. The adapter's own wrong answer is classified with the same first-match
 rules (src/report/failure_taxonomy.py) on that run's raw bfcl score/result files.
@@ -17,8 +17,8 @@ from src.report import failure_taxonomy as ft
 from src.report import failure_taxonomy_bnb as fb   # registers the three thinking-on types in ft.TYPES
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-K = ROOT / "results/kaggle"
-TAX = ROOT / "results/analysis/failure_taxonomy_bnb_think.json"
+K = ROOT / "data/results/kaggle"
+TAX = ROOT / "data/results/analysis/failure_taxonomy_bnb_think.json"
 OUT = ROOT / "docs/pages/2026-12-08_failure_type_fixes.json"
 PAGE = ROOT / "docs/pages/2026-12-08_failure_type_fixes.html"
 

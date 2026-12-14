@@ -1,32 +1,39 @@
 % CS682 final report (CVPR-style course template). Build: cd report && tectonic main.tex
-% Details behind every section: docs/methodology/ (01 eval set, 02 training data, 07 experiments). Run ledger: docs/experiments.md.
-% Rule: never quote eval_set_v1 / dev_v1 item ids here; report totals only. Never report raw accuracy on the frozen sets
-% except where the text explains why it misleads (Sec. 6.1).
-% Red \TODO{...} marks what the team still has to supply; remove the marks (see preamble.tex) before submitting.
+% Report aggregate results only. See docs/experiments.md for the run ledger.
+
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
 \usepackage[pagenumbers]{cvpr}
 \input{preamble}
 \usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{fontspec}
-\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
-\setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-\usetikzlibrary{positioning,arrows.meta}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{devblue}{HTML}{185B96}
+\definecolor{evalred}{HTML}{AC450C}
+\definecolor{appgreen}{HTML}{00695C}
+% Fonts: TeX Gyre Termes/Cursor under any engine (Overleaf defaults to pdfLaTeX; tectonic is XeTeX).
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{tgtermes}
+  \usepackage{tgcursor}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
 
 \def\confName{COMPSCI682@UMass}
 \def\confYear{2026}
 
-\title{What a 2B Model Learns from a Teacher's Tool Calls:\\
-Placebo-Controlled Distillation of Tool Use into Gemma~4 E2B}
+\title{Training Small Language Models to Use Tools:\\
+Which Examples Help, and When Do the Gains Transfer?}
 
 \author{Xiaofan Lu \qquad Shashank Bhatt \qquad Zavier Morales\\
-University of Massachusetts Amherst\\
-{\tt\small \TODO{emails, if the course wants them}}
+University of Massachusetts Amherst
 }
 
 \begin{document}
@@ -34,161 +41,85 @@ University of Massachusetts Amherst\\
 
 %-------------------------------------------------------------------------
 \begin{abstract}
-Small open models can run on a phone, but they call tools poorly. We study how to build supervised fine-tuning
-data from a cheap frontier teacher so that a 2B student, Gemma~4 E2B, becomes a better tool user on BFCL~V4.
-For each training item the student fails, we write a \emph{twin}: a new task with the same trap and new names. The
-teacher's verified solution becomes a training row, and twins the student already solves keep its own answer as an
-\emph{anchor}. Because base labels come from one greedy run, any fine-tune flips some of them, so we score every
-adapter by its fix and break rates against a \emph{placebo} adapter trained on tool-free chat. The placebo alone
-raises raw accuracy by 4.2 points. On 613 frozen held-out items, 280 twin rows raise the fix rate 6.3 points above the
-placebo (95\% CI [1.3, 11.6]) without extra breaks, and 512 rows raise it 9.9 points. Ablations show that the
-teacher matters, that anchors carry teaching signal, and that renaming the memory tools keeps the memory gain. The gains
-do not transfer: on BFCL sets no training touched, the adapters fix no more than the placebo and break about twice
-as much, because the student learns an \emph{action} (search memory) without its \emph{condition}. Multi-turn tasks
-resist teacher rows even on the apps trained on; rows in the student's own words, written with a hidden hint, are
-the only variant that fixes held-out apps (+12.3 points). Using hints across all skills, however, teaches less than
-the teacher's own rows on the same tasks, and a cascade that keeps the student's own pass wherever it can find one
-and uses a teacher row only where it cannot (E13) teaches less still: it loses most of the memory gain.
+We ask which training choices reliably improve tool use in small language models (RQ1) and whether those gains carry over to unfamiliar tasks and tools (RQ2).
+In 13 experiments, we trained Gemma~4 E2B on new tasks based on its mistakes.
+An effective teacher can come from a different model family. With 280 examples, the student corrected more errors on the development set when taught by DeepSeek than by a larger Gemma model. Both teachers yielded similar gains in error correction on the full evaluation.
+Combining 332 DeepSeek solutions with 180 of the student's own solutions raised estimated accuracy by 8.9 percentage points over training on ordinary conversation.
+Transfer depended on the task. Retrieval improved even when tool names changed, yet the model often searched when the answer was already visible. In a separate study, student-written solutions helped on unfamiliar apps.
+We recommend pairing examples that require a tool call with similar requests where the model should answer directly or ask for clarification.
 \end{abstract}
 
-%-------------------------------------------------------------------------
 \section{Introduction}
-\label{sec:intro}
+Small language models can run on personal devices, allowing users to work with private information locally.
+To carry out a request, however, a model may need to choose a function, supply the right arguments and use the result to decide what to do next.
+Gemma~4 E2B~\cite{gemma4} illustrates how quickly performance drops as these demands grow.
+On the Berkeley Function Calling Leaderboard (BFCL) V4~\cite{patil2025bfcl}, it answered 78.5\% of single-turn tasks correctly in our initial evaluation, but completed only 31.0\% of multi-turn tasks and answered just 9.7\% of memory questions correctly.
 
-Small language models such as Gemma~4 E2B~\cite{gemma4} run on a laptop or phone, so a user's files, messages and
-calendar never leave the device. To be useful there, they must call tools: pick a function, fill its arguments,
-follow an app's procedure over several turns, and look up what they stored about the user. They are weak at this. On
-BFCL~V4~\cite{patil2025bfcl} in prompt mode with thinking on, our base model gets 78.5\% of single-turn calls and
-84.6\% of relevance items right, but only 31.0\% of multi-turn tasks and 9.7\% of memory questions.
+A common way to improve tool use is to train a small model on thousands of examples generated by a larger model~\cite{qin2024toolllm,liu2024apigen}.
+When only a few hundred examples are affordable, choosing which tasks to include becomes especially important.
+Our approach starts with the student's own mistakes.
+For each selected error, we create a new task that requires the same decision but uses different names and values.
+If the student solves the new task twice, we keep its own successful solution. Otherwise, we use a verified solution from a stronger teacher.
+This gives the student examples of how to correct its weaknesses alongside examples of behavior it already performs reliably.
 
-The usual remedy is to distil a stronger model: fine-tune the student on the teacher's
-trajectories~\cite{hinton2015distilling,kim2016sequence,chen2023fireact,zeng2024agenttuning}. Large synthetic sets
-built this way have produced strong small tool callers~\cite{liu2024apigen,liu2025toolace,lin2025hammer}. For a weak
-student and a small budget, two measurement problems make the outcome hard to read. First, the base model's labels
-come from one sampled run. Any fine-tune flips fragile items in both directions, and items selected because the base
-failed partly recover by themselves (regression to the mean~\cite{barnett2005rtm}). A raw accuracy change mixes
-learning with this churn. Second, data written from benchmark failures can raise the benchmark score without teaching
-a skill that holds elsewhere.
+\paragraph{RQ1. Which training choices lead to reliable improvements in tool use?}
+We compare teachers from inside and outside the student's model family on the same tasks. We also vary data construction, training set size, learning rate and number of epochs.
+Even unrelated training can fix some errors and introduce others. We measure both outcomes against a placebo trained on ordinary conversation.
 
-We therefore ask: \emph{how should SFT data be built from a teacher so that a weak student becomes a better tool user,
-not just a higher scorer on one benchmark?} We split this into three questions.
-\textbf{RQ1 (data):} which failures to target, which teacher, how many rows, and whether to mix in the student's own
-correct answers. Does the result beat a placebo?
-\textbf{RQ2 (transfer):} do the gains hold on tasks unlike the training data?
-\textbf{RQ3 (whose words):} multi-turn tasks barely improve from teacher rows. Does the student learn more when the
-row is written in its own words, with the teacher contributing only a hint?
+\paragraph{RQ2. Do the improvements transfer to new tasks and tools?}
+An assistant that learns to search stored notes should also recognize when the answer is already available.
+We test whether the model can use unfamiliar applications and adapt its behavior when the information or tools available to it change.
 
-\paragraph{Contributions.}
-(1) A placebo-controlled evaluation for weak students: frozen splits, fix and break rates against the base model's
-answers, and gaps to an adapter trained on tool-free chat (\cref{sec:protocol}).
-(2) A failure-driven data pipeline, \emph{twins} with self \emph{anchors}, and one-change ablations of teacher, size,
-anchors and tool names (\cref{sec:main,sec:ablations}).
-(3) A transfer test that locates the main limit: the action transfers without its condition
-(\cref{sec:transfer}).
-(4) A study of who should write the training row, from teacher-only rows to rows the student writes itself with a
-hint, on multi-turn apps and on all four skills (\cref{sec:multiturn,sec:hints}).
+\paragraph{Main findings.}
+We screened recipes on 181 development questions and tested five tool-use models and a chat placebo on 613 questions held out from training.
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Teacher choice.} The Gemma student benefited from a teacher outside its model family. With 280 examples, its error correction rate on the development set was 9.5 percentage points higher with DeepSeek than with Gemma~4 31B. On the full evaluation, it fixed 76 errors with DeepSeek and 74 with Gemma~4 31B, versus 55 for the placebo.
+\item \textbf{Training recipe.} Removing the student's own examples led to more regressions. The 512-example recipe gained 8.9 points in estimated accuracy over the placebo.
+\item \textbf{Transfer.} Most gains came from memory retrieval. When the answer was already visible, Gemma often searched anyway. On unfamiliar apps, training on the student's own solutions helped it complete more multi-turn tasks.
+\end{itemize}
 
-%-------------------------------------------------------------------------
 \section{Related Work}
-\label{sec:related}
+\paragraph{How tool-use training sets are built.}
+A common supervised fine-tuning recipe starts with a catalog of functions. A large model generates requests and possible solutions, a checker filters the solutions, and a smaller model learns to reproduce the accepted ones.
+ToolLLM searches for sequences of API calls that complete a request~\cite{qin2024toolllm}.
+APIGen checks syntax, execution and meaning. Its authors report strong BFCL performance with a 7B model and release 60,000 examples~\cite{liu2024apigen}.
+Hammer masks function names to improve generalization to unfamiliar interfaces~\cite{lin2025hammer}.
+We retain automated verification but start with errors observed in one student. This lets us study what a few hundred targeted examples can teach and whether the student still succeeds when tool names change.
 
-\paragraph{Tool-use training data.} Open tool-use models are mostly trained on large synthetic sets. A strong LLM
-writes requests for a pool of APIs and then the solution trajectories, and checks filter the result.
-ToolLLM~\cite{qin2024toolllm} collects 16k real REST APIs and searches for solution paths with a depth-first decision
-tree (126k pairs). APIGen~\cite{liu2024apigen} verifies 60k query--call pairs with format, execution and semantic
-checks. ToolACE~\cite{liu2025toolace} synthesises 26k APIs and multi-agent dialogues. Hammer~\cite{lin2025hammer} adds
-7.5k irrelevance examples to APIGen and masks function names so that a 1.5B model reads descriptions instead of
-memorising names. Our pipeline shares the last two stages (teacher solutions, checker verification). It differs in
-where tasks come from: each task is written for one failure of \emph{this} student, so our sets are about 100--450$\times$
-smaller (\cref{tab:sizes}).
+\paragraph{Who should supply the solution?}
+Sequence-level distillation uses a teacher's generated output as the training target~\cite{kim2016sequence}.
+FireAct found that 500 GPT-4 interaction histories improved a 7B agent on HotpotQA~\cite{chen2023fireact}.
+Two other approaches give the student a larger role.
+LLM2LLM generates new examples from mistakes and reports gains when labeled data are scarce~\cite{lee2024llm2llm}.
+STaR asks the student to generate reasoning with the correct answer in view after an unsuccessful attempt~\cite{zelikman2022star}.
+We separate task generation from solution generation. This allows us to compare teachers on identical tasks and to test whether a student's successful attempt, with or without help, makes a useful training example.
 
-\paragraph{Distillation into small agents.} Sequence-level distillation trains on the teacher's generated
-text~\cite{kim2016sequence}, which is all an API teacher exposes. FireAct~\cite{chen2023fireact} moves a 7B agent with
-500 GPT-4 trajectories, and AgentTuning~\cite{zeng2024agenttuning} mixes agent and general data. TinyAgent~\cite{erdogan2024tinyagent}
-reaches GPT-4-Turbo on one on-device task at 1.1B with task-specific data. Shen \etal~\cite{shen2024smallllms} argue
-that one small model struggles to plan, call and summarise at once. Li \etal~\cite{li2025small} find a
-\emph{learnability gap}: models of 3B or fewer learn less from long reasoning and large teachers than from short
-reasoning and smaller teachers. LoRA forgets less than full fine-tuning~\cite{biderman2024lora}, and training on the
-model's own answers reduces forgetting~\cite{yang2024sdft}; both motivate our QLoRA recipe and anchors.
+\paragraph{What counts as improvement?}
+When2Call evaluates whether a model should call a tool, ask a question or decline a request. Its authors found larger gains from preference optimization than from supervised fine-tuning~\cite{ross2025when2call}.
+We study how far supervised training alone transfers when the appropriate action changes.
+Following work on regressions after model updates~\cite{yan2021pct,xie2021regression}, we track previously correct answers that become wrong.
+We also train a control model on unrelated text to measure how many corrections and regressions occur without any tool supervision.
 
-\paragraph{Self-generated data and hints.} STaR~\cite{zelikman2022star} fine-tunes on the model's own correct
-rationales and, for problems it fails, \emph{rationalizes}: it is shown the answer as a hint and writes a rationale
-that leads to it. Targeted data generation~\cite{he2023tdg}, LLM2LLM~\cite{lee2024llm2llm} and
-LoopTool~\cite{looptool2025} turn a model's failures into new, similar training data, as our twins do. These works
-report gains against the base model. We add a placebo, a transfer tier, and a direct comparison of teacher-written
-and student-written rows on the same tasks.
-
-\paragraph{When to act, and how to evaluate.} When2Call~\cite{ross2025when2call} tests whether a model should call a
-tool, ask, or decline, and finds preference optimisation beats SFT. Work on tool overuse~\cite{qian2025smart} shows
-models call tools they do not need; our transfer result is a case produced by SFT. ToolRL~\cite{qian2025toolrl}
-argues RL generalises better than SFT for tool use. On evaluation, model updates cause \emph{negative
-flips}~\cite{yan2021pct,xie2021regression}, which our break rate counts, and reusing a held-out set overfits
-it~\cite{dwork2015reusable}, so we keep a separate dev set and count every look at the eval set.
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l r l@{}}
-\toprule
-data & rows & student \\
-\midrule
-ToolBench~\cite{qin2024toolllm} & 126,486 & 7B \\
-APIGen / xLAM~\cite{liu2024apigen} & 60,000 & 1--7B \\
-Hammer~\cite{lin2025hammer} & 67,500 & 1.5B \\
-LIMA~\cite{zhou2023lima} (general SFT) & 1,000 & 65B \\
-FireAct~\cite{chen2023fireact} & 500 & 7B \\
-\midrule
-\textbf{ours} (E5 / E6) & \textbf{280 / 512} & \textbf{2B} \\
-\bottomrule
-\end{tabular}
-\caption{Training-set sizes in related work and ours.}
-\label{tab:sizes}
-\end{table}
-
-%-------------------------------------------------------------------------
 \section{Data}
 \label{sec:data}
 
-\begin{figure*}[t]
-\centering
-\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 7mm,
-  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=8mm},
-  own/.style={box, fill=green!12}, tea/.style={box, fill=cvprblue!12}, arr/.style={-{Stealth[length=1.8mm]}}]
-\node[box] (fail) {base-wrong item\\in train\_source};
-\node[box, right=of fail] (twin) {twin task\\written by Claude Code};
-\node[box, right=of twin] (try) {base model tries\\twice at T\,0.7};
-\node[own, right=12mm of try, yshift=8mm] (anc) {\textbf{anchor}: the base's own\\passing trace};
-\node[box, right=12mm of try, yshift=-8mm] (tar) {\textbf{targeted}};
-\node[tea, right=of tar, yshift=7mm] (teach) {\textbf{teacher row}: DeepSeek's\\verified trajectory (E5--E10)};
-\node[own, right=of tar, yshift=-7mm] (hint) {\textbf{own row}: base's pass with a\\hint opening its thought (E11, E12)};
-\draw[arr] (fail) -- (twin); \draw[arr] (twin) -- (try);
-\draw[arr] (try.east) -- node[above left, pos=0.55] {pass, pass} (anc.west);
-\draw[arr] (try.east) -- node[below left, pos=0.55] {a fail} (tar.west);
-\draw[arr] (tar.east) -- (teach.west); \draw[arr] (tar.east) -- (hint.west);
-\end{tikzpicture}
-\caption{Building training rows. Each base failure in the training split gets a Claude-written twin with a gold answer.
-Twins the base passes twice keep its own trace (anchor). For the others, the row is the teacher's verified solution,
-or the base's own pass with a teacher hint opening its thought. E13 takes, per task, the first that exists of: the
-base's unaided pass, its hinted pass, the teacher row. Every row passes BFCL's checker and a leak check against all of
-BFCL~V4.}
-\label{fig:pipeline}
-\end{figure*}
+\paragraph{Benchmark and labels.}
+We collected 3,746 labeled items from BFCL~V4~\cite{patil2025bfcl,bfclsoftware} using \texttt{bfcl-eval} version 2026.3.23.
+Single-turn tasks test function selection and arguments. Relevance tasks test whether to call a tool at all.
+Multi-turn tasks require maintaining application state across user requests. Memory tasks ask about facts supplied in previous sessions.
+We excluded web search, format sensitivity and 100 multi-turn items without base labels.
 
-\paragraph{Benchmark and labels.} We use BFCL~V4~\cite{patil2025bfcl} (\texttt{bfcl-eval} 2026.3.23) in four
-skills: single-turn calls (simple, multiple, parallel, live), relevance (abstain when no tool fits), multi-turn (stateful
-apps over 3--4 user turns, graded on the app state and execution results after every turn) and memory (questions
-answered from facts stored in earlier sessions). Web search and format-sensitivity sets are out of scope. Every
-in-scope item is labelled once by the base model (greedy, thinking on, prompt mode): \emph{base-right} or
-\emph{base-wrong}. Each base failure also gets one of 26 failure types by rule (\eg forced call when no tool fits,
-type slip, memory searched but still wrong).
+We ran the unmodified model once with greedy decoding and reasoning enabled. BFCL marked each response correct or incorrect using its task-specific checker.
+For example, a multi-turn solution must produce the required application state and execution results after each turn.
+We used rules to assign each error to one of 26 categories, such as an incorrect argument type or an unnecessary call.
 
-\paragraph{Splits.} Before any training, the labelled pool is split by \emph{family}. Items that share a function set
-(live categories) or a memory scenario form one family, and a family is never split. The three uses are:
-\emph{train\_source} (2,058 items), the only allowed parents of training data; \emph{dev\_v1} (181 items), for choices;
-and \emph{eval\_set\_v1} (613 items), frozen on 2026-11-29 for final claims. Memory scenarios are disjoint: customer and
-student for training, notetaker for dev, finance and healthcare for eval. \Cref{tab:splits} gives the strata. Each
-skill is sampled about 50/50 base-wrong and base-right where the pool allows, so fix and break rates have similar
-precision; subcategory quotas inside each stratum keep the failure-type mix representative.
+\paragraph{Training, development and evaluation.}
+After the pilot, we grouped questions that shared a live function set or memory scenario into families.
+We sampled development (dev) and evaluation (eval) items separately by skill and base outcome, aiming for equal numbers of correct and incorrect responses where possible (\cref{tab:splits}).
+Within each group we allocated examples in proportion to subcategory sizes.
+We excluded 894 unselected members of these families from training.
+This left 2,058 potential sources for training tasks, including 327 errors.
+Memory scenarios were disjoint. Training used customer and student scenarios, dev used notetaking, and eval used finance and healthcare.
 
 \begin{table}[t]
 \centering\small
@@ -205,208 +136,300 @@ memory & 9.7\% & 38 / 10 & 24 / 1 \\
 all & & 333 / 280 & 105 / 76 \\
 \bottomrule
 \end{tabular}
-\caption{Frozen evaluation splits. W/R: base-wrong / base-right items. The natural accuracy $p$ is the base model's
-accuracy on the whole in-scope pool and is used to reweight results (\cref{sec:protocol}).}
+\caption{\textbf{Development and evaluation samples.} W and R count items the base model answered incorrectly and correctly. Natural accuracy is measured before sampling.}
+
 \label{tab:splits}
 \end{table}
-
-\paragraph{Training tasks: twins.} For each train\_source item the base gets wrong, a writer produces a \emph{twin}: a
-new task that keeps the parent's trap and difficulty, with new tools, names and values. Twins come in four types: A,
-a single-turn call on invented tools; B, abstain; C, multi-turn on four stateful apps we built (a notebook, an agenda,
-a grocery shop and a smart home); and D, memory, with a new persona and new facts on BFCL's memory backend. All twins
-were written by Claude Code (Sonnet subagents) following a fixed brief, with a gold answer and a short note naming the
-trap. An early round showed that copying only the topic made 36 of 43 twins easier than their parents, so the brief
-asks to keep the parent's number of tools and its wording style. Every twin passes a leak check against all of BFCL~V4:
-no BFCL tool name or parameter set, no shared 8-gram, and TF-IDF similarity to any BFCL item below 0.6. In total, 558
-twins were written (190 A, 97 B, 120 C, 151 D) from 327 base-wrong parents.
-
-\paragraph{Roles and rows.} The base model attempts each twin up to twice at temperature 0.7. A failure on the first
-try, or a pass followed by a failure, makes the twin \emph{targeted}. The teacher, DeepSeek V4.1 Flash with medium
-reasoning effort, solves it (up to 3 tries) behind the same BFCL loop and prompt as the student, and BFCL's own checker
-verifies the result. The teacher's trajectory, with its reasoning unedited, becomes the row. Two passes make the twin
-an \emph{anchor}, and the base's own passing trace becomes the row. DeepSeek solved 512 of the 558 twins, at about
-\$0.013 per solved task. The main set (280 rows) has 179 targeted rows and 101 anchors; the full set has 512.
 
 \paragraph{Placebo data.} The placebo adapter is trained on 200 rows from Dolly-15k~\cite{conover2023dolly}
 (human-written instruction--answer pairs, CC BY-SA 3.0). Rows mentioning code, functions or tools are removed. Each
 answer is kept unchanged after a short thought, so the rows have the same think-then-answer shape as tool rows.
 
-\paragraph{Transfer and multi-turn suites.} The transfer suite uses BFCL sets that no training or choice touched: memory
-on BFCL's recursive-summary backend (50 questions from the eval scenarios), simple Java (100), simple JavaScript (50)
-and multi-turn items that require asking for a missing parameter or function (60). A fifth block, vector memory, failed
-for every run because its encoder could not load offline and is excluded, leaving 260 items. For multi-turn we also use
-\texttt{mt\_apps\_v1}: the 82 multi-turn items of dev and eval, grouped by which of BFCL's eight apps they use.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={rounded corners=3pt,draw=black!30,
+ fill=black!3,align=center,minimum height=1.15cm,inner sep=5pt},
+ flow/.style={-{Stealth[length=2mm]},semithick,black!65}]
+\node[box] (errors) at (0,0) {\textbf{294 errors}\\From training pool};
+\node[box] (write) at (3.65,0) {\textbf{558 new tasks}\\Rewrite and check\\for benchmark overlap};
+\node[box] (try) at (7.10,0) {\textbf{Test the student}\\Retry once after\\a success};
+\node[box,draw=devblue,fill=devblue!5] (teach) at (11.1,0.86) {\textbf{378 tasks}\\332 verified solutions\\from DeepSeek};
+\node[box,draw=appgreen,fill=appgreen!5] (own) at (11.1,-0.86) {\textbf{Student anchor}\\Keep the student's\\correct response};
+\node[box] (out) at (14.95,0) {\textbf{512 examples}\\332 teacher\\180 student};
+\draw[flow] (errors)--(write);
+\draw[flow] (write)--(try);
+\draw[flow] (try.north) |- (teach.west);
+\draw[flow] (try.south) |- (own.west);
+\node[above right,font=\footnotesize] at (7.1,0.86) {Any failure};
+\node[below right,font=\footnotesize] at (7.1,-0.86) {Two passes};
+\draw[flow] (teach.east) -| (out.north);
+\draw[flow] (own.east) -| (out.south);
+\end{tikzpicture}
+\caption{\textbf{How we built the 512-example training set (E6).}
+One error can inspire several tasks. We keep the student's response as an anchor after two successes. Otherwise, we ask the teacher for a solution and discard the task if verification fails. This removed 46 tasks. All source errors came from the training pool.}
+\label{fig:pipeline}
+\end{figure*}
 
-\paragraph{Data limitations.} Each label comes from one greedy run, so it is noisy per item. BFCL's gold answers are
-sometimes strict or ambiguous: for 157 of the 333 eval failures no teacher produces an accepted answer, and on 64 of
-the 99 relevance failures the base, DeepSeek and Kimi~K3.1 all make the same call BFCL rejects. Memory rests on few
-scenarios (two in eval). All twins come from one writer model, so their style is narrower than real user requests.
+\paragraph{Generating new tasks.}
+\Cref{fig:pipeline} shows how we turned training errors into supervised examples. We call a new task a \emph{twin} when it tests the same decision as the source task with different names and values.
+For example, a routing request required a Boolean argument for avoiding tolls. Its twin asked a ferry service to avoid night sailings. Both test whether the model can express the user's constraint as a valid Python Boolean.
+In an early batch, 36 of 43 twins were easier than their sources. We revised the instructions to preserve the number of tools and the wording style.
 
-%-------------------------------------------------------------------------
-\section{Methods and Experimental Setup}
-\label{sec:methods}
+Claude Code (Sonnet)~\cite{claudecode} generated each task, a reference answer and a description of the intended difficulty.
+We checked invented APIs for reused names and parameter sets and screened requests against BFCL for shared eight-word sequences and TF--IDF similarity of 0.6 or higher.
+From 294 of the 327 eligible errors we obtained 558 tasks, comprising 190 single-turn requests, 97 abstention cases, 120 multi-turn tasks and 151 memory questions.
+We built four stateful applications for the multi-turn tasks, covering notes, scheduling, groceries and home automation. Memory tasks used synthetic personas and facts.
 
-\paragraph{Student and inference.} The student is \texttt{gemma-4-E2B-it} in 4-bit NF4 (Unsloth build), thinking on,
-in BFCL prompt mode: tools are listed in the system prompt and calls are written as Python-style text. One server
-renders every prompt with the same chat template, and the teacher receives the identical prompt. Evaluation is greedy
-with up to 2,048 new tokens per step. A step that uses all 2,048 tokens without an answer is \emph{capped}; BFCL then
-reads the empty reply as the end of the turn.
+\paragraph{Choosing a solution.}
+The student attempted each twin at temperature 0.7. After a success we sampled a second attempt.
+Two successes qualified the task as an \emph{anchor}, for which we kept the student's own correct response.
+If either attempt failed, we sent the task to the teacher.
+This procedure concentrates teacher supervision on tasks the student cannot reliably solve.
 
-\paragraph{Training.} All adapters use one QLoRA~\cite{dettmers2023qlora,hu2022lora} recipe, fixed so that runs differ
-only in data: rank 16, learning rate $10^{-4}$, 2 epochs, batch 1 with gradient accumulation 8, rows up to 10,240
-tokens, seed 3407, loss on model turns only, thinking kept in the rows. Training uses Unsloth on one Kaggle T4.
-
-\paragraph{Baselines.} (i) The base model. (ii) The placebo adapter (above), our noise floor. (iii) A pilot adapter
-trained on 200 generic tool rows not tied to the student's failures (E1).
-
-\paragraph{Teacher distillation (E3--E8).} Twins with teacher rows and anchors, as in \cref{sec:data}. One-change
-ablations vary the teacher (DeepSeek vs.\ Gemma~4 31B, from the student's own family), size (103, 280, 512 rows),
-anchors (removed), recipe (3 epochs, lr $2{\cdot}10^{-4}$) and memory tool names (all memory rows re-solved on a renamed
-memory API with new tool, parameter and result names, E8).
-
-\paragraph{Multi-turn app split (E9--E11).} To separate learnability from transfer, we wrap four of BFCL's eight apps
-(messaging, tickets, trading, travel) under new tool and parameter names; a self-check confirms each wrapped call
-gives BFCL's state and result. DeepSeek solves 105 new tasks on these copies (E9). E10 adds 48 anchors: the base's
-own passes on the same apps. E11 replaces every teacher row with a row in the student's own words: its unaided pass if
-it has one, else a pass made while the task's verified reference calls were shown as a hidden note next to each user
-turn. The note is removed from the row, and passes whose thought mentions it are rejected.
-
-\paragraph{Hint distillation (E12) and the cascade (E13).} E12 carries E11's idea to all four skills, with the teacher
-reduced to a hint. For each twin the base failed, a writer sees the task, the tools, the gold behaviour and the base's
-failed attempt, and writes one hint per user turn: at most 45 words of guidance, never a written-out call. Two arms
-differ only in the writer: DeepSeek V4.1 Flash, or Claude Code (Sonnet subagents), with the same brief and cards.
-The base then retries each task up to 3 times. Our first delivery added the hint to the user message; the student
-then narrated it in its thoughts (``the mentor's whisper suggests \ldots'') in most passes, so those rows were rejected.
-The second delivery leaves the prompt untouched and opens the model's thought with the hint sentence; the student
-continues the thought and writes every call. Each arm has 229 rows: 138 hinted own passes, matched by skill between
-the arms, and 91 identical shared rows (anchors and unaided passes). E13 builds one row per task of E5's 280 by a
-cascade: the base's own pass if it has one, else its pass with a DeepSeek hint, else DeepSeek's verified trajectory.
-Memory runs on the renamed memory API of E8, and multi-turn uses only our own apps.
-
-\paragraph{Evaluation protocol and metrics.}
-\label{sec:protocol}
-For an adapter, the fix rate $f$ is the share of base-wrong items it gets right, and the break rate $b$ is the share of
-base-right items it gets wrong. On BFCL's natural mix, where the base is right with probability $p$, the accuracy change
-is $d=(1-p)f-pb$; we average $d$ over the four skills with equal weight, using the natural $p$ of
-\cref{tab:splits}. We report every adapter by its \emph{gap} to the placebo ($f-f_{\text{plac}}$, $b-b_{\text{plac}}$,
-$d-d_{\text{plac}}$) with 95\% paired bootstrap intervals over families (2,000 draws)~\cite{efron1993bootstrap}, and
-never by raw accuracy. We also report the capped-step rate.
-
-\paragraph{Model selection.} Dev guides every choice. Each experiment's question, data and decision rule were
-written down before its results were seen. Only E5, declared the main run before any eval-set result, and E6 were run on
-the full eval set; E9--E11 used its multi-turn items. Two runs on byte-identical data disagree on 15 of 156
-non-memory dev items, about 9 $d$ points, so dev cannot rank variants closer than that.
-
-\paragraph{Compute and cost.} All training and evaluation ran on free Kaggle T4 GPUs across three accounts: a training
-run takes about 1.5 hours, a dev evaluation about 1 hour and an eval-set evaluation about 10 hours. Twin labelling ran on
-a laptop (Apple M4, 24\,GB) with an fp16 copy of the student server that agrees with the T4 on 98.8\% of 83 checked
-labels. DeepSeek costs about \$0.013 per solved task; Kimi~K3.1, used once in the teacher search, about \$1.25.
-\TODO{total API spend (OpenRouter dashboard) and GPU hours, if the course wants them.}
-
-%-------------------------------------------------------------------------
-\section{Results and Analysis}
-\label{sec:results}
-
-\subsection{Twins beat the placebo on held-out items}
-\label{sec:main}
-
-Raw accuracy is misleading here. On eval\_set\_v1 the placebo, which saw no tool call, gains 4.2 accuracy points over
-the base (55 fixes, 29 breaks), and the pilot trained on generic tool rows (E1) changes raw accuracy by only $-1.1$
-while fixing 85 items and breaking 96. \Cref{tab:heldout} gives the placebo-controlled result.
+We compared DeepSeek V4.1 Flash at medium reasoning effort with Gemma~4 31B-IT. Both used the same BFCL prompt and interaction loop as the student.
+We sampled at temperatures 0.6, 0.9 and 1.0 in sequence, stopping at the first accepted solution.
+We verified the calls, final application state or recalled fact as appropriate.
+DeepSeek produced verified solutions for 332 of the 378 tasks that the student failed at least once.
+Each training example includes the request, the available tools, the selected model's reasoning and actions, and any tool responses.
+For the matched teacher comparisons we required both teachers to solve the same tasks within the training length limit. The largest set included all 280 examples from the selected DeepSeek set plus 232 more.
 
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}l rr rrr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
- & \multicolumn{2}{c}{fix gap $f$} & \multicolumn{3}{c}{$d$ per skill} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-6}
-skill & E5 & E6 & E5 & E6 & plac. \\
+Skill & 103 examples & 280 examples & 512 examples\\
 \midrule
-single-turn & +0.7 & +9.3 & $-1.8$ & +3.7 & $-1.4$ \\
-relevance & +11.1 & +5.1 & $-1.3$ & $-2.3$ & $-0.5$ \\
-multi-turn & +2.2 & +10.9 & $-9.4$ & $-0.4$ & $-6.3$ \\
-memory & \textbf{+21.1} & \textbf{+23.7} & +30.4 & +32.7 & +6.5 \\
+Single-turn & 5 / 19 & 26 / 41 & 73 / 98\\
+Relevance & 1 / 13 & 18 / 30 & 41 / 47\\
+Multi-turn & 14 / 9 & 55 / 23 & 79 / 26\\
+Memory & 40 / 2 & 80 / 7 & 139 / 9\\
 \midrule
-all & \textbf{+6.3} & \textbf{+9.9} & +4.5 & +8.5 & $-0.4$ \\
+Total & 60 / 43 & 179 / 101 & 332 / 180\\
 \bottomrule
 \end{tabular}
-\caption{eval\_set\_v1 (613 items). Fix-rate gaps to the placebo (points) and the natural-mix accuracy change $d$
-per skill. All-skill intervals: E5 $f$ gap [1.3, 11.6], E6 [4.8, 15.0]. Fixes / breaks: placebo 55 / 29, E5 76 / 31,
-E6 88 / 22.}
+\caption{\textbf{Training examples by skill and author.} Each cell gives teacher solutions / student anchors. Adding examples also changed the skill mix. Single-turn tasks contributed 104 of the 232 additions from 280 to 512.}
+\label{tab:mix}
+\end{table}
+
+\paragraph{Additional tests.}
+We reserved four BFCL task variants for a transfer test (260 items). They change the programming language, omit a required parameter or function, or replace key--value memory with a running summary.
+We excluded 50 vector-memory questions because the encoder failed to load offline for every model.
+For the application study we pooled all 16 dev and 66 evaluation multi-turn tasks. Of these, 33 use only apps represented in that study's training data, 29 use only unseen apps and 20 use both.
+This analysis reuses evaluation items.
+
+\paragraph{Data limitations.}
+All twins came from one writer model, and the verification step favors problems a teacher can solve.
+We did not apply this filter to evaluation.
+For example, neither DeepSeek nor Kimi K3.1 Pro produced an accepted answer on 66 of the 99 relevance questions the base model missed.
+These cases may reflect difficult questions, ambiguous requests or strict reference answers.
+Teacher responses to evaluation items served only as diagnostics.
+
+\section{Methods and Experimental Setup}
+\paragraph{Baselines.}
+We start each run from the same unmodified student. We train a small set of additional weights, called an adapter, for each recipe.
+Our generic baseline (E1) uses 200 tool examples with shortened reasoning, 197 from DeepSeek and three from Kimi.
+Our placebo (E2) uses the 200 tool-free Dolly examples.
+The chat control measures how often an unrelated update changes answers. It cannot match every training set in length or number of updates.
+
+\paragraph{Scoring.}
+A fix corrects a base error. A break changes a correct base answer to an incorrect one.
+We divide fixes by the number of base errors to obtain the fix rate $f$, and breaks by the number of correct base answers to obtain the break rate $b$.
+Overall rates pool items across skills.
+Because we oversampled errors, raw accuracy on these splits gives corrections too much weight.
+For each skill with original base accuracy $p$, we estimate the accuracy change from the base as
+\[
+d=(1-p)f-pb.
+\]
+We average $d$ equally across the four skills.
+We report differences from the placebo in percentage points. A positive fix gap means more errors corrected. A positive break gap means more correct answers lost.
+A positive $d$ gap means that the weighted balance favors the trained model.
+The weighting reflects the benchmark design. Actual users may rely on some skills more than others.
+
+\paragraph{Uncertainty.}
+We use 2,000 paired bootstrap draws~\cite{efron1993bootstrap}. On dev and eval we resample families within each skill and base outcome, except for memory, where we resample questions.
+We resample clusters within each transfer block and tasks within each app group.
+The 95\% intervals reflect variation across items, conditional on the trained models and memory scenarios.
+
+\paragraph{Model selection.}
+We looked for two outcomes. A fix-gap interval above zero indicates more corrections. A $d$-gap interval above zero indicates a net gain after accounting for breaks.
+Repeated comparisons on dev are exploratory~\cite{dwork2015reusable}.
+Before seeing eval results, we selected the 280-example DeepSeek adapter (E3b) for our primary comparison with the placebo (E2). E5 evaluates that adapter and E6 tests a larger training set.
+After seeing those results, we evaluated three existing adapters on the same 613 questions to check teacher choice (E3b, Gemma 31B), student examples (E7) and tool names (E8). These follow-ups are exploratory.
+
+\paragraph{Student and inference.}
+We run Gemma~4 E2B-IT with 4-bit NF4 weights and reasoning enabled.
+BFCL lists tools in the system prompt and expects Python-style calls.
+We use greedy decoding for evaluation. If a step exhausts its 2,048-token budget before producing an answer, BFCL treats the empty response as the end of the turn.
+We call this a capped step.
+We ran evaluation with Unsloth~\cite{unsloth} on Kaggle. We generated student attempts locally on an Apple M4 using a half-precision copy of the model. The two configurations agreed on 82 of 83 checked labels.
+
+\paragraph{Quantized low-rank adaptation (QLoRA).}
+We freeze the quantized base weights and train rank-16 adapters ($\alpha=16$, zero dropout) on language attention and feed-forward layers~\cite{dettmers2023qlora,hu2022lora}.
+We use 8-bit AdamW~\cite{adamw,optim8}, weight decay 0.01, approximately 5\% warmup and cosine decay.
+The default is two epochs at a peak learning rate of $10^{-4}$, one example per batch, eight accumulation steps and seed 3407.
+We compute loss only on model turns, including reasoning.
+We drop sequences above 8,192 tokens for the pilot and chat controls and above 10,240 for the main tool experiments.
+E4 changes both learning rate and epoch count and includes a matching placebo.
+On a Kaggle T4, training the 280-example model took about 1.5 hours and the 512-example model about 2.5 hours.
+The \href{https://github.com/lucasXiaofan/cs682-final-project}{project repository} includes the frozen splits, training examples, Kaggle notebooks and paired scoring scripts.
+
+\section{Results and Analysis}
+\subsection{Which recipe improves tool use?}
+\paragraph{E1--E2. Generic tool training showed no clear advantage over chat.}
+On dev, the generic adapter fixed 1.0 percentage point fewer errors and broke 2.6 points more correct answers than the placebo.
+Our original 1,003-item pilot illustrates why both measures matter. A 1.1-point accuracy drop concealed 85 fixes and 96 breaks.
+
+\textbf{Why use a placebo?} Selecting questions after one failure can make recovery look like learning~\cite{barnett2005rtm}.
+On eval, chat training alone fixed 55 of 333 errors and broke 29 of 280 correct answers. That gives a raw gain of 4.2 points but a weighted change of $-0.4$ points.
+We therefore compared each recipe with chat training and built new tasks around observed errors.
+
+% One row per trained adapter. E5 evaluates the E3b DeepSeek checkpoint.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=0.216cm,y=-0.515cm,font=\small]
+\newcommand{\runrow}[4]{%
+  \node[anchor=west,font=\small\bfseries] at (-39,#1) {#2};
+  \node[anchor=west] at (-32.4,#1) {#3};
+  \node[anchor=east] at (-13,#1) {#4};}
+% Endpoints and estimates are percentage points. Offset paired marks only.
+\newcommand{\gapmark}[7]{%
+  \draw[#6,line width=1pt] (#4,{#1+#2})--(#5,{#1+#2});
+  \def\series{#6}\def\apps{appgreen}\def\full{evalred}%
+  \ifx\series\full
+    \node[fill=evalred,inner sep=2.15pt] at (#3,{#1+#2}) {};
+    \def\scorex{34}%
+  \else
+    \fill[#6] (#3,{#1+#2}) circle (2.3pt);
+    \ifx\series\apps\def\scorex{39}\else\def\scorex{29}\fi
+  \fi
+  \node[anchor=east,text=#6] at (\scorex,#1) {#7};}
+\fill[appgreen!6] (-39,10.5) rectangle (39,13.5);
+\foreach \x in {-10,-5,5,10,15,20,25}
+  \draw[black!13] (\x,0.5)--(\x,16.5);
+\draw[black!60] (0,0.5)--(0,16.5);
+\foreach \y in {0.5,2.5,6.5,10.5,13.5,16.5}
+  \draw[black!25] (-39,\y)--(39,\y);
+\node[anchor=west,font=\small\bfseries] at (-39,0) {Experiment};
+\node[anchor=east,font=\small\bfseries] at (-13,0) {Examples};
+\node[font=\small\bfseries] at (7.5,0) {Fix rate relative to the placebo};
+\node[anchor=east,devblue,font=\small\bfseries] at (29,0) {Dev};
+\node[anchor=east,evalred,font=\small\bfseries] at (34,0) {Eval};
+\node[anchor=east,appgreen,font=\small\bfseries] at (39,0) {Apps};
+\runrow{1}{E1}{Generic tools}{200}
+\gapmark{1}{0}{-1}{-8.5}{6.7}{devblue}{$-1.0$}
+\runrow{2}{E2}{Chat placebo}{200}
+\gapmark{2}{-0.20}{0}{0}{0}{devblue}{0.0}
+\gapmark{2}{0.20}{0}{0}{0}{evalred}{0.0}
+\runrow{3}{E3a}{Gemma 31B}{103}
+\gapmark{3}{0}{2.9}{-7.5}{12.5}{devblue}{+2.9}
+\runrow{4}{E3a}{DeepSeek}{103}
+\gapmark{4}{0}{-1}{-10.4}{8.5}{devblue}{$-1.0$}
+\runrow{5}{E3b}{Gemma 31B}{280}
+\gapmark{5}{-0.20}{3.8}{-3.9}{11.3}{devblue}{+3.8}
+\gapmark{5}{0.20}{5.7}{0.6}{10.8}{evalred}{+5.7}
+\runrow{6}{E3b/E5}{DeepSeek}{280}
+\gapmark{6}{-0.20}{13.3}{2.8}{23.1}{devblue}{+13.3}
+\gapmark{6}{0.20}{6.3}{1.3}{11.6}{evalred}{+6.3}
+\runrow{7}{E4}{Higher rate, 3 epochs}{280}
+\gapmark{7}{0}{8.6}{0}{16.3}{devblue}{+8.6}
+\runrow{8}{E6}{DeepSeek}{512}
+\gapmark{8}{-0.20}{10.5}{1.8}{18.9}{devblue}{+10.5}
+\gapmark{8}{0.20}{9.9}{4.8}{15}{evalred}{+9.9}
+\runrow{9}{E7}{Without anchors}{179}
+\gapmark{9}{-0.20}{6.7}{-1.9}{15.2}{devblue}{+6.7}
+\gapmark{9}{0.20}{2.7}{-2.5}{7.5}{evalred}{+2.7}
+\runrow{10}{E8}{Renamed memory tools}{277}
+\gapmark{10}{-0.20}{8.6}{0}{17.5}{devblue}{+8.6}
+\gapmark{10}{0.20}{2.1}{-2.6}{6.9}{evalred}{+2.1}
+\runrow{11}{E9}{Apps, teacher only}{105}
+\gapmark{11}{0}{-3.5}{-9.3}{0}{appgreen}{$-3.5$}
+\runrow{12}{E10}{Apps, add anchors}{153}
+\gapmark{12}{0}{0}{-8.3}{8.5}{appgreen}{0.0}
+\runrow{13}{E11}{Apps, student solutions}{72}
+\gapmark{13}{0}{12.3}{3.2}{22}{appgreen}{+12.3}
+\runrow{14}{E12}{DeepSeek hints}{229}
+\gapmark{14}{0}{6.7}{-1.9}{15}{devblue}{+6.7}
+\runrow{15}{E12}{Claude hints}{229}
+\gapmark{15}{0}{3.8}{-3.8}{11.3}{devblue}{+3.8}
+\runrow{16}{E13}{Student first}{279}
+\gapmark{16}{0}{2.9}{-6.7}{12.4}{devblue}{+2.9}
+\foreach \x in {-10,-5,0,5,10,15,20,25}
+  \node[below,font=\footnotesize] at (\x,16.5) {$\x$};
+\node at (7.5,17.9) {Fix-rate gap (percentage points)};
+\end{tikzpicture}
+\caption{\textbf{Error correction across 13 experiments.}
+Blue dots show dev (181 items), orange squares show eval (613 items) and lines show paired 95\% intervals. E3b/E5 is one DeepSeek adapter. The separate app study (green) pools 16 dev and 66 eval items.
+We screened on dev to limit test reuse and GPU time. The Gemma 31B variant of E3b, E7 and E8 received full evaluations as follow-ups to E2, E5 and E6. Blank cells indicate no result. E4 uses a matched placebo.}
+
+\label{fig:sequence}
+\end{figure*}
+
+\paragraph{E3. DeepSeek's lead on dev did not hold on eval.}
+Neither teacher clearly improved the dev fix rate at 103 examples. We expanded the matched comparison from 60 to 179 teacher solutions and from 43 to 101 shared anchors (\cref{tab:mix}).
+DeepSeek then led Gemma~4 31B by 9.5 fix-rate points on dev [0.9, 18.3].
+
+On eval, both adapters corrected more errors than the placebo (\cref{fig:sequence}). The DeepSeek-trained student fixed 76 errors and the Gemma-trained student fixed 74. Their paired fix-rate difference was only +0.6 points [$-3.5$, 4.9]. The DeepSeek-trained student also broke nine more answers. Neither teacher had a clear advantage in weighted accuracy (+0.6 points [$-4.1$, 5.6]).
+
+\paragraph{E4. More training showed no clear benefit.}
+We kept two epochs at $10^{-4}$. With three epochs at $2\times10^{-4}$ on the same 280 examples, the fix rate fell 6.7 points [$-16.5$, 2.9] and the break rate stayed unchanged.
+We changed both settings together, so we cannot isolate either effect.
+
+\paragraph{E5--E6. At 280 examples we saw more fixes. At 512 we also saw a net gain.}
+On eval, the 280-example model (E5) fixed 21 more errors than the placebo and broke two more answers.
+The 512-example model (E6) fixed 33 more and broke seven fewer. Only E6's weighted gain over the placebo had a 95\% interval above zero (\cref{tab:heldout}).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Adapter & Fixes / breaks & $b$ gap & $d$ gap [95\% CI] \\
+\midrule
+E2 Chat & 55 / 29 & -- & -- \\
+E3b Gemma 31B & 74 / 22 & $-2.5$ & +4.2 [$-0.5$, 9.1] \\
+E3b/E5 DeepSeek & 76 / 31 & +0.7 & +4.9 [$-0.2$, 10.0] \\
+E6 Larger set & 88 / 22 & $-2.5$ & \textbf{+8.9 [3.7, 14.0]} \\
+E7 No anchors & 64 / 43 & +5.0 & $-3.8$ [$-8.4$, 0.9] \\
+E8 Renamed tools & 62 / 21 & $-2.9$ & +3.5 [$-1.4$, 8.2] \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+$d$ gap by skill & Gemma 31B & E5 & E6 & E7 & E8 \\
+\midrule
+Single-turn & +3.5 & $-0.4$ & +5.1 & +2.3 & +3.8 \\
+Relevance & +2.1 & $-0.8$ & $-1.8$ & $-7.1$ & $-0.5$ \\
+Multi-turn & 0.0 & $-3.1$ & +6.0 & $-9.4$ & $-6.1$ \\
+Memory & +11.4 & +23.9 & +26.2 & $-1.0$ & +16.7 \\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Full evaluation on 613 questions.} All gaps are percentage points relative to E2. Lower break rates ($b$) and higher weighted accuracy changes ($d$) are better. Each skill contributes equally to $d$.}
+
 \label{tab:heldout}
 \end{table}
 
-The student improves on items it never saw, and E5 adds no breaks beyond the placebo (break gap +0.7 [$-3.5$, 5.0]).
-Most of the gain is memory: the student learns to search memory before answering ``I don't know'', in both held-out
-scenarios (healthcare: 10 of 16 fixed vs.\ the placebo's 6; finance: 4 of 22, E6 7, vs.\ 0). In E6, memory contributes
-+8.2 of the +8.5 in $d$. Grouped by failure type, behaviour failures (abstaining, memory, app state, wrong function,
-missing calls) are fixed at 21--22\% vs.\ the placebo's 13\%, and argument failures (type slips, wrong values, dates)
-at 33--36\% vs.\ 15\%. Failures that reflect BFCL's answer-format conventions are not fixed above the placebo (22--33\%
-vs.\ 27\%), even though 114 twins targeted them.
+\paragraph{The benefit of scaling from 280 to 512 remains uncertain.}
+Dev favored the smaller model ($d$ gaps of +17.6 versus +11.9). Eval favored the larger model by 4.0 points [$-0.8$, 8.9]. The interval includes zero.
 
-\subsection{What makes the data teach}
-\label{sec:ablations}
+\textbf{Single-turn calls} showed the clearest improvement with scale. E6's fix rate exceeded E5's by 8.7 points [3.0, 14.5]. This skill also received the most new examples, so size and task mix changed together.
 
-\Cref{fig:dgap} puts every variant on one scale, the dev $d$ gap.
+\textbf{Memory} accounted for 6.6 of E6's 8.9 points over the placebo. On finance questions, E5 fixed four of 22 errors, E6 seven and the placebo zero.
+One training example illustrates the skill involved. Asked for a company's employee count, the student searched its notes but stopped before opening the matching entry. A successful solution required both steps.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.80\columnwidth, height=7.0cm,
-  xbar=0pt, xmin=-10, xmax=28, axis x line*=bottom, axis y line*=left,
-  ytick=data, yticklabel style={font=\scriptsize, align=right}, xticklabel style={font=\scriptsize},
-  y dir=reverse, enlarge y limits=0.05,
-  symbolic y coords={E1 generic 200, E3 Gemma31B 103, E3 DeepSeek 103, E3 Gemma31B 280, E5 DeepSeek 280, E6 DeepSeek 512,
-    E4 3 epochs, E7 no anchors, E8 renamed memory, E12 DeepSeek hint, E12 Claude hint, E13 cascade},
-  xlabel={dev $d$ gap to placebo (points)}, xlabel style={font=\scriptsize},
-  extra x ticks={0}, extra x tick style={grid=major, major grid style={gray!60}}, extra x tick labels={},
-]
-\addplot[only marks, mark=*, mark size=1.6pt, color=cvprblue,
-  error bars/.cd, x dir=both, x explicit, error bar style={color=cvprblue!70}]
- coordinates {
-  (-0.9,E1 generic 200) -= (6.2,0) += (5.6,0)
-  (5.5,E3 Gemma31B 103) -= (6.8,0) += (7.0,0)
-  (7.2,E3 DeepSeek 103) -= (6.9,0) += (7.7,0)
-  (4.1,E3 Gemma31B 280) -= (6.2,0) += (5.9,0)
-  (17.6,E5 DeepSeek 280) -= (9.0,0) += (8.3,0)
-  (11.9,E6 DeepSeek 512) -= (7.1,0) += (7.5,0)
-  (11.5,E4 3 epochs) -= (7.8,0) += (7.6,0)
-  (10.5,E7 no anchors) -= (8.9,0) += (8.9,0)
-  (8.3,E8 renamed memory) -= (7.1,0) += (7.6,0)
-  (7.8,E12 DeepSeek hint) -= (8.6,0) += (8.1,0)
-  (6.3,E12 Claude hint) -= (6.2,0) += (6.4,0)
-  (5.1,E13 cascade) -= (5.8,0) += (6.0,0)
- };
-\end{axis}
-\end{tikzpicture}
-\caption{All variants on dev\_v1 (181 items): natural-mix accuracy change minus the placebo's, with 95\% family
-bootstrap intervals. Dev noise between two runs on identical data is about 9 points.}
-\label{fig:dgap}
-\end{figure}
+\paragraph{E7. Removing student examples increased regressions.}
+E7 used the same 179 teacher solutions as E5 but omitted 101 student anchors. On eval, E7 broke 43 answers versus 31 for E5, a 4.3-point increase [0.4, 8.3]. It also fixed 12 fewer errors.
+Keeping the anchors improved weighted accuracy by 8.7 points [4.4, 13.3], mostly through memory and relevance.
+Removing anchors also reduced the number of training updates, so we cannot isolate their effect.
 
-\paragraph{Targeting.} Generic tool rows (E1) score at the placebo's level; twins of the student's own failures score
-highest. Data aimed at a specific weakness teaches; data that merely shows tool calls does not.
+\paragraph{E8. Some memory gains survived tool renaming.}
+We renamed memory tools, arguments and outputs during training and retained 84 of 87 memory examples. Tested on the original tools, E8 fixed 12 of 24 dev memory errors and 11 of 38 on eval. E5 fixed 14 on eval and the placebo fixed six.
 
-\paragraph{Teacher.} At 280 rows DeepSeek teaches more than Gemma~4 31B (dev $f$ gap +13.3 [2.8, 23.1] vs.\ +3.8).
-Gemma's rows were easier to fit (final training loss 0.43 vs.\ 0.80) and had 2--4$\times$ longer thoughts, yet
-transferred less, and broke twice as many single-turn items. This agrees with the short-reasoning half of the
-learnability gap~\cite{li2025small} but not the ``closer teacher'' half: the same-family teacher was the weaker one.
+E8 also broke only three of ten correct memory answers, compared with eight for the placebo. Its weighted memory gain was +16.7 points [1.5, 32.5]. The overall gain across skills remained uncertain (\cref{tab:heldout}).
 
-\paragraph{Size.} 103 rows do not separate from the placebo, 280 do. Dev ranks 280 above 512, but on the held-out
-set 512 beats 280 (\cref{tab:heldout}), a reminder that dev cannot rank close variants.
-
-\paragraph{Anchors.} Removing the 101 anchors (E7) halves the dev $d$ gain (+7.6 vs.\ +14.7 against the base); relevance
-fixes fall from 7 to 1 and memory fixes from 13 to 9, with breaks unchanged. Anchors are teaching signal, not only
-protection against forgetting. They also keep thoughts short: adapters trained on teacher rows alone (E1, E7, E9)
-hit the 2,048-token cap on 9--15\% of their steps, against 1--3\% for every anchored adapter.
-
-\paragraph{Tool names.} Re-solving every memory row on a renamed memory API (E8) keeps the dev memory fix gap (+41.7
-vs.\ +45.8; 12 vs.\ 13 of 24 fixed). The student learns the behaviour, not BFCL's names.
-
-\subsection{The gains do not transfer}
-\label{sec:transfer}
+\subsection{When do improvements transfer?}
+% transfer
 
 \begin{table}[t]
 \centering\small
@@ -415,7 +438,7 @@ vs.\ +45.8; 12 vs.\ 13 of 24 fixed). The student learns the behaviour, not BFCL'
 \toprule
  & \multicolumn{2}{c}{fix gap} & \multicolumn{2}{c}{break gap} \\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
-block (base W / R) & E5 & E6 & E5 & E6 \\
+Block (W / R) & E3b/E5 & E6 & E3b/E5 & E6 \\
 \midrule
 memory, summary (22/28) & $-40.9$ & $-40.9$ & +28.6 & +14.3 \\
 Java (38/62) & 0.0 & 0.0 & +3.2 & +1.6 \\
@@ -425,28 +448,25 @@ ask when missing (45/15) & +2.2 & +2.2 & +33.3 & +46.7 \\
 all, equal weight & $-8.2$ & $-9.7$ & +19.3 & +18.7 \\
 \bottomrule
 \end{tabular}
-\caption{Transfer suite (260 items, no training or choice used them). In the ``all'' row every interval excludes 0
-(E5 $f$ [$-15.9$, $-0.5$], $b$ [6.6, 31.3]). Fixes / breaks: placebo 18 / 20, E5 11 / 39, E6 10 / 36.}
+\caption{\textbf{Transfer to changed task conditions.} Gaps are percentage points against E2. W and R denote base errors and correct answers. The last row averages the four blocks equally.}
+
 \label{tab:transfer}
 \end{table}
 
-Twins are rewritten BFCL training items, so the held-out result shows transfer \emph{within} BFCL.
-\Cref{tab:transfer} tests beyond it: fixes stay at the placebo's level and breaks roughly double, in every block. The
-rule we declared before this run (transfer only if the gap is above zero) fails for both adapters.
+\paragraph{Both models lost ground under changed conditions.}
+On 260 transfer items, E5 and E6 broke 39 and 36 answers respectively, compared with 20 for the placebo. They fixed only 11 and ten errors, compared with 18 for the placebo (\cref{tab:transfer}).
+Across the four blocks, E6's average fix gap was $-9.7$ points [$-16.2$, $-2.5$] and its break gap was +18.7 [7.0, 30.0].
 
-Memory shows the mechanism. On the summary backend the stored memory is already in the prompt, and the base answers
-directly: it calls a retrieval tool on 1 of 50 questions. E5 and E6 call it on 40 and 30. They also re-append text
-they already stored (E5 repeats 78 sentences in one final summary; the base, none), so facts fall off the summary's
-size cap and answers that were right are lost. The twins taught the \emph{action} (search memory) only in contexts
-where it was right and never showed a similar context where it was wrong. The student kept the action without the
-\emph{condition}, and an untrained neighbouring skill, writing memory, got worse. The ``ask when missing'' block
-shows the same pattern: E5 and E6 call tools where they should ask, and break 10 and 12 items vs.\ the placebo's 5.
+\textbf{Unnecessary retrieval.} When the prompt contained a memory summary, the base model called a retrieval tool on one of 50 questions and the placebo on three. E5 called it on 40 and E6 on 30.
+Both also wrote duplicate facts into the limited summary space, potentially displacing useful information.
 
-\subsection{Multi-turn: teacher rows versus the student's own words}
-\label{sec:multiturn}
+\textbf{Missing information.} When a required function or argument was absent, E6 broke 12 of 15 previously correct answers, compared with five for the placebo.
+We counted timeouts as errors. Excluding the nine missing E5 responses and eleven missing E6 responses still left average fix gaps of $-8.8$ and $-9.6$ points.
 
-Multi-turn is the outlier: DeepSeek solves 40 of the 46 held-out multi-turn failures, yet the student fixes 3 (E5) to 7
-(E6). \Cref{tab:mt} reports the app-split experiment on the 82 multi-turn items (57 base-wrong, 25 base-right).
+\paragraph{E9--E11. Student solutions helped on unfamiliar apps.}
+Only E11 clearly improved the overall multi-turn fix rate over the placebo. The gain was 12.3 points [3.2, 22.0] overall and 14.8 [3.6, 29.6] on unseen apps (\cref{tab:mt}).
+
+To test whether the student could learn procedures across apps, we renamed the interfaces of four BFCL apps for messaging, tickets, trading and travel, preserving their behavior. We then compared three training sets.
 
 \begin{table}[t]
 \centering\small
@@ -466,34 +486,29 @@ $f$ gap, held-out apps & -- & $-3.7$ & $-3.7$ & \textbf{+14.8} \\
 $f$ gap, trained apps & -- & 0.0 & +13.3 & +6.7 \\
 \bottomrule
 \end{tabular}
-\caption{Multi-turn app split (\texttt{mt\_apps\_v1}, 82 items). Training uses renamed copies of four BFCL apps; the
-test uses BFCL's originals. E11 intervals: all [3.2, 22.0], held-out apps [3.6, 29.6]; both trained-app intervals for
-E10 and E11 include 0.}
+\caption{\textbf{Multi-turn performance on 82 pooled items.} Fix gaps are percentage-point differences from the placebo. The overall result includes 20 mixed-app items. Capped steps exhaust the generation budget.}
+
 \label{tab:mt}
 \end{table}
 
-Training on 105 teacher rows for four apps (E9) fixes no more than the placebo even on those apps, and breaks twice as
-many trained-app items (10 of 18 vs.\ 5). The breaks are not ignorance: at the failing turn E9 mostly leaves out a
-call it saw 22--36 times in training. Instead it runs out of thinking room. On 14.5\% of its steps it hits the 2,048-token
-cap with no answer, and 9 of its 10 broken trained-app items contain such a step. In one dev case, E9 looked up a
-company's ticker and then hit the cap; it fetched the quote a turn late, when the user had already asked to buy, and
-BFCL's first-turn check failed. Adding anchors (E10) halves the cap rate but leaves fixes at the placebo's level.
+\begin{itemize}[itemsep=3pt]
+\item \textbf{E9, teacher only.} After training on 105 DeepSeek solutions, E9 hit the token limit on 14.5\% of steps and in nine of ten regressions on familiar apps. Once, it found a stock ticker but ran out of tokens and fetched the quote one turn late.
+\item \textbf{E10, adding 48 anchors.} The cap rate fell to 7.1\%. Fixes matched the placebo.
+\item \textbf{E11, student only.} We used 48 unaided successes and 24 obtained with reference calls. We removed the references and rejected attempts that mentioned them. The cap rate fell to 0.7\%.
+\end{itemize}
 
-Rows in the student's own words (E11) change both. The cap rate falls below the placebo's, and E11 fixes 10 of 57,
-+12.3 points over the placebo, with the largest gain on apps it never trained on. By our declared rule this is a
-general multi-turn habit (finish the turn, check the result before the next call), not app knowledge, since the
-trained-app gain is not significant. The likely mechanism is distributional: the teacher's short, confident thoughts
-are far from the student's own, and imitating them destabilises long agentic generations, while its own thoughts
-keep it in a regime it can sustain.
+E11 broke one of the two initially correct answers on unseen apps, leaving regression risk uncertain. E11 used fewer examples and favored tasks the student could solve, so we cannot attribute the gain solely to writing style.
 
-\subsection{Who should write the row: hints and the cascade}
-\label{sec:hints}
+\paragraph{E12. Training on hinted solutions showed no clear advantage over the placebo.}
+Compared with the chat placebo, the fix-rate gaps were +6.7 points for DeepSeek hints and +3.8 for Claude hints. Both intervals included zero (\cref{tab:hints}).
+The paired difference in $d$ between Claude and DeepSeek was $-1.5$ points [$-10.1$, 6.9].
 
-E12 asks whether E11's result extends to all skills when the teacher contributes only a hint. The hints work at
-generation time: with a hint opening its thought, the base produces clean passes on 93 (DeepSeek) and 86 (Claude) of
-131 memory twins it had failed, and on 27--29 of 88 multi-turn twins. Opening the thought with the hint, rather than
-appending it to the prompt, matters. With the hint in the prompt, 714 passing attempts across both arms narrated it
-and had to be rejected; in the thought, 1 of about 1,000 did.
+\textbf{During generation,} each writer saw the task, tools, failed attempt and expected behavior. It supplied up to 45 words per turn without writing the call.
+The student repeated hints placed in the user message, so we instead started its reasoning with the hint and allowed up to three attempts.
+Of 131 previously missed memory tasks, the student solved 93 with DeepSeek hints and 86 with Claude hints.
+
+\textbf{During training,} each model received 138 verified hinted solutions matched by skill and the same 91 unaided examples.
+These sets differed from E3b in size and skill mix, limiting a direct comparison with full teacher solutions.
 
 \begin{table}[t]
 \centering\small
@@ -503,114 +518,104 @@ and had to be rejected; in the thought, 1 of about 1,000 did.
  & fix & brk & $f$ gap & $d$ gap & mem.\ $f$ & cap \\
 \midrule
 placebo & 20 & 8 & -- & -- & -- & 1.1\% \\
-E5 teacher + anchors & 34 & 6 & \textbf{+13.3} & \textbf{+17.6} & +45.8 & 2.6\% \\
+E3b DeepSeek & 34 & 6 & \textbf{+13.3} & \textbf{+17.6} & +45.8 & 2.6\% \\
 E12 hint, DeepSeek & 27 & 9 & +6.7 & +7.8 & +25.0 & 1.2\% \\
 E12 hint, Claude & 24 & 9 & +3.8 & +6.3 & +16.7 & 1.0\% \\
 E13 cascade & 23 & 9 & +2.9 & +5.1 & +8.3 & 1.6\% \\
 \bottomrule
 \end{tabular}
-\caption{Row authorship on dev\_v1 (105 base-wrong, 76 base-right). Gaps to the placebo in points; ``mem.\ $f$'' is
-the memory fix gap; ``cap'' is the share of capped steps. All-skill $f$ gap intervals: E12 [$-1.9$, 15.0] and
-[$-3.8$, 11.3]; E13 [$-6.7$, 12.4].}
+\caption{\textbf{Source of training solutions on dev.} Fix and break counts use 105 errors and 76 correct answers. Gaps are percentage points over E2. The memory column shows the fix gap on 24 errors. Cap is the percentage of capped steps.}
+
 \label{tab:hints}
 \end{table}
 
-Training on these rows, however, teaches less than the teacher's own rows on the same tasks (\cref{tab:hints}).
-Neither E12 arm's overall fix gap clears zero, both break a little more than E5, and the memory gain is about half of
-E5's. Abstaining gets worse: both arms fix 3--4 relevance items against the placebo's 7. The two hint writers tie:
-item by item, the Claude arm minus the DeepSeek arm is $-1.5$ $d$ points [$-10.1$, 6.9]. What the student's own words
-do preserve is short, stable thinking: the cap rate stays at the placebo's level, while E5's more than doubles.
+\paragraph{E13. Using the teacher only as a fallback weakened memory performance.}
+With the same renamed tools, E13 fixed four memory errors on dev versus 12 for E8, a difference of $-33.3$ points [$-58.3$, $-8.3$].
+The overall $d$ difference was less certain at $-3.2$ points [$-9.8$, 3.9].
 
-Two readings fit. A hint shortens the search, but the rest of the row is still the student's own reasoning, which
-on hard tasks contains the wrong turns the teacher would not take, so the row carries less new information. And E12's
-hinted rows are fewer (138 vs.\ 179 targeted rows in E5) and skewed to memory. E13 tests the combination: own rows
-where the student can produce them, teacher rows elsewhere. Each of E5's 280 tasks takes its row from the first
-stage that yields a verified pass: the anchor, the student unaided, the student with a DeepSeek hint, else E5's
-teacher row. Memory uses E8's renamed API throughout, and multi-turn only our own apps. Of E5's 179 teacher rows, 108
-become the student's own (279 rows; one twin is unsolved at every stage). We declared before training that E13 goes
-to eval\_set\_v1 only if its dev $d$ gap reaches +8.6 (E5's minus the noise band) and its $f$ gap interval clears
-zero. It does neither ($d$ +5.1 [$-0.7$, 11.1]; \cref{tab:hints}), so eval\_set\_v1 was not run. Paired with E5 on
-the same items, E13 is $-12.5$ $d$ points [$-19.9$, $-4.9$], and almost all of the loss is memory: E13 fixes 4 of 24
-base-wrong memory items, against 13 for E5 and 12 for E8, which uses the same renamed API with teacher rows. Outside
-memory E13 tracks E5. So with the API held fixed, swapping 48 of 86 teacher memory rows for the student's own hinted
-rows removes most of the memory gain: the hint carries the strategy, but not the teacher's habits of storing facts as
-they arrive and reading the matching entry before answering, and those habits are what reach held-out items.
+For each of the 280 E3b tasks we took the first verified solution from the unaided student, the student with a DeepSeek hint, or DeepSeek itself. One task remained unsolved.
+E13 missed both criteria we set for full evaluation. Its dev $d$ gap was +5.1, below the +8.6 threshold, and its fix-gap interval included zero [$-6.7$, 12.4].
 
-\subsection{Qualitative examples}
-\label{sec:qual}
-
-\paragraph{A type slip and its twin.} The base wrote \texttt{avoid\_tolls=true} on a routing question; BFCL parses
-calls as Python, where only \texttt{True} is a boolean. Its twin keeps the trap with a new tool,
-\begin{center}\scriptsize\texttt{ferry\_routing.cheapest\_crossing(start\_port="Dover",\\ end\_port="Calais", avoid\_night\_sailings=True)}\end{center}
-whose description again says ``Default is false''. Such argument slips are fixed at about twice the placebo's rate.
-
-\paragraph{Learning the action without the condition.} A typical memory failure of the base (training pool): asked
-how many employees the startup it interned at had, it searches the keys, gets a ranked list, and answers ``I do not
-know'' without opening the matching entry, which holds 9. Twins teach search-then-read, and on BFCL's key-value backend
-this is what the held-out fixes look like. On the summary backend, where the stored facts are already in the prompt,
-E5 still calls retrieval and then re-saves what it found, which pushes older facts out of the size-capped summary.
-
-\paragraph{A hint inside the thought.} For a memory-recall twin, the DeepSeek hint ``The route number is a fact from
-earlier chats, so look in archival memory: list or search its keys, then retrieve the matching one before answering''
-opens the student's thought. The student continues in its own words (``Since I don't know the exact key, I
-should\ldots''), searches for ``route number'', reads the top-ranked key and answers 208 in BFCL's format. This row is in the student's voice, but the strategy is the teacher's.
-
-%-------------------------------------------------------------------------
 \section{Discussion and Conclusion}
-\label{sec:discussion}
+\subsection{Which recipe worked?}
+\textbf{E6 gave the clearest net gain over the chat placebo.}
+Estimated accuracy rose by 8.9 points [3.7, 14.0], mostly from memory (\cref{tab:recipe}). Our follow-ups support keeping student examples but do not identify a better teacher at 280 examples.
 
-\paragraph{Answers.} \emph{RQ1:} targeted twins solved by a short-thinking teacher from another family, with the
-student's own correct answers mixed in, beat a placebo on frozen held-out items (+6.3 fix points at 280 rows, +9.9 at
-512) without extra breaks. Generic tool data does not, and anchors and teacher choice matter as much as size.
-\emph{RQ2:} the gains stay inside the training distribution. Off it, the student applies learned actions where their
-condition does not hold, and breaks about twice as much as the placebo. \emph{RQ3:} for multi-turn, rows in the
-student's own words avoid the thinking-cap failures that teacher rows induce, and are the only variant that improves
-unseen apps. Across all skills, however, hint-written own rows teach less than teacher rows on the same tasks; the
-hint writer does not matter, and preferring the student's own rows wherever they exist (E13) loses most of the memory
-gain: on tasks the teacher can solve, its row is worth more than the student's.
+\begin{table}[!ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Data} & \textbf{How we built 512 examples} \\
+\midrule
+Source & New tasks based on student errors \\
+Two successes & Keep the student's solution (180) \\
+Any failure & Keep a verified teacher solution (332) \\
+Teacher & DeepSeek V4.1 Flash, medium effort \\
+\midrule
+\textbf{Training} & \textbf{Settings for Gemma~4 E2B-IT} \\
+\midrule
+Adapter & 4-bit NF4, QLoRA rank 16, $\alpha=16$ \\
+Schedule & 2 epochs, peak learning rate $10^{-4}$ \\
+Optimizer & 8-bit AdamW, effective batch size 8 \\
+Supervision & Model turns, including reasoning \\
+Sequence limit & 10,240 tokens \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{The E6 training recipe.} The results support this combination. We did not optimize each setting separately.}
+\label{tab:recipe}
+\end{table}
 
-\paragraph{Implications.} First, a placebo is cheap and changes conclusions: it removes a 4.2-point raw gain that a
-base-only comparison would credit to the data, and it turned our pilot's flat accuracy into a visible regression.
-Second, failure-driven data teaches the actions the failures call for, but a student this small does not infer when
-\emph{not} to take them; data should include near-miss contexts where the action is wrong, which is what Hammer's
-irrelevance data does for function selection~\cite{lin2025hammer}. Third, who writes the reasoning matters separately
-from who finds the answer: the teacher's thoughts were the right content in the wrong voice for long agentic
-generations, while the student's own thoughts were the right voice with less new content.
+\subsection{What transferred?}
+\begin{itemize}[itemsep=3pt]
+\item \textbf{New tool names.} E8 retained a memory advantage over the placebo on eval. Whether it matched E5 remains uncertain.
+\item \textbf{New memory format.} The models kept searching even when a summary supplied the answer. They made more errors than the placebo.
+\item \textbf{Unfamiliar apps.} Student-written solutions helped the model correct multi-turn errors on unseen apps. Too few answers were initially correct to judge regressions.
+\end{itemize}
 
-\paragraph{Future work.} Contrast data for the condition (same context, action wrong); preference optimisation on
-fix/break pairs, which When2Call~\cite{ross2025when2call} found better than SFT for when-to-act decisions; a size sweep
-for multi-turn own-voice rows; and a split cascade, with own rows only where teacher rows cap the thinking
-(multi-turn) and teacher rows elsewhere. Repeating each run
-with several seeds would let dev rank variants closer than 9 points.
+\textbf{Training recommendation.} Include examples where a relevant tool is available but the model should answer directly or ask for a missing detail.
 
-%-------------------------------------------------------------------------
+\subsection{Future work}
+\begin{itemize}[itemsep=3pt]
+\item \textbf{Memory.} Train on paired questions with and without the answer in the summary. Test whether this reduces unnecessary searches without hurting recall.
+\item \textbf{Multi-turn tasks.} Compare teacher and student solutions on identical tasks with equal training updates. Track accuracy and how often the model runs out of tokens.
+\item \textbf{Other small models.} Test another model family at a similar size. Use its own errors and chat placebo, and repeat across seeds.
+\end{itemize}
+
 \section*{Limitations and Ethics Statement}
+\paragraph{Compute and sampling.}
+GPU limits constrained three parts of the study.
 
-\paragraph{Limitations.} All claims are for one student (Gemma~4 E2B), one recipe and one benchmark family; the
-transfer suite is still BFCL. Each base label and each adapter come from a single greedy run; the placebo controls for
-churn on average, not per item, and we ran no seed replicates. Most of the held-out gain is memory, from two held-out
-scenarios. Dev is small (181 items; multi-turn 16, memory 25), so E10--E13 comparisons on dev carry wide intervals.
-eval\_set\_v1 has been looked at by the placebo, E5, E6 and the multi-turn experiments (E13 did not qualify and was not run);
-every look is logged but repeated looks still bias it. BFCL's gold answers are imperfect, so part of every fix rate
-measures agreement with strict golds. E9--E11 train on renamed copies of BFCL apps, so their trained-app groups are an
-upper bound. Twins were written by one model family, which may narrow their style.
+\begin{itemize}[itemsep=3pt]
+\item \textbf{Sampling.} We allowed two student and three teacher attempts per task. Two successes may overstate reliability.
+\item \textbf{Scale.} Compute limited the largest training set to 512 examples. We could not test larger sets.
+\item \textbf{Replication.} Each configuration used one seed. Intervals omit training variation.
+\end{itemize}
 
-\paragraph{Ethics.} Our motivation is privacy: small models that act on the user's own device. The same capability
-carries risks, since a tool-calling agent can act on the user's behalf, and our transfer result shows how such an
-agent may act when it should not (calling tools where it should ask, re-writing a user's stored memory). We release no
-model for deployment. All personas and facts in our memory tasks are synthetic, and no personal data was collected.
-We used public data under its licences (BFCL, Apache-2.0; Dolly-15k, CC BY-SA 3.0) and model outputs from commercial
-APIs (DeepSeek, Claude) as training data. \TODO{team: confirm the providers' terms permit training on outputs for
-research, and state it here.} We used AI assistants (Claude Code) to write task generators, twin tasks and analysis
-code, and to help draft this report; all numbers were produced by our scripts and checked by us. \TODO{team: confirm
-this disclosure matches the course policy on AI use.} Compute was limited to free Kaggle T4s and a laptop.
+\paragraph{Evaluation coverage.}
+We tested one student on one benchmark. Dev had 16 multi-turn items and eval only two memory scenarios. Shared summaries can make question-level intervals too narrow.
+The pilot shared 241 questions with eval and informed the design. The app study also reused eval items.
 
-%-------------------------------------------------------------------------
+\paragraph{Comparison limits.}
+The chat control differs in content, length and update count. It cannot isolate random variation.
+We reused eval for three follow-ups and did not adjust intervals for multiple comparisons. These results need confirmation on fresh questions.
+
+\paragraph{Privacy and unintended actions.}
+An assistant could read private records, overwrite facts or act on incomplete instructions. We used simulated apps and synthetic personas. Real transactions would require tests of authorization and confirmation.
+
+\paragraph{Data bias.}
+One task writer and automated checks may favor certain phrasings over equally valid requests.
+
+\paragraph{Use of AI assistants.}
+Claude Code assisted with task generation, implementation and drafting. Codex assisted with rewriting, checking results and preparing figures.
+
+\clearpage
 \section*{Contributions}
-\TODO{Each member: describe your own contribution. A starting list of the work done, to be assigned:
-evaluation design and frozen splits; failure-type analysis; twin brief and twin generation; teacher search and
-labelling; QLoRA training notebooks and Kaggle runs (three accounts); transfer suite; multi-turn app split
-(E9--E11); hint distillation and cascade (E12--E13); analysis pages and poster; report writing.}
+\textbf{Xiaofan Lu} prepared the benchmark splits, analyzed failure types and contributed to the training and evaluation code, poster and report.
+\par\noindent\textbf{Shashank Bhatt} contributed Kaggle computing resources for the 280-example evaluation, training the 512-example model, and testing the effects of anchors and renamed memory tools.
+\par\noindent\textbf{Zavier Morales} contributed Kaggle computing resources for evaluating the 512-example model, running the transfer baselines and training the student-first model.
+% Confirm individual roles with the team before submission.
 
 {\small
 \bibliographystyle{ieeenat_fullname}

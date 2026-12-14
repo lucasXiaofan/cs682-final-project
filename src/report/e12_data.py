@@ -4,7 +4,7 @@ Writes docs/pages/2026-12-10_e12_data.json and copies it into the page's <script
 
     uv run python -m src.report.e12_data
 
-A run whose results/kaggle folder is missing is left out, and the page shows it as pending.
+A run whose data/results/kaggle folder is missing is left out, and the page shows it as pending.
 dev_v1 only; aggregates only (no item id is written).
 """
 import collections, glob, json, os, re, subprocess, sys
@@ -13,7 +13,7 @@ from pathlib import Path
 if __name__ != "__main__": raise ImportError("run as a script: uv run python -m src.report.e12_data")
 
 ROOT = Path(__file__).resolve().parents[2]
-K = ROOT / "results/kaggle"
+K = ROOT / "data/results/kaggle"
 PAGE = ROOT / "docs/pages/2026-12-10_e12_hint_distillation.html"
 OUT = ROOT / "docs/pages/2026-12-10_e12_data.json"
 TMP = Path(os.environ.get("TMPDIR", "/tmp"))

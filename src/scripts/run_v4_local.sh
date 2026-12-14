@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Run BFCL V4 multi-turn + agentic-memory cases on a model from configs/models.json, score them with the
+# Run BFCL V4 multi-turn + agentic-memory cases on a model from src/configs/models.json, score them with the
 # official bfcl-eval checkers, and write ONE experiment folder with the results and the timing.
 #
 # USAGE
 #   src/scripts/run_v4_local.sh [options]
 #
 # OPTIONS (all optional)
-#   -m, --model NAME     model key in configs/models.json                        (default: lmstudio-gemma-4-e2b-nothink)
+#   -m, --model NAME     model key in src/configs/models.json                        (default: lmstudio-gemma-4-e2b-nothink)
 #                          lmstudio-gemma-4-e2b          = thinking ON  (much slower: many hidden reasoning tokens)
 #                          lmstudio-gemma-4-e2b-nothink  = thinking OFF
 #   -n, --mt-n N         multi_turn_base cases: first N of 200; 0 = skip; all     (default: 20)
@@ -18,7 +18,7 @@
 #   -h, --help           show this help
 #
 # EXAMPLES
-#   src/scripts/run_v4_local.sh -m openrouter-deepseek-v4.1-flash-nothink -i results/<earlier experiment>   # same cases, API model
+#   src/scripts/run_v4_local.sh -m openrouter-deepseek-v4.1-flash-nothink -i data/results/<earlier experiment>   # same cases, API model
 #   src/scripts/run_v4_local.sh                          # first try: 20 multi-turn + 20 memory(kv), thinking OFF
 #   src/scripts/run_v4_local.sh -m lmstudio-gemma-4-e2b  # same, thinking ON (compare speed + accuracy)
 #   src/scripts/run_v4_local.sh -n 50 -k 0               # 50 multi-turn only
@@ -31,7 +31,7 @@
 #     script automatically includes that scenario's prerequisite "replay" sessions (customer = 10 sessions, 109 turns);
 #     that replay, not the questions, dominates memory time.
 #
-# OUTPUT: results/<timestamp>_<model>_mt<N>-mem<K>/
+# OUTPUT: data/results/<timestamp>_<model>_mt<N>-mem<K>/
 #   summary.json   accuracy, time used (inference/scoring, sec per case), per-category, failure types, config
 #   cases.jsonl    per case: id, question, expected, model_output, correct, reason, latency_s
 #   report.md      human-readable, failures first
@@ -49,7 +49,7 @@ cd "$(dirname "$0")/../.."; PY="uv run python"
 [ -f .env ] && { set -a; . ./.env; set +a; }   # API keys (OPENROUTER_API_KEY, ...)
 if $PY -c "from src.llm.registry import load_config as c;import sys;sys.exit(0 if 'localhost' in c()['$MODEL']['base_url'] else 1)"; then curl -s -m 3 localhost:1234/v1/models >/dev/null || { echo "LM Studio server not reachable on :1234 (run: lms server start)"; exit 1; }; fi
 TAG=mt${MT_N}-mem${MEM_N}; [ -n "$IDS_FROM" ] && TAG=same-cases-as-$(basename $IDS_FROM | cut -c1-13)
-EXP=results/$(date +%Y%m%d-%H%M)_${MODEL}_$TAG; mkdir -p $EXP/raw/logs
+EXP=data/results/$(date +%Y%m%d-%H%M)_${MODEL}_$TAG; mkdir -p $EXP/raw/logs
 export BFCL_PROJECT_ROOT=$PWD/$EXP/raw; B="$PY -m src.bench.bfcl_official"; T=$EXP/raw/timing.csv
 echo "step,category,cases,seconds,sec_per_case,start" > $T
 echo "experiment folder: $EXP"

@@ -1,7 +1,7 @@
 """Dev_v1 case studies for the 'Where the Twins Transfer' page: base / E5 / placebo / DeepSeek on every dev item, plus all multi-turn twins."""
 import json, glob, sys, ast, collections, os
 from bfcl_eval.model_handler.utils import system_prompt_pre_processing_chat_model
-S = sys.argv[1]; K = "results/kaggle/"
+S = sys.argv[1]; K = "data/results/kaggle/"
 RUNS = {"base": "cs682-eval-base-think", "e5": "cs682-eval-twins280-deepseek-med-dev-v1", "placebo": "cs682-eval-placebo200-dev-v1"}
 def J(s):
     if not isinstance(s, str): return s

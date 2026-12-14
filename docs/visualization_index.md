@@ -23,7 +23,7 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-12-08 · Fixes and Breaks by Failure Type
 **Link:** https://claude.ai/artifact/E6dZYL4LuQdCpu3R7H3ijT
-**Local:** `docs/pages/2026-12-08_failure_type_fixes.html` + `docs/pages/2026-12-08_failure_type_fixes.json` · **Rebuild:** `uv run python -m src.report.failure_type_fixes_data` (refreshes the page's inline data). Counts only, no item ids. Base types from `results/analysis/failure_taxonomy_bnb_think.json`; broken answers are classified with the same rules on each run's raw bfcl files.
+**Local:** `docs/pages/2026-12-08_failure_type_fixes.html` + `docs/pages/2026-12-08_failure_type_fixes.json` · **Rebuild:** `uv run python -m src.report.failure_type_fixes_data` (refreshes the page's inline data). Counts only, no item ids. Base types from `data/results/analysis/failure_taxonomy_bnb_think.json`; broken answers are classified with the same rules on each run's raw bfcl files.
 
 - **Fixes (eval_set_v1, 333 base-wrong).** Beyond the placebo: call-or-not E5 24 vs 13 of 99, memory never searched 11 vs 5 of 22, type slip 10 vs 4 of 16. Right value, wrong format (45) and missing argument (17) do not move.
 - **Settings (dev_v1).** Memory fixes: placebo 2/24, 103-row sets and Gemma 31B-280 4–7, DeepSeek-280 13, renamed tools 12. No anchors: relevance 7 → 1.
@@ -32,7 +32,7 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-12-10 · E12 hint distillation
 **Link:** https://claude.ai/artifact/BDTEJjtTQrCVbRAtwTKqjq
-**Local:** `docs/pages/2026-12-10_e12_hint_distillation.html` + `docs/pages/2026-12-10_e12_data.json` · **Rebuild data:** `uv run python -m src.report.e12_data` (rewrites the JSON and the page's embedded data). **Source:** hand-built page. Runs: `results/kaggle/cs682-eval-twinhint-{deepseek,claude}-dev-v1`, placebo and E5 dev runs; training rows `data/train/sft_twinhint229_{deepseek,claude}`; rollouts `data/train/twinhints_v1/`. Experiment: `07` §5c.
+**Local:** `docs/pages/2026-12-10_e12_hint_distillation.html` + `docs/pages/2026-12-10_e12_data.json` · **Rebuild data:** `uv run python -m src.report.e12_data` (rewrites the JSON and the page's embedded data). **Source:** hand-built page. Runs: `data/results/kaggle/cs682-eval-twinhint-{deepseek,claude}-dev-v1`, placebo and E5 dev runs; training rows `data/train/sft_twinhint229_{deepseek,claude}`; rollouts `data/train/twinhints_v1/`. Experiment: `07` §5c.
 
 - What E12 is (tasks by Claude, hints by DeepSeek or Claude, rows by the base), rollout yields of the leaky run 1 (hint in the prompt) and the clean run 2 (hint opens the thought), training-set make-up, fix and break gap forest plots per skill (E5, E12-D, E12-C), paired writer gap, fixes and breaks by failure type, thinking-cap rate, answers, and one memory row in both arms.
 
@@ -44,7 +44,7 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-12-08 · E9 multi-turn diagnosis
 **Link:** https://claude.ai/artifact/VaFDRbq8vV6b26oXZwdFEQ
-**Local:** `docs/pages/2026-12-08_e9_why_multiturn_fails.html` + `docs/pages/2026-12-08_e9_data.json` · **Rebuild data:** `uv run python -m src.report.e9_explainer_data <replay dir>` (replay dir = base.json / m4.json / probe.json from the local rerun of the stuck step). **Source:** hand-built page. Aggregates from `src/scripts/diagnose_mt_apps.py`; M4 eval `results/kaggle/cs682-eval-mtapps-m4-mt-apps-v1{,-rest}`; placebo and E6 dev runs; training rows `data/train/sft_mtapps105_deepseek_med` (anchors from `sft_twins512_deepseek_med`). Experiment: E9 in `experiments.md`, `07` §5.
+**Local:** `docs/pages/2026-12-08_e9_why_multiturn_fails.html` + `docs/pages/2026-12-08_e9_data.json` · **Rebuild data:** `uv run python -m src.report.e9_explainer_data <replay dir>` (replay dir = base.json / m4.json / probe.json from the local rerun of the stuck step). **Source:** hand-built page. Aggregates from `src/scripts/diagnose_mt_apps.py`; M4 eval `data/results/kaggle/cs682-eval-mtapps-m4-mt-apps-v1{,-rest}`; placebo and E6 dev runs; training rows `data/train/sft_mtapps105_deepseek_med` (anchors from `sft_twins512_deepseek_med`). Experiment: E9 in `experiments.md`, `07` §5.
 
 - **Full cases (v3).** Q1: TradingBot vs renamed BrokerageAPI function table, the dev problem with correct calls, a full teacher training conversation (notes, calls, app replies), and base / placebo / E9 side by side per request. Q2: VehicleControlAPI manual, the BFCL training parent the twin came from (and the base's failed answer), the HomeHub twin with its app, problem and teacher solution, and base / placebo / E6 / E9 on a dev car problem.
 - **Cause and scope.** Running out of thinking room by problem type for every dev run: teacher-only models (E1, E7, E9) 4–24% on all four types, the base model ≤ 0.4%, anchored models about 1–5%. Next experiment: forced stop at inference (no training), then E9 + anchors, student-written notes, and no notes.
@@ -75,14 +75,14 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 - **Same-API question.** Relevance transfers with no BFCL tool names, so habit transfer does not need the same API. Multi-turn (our own apps) does not transfer. E8 (dev): renamed memory API keeps the memory f gap (+41.7 vs +45.8).
 - **Per skill.** Failure types with wrong / teacher-solves / model vs placebo fixed / training rows / train_source parents, plus one twin example per skill (base failure → teacher row). Memory keeps its three failure → twin → row chains.
 - **What a fix is worth.** One multi-turn fix = +0.38 d points, memory +0.59, single-turn and relevance +0.04. Reachable: multi-turn +13.9, memory +8.9.
-- **Case studies (dev_v1).** Every dev item (181) in full: system prompt, hidden app state and gold, then base / E5 / placebo side by side (calls, tool results, app state after each turn, checker diff). Five annotated multi-turn walkthroughs (131, 197 fixed; 195, 8, 104 still wrong), and all 78 multi-turn training twins with teacher thoughts. Data: `cases.json`, built by `uv run python src/report/where_twins_transfer_cases.py <outdir>` from `results/kaggle/cs682-eval-{base-think,twins280-deepseek-med-dev-v1,placebo200-dev-v1}/bfcl/*/{result,score}`.
+- **Case studies (dev_v1).** Every dev item (181) in full: system prompt, hidden app state and gold, then base / E5 / placebo side by side (calls, tool results, app state after each turn, checker diff). Five annotated multi-turn walkthroughs (131, 197 fixed; 195, 8, 104 still wrong), and all 78 multi-turn training twins with teacher thoughts. Data: `cases.json`, built by `uv run python src/report/where_twins_transfer_cases.py <outdir>` from `data/results/kaggle/cs682-eval-{base-think,twins280-deepseek-med-dev-v1,placebo200-dev-v1}/bfcl/*/{result,score}`.
 - **Plan.** P1 multi-turn twins on BFCL's own apps (needs a leak-check exemption), P2 habit twins on our apps (control), P3 memory tie-breaking twins, P4 fewer breaks (anchors, on-policy anchors, contrastive relevance pairs), P5 DPO on the stored base failures. Guardrails against test leakage. Full text: `docs/plan/2026-12-01_next_plan.md`.
 
 ## 2026-11-30 · CS682 Poster Plan
 **Link:** https://claude.ai/artifact/KimgGpq2j9rx1NiYSef76Y
 **Local:** `docs/pages/2026-11-30_poster_plan.html`
 
-- Layout and content plan for the A1 poster (`poster/poster_a1.tex`).
+- Layout and content plan for the A1 poster (`docs/poster/poster_a1.tex`).
 
 ## 2026-11-28 · BFCL Error Types
 **Link:** https://claude.ai/artifact/WGywSzB4QJDX5AEdU9D9F2
@@ -99,7 +99,7 @@ Older pages have a local HTML copy in `docs/` and a rebuild command. The 2026-11
 
 ## 2026-11-28 · Pilot-200 v2 Regression
 **Link:** https://claude.ai/artifact/AbMGFvxZdUw8vEAKbWGNio
-**Local:** `docs/pages/2026-11-28_pilot200v2_regression.html` · **Rebuild:** hand-written page. Numbers come from `results/kaggle/cs682-eval-{base-think,base-nothink,pilot200v2-think}/`, the raw BFCL results of `cs682-eval-base-think` (`kaggle kernels output langzhelu/cs682-eval-base-think`), `data/train/pilot_200_v2/`, `data/train/train_800_v3/` and `data/train/composition_v4.json`
+**Local:** `docs/pages/2026-11-28_pilot200v2_regression.html` · **Rebuild:** hand-written page. Numbers come from `data/results/kaggle/cs682-eval-{base-think,base-nothink,pilot200v2-think}/`, the raw BFCL results of `cs682-eval-base-think` (`kaggle kernels output langzhelu/cs682-eval-base-think`), `data/train/pilot_200_v2/`, `data/train/train_800_v3/` and `data/train/composition_v4.json`
 
 - **Problem.** `pilot200v2-think` scores 55.0% vs the base's 56.1% with thinking on (natural 71.2 vs 73.6): 85 fixes and 96 breaks, McNemar p = 0.46. Three shifts are significant on their own: multi-turn 4 fixes / 18 breaks (31% → 17%, p = 0.004), abstention (`irrelevance` + `live_irrelevance`) 8 / 25 (p = 0.005), `parallel_multiple` 21 / 5 (+16, p = 0.003). The adapter breaks 35% of items that only thinking solves, against 9% of items both modes solve.
 - **Cause A: thinking collapse.** The training thoughts have a median of 25 words (compressed to ≤ 90 words; 51 filler steps "The request is clear; I answer directly."). Adapter output tokens fell to 0.25–0.33x the base's on most single-turn categories (e.g. irrelevance 448 → 116).

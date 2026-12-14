@@ -5,13 +5,13 @@ Usage (from the repo root):
   python src/report/show_case.py memory_kv_115-student-35          # + earlier sessions and memory snapshot
   python src/report/show_case.py multi_turn_base_132 --full        # do not shorten long strings
 
-Reads: data/bfcl_v4/* (question, ground truth) and results/testset_labels_e2b_q4/raw/{result,score}/* (model run).
+Reads: data/bfcl_v4/* (question, ground truth) and data/results/testset_labels_e2b_q4/raw/{result,score}/* (model run).
 """
 import argparse, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 D = ROOT / "data/bfcl_v4"
-RUN = ROOT / "results/testset_labels_e2b_q4"
+RUN = ROOT / "data/results/testset_labels_e2b_q4"
 MEM = RUN / "raw/result/cs682-e2b-q4-prompt/agentic/memory/kv"
 
 

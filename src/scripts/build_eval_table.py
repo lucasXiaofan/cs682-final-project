@@ -12,12 +12,12 @@ Writes (a draft that grows; rows already in it stay valid when more labels / tea
                                (-> data/train/train_set_v0.json items[train_id]). Wrong items first, by error type, common to rare.
 
 Sources (each column comes from one measured run, nothing is estimated):
-  base_think_correct    bnb-4bit base, thinking on, greedy, bfcl-eval 2026.3.23 (results/kaggle/cs682-eval-base-think +
+  base_think_correct    bnb-4bit base, thinking on, greedy, bfcl-eval 2026.3.23 (data/results/kaggle/cs682-eval-base-think +
                         cs682-label-think-candidates [+ cs682-label-think-seeds when downloaded])
   base_nothink_correct  same model, thinking off (cs682-eval-base-nothink; the 1,003-item subset only)
   stability             base-wrong: 'boundary' if right with thinking off, base-right: 'think_only' if wrong with thinking off;
                         'stable' otherwise; '' where no thinking-off label exists
-  failure_*             src/report/failure_taxonomy_bnb.py (results/analysis/failure_taxonomy_bnb_think.json), wrong items only
+  failure_*             src/report/failure_taxonomy_bnb.py (data/results/analysis/failure_taxonomy_bnb_think.json), wrong items only
   teacher_*             DeepSeek V4.1 Flash, one run (T 0.6, thinking on) through the same BFCL loop; Kimi K3.1 Pro on the
                         items DeepSeek got wrong (src/scripts/run_teacher_on_wrong.sh). 'not_run' = no teacher run on that item
                         (base-right items: not needed for the fix rate).
@@ -28,9 +28,9 @@ import argparse, collections, csv, json, pathlib
 from src.bench.natural import BFCL_N
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-RUNS = ["results/kaggle/cs682-eval-base-think", "results/kaggle/cs682-label-think-candidates", "results/kaggle/cs682-label-think-seeds"]
-NOTHINK = "results/kaggle/cs682-eval-base-nothink"
-TAXONOMY = "results/analysis/failure_taxonomy_bnb_think.json"
+RUNS = ["data/results/kaggle/cs682-eval-base-think", "data/results/kaggle/cs682-label-think-candidates", "data/results/kaggle/cs682-label-think-seeds"]
+NOTHINK = "data/results/kaggle/cs682-eval-base-nothink"
+TAXONOMY = "data/results/analysis/failure_taxonomy_bnb_think.json"
 TWINS = "data/train/twins_v0/tasks.json"
 OUT = ROOT / "data/eval"
 GROUP = {**{c: "single_call" for c in ["simple_python", "multiple", "parallel", "parallel_multiple", "live_simple",
@@ -72,7 +72,7 @@ def main():
 
     teacher = {}
     for model in ("deepseek", "kimi"):
-      for d in sorted((ROOT / "results/teacher").glob(f"{model}-*-wrong-v0")):   # one run per pool slice (base-wrong, seeds-wrong)
+      for d in sorted((ROOT / "data/results/teacher").glob(f"{model}-*-wrong-v0")):   # one run per pool slice (base-wrong, seeds-wrong)
         if not (d / "bfcl").exists(): continue
         for cd in (d / "bfcl").iterdir():   # per category, as soon as its score file exists (the run may still be going)
             sf = next(cd.glob("score/**/*_score.json"), None)

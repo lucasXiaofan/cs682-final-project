@@ -92,7 +92,7 @@ th{{font-weight:600}}td.n,th.n{{text-align:right;font-variant-numeric:tabular-nu
 <li>任务/验收模板（以后给 agent 派活用）：<a href="../notes/agent_task_template.md">agent_task_template.md</a></li>
 <li>详细报告（耗时、每类示例、训练数据计划）：<a href="2026-11-16_test_set_walkthrough.html">2026-11-16_test_set_walkthrough.html</a>（注意：其中的 1,003 题集是旧规则，见下文）</li>
 </ul>
-<p class="muted"><code>results/</code> 在 .gitignore 里，原始输出只在这台机器上。</p>
+<p class="muted"><code>data/results/</code> 在 .gitignore 里，原始输出只在这台机器上。</p>
 <h3>复现 / 验证命令</h3>""")
     for d, c in REPRO: w(f"<p>{E(d)}</p><pre>{E(c)}</pre>")
 
@@ -134,7 +134,7 @@ th{{font-weight:600}}td.n,th.n{{text-align:right;font-variant-numeric:tabular-nu
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--run", default="results/testset_labels_e2b_q4"); ap.add_argument("--data", default="data/kaggle_test_candidates/out")
+    ap.add_argument("--run", default="data/results/testset_labels_e2b_q4"); ap.add_argument("--data", default="data/kaggle_test_candidates/out")
     ap.add_argument("--ids", default="data/eval_sets/eval_ids_v4_1003_w70.json"); ap.add_argument("--out", default="docs/pages/base_model_acceptance.html")
     a = ap.parse_args()
     raise SystemExit(0 if build(a.run, a.data, a.ids, a.out) else 1)
